@@ -8,6 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="shared.css">
+    <link rel="stylesheet" href="blockchain-visuals.css">
 
     <!-- MathJax for LaTeX rendering -->
     <script>
@@ -470,6 +471,33 @@ th {
 <p>However, many smart contracts require information such as weather conditions, stock prices, flight delays, exchange rates and sensor readings.</p>
 <p>Oracles make this information available to smart contracts.</p>
 <h3><strong>3. Architecture and working</strong></h3>
+<figure class="reference-figure" id="oracle-architecture" tabindex="0">
+    <svg viewBox="0 0 800 405" role="img" aria-labelledby="oracle-architecture-title">
+        <title id="oracle-architecture-title">Off-chain data sources feed a blockchain oracle that passes verified data to a smart contract</title>
+        <defs><marker id="oracle-architecture-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="reference-arrowhead" d="M 1 1 L 9 5 L 1 9"/></marker></defs>
+        <text x="400" y="27" class="reference-heading" text-anchor="middle">Off-chain world</text>
+        <polyline class="reference-line" points="142,123 400,173"/>
+        <rect class="reference-box" x="21" y="47" width="242" height="76" rx="12"/>
+        <text x="142.0" y="79.0" class="reference-heading" text-anchor="middle">Web APIs</text>
+        <text x="142.0" y="106.0" class="reference-label" text-anchor="middle">Weather, prices</text>
+        <polyline class="reference-line" points="400,123 400,173"/>
+        <rect class="reference-box" x="279" y="47" width="242" height="76" rx="12"/>
+        <text x="400.0" y="79.0" class="reference-heading" text-anchor="middle">Databases</text>
+        <text x="400.0" y="106.0" class="reference-label" text-anchor="middle">External records</text>
+        <polyline class="reference-line" points="658,123 400,173"/>
+        <rect class="reference-box" x="537" y="47" width="242" height="76" rx="12"/>
+        <text x="658.0" y="79.0" class="reference-heading" text-anchor="middle">IoT sensors</text>
+        <text x="658.0" y="106.0" class="reference-label" text-anchor="middle">Physical data</text>
+        <rect class="reference-box tone-amber" x="230" y="173" width="340" height="83" rx="12"/>
+        <text x="400.0" y="208.5" class="reference-heading" text-anchor="middle">Blockchain Oracle</text>
+        <text x="400.0" y="235.5" class="reference-label" text-anchor="middle">Retrieve and verify data</text>
+        <polyline class="reference-line" points="400,256 400,301" marker-end="url(#oracle-architecture-arrow)"/>
+        <rect class="reference-box tone-green" x="147" y="301" width="506" height="82" rx="12"/>
+        <text x="400.0" y="336.0" class="reference-heading" text-anchor="middle">Smart Contract</text>
+        <text x="400.0" y="363.0" class="reference-label" text-anchor="middle">On-chain world</text>
+
+    </svg>
+</figure>
 <p><strong>Working steps:</strong></p>
 <ol>
 <li>Smart contract requires external information.</li>
@@ -494,6 +522,28 @@ th {
 <p>The oracle provides the flight information, while the smart contract makes the payment decision.</p>
 <h3><strong>4. Types of Blockchain Oracles</strong></h3>
 <p>Oracles are broadly classified into <strong>inbound and outbound oracles</strong>.</p>
+<figure class="reference-figure" id="oracle-types" tabindex="0">
+    <svg viewBox="0 0 800 322" role="img" aria-labelledby="oracle-types-title">
+        <title id="oracle-types-title">Inbound and outbound oracle types</title>
+        <defs><marker id="oracle-types-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="reference-arrowhead" d="M 1 1 L 9 5 L 1 9"/></marker></defs>
+        <rect class="reference-box" x="217" y="18" width="366" height="63" rx="12"/>
+        <text x="400.0" y="56.5" class="reference-heading" text-anchor="middle">Blockchain Oracles</text>
+        <polyline class="reference-line" points="400,81 400,108.5"/>
+        <polyline class="reference-line" points="210.0,108.5 590.0,108.5"/>
+        <polyline class="reference-line" points="210.0,108.5 210.0,136"/>
+        <rect class="reference-box tone-blue" x="28.0" y="136" width="364.0" height="166" rx="12"/>
+        <text x="210.0" y="174.0" class="reference-heading" text-anchor="middle">Inbound Oracles</text>
+        <text x="210.0" y="201.0" class="reference-label" text-anchor="middle">Software • Hardware</text>
+        <text x="210.0" y="228.0" class="reference-label" text-anchor="middle">Computation • Aggregation-based</text>
+        <text x="210.0" y="255.0" class="reference-label" text-anchor="middle">Crowd wisdom • Decentralized</text>
+        <text x="210.0" y="282.0" class="reference-label" text-anchor="middle">Smart oracles</text>
+        <polyline class="reference-line" points="590.0,108.5 590.0,136"/>
+        <rect class="reference-box tone-green" x="408.0" y="136" width="364.0" height="166" rx="12"/>
+        <text x="590.0" y="213.0" class="reference-heading" text-anchor="middle">Outbound Oracles</text>
+        <text x="590.0" y="240.0" class="reference-label" text-anchor="middle">Reverse Oracles</text>
+
+    </svg>
+</figure>
 <p>Textbook-oriented classification. Some oracle categories can overlap.</p>
 <h4><strong>A. Inbound Oracles</strong></h4>
 <p>Inbound oracles transfer information from external sources into blockchain smart contracts.</p>
@@ -553,17 +603,13 @@ th {
 <p><span class="ref-pill">Blockchain_Oracles.pptx</span></p>
 <h3><strong>5. Aggregation-based Oracle: Numerical Example</strong></h3>
 <p>Suppose five external sources provide the following hypothetical Ethereum prices:</p>
-<figure class="note-diagram diagram-grid">
-    <div class="diagram-node">Feed A<br>
-$3,000</div>
-    <div class="diagram-node">Feed B<br>
-$3,010</div>
-    <div class="diagram-node">Feed C<br>
-$2,990</div>
-    <div class="diagram-node">Feed D<br>
-$3,005</div>
-    <div class="diagram-node">Feed E<br>
-$3,500</div>
+<figure class="reference-figure reference-bars" id="oracle-feeds">
+    <figcaption>Hypothetical Ethereum prices</figcaption>
+    <div class="reference-bar-row"><span>Feed A</span><span class="reference-track" aria-hidden="true"><span class="tone-slate" style="--bar-size:85.7143%"></span></span><strong>$3,000</strong></div>
+    <div class="reference-bar-row"><span>Feed B</span><span class="reference-track" aria-hidden="true"><span class="tone-slate" style="--bar-size:86.0000%"></span></span><strong>$3,010</strong></div>
+    <div class="reference-bar-row"><span>Feed C</span><span class="reference-track" aria-hidden="true"><span class="tone-slate" style="--bar-size:85.4286%"></span></span><strong>$2,990</strong></div>
+    <div class="reference-bar-row"><span>Feed D</span><span class="reference-track" aria-hidden="true"><span class="tone-slate" style="--bar-size:85.8571%"></span></span><strong>$3,005</strong></div>
+    <div class="reference-bar-row"><span>Feed E</span><span class="reference-track" aria-hidden="true"><span class="tone-amber" style="--bar-size:100.0000%"></span></span><strong>$3,500</strong></div>
 </figure>
 <p>Feed E is an unusually high value (outlier).</p>
 <p>Arrange the values in ascending order:</p>
@@ -660,6 +706,27 @@ Trusted hardware</div></div>
 </tr>
 </tbody>
 </table></div>
+<figure class="reference-figure" id="tlsnotary" tabindex="0">
+    <svg viewBox="0 0 800 311" role="img" aria-labelledby="tlsnotary-title">
+        <title id="tlsnotary-title">TLSNotary connects the web server, auditee oracle, auditor, and smart contract</title>
+        <defs><marker id="tlsnotary-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="reference-arrowhead" d="M 1 1 L 9 5 L 1 9"/></marker></defs>
+        <polyline class="reference-line tone-blue" points="303,70 497,70"/>
+        <text x="400" y="54" class="reference-label" text-anchor="middle">TLS</text>
+        <polyline class="reference-line" points="610,111 610,260 478,260" marker-end="url(#tlsnotary-arrow)"/>
+        <polyline class="reference-line dashed" points="560,111 427,153"/>
+        <rect class="reference-box" x="24" y="26" width="279" height="86" rx="12"/>
+        <text x="163.5" y="63.0" class="reference-heading" text-anchor="middle">Web Server</text>
+        <text x="163.5" y="90.0" class="reference-label" text-anchor="middle">Data source</text>
+        <rect class="reference-box" x="497" y="26" width="279" height="86" rx="12"/>
+        <text x="636.5" y="63.0" class="reference-heading" text-anchor="middle">Auditee</text>
+        <text x="636.5" y="90.0" class="reference-label" text-anchor="middle">Oracle</text>
+        <rect class="reference-box tone-amber" x="250" y="153" width="228" height="58" rx="12"/>
+        <text x="364.0" y="189.0" class="reference-heading" text-anchor="middle">Auditor</text>
+        <rect class="reference-box tone-green" x="250" y="230" width="228" height="60" rx="12"/>
+        <text x="364.0" y="267.0" class="reference-heading" text-anchor="middle">Smart Contract</text>
+
+    </svg>
+</figure>
 <p>The historical implementation discussed in your PPT used TLS 1.0/1.1, Provable as the auditee and a secure AWS instance as auditor.</p>
 <h4><strong>B. TLS-N</strong></h4>
 <p>TLS-N is a proposed extension of TLS that provides non-repudiation and verifiable evidence of TLS session content.</p>
@@ -713,6 +780,26 @@ Trusted hardware</div></div>
 <p><strong>Enclave:</strong> A protected area of a processor's execution environment where sensitive code and data can be isolated.</p>
 <h4><strong>Town Crier</strong></h4>
 <p>Town Crier is an oracle research design that uses Intel SGX and TLS-secured communication to provide verifiable external information to smart contracts.</p>
+<figure class="reference-figure" id="town-crier" tabindex="0">
+    <svg viewBox="0 0 800 412" role="img" aria-labelledby="town-crier-title">
+        <title id="town-crier-title">Town Crier uses TLS and a protected SGX enclave to supply a smart contract</title>
+        <defs><marker id="town-crier-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="reference-arrowhead" d="M 1 1 L 9 5 L 1 9"/></marker></defs>
+        <rect class="reference-box" x="220" y="18" width="360" height="65" rx="12"/>
+        <text x="400.0" y="57.5" class="reference-heading" text-anchor="middle">External Web Server</text>
+        <polyline class="reference-line" points="400,83 400,133"/>
+        <text x="430" y="111" class="reference-label" text-anchor="middle">TLS</text>
+        <rect class="reference-box" x="114" y="133" width="572" height="164" rx="15"/>
+        <text x="400" y="163" class="reference-heading" text-anchor="middle">Host Computer</text>
+        <rect class="reference-box tone-green" x="196" y="182" width="408" height="91" rx="12"/>
+        <text x="400.0" y="208.5" class="reference-heading" text-anchor="middle">SGX Enclave</text>
+        <text x="400.0" y="235.5" class="reference-label" text-anchor="middle">Town Crier processing</text>
+        <text x="400.0" y="262.5" class="reference-label" text-anchor="middle">Protected execution</text>
+        <polyline class="reference-line" points="400,297 400,331" marker-end="url(#town-crier-arrow)"/>
+        <rect class="reference-box tone-blue" x="220" y="331" width="360" height="60" rx="12"/>
+        <text x="400.0" y="368.0" class="reference-heading" text-anchor="middle">Smart Contract</text>
+
+    </svg>
+</figure>
 <p><span class="ref-pill">Blockchain_Oracles.pptx</span></p>
 <p><span class="ref-pill">Blockchain_Oracles.pptx</span></p>
 <h3><strong>4. Blockchain Oracle Services</strong></h3>
@@ -1058,17 +1145,9 @@ Approximate value at the time</div>
 <h4><strong>Root cause</strong></h4>
 <p>The vulnerable contract transferred funds before correctly updating its internal balance.</p>
 <p>Consequently, repeated withdrawals were possible against an outdated balance.</p>
-<figure class="note-diagram diagram-grid">
-    <div class="diagram-node">Vulnerable design<br>
-Check balance<br>
-Transfer funds<br>
-Update balance<br>
-State updated too late</div>
-    <div class="diagram-node">Safer design<br>
-Check balance<br>
-Update balance<br>
-Transfer funds<br>
-State updated first</div>
+<figure id="reentrancy-order" class="reference-figure reference-parallel">
+    <div class="reference-flow tone-red"><strong>Vulnerable design</strong><div class="reference-step">Check balance</div><div class="reference-step">Transfer funds</div><div class="reference-step">Update balance</div><p>State updated too late</p></div>
+    <div class="reference-flow tone-green"><strong>Safer design</strong><div class="reference-step">Check balance</div><div class="reference-step">Update balance</div><div class="reference-step">Transfer funds</div><p>State updated first</p></div>
 </figure>
 <h4><strong>Prevention</strong></h4>
 <p>A common defensive programming pattern is <strong>Checks-Effects-Interactions (CEI)</strong>.</p>
@@ -1099,6 +1178,31 @@ State updated first</div>
 <h3><strong>6. Ethereum Hard Fork</strong></h3>
 <p>After The DAO incident, the Ethereum community disagreed on how to handle the affected funds.</p>
 <p>One group supported a hard fork to recover the funds, while another supported preserving the original blockchain history.</p>
+<figure class="reference-figure" id="ethereum-dao-fork" tabindex="0">
+    <svg viewBox="0 0 800 337" role="img" aria-labelledby="ethereum-dao-fork-title">
+        <title id="ethereum-dao-fork-title">The Ethereum recovery fork separated Ethereum and Ethereum Classic</title>
+        <defs><marker id="ethereum-dao-fork-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="reference-arrowhead" d="M 1 1 L 9 5 L 1 9"/></marker></defs>
+        <rect class="reference-box" x="217" y="18" width="366" height="63" rx="12"/>
+        <text x="400.0" y="43.5" class="reference-heading" text-anchor="middle">Original Ethereum Blockchain</text>
+        <text x="400.0" y="70.5" class="reference-label" text-anchor="middle">Block 1 → Block 2 → Block 3 → Block 4</text>
+        <polyline class="reference-line" points="400,81 400,105"/>
+        <rect class="reference-box tone-amber" x="217" y="105" width="366" height="60" rx="12"/>
+        <text x="400.0" y="142.0" class="reference-heading" text-anchor="middle">Hard Fork Decision</text>
+        <polyline class="reference-line" points="400,165 400,185.0"/>
+        <polyline class="reference-line" points="210.0,185.0 590.0,185.0"/>
+        <polyline class="reference-line" points="210.0,185.0 210.0,205"/>
+        <rect class="reference-box tone-blue" x="28.0" y="205" width="364.0" height="112" rx="12"/>
+        <text x="210.0" y="242.0" class="reference-heading" text-anchor="middle">Ethereum (ETH)</text>
+        <text x="210.0" y="269.0" class="reference-label" text-anchor="middle">Accepted recovery fork</text>
+        <text x="210.0" y="296.0" class="reference-label" text-anchor="middle">Funds recovery mechanism</text>
+        <polyline class="reference-line" points="590.0,185.0 590.0,205"/>
+        <rect class="reference-box tone-green" x="408.0" y="205" width="364.0" height="112" rx="12"/>
+        <text x="590.0" y="242.0" class="reference-heading" text-anchor="middle">Ethereum Classic (ETC)</text>
+        <text x="590.0" y="269.0" class="reference-label" text-anchor="middle">Rejected recovery fork</text>
+        <text x="590.0" y="296.0" class="reference-label" text-anchor="middle">Continued original chain</text>
+
+    </svg>
+</figure>
 <h3><strong>7. Ethereum vs Ethereum Classic</strong></h3>
 <div class="table-scroll"><table>
 <thead>

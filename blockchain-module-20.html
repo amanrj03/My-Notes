@@ -8,6 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="shared.css">
+    <link rel="stylesheet" href="blockchain-visuals.css">
 
     <!-- MathJax for LaTeX rendering -->
     <script>
@@ -539,11 +540,38 @@ th {
 <h4><strong>A. Mixing protocols</strong></h4>
 <p>Mixing protocols improve transaction privacy by making the relationship between transaction inputs and outputs more difficult to identify.</p>
 <p><strong>CoinJoin:</strong> A privacy-enhancing technique in which multiple users combine their transactions into a single shared transaction, signed by all participants.</p>
-<p>CoinJoin concept — simplified from textbook Figure 9.4.</p>
-<figure class="note-diagram diagram-flow">
-    <div class="diagram-node">Multiple users</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
-    <div class="diagram-node">Single shared transaction</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
-    <div class="diagram-node">Signed by all participants</div>
+<figure class="reference-figure" id="coinjoin" tabindex="0">
+    <svg viewBox="0 0 800 318" role="img" aria-labelledby="coinjoin-title">
+        <title id="coinjoin-title">Three inputs enter one combined transaction with three outputs</title>
+        <defs><marker id="coinjoin-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="reference-arrowhead" d="M 1 1 L 9 5 L 1 9"/></marker></defs>
+        <polyline class="reference-line" points="230,98 294,182"/>
+        <polyline class="reference-line" points="506,182 570,98"/>
+        <polyline class="reference-line" points="230,182 294,182"/>
+        <polyline class="reference-line" points="506,182 570,182"/>
+        <polyline class="reference-line" points="230,266 294,182"/>
+        <polyline class="reference-line" points="506,182 570,266"/>
+        <rect class="reference-box" x="22" y="66" width="208" height="64" rx="12"/>
+        <text x="126.0" y="92.0" class="reference-heading" text-anchor="middle">Alice</text>
+        <text x="126.0" y="119.0" class="reference-label" text-anchor="middle">Input 1</text>
+        <rect class="reference-box" x="570" y="66" width="208" height="64" rx="12"/>
+        <text x="674.0" y="105.0" class="reference-heading" text-anchor="middle">Output 1</text>
+        <rect class="reference-box" x="22" y="150" width="208" height="64" rx="12"/>
+        <text x="126.0" y="176.0" class="reference-heading" text-anchor="middle">Bob</text>
+        <text x="126.0" y="203.0" class="reference-label" text-anchor="middle">Input 2</text>
+        <rect class="reference-box" x="570" y="150" width="208" height="64" rx="12"/>
+        <text x="674.0" y="189.0" class="reference-heading" text-anchor="middle">Output 2</text>
+        <rect class="reference-box" x="22" y="234" width="208" height="64" rx="12"/>
+        <text x="126.0" y="260.0" class="reference-heading" text-anchor="middle">Charlie</text>
+        <text x="126.0" y="287.0" class="reference-label" text-anchor="middle">Input 3</text>
+        <rect class="reference-box" x="570" y="234" width="208" height="64" rx="12"/>
+        <text x="674.0" y="273.0" class="reference-heading" text-anchor="middle">Output 3</text>
+        <rect class="reference-box tone-blue" x="294" y="133" width="212" height="98" rx="12"/>
+        <text x="400.0" y="176.0" class="reference-heading" text-anchor="middle">CoinJoin</text>
+        <text x="400.0" y="203.0" class="reference-label" text-anchor="middle">Combined transaction</text>
+
+    </svg>
+
+    <figcaption>CoinJoin concept — simplified from textbook Figure 9.4.</figcaption>
 </figure>
 <p><strong>Advantages:</strong> Improved transaction privacy and reduced direct linkability.</p>
 <p><strong>Limitation:</strong> Does not guarantee complete anonymity.</p>
@@ -618,11 +646,40 @@ th {
 <p><span class="ref-pill">Mastering_Blockchain_Third_Edition (1).pdf</span></p>
 <h4><strong>Dandelion Protocol</strong></h4>
 <p>Dandelion is a proposed network-layer privacy protocol designed to make it difficult to trace a Bitcoin transaction back to its originating node and IP address.</p>
-<p>Dandelion routing — simplified from textbook Figure 9.5.</p>
-<figure class="note-diagram diagram-flow">
-    <div class="diagram-node">Private graph construction</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
-    <div class="diagram-node">Stem phase</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
-    <div class="diagram-node">Fluff phase</div>
+<figure class="reference-figure" id="dandelion" tabindex="0">
+    <svg viewBox="0 0 800 316" role="img" aria-labelledby="dandelion-title">
+        <title id="dandelion-title">Dandelion stem forwards along four nodes before the fluff broadcast</title>
+        <defs><marker id="dandelion-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="reference-arrowhead" d="M 1 1 L 9 5 L 1 9"/></marker></defs>
+        <text x="400" y="35" class="reference-heading" text-anchor="middle">Stem phase</text>
+        <text x="67" y="150" class="reference-label" text-anchor="middle">Source</text>
+        <circle class="reference-box tone-blue" cx="67" cy="99" r="29"/>
+        <text x="67" y="106" class="reference-label" text-anchor="middle">N1</text>
+        <polyline class="reference-line tone-blue" points="96,99 196,99" marker-end="url(#dandelion-arrow)"/>
+        <circle class="reference-box tone-blue" cx="225" cy="99" r="29"/>
+        <text x="225" y="106" class="reference-label" text-anchor="middle">N2</text>
+        <polyline class="reference-line tone-blue" points="254,99 354,99" marker-end="url(#dandelion-arrow)"/>
+        <circle class="reference-box tone-blue" cx="383" cy="99" r="29"/>
+        <text x="383" y="106" class="reference-label" text-anchor="middle">N3</text>
+        <polyline class="reference-line tone-blue" points="412,99 512,99" marker-end="url(#dandelion-arrow)"/>
+        <circle class="reference-box tone-blue" cx="541" cy="99" r="29"/>
+        <text x="541" y="106" class="reference-label" text-anchor="middle">N4</text>
+        <polyline class="reference-line tone-green" points="541,128 225,245"/>
+        <circle class="reference-box tone-green" cx="225" cy="245" r="21"/>
+        <polyline class="reference-line tone-green" points="541,128 365,274"/>
+        <circle class="reference-box tone-green" cx="365" cy="274" r="21"/>
+        <polyline class="reference-line tone-green" points="541,128 449,222"/>
+        <circle class="reference-box tone-green" cx="449" cy="222" r="21"/>
+        <polyline class="reference-line tone-green" points="541,128 539,278"/>
+        <circle class="reference-box tone-green" cx="539" cy="278" r="21"/>
+        <polyline class="reference-line tone-green" points="541,128 647,222"/>
+        <circle class="reference-box tone-green" cx="647" cy="222" r="21"/>
+        <polyline class="reference-line tone-green" points="541,128 742,269"/>
+        <circle class="reference-box tone-green" cx="742" cy="269" r="21"/>
+        <text x="326" y="181" class="reference-heading tone-green" text-anchor="middle">Fluff phase</text>
+
+    </svg>
+
+    <figcaption>Dandelion routing — simplified from textbook Figure 9.5.</figcaption>
 </figure>
 <p><strong>Three stages:</strong></p>
 <ol>
@@ -955,17 +1012,23 @@ Underlying transaction and security layer</div>
 </tr>
 </tbody>
 </table></div>
-<p>Expected block-generation time (minutes)</p>
-<figure class="note-diagram diagram-grid">
-    <div class="diagram-node">Bitcoin<br>
-10 min</div>
-    <div class="diagram-node">Litecoin<br>
-2.5 min</div>
+<figure class="reference-figure reference-bars" id="block-times">
+    <figcaption>Expected block-generation time (minutes)</figcaption>
+    <div class="reference-bar-row"><span>Bitcoin</span><span class="reference-track" aria-hidden="true"><span class="tone-amber" style="--bar-size:100.0000%"></span></span><strong>10 min</strong></div>
+    <div class="reference-bar-row"><span>Litecoin</span><span class="reference-track" aria-hidden="true"><span class="tone-blue" style="--bar-size:25.0000%"></span></span><strong>2.5 min</strong></div>
 </figure>
 <p>Litecoin generates blocks approximately four times as frequently as Bitcoin.</p>
 <h3><strong>3. Block reward halving</strong></h3>
 <p>Reward halving is a mechanism in which the block subsidy is reduced by 50% after a predefined interval to control the issuance of new coins.</p>
 <p>Bitcoin's subsidy halves every 210,000 blocks, approximately four years.</p>
+<figure class="reference-figure reference-bars" id="bitcoin-halving">
+    <figcaption>Bitcoin block subsidy</figcaption>
+    <div class="reference-bar-row"><span>2009</span><span class="reference-track" aria-hidden="true"><span class="tone-amber" style="--bar-size:100.0000%"></span></span><strong>50 BTC</strong></div>
+    <div class="reference-bar-row"><span>2012</span><span class="reference-track" aria-hidden="true"><span class="tone-amber" style="--bar-size:50.0000%"></span></span><strong>25 BTC</strong></div>
+    <div class="reference-bar-row"><span>2016</span><span class="reference-track" aria-hidden="true"><span class="tone-amber" style="--bar-size:25.0000%"></span></span><strong>12.5 BTC</strong></div>
+    <div class="reference-bar-row"><span>2020</span><span class="reference-track" aria-hidden="true"><span class="tone-amber" style="--bar-size:12.5000%"></span></span><strong>6.25 BTC</strong></div>
+    <div class="reference-bar-row"><span>2024</span><span class="reference-track" aria-hidden="true"><span class="tone-amber" style="--bar-size:6.2500%"></span></span><strong>3.125 BTC</strong></div>
+</figure>
 <p><strong>Formula:</strong></p>
 <div class="math-display">\[R_n=\frac{R_0}{2^n}\]</div>
 <p>Where:</p>

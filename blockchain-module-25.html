@@ -8,6 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="shared.css">
+    <link rel="stylesheet" href="blockchain-visuals.css">
 
     <!-- MathJax for LaTeX rendering -->
     <script>
@@ -497,13 +498,12 @@ th {
 <li>Supports decentralized application development.</li>
 </ul>
 <h3><strong>3. Web3 Architecture</strong></h3>
-<figure class="note-diagram diagram-flow">
-    <div class="diagram-node">Frontend</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
-    <div class="diagram-node">Web3.js</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
-    <div class="diagram-node">Provider</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
-    <div class="diagram-node">JSON-RPC</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
-    <div class="diagram-node">Geth</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
-    <div class="diagram-node">Smart contract</div>
+<figure id="web3-architecture" class="reference-figure reference-flow" aria-label="Web3 architecture from user interface to Ethereum blockchain">
+    <div class="reference-step tone-slate"><strong>User Interface</strong><span>HTML, CSS, JavaScript</span></div>
+    <div class="reference-step tone-blue"><strong>Web3.js Library</strong><span>Ethereum JavaScript API</span></div>
+    <div class="reference-step tone-slate"><strong>Web3 Provider</strong><span>JSON-RPC / HTTP / IPC</span></div>
+    <div class="reference-step tone-slate"><strong>Geth Ethereum Client</strong><span>Processes blockchain requests</span></div>
+    <div class="reference-step tone-green"><strong>Ethereum Blockchain</strong><span>Smart contracts and state</span></div>
 </figure>
 <h4><strong>Components of Web3 Architecture</strong></h4>
 <div class="table-scroll"><table>
@@ -935,6 +935,24 @@ var valuechecker = Contract.new(
 </code></pre>
 <h4><strong>IPC</strong></h4>
 <p>IPC stands for <strong>Inter-Process Communication</strong>. It enables communication between processes running on the same computer.</p>
+<figure class="reference-figure" id="geth-ipc" tabindex="0">
+    <svg viewBox="0 0 800 136" role="img" aria-labelledby="geth-ipc-title">
+        <title id="geth-ipc-title">Geth console connects to the Geth node through the local IPC socket</title>
+        <defs><marker id="geth-ipc-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="reference-arrowhead" d="M 1 1 L 9 5 L 1 9"/></marker></defs>
+        <polyline class="reference-line" points="259.33333333333337,68 287.33333333333337,68" marker-end="url(#geth-ipc-arrow)"/>
+        <polyline class="reference-line" points="512.6666666666667,68 540.6666666666667,68" marker-end="url(#geth-ipc-arrow)"/>
+        <rect class="reference-box" x="34.0" y="24" width="225.33333333333334" height="88" rx="12"/>
+        <text x="146.66666666666669" y="62.0" class="reference-heading" text-anchor="middle">Geth Console</text>
+        <text x="146.66666666666669" y="89.0" class="reference-label" text-anchor="middle">JavaScript</text>
+        <rect class="reference-box tone-amber" x="287.33333333333337" y="24" width="225.33333333333334" height="88" rx="12"/>
+        <text x="400.00000000000006" y="62.0" class="reference-heading" text-anchor="middle">IPC</text>
+        <text x="400.00000000000006" y="89.0" class="reference-label" text-anchor="middle">geth.ipc</text>
+        <rect class="reference-box tone-blue" x="540.6666666666667" y="24" width="225.33333333333334" height="88" rx="12"/>
+        <text x="653.3333333333334" y="62.0" class="reference-heading" text-anchor="middle">Geth Node</text>
+        <text x="653.3333333333334" y="89.0" class="reference-label" text-anchor="middle">Ethereum client</text>
+
+    </svg><figcaption>Local inter-process communication</figcaption>
+</figure>
 <h3><strong>4. Important Geth API Namespaces</strong></h3>
 <div class="table-scroll"><table>
 <thead>
@@ -1262,17 +1280,9 @@ var valuechecker = Contract.new(
 )
 </code></pre>
 <p>Submits a transaction that can produce a persistent event log after successful inclusion.</p>
-<figure class="note-diagram diagram-grid">
-    <div class="diagram-node"><strong>Call</strong><br>
-Application<br>
-Local EVM simulation<br>
-Return result<br>
-No persistent state change</div>
-    <div class="diagram-node"><strong>Transaction</strong><br>
-Signed transaction<br>
-Block inclusion<br>
-EVM execution<br>
-Persistent changes possible</div>
+<figure id="call-vs-transaction" class="reference-figure reference-parallel">
+    <div class="reference-flow tone-blue"><strong>Call</strong><div class="reference-step">Application</div><div class="reference-step">Local EVM simulation</div><div class="reference-step">Return result</div><p>No persistent state change</p></div>
+    <div class="reference-flow tone-green"><strong>Transaction</strong><div class="reference-step">Signed transaction</div><div class="reference-step">Block inclusion</div><div class="reference-step">EVM execution</div><p>Persistent changes possible</p></div>
 </figure>
 <h3><strong>5. Interacting with an Existing Contract</strong></h3>
 <p>If a contract has already been deployed, it does not need to be deployed again.</p>
@@ -1297,10 +1307,23 @@ instance.Matcher.call(15);
 <p>JSON-RPC is a lightweight remote procedure call protocol that uses JSON messages to exchange requests and responses between applications and Ethereum nodes.</p>
 <p>Geth exposes RPC methods that can be accessed through HTTP when the appropriate API is enabled.</p>
 <h3><strong>2. JSON-RPC Architecture</strong></h3>
-<figure class="note-diagram diagram-flow">
-    <div class="diagram-node">HTTP POST request</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
-    <div class="diagram-node">Geth</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
-    <div class="diagram-node">JSON-RPC response</div>
+<figure class="reference-figure" id="json-rpc" tabindex="0">
+    <svg viewBox="0 0 800 275" role="img" aria-labelledby="json-rpc-title">
+        <title id="json-rpc-title">A JSON request travels to Geth and the JSON response returns to the application</title>
+        <defs><marker id="json-rpc-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="reference-arrowhead" d="M 1 1 L 9 5 L 1 9"/></marker></defs>
+        <rect class="reference-box" x="22" y="48" width="216" height="160" rx="12"/>
+        <text x="130.0" y="122.0" class="reference-heading" text-anchor="middle">Application</text>
+        <text x="130.0" y="149.0" class="reference-label" text-anchor="middle">curl / Web3</text>
+        <rect class="reference-box" x="562" y="48" width="216" height="160" rx="12"/>
+        <text x="670.0" y="122.0" class="reference-heading" text-anchor="middle">Geth</text>
+        <text x="670.0" y="149.0" class="reference-label" text-anchor="middle">RPC server</text>
+        <polyline class="reference-line tone-blue" points="238,99 562,99" marker-end="url(#json-rpc-arrow)"/>
+        <polyline class="reference-line tone-green" points="562,166 238,166" marker-end="url(#json-rpc-arrow)"/>
+        <text x="400" y="83" class="reference-label" text-anchor="middle">JSON Request</text>
+        <text x="400" y="151" class="reference-label" text-anchor="middle">JSON Response</text>
+        <text x="400" y="250" class="reference-label" text-anchor="middle">HTTP • Port 8545</text>
+
+    </svg>
 </figure>
 <h3><strong>3. JSON-RPC Request Format</strong></h3>
 <pre><code>{

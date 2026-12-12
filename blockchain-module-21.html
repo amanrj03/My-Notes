@@ -8,6 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="shared.css">
+    <link rel="stylesheet" href="blockchain-visuals.css">
 
     <!-- MathJax for LaTeX rendering -->
     <script>
@@ -502,14 +503,41 @@ th {
     <div class="diagram-node">Deploy on blockchain</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
     <div class="diagram-node">Receive transaction or input</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
     <div class="diagram-node">Check predefined conditions</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span><div class="diagram-branch">
-    <div class="diagram-node">Condition satisfied<br>
+    <div class="diagram-node tone-green"><strong>Condition satisfied</strong><br>
 Execute action</div>
-    <div class="diagram-node">Condition not satisfied<br>
+    <div class="diagram-node tone-red"><strong>Condition not satisfied</strong><br>
 Reject or skip action</div></div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
     <div class="diagram-node">Result recorded on blockchain</div>
 </figure>
 <h4><strong>Example: Vending Machine</strong></h4>
 <p>A vending machine is a simple analogy for a smart contract.</p>
+<figure class="reference-figure" id="vending-machine" tabindex="0">
+    <svg viewBox="0 0 800 316" role="img" aria-labelledby="vending-machine-title">
+        <title id="vending-machine-title">A ₹20 payment triggers a vending machine to dispense a product</title>
+        <defs><marker id="vending-machine-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="reference-arrowhead" d="M 1 1 L 9 5 L 1 9"/></marker></defs>
+        <rect class="reference-box" x="275" y="20" width="240" height="276" rx="12"/>
+        <rect class="reference-box tone-blue" x="296" y="48" width="142" height="152" rx="12"/>
+        <rect class="reference-box tone-amber" x="307" y="60" width="24" height="29" rx="5"/>
+        <rect class="reference-box tone-amber" x="348" y="60" width="24" height="29" rx="5"/>
+        <rect class="reference-box tone-amber" x="389" y="60" width="24" height="29" rx="5"/>
+        <rect class="reference-box tone-blue" x="307" y="103" width="24" height="29" rx="5"/>
+        <rect class="reference-box tone-blue" x="348" y="103" width="24" height="29" rx="5"/>
+        <rect class="reference-box tone-blue" x="389" y="103" width="24" height="29" rx="5"/>
+        <rect class="reference-box tone-green" x="307" y="146" width="24" height="29" rx="5"/>
+        <rect class="reference-box tone-green" x="348" y="146" width="24" height="29" rx="5"/>
+        <rect class="reference-box tone-green" x="389" y="146" width="24" height="29" rx="5"/>
+        <rect class="reference-box" x="318" y="234" width="151" height="35" rx="12"/>
+        <text x="393.5" y="258.5" class="reference-heading" text-anchor="middle">Product slot</text>
+        <circle class="reference-box tone-amber" cx="72" cy="96" r="42"/>
+        <text x="72" y="103" class="reference-heading" text-anchor="middle">₹20</text>
+        <text x="171" y="74" class="reference-label" text-anchor="middle">Payment</text>
+        <polyline class="reference-line" points="115,96 275,96" marker-end="url(#vending-machine-arrow)"/>
+        <polyline class="reference-line" points="515,250 645,250" marker-end="url(#vending-machine-arrow)"/>
+        <rect class="reference-box tone-blue" x="646" y="212" width="109" height="76" rx="12"/>
+        <text x="700.5" y="257.0" class="reference-heading" text-anchor="middle">Product</text>
+
+    </svg>
+</figure>
 <ul>
 <li>Customer inserts ₹20.</li>
 <li>Machine checks the payment.</li>
@@ -696,6 +724,24 @@ Reject or skip action</div></div><span class="diagram-arrow" aria-hidden="true">
 <p>Traditional legal contracts are understandable to humans but difficult for computers to process automatically.</p>
 <p>Executable smart contracts are understandable to computers but may not express the complete legal meaning of an agreement.</p>
 <p>Ricardian contracts bridge this gap.</p>
+<figure class="reference-figure" id="ricardian-bridge" tabindex="0">
+    <svg viewBox="0 0 800 278" role="img" aria-labelledby="ricardian-bridge-title">
+        <title id="ricardian-bridge-title">Human-readable legal agreement and machine-readable data form a Ricardian contract</title>
+        <defs><marker id="ricardian-bridge-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="reference-arrowhead" d="M 1 1 L 9 5 L 1 9"/></marker></defs>
+        <polyline class="reference-line" points="199,100 400,167" marker-end="url(#ricardian-bridge-arrow)"/>
+        <polyline class="reference-line" points="601,100 400,167" marker-end="url(#ricardian-bridge-arrow)"/>
+        <rect class="reference-box" x="24" y="20" width="350" height="80" rx="12"/>
+        <text x="199.0" y="54.0" class="reference-heading" text-anchor="middle">Human-readable</text>
+        <text x="199.0" y="81.0" class="reference-label" text-anchor="middle">Legal agreement</text>
+        <rect class="reference-box" x="426" y="20" width="350" height="80" rx="12"/>
+        <text x="601.0" y="54.0" class="reference-heading" text-anchor="middle">Machine-readable</text>
+        <text x="601.0" y="81.0" class="reference-label" text-anchor="middle">Structured data</text>
+        <rect class="reference-box tone-green" x="220" y="167" width="360" height="88" rx="12"/>
+        <text x="400.0" y="205.0" class="reference-heading" text-anchor="middle">Ricardian Contract</text>
+        <text x="400.0" y="232.0" class="reference-label" text-anchor="middle">Digitally signed + hashed</text>
+
+    </svg>
+</figure>
 <h3><strong>4. Seven properties of Ricardian Contracts</strong></h3>
 <p><strong>Remember all seven for a 10-mark answer.</strong></p>
 <div class="table-scroll"><table>
@@ -740,6 +786,24 @@ Reject or skip action</div></div><span class="diagram-arrow" aria-hidden="true">
 <h3><strong>5. Ricardian Contract Tuple</strong></h3>
 <p>A Ricardian contract can be represented as a tuple of three objects.</p>
 <div class="math-display">\[\boxed{RC=(Prose,\ Parameters,\ Code)}\]</div>
+<figure class="reference-figure" id="ricardian-tuple" tabindex="0">
+    <svg viewBox="0 0 800 136" role="img" aria-labelledby="ricardian-tuple-title">
+        <title id="ricardian-tuple-title">A Ricardian contract combines prose, parameters, and code</title>
+        <defs><marker id="ricardian-tuple-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="reference-arrowhead" d="M 1 1 L 9 5 L 1 9"/></marker></defs>
+        <polyline class="reference-line" points="259.33333333333337,68 287.33333333333337,68" marker-end="url(#ricardian-tuple-arrow)"/>
+        <polyline class="reference-line" points="512.6666666666667,68 540.6666666666667,68" marker-end="url(#ricardian-tuple-arrow)"/>
+        <rect class="reference-box tone-blue" x="34.0" y="24" width="225.33333333333334" height="88" rx="12"/>
+        <text x="146.66666666666669" y="62.0" class="reference-heading" text-anchor="middle">Prose</text>
+        <text x="146.66666666666669" y="89.0" class="reference-label" text-anchor="middle">Legal meaning</text>
+        <rect class="reference-box tone-amber" x="287.33333333333337" y="24" width="225.33333333333334" height="88" rx="12"/>
+        <text x="400.00000000000006" y="62.0" class="reference-heading" text-anchor="middle">Parameters</text>
+        <text x="400.00000000000006" y="89.0" class="reference-label" text-anchor="middle">Connecting values</text>
+        <rect class="reference-box tone-green" x="540.6666666666667" y="24" width="225.33333333333334" height="88" rx="12"/>
+        <text x="653.3333333333334" y="62.0" class="reference-heading" text-anchor="middle">Code</text>
+        <text x="653.3333333333334" y="89.0" class="reference-label" text-anchor="middle">Execution logic</text>
+
+    </svg>
+</figure>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -773,11 +837,39 @@ duration = 12 months
 <p><strong>Code:</strong> Implements the relevant repayment calculation and payment rules.</p>
 <h3><strong>6. Ricardian Bowtie Model</strong></h3>
 <p><strong>Very important diagram for examination.</strong></p>
-<p>Simplified Bowtie model based on your lecture PPT.</p>
-<figure class="note-diagram diagram-flow">
-    <div class="diagram-node">World of Law</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
-    <div class="diagram-node">Cryptographic hash</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
-    <div class="diagram-node">World of Accountancy</div>
+<figure class="reference-figure" id="ricardian-bowtie" tabindex="0">
+    <svg viewBox="0 0 800 318" role="img" aria-labelledby="ricardian-bowtie-title">
+        <title id="ricardian-bowtie-title">The contract hash connects the World of Law to the World of Accountancy</title>
+        <defs><marker id="ricardian-bowtie-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="reference-arrowhead" d="M 1 1 L 9 5 L 1 9"/></marker></defs>
+        <polyline class="reference-line" points="230,98 294,182"/>
+        <polyline class="reference-line" points="506,182 570,98"/>
+        <polyline class="reference-line" points="230,182 294,182"/>
+        <polyline class="reference-line" points="506,182 570,182"/>
+        <polyline class="reference-line" points="230,266 294,182"/>
+        <polyline class="reference-line" points="506,182 570,266"/>
+        <text x="126" y="35" class="reference-heading" text-anchor="middle">World of Law</text>
+        <text x="648" y="35" class="reference-heading" text-anchor="middle">World of Accountancy</text>
+        <rect class="reference-box tone-blue" x="22" y="66" width="208" height="64" rx="12"/>
+        <text x="126.0" y="105.0" class="reference-heading" text-anchor="middle">Legal prose</text>
+        <rect class="reference-box tone-green" x="570" y="66" width="208" height="64" rx="12"/>
+        <text x="674.0" y="105.0" class="reference-heading" text-anchor="middle">Genesis transaction</text>
+        <rect class="reference-box tone-blue" x="22" y="150" width="208" height="64" rx="12"/>
+        <text x="126.0" y="189.0" class="reference-heading" text-anchor="middle">Structured tags</text>
+        <rect class="reference-box tone-green" x="570" y="150" width="208" height="64" rx="12"/>
+        <text x="674" y="178" class="reference-heading" text-anchor="middle">Subsequent</text>
+        <text x="674" y="201" class="reference-label" text-anchor="middle">transaction 1</text>
+        <rect class="reference-box tone-blue" x="22" y="234" width="208" height="64" rx="12"/>
+        <text x="126.0" y="273.0" class="reference-heading" text-anchor="middle">Digital signature</text>
+        <rect class="reference-box tone-green" x="570" y="234" width="208" height="64" rx="12"/>
+        <text x="674" y="262" class="reference-heading" text-anchor="middle">Subsequent</text>
+        <text x="674" y="285" class="reference-label" text-anchor="middle">transaction 2</text>
+        <rect class="reference-box tone-amber" x="294" y="133" width="212" height="98" rx="12"/>
+        <text x="400.0" y="176.0" class="reference-heading" text-anchor="middle">HASH</text>
+        <text x="400.0" y="203.0" class="reference-label" text-anchor="middle">Common identifier</text>
+
+    </svg>
+
+    <figcaption>Simplified Bowtie model based on your lecture PPT.</figcaption>
 </figure>
 <h4><strong>Working of Bowtie Model</strong></h4>
 <ol>

@@ -8,6 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="shared.css">
+    <link rel="stylesheet" href="blockchain-visuals.css">
 
     <!-- MathJax for LaTeX rendering -->
     <script>
@@ -296,14 +297,6 @@ th {
     .diagram-branch > * { flex: 1; }
 }
 
-.reward-chart { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
-.reward-scale { margin-left: 130px; display: flex; justify-content: space-between; font-size: 12px; }
-.reward-row { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 10px; align-items: center; }
-.reward-bar { display: block; width: var(--reward-width); min-width: 48px; border-radius: 4px; padding: 4px 6px; background: #0369a1; color: #fff; font-size: 12px; white-space: nowrap; }
-@media (max-width: 500px) {
-    .reward-scale { margin-left: 0; }
-    .reward-row { grid-template-columns: minmax(0, 1fr); gap: 2px; }
-}
 </style>
 </head>
 <body>
@@ -480,11 +473,31 @@ th {
 <p>Each block is cryptographically connected to its previous block, forming a blockchain.</p>
 <h3><strong>2. Structure of an Ethereum Block</strong></h3>
 <p>According to your textbook, a traditional Ethereum block consists of three main components:</p>
-<p>Traditional Ethereum PoW block structure.</p>
-<figure class="note-diagram diagram-grid">
-    <div class="diagram-node">Block header</div>
-    <div class="diagram-node">Transaction list</div>
-    <div class="diagram-node">Uncle headers</div>
+<figure class="reference-figure" id="ethereum-block" tabindex="0">
+    <svg viewBox="0 0 800 416" role="img" aria-labelledby="ethereum-block-title">
+        <title id="ethereum-block-title">Traditional Ethereum block structure with header, transactions and ommers</title>
+        <defs><marker id="ethereum-block-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="reference-arrowhead" d="M 1 1 L 9 5 L 1 9"/></marker></defs>
+        <rect class="reference-box" x="108" y="18" width="584" height="380" rx="18"/>
+        <text x="400" y="52" class="reference-heading" text-anchor="middle">Ethereum Block</text>
+        <rect class="reference-box tone-blue" x="143" y="70" width="514" height="110" rx="12"/>
+        <text x="400.0" y="93.0" class="reference-heading" text-anchor="middle">Block Header</text>
+        <text x="400.0" y="120.0" class="reference-label" text-anchor="middle">Parent hash • State root</text>
+        <text x="400.0" y="147.0" class="reference-label" text-anchor="middle">Transaction root • Receipts root</text>
+        <text x="400.0" y="174.0" class="reference-label" text-anchor="middle">Timestamp • Gas • Nonce</text>
+        <rect class="reference-box tone-green" x="143" y="197" width="514" height="105" rx="12"/>
+        <text x="400" y="226" class="reference-heading" text-anchor="middle">Transaction List</text>
+        <rect class="reference-box" x="163" y="242" width="148" height="44" rx="12"/>
+        <text x="237.0" y="271.0" class="reference-heading" text-anchor="middle">Tx 1</text>
+        <rect class="reference-box" x="326" y="242" width="148" height="44" rx="12"/>
+        <text x="400.0" y="271.0" class="reference-heading" text-anchor="middle">Tx 2</text>
+        <rect class="reference-box" x="489" y="242" width="148" height="44" rx="12"/>
+        <text x="563.0" y="271.0" class="reference-heading" text-anchor="middle">Tx 3</text>
+        <rect class="reference-box tone-amber" x="143" y="320" width="514" height="56" rx="12"/>
+        <text x="400.0" y="355.0" class="reference-heading" text-anchor="middle">Ommers / Uncle Headers</text>
+
+    </svg>
+
+    <figcaption>Traditional Ethereum PoW block structure.</figcaption>
 </figure>
 <div class="table-scroll"><table>
 <thead>
@@ -583,7 +596,7 @@ th {
 </table></div>
 <p><span class="ref-pill">EThereum.pptx</span></p>
 <h4><strong>Three Important Merkle Patricia Tries</strong></h4>
-<figure class="note-diagram diagram-grid">
+<figure class="note-diagram diagram-grid diagram-tries">
     <div class="diagram-node"><strong>State Trie</strong><br>
 Account states</div>
     <div class="diagram-node"><strong>Transaction Trie</strong><br>
@@ -601,9 +614,52 @@ Transaction outcomes</div>
 <li>Defines the initial blockchain state.</li>
 <li>Establishes the starting network configuration.</li>
 </ul>
+<figure class="reference-figure" id="genesis-chain" tabindex="0">
+    <svg viewBox="0 0 800 136" role="img" aria-labelledby="genesis-chain-title">
+        <title id="genesis-chain-title">The Ethereum chain starts with a genesis block and extends by parent hashes</title>
+        <defs><marker id="genesis-chain-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="reference-arrowhead" d="M 1 1 L 9 5 L 1 9"/></marker></defs>
+        <polyline class="reference-line" points="196.0,68 224.0,68" marker-end="url(#genesis-chain-arrow)"/>
+        <polyline class="reference-line" points="386.0,68 414.0,68" marker-end="url(#genesis-chain-arrow)"/>
+        <polyline class="reference-line" points="576.0,68 604.0,68" marker-end="url(#genesis-chain-arrow)"/>
+        <rect class="reference-box tone-green" x="34.0" y="24" width="162.0" height="88" rx="12"/>
+        <text x="115.0" y="62.0" class="reference-heading" text-anchor="middle">Block 0</text>
+        <text x="115.0" y="89.0" class="reference-label" text-anchor="middle">Genesis</text>
+        <rect class="reference-box" x="224.0" y="24" width="162.0" height="88" rx="12"/>
+        <text x="305.0" y="62.0" class="reference-heading" text-anchor="middle">Block 1</text>
+        <text x="305.0" y="89.0" class="reference-label" text-anchor="middle">Parent hash</text>
+        <rect class="reference-box" x="414.0" y="24" width="162.0" height="88" rx="12"/>
+        <text x="495.0" y="62.0" class="reference-heading" text-anchor="middle">Block 2</text>
+        <text x="495.0" y="89.0" class="reference-label" text-anchor="middle">Parent hash</text>
+        <rect class="reference-box" x="604.0" y="24" width="162.0" height="88" rx="12"/>
+        <text x="685.0" y="62.0" class="reference-heading" text-anchor="middle">Block 3</text>
+        <text x="685.0" y="89.0" class="reference-label" text-anchor="middle">Parent hash</text>
+
+    </svg>
+</figure>
 <h3><strong>5. Uncle Blocks (Ommers)</strong></h3>
 <p>An uncle block is an eligible, valid but stale block that is not part of the canonical blockchain.</p>
 <p>Under historical Ethereum PoW, uncle blocks could be referenced by later blocks and their miners could receive partial rewards.</p>
+<figure class="reference-figure" id="ethereum-uncle" tabindex="0">
+    <svg viewBox="0 0 800 304" role="img" aria-labelledby="ethereum-uncle-title">
+        <title id="ethereum-uncle-title">Block 102 references the stale block that also descends from block 100</title>
+        <defs><marker id="ethereum-uncle-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="reference-arrowhead" d="M 1 1 L 9 5 L 1 9"/></marker></defs>
+        <polyline class="reference-line tone-green" points="242,67 291,67"/>
+        <polyline class="reference-line tone-green" points="509,67 558,67"/>
+        <polyline class="reference-line" points="133,110 133,200 291,200"/>
+        <polyline class="reference-line tone-amber dashed" points="667,110 667,200 509,200"/>
+        <rect class="reference-box tone-green" x="24" y="24" width="218" height="86" rx="12"/>
+        <text x="133.0" y="74.0" class="reference-heading" text-anchor="middle">Block 100</text>
+        <rect class="reference-box tone-green" x="291" y="24" width="218" height="86" rx="12"/>
+        <text x="400.0" y="74.0" class="reference-heading" text-anchor="middle">Block 101</text>
+        <rect class="reference-box tone-green" x="558" y="24" width="218" height="86" rx="12"/>
+        <text x="667.0" y="74.0" class="reference-heading" text-anchor="middle">Block 102</text>
+        <rect class="reference-box tone-amber" x="291" y="153" width="218" height="91" rx="12"/>
+        <text x="400.0" y="192.5" class="reference-heading" text-anchor="middle">Uncle block</text>
+        <text x="400.0" y="219.5" class="reference-label" text-anchor="middle">Stale block 101</text>
+        <text x="400" y="280" class="reference-label" text-anchor="middle">Block 102 references the uncle</text>
+
+    </svg>
+</figure>
 <h4><strong>Important rules</strong></h4>
 <ul>
 <li>Maximum two uncle blocks per block.</li>
@@ -631,9 +687,9 @@ Transaction outcomes</div>
     <div class="diagram-node">Execute transactions using EVM</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
     <div class="diagram-node">Construct receipt and state tries</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
     <div class="diagram-node">Compare all three calculated root hashes</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span><div class="diagram-branch">
-    <div class="diagram-node">Roots match<br>
+    <div class="diagram-node tone-green"><strong>Roots match</strong><br>
 Accept valid block</div>
-    <div class="diagram-node">Roots differ<br>
+    <div class="diagram-node tone-red"><strong>Roots differ</strong><br>
 Reject block</div></div>
 </figure>
 <p><span class="ref-pill">EThereum.pptx</span></p>
@@ -667,11 +723,29 @@ Reject block</div></div>
 </tbody>
 </table></div>
 <h4><strong>Historical Ethereum Mining Rewards</strong></h4>
-<figure class="note-diagram reward-chart" aria-label="Historical Ethereum mining rewards">
-    <div class="reward-scale" aria-hidden="true"><span>0 ETH</span><span>2 ETH</span><span>4 ETH</span><span>6 ETH</span></div>
-    <div class="reward-row"><strong>Original</strong><span class="reward-bar" style="--reward-width: 83.33%;">5 ETH</span></div>
-    <div class="reward-row"><strong>Byzantium</strong><span class="reward-bar" style="--reward-width: 50%;">3 ETH</span></div>
-    <div class="reward-row"><strong>Constantinople</strong><span class="reward-bar" style="--reward-width: 33.33%;">2 ETH</span></div>
+<figure class="reference-figure" id="ethereum-rewards" tabindex="0">
+    <svg viewBox="0 0 800 304" role="img" aria-labelledby="ethereum-rewards-title">
+        <title id="ethereum-rewards-title">Historical Ethereum mining rewards, 5 ETH originally, 3 ETH after Byzantium, 2 ETH after Constantinople</title>
+        <defs><marker id="ethereum-rewards-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="reference-arrowhead" d="M 1 1 L 9 5 L 1 9"/></marker></defs>
+        <polyline class="reference-line dashed" points="95,252 776,252"/>
+        <text x="48" y="258" class="reference-label" text-anchor="middle">0 ETH</text>
+        <polyline class="reference-line dashed" points="95,182 776,182"/>
+        <text x="48" y="188" class="reference-label" text-anchor="middle">2 ETH</text>
+        <polyline class="reference-line dashed" points="95,112 776,112"/>
+        <text x="48" y="118" class="reference-label" text-anchor="middle">4 ETH</text>
+        <polyline class="reference-line dashed" points="95,42 776,42"/>
+        <text x="48" y="48" class="reference-label" text-anchor="middle">6 ETH</text>
+        <rect class="reference-column" x="150" y="77" width="120" height="175" rx="8"/>
+        <text x="210" y="67" class="reference-heading" text-anchor="middle">5 ETH</text>
+        <text x="210" y="282" class="reference-label" text-anchor="middle">Original</text>
+        <rect class="reference-column" x="375" y="147" width="120" height="105" rx="8"/>
+        <text x="435" y="137" class="reference-heading" text-anchor="middle">3 ETH</text>
+        <text x="435" y="282" class="reference-label" text-anchor="middle">Byzantium</text>
+        <rect class="reference-column" x="600" y="182" width="120" height="70" rx="8"/>
+        <text x="660" y="172" class="reference-heading" text-anchor="middle">2 ETH</text>
+        <text x="660" y="282" class="reference-label" text-anchor="middle">Constantinople</text>
+
+    </svg>
 </figure>
 <p>The miner also received an inclusion reward of 1/32 of the base block reward per eligible uncle included.</p>
 <p><strong>Numerical example:</strong> If the base block reward is 2 ETH and two uncle headers are included:</p>
@@ -860,10 +934,10 @@ Reject block</div></div>
 Password + Salt + KDF parameters</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
     <div class="diagram-node">Derived Key</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
     <div class="diagram-node">Calculate and verify MAC</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span><div class="diagram-branch">
-    <div class="diagram-node">MAC matches<br>
+    <div class="diagram-node tone-green"><strong>MAC matches</strong><br>
 AES-128-CTR decryption<br>
 Private key recovered</div>
-    <div class="diagram-node">MAC differs<br>
+    <div class="diagram-node tone-red"><strong>MAC differs</strong><br>
 Verification failed</div></div>
 </figure>
 <h4><strong>Important Algorithms</strong></h4>
@@ -977,6 +1051,36 @@ Verification failed</div></div>
 <p>Modern Ethereum uses Proof of Stake, where validators replace miners.</p>
 <h3><strong>4. Forks in Ethereum</strong></h3>
 <p>A fork occurs when a blockchain diverges into different chains or adopts different protocol rules.</p>
+<figure class="reference-figure" id="ethereum-forks" tabindex="0">
+    <svg viewBox="0 0 800 334" role="img" aria-labelledby="ethereum-forks-title">
+        <title id="ethereum-forks-title">A shared Ethereum history branches into chain A and chain B</title>
+        <defs><marker id="ethereum-forks-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="reference-arrowhead" d="M 1 1 L 9 5 L 1 9"/></marker></defs>
+        <text x="222" y="102" class="reference-label" text-anchor="middle">Shared history</text>
+        <rect class="reference-box" x="22" y="123" width="116" height="74" rx="12"/>
+        <text x="80.0" y="167.0" class="reference-heading" text-anchor="middle">B1</text>
+        <polyline class="reference-line" points="138,160 170,160"/>
+        <rect class="reference-box" x="170" y="123" width="116" height="74" rx="12"/>
+        <text x="228.0" y="167.0" class="reference-heading" text-anchor="middle">B2</text>
+        <polyline class="reference-line" points="286,160 318,160"/>
+        <rect class="reference-box" x="318" y="123" width="116" height="74" rx="12"/>
+        <text x="376.0" y="167.0" class="reference-heading" text-anchor="middle">B3</text>
+        <polyline class="reference-line" points="434,160 466,160 521,65"/>
+        <polyline class="reference-line" points="466,160 521,255"/>
+        <text x="645" y="20" class="reference-heading tone-green" text-anchor="middle">Chain A</text>
+        <rect class="reference-box tone-green" x="521" y="28" width="116" height="74" rx="12"/>
+        <text x="579.0" y="72.0" class="reference-heading" text-anchor="middle">B4A</text>
+        <polyline class="reference-line" points="637,65 661,65"/>
+        <rect class="reference-box tone-green" x="661" y="28" width="116" height="74" rx="12"/>
+        <text x="719.0" y="72.0" class="reference-heading" text-anchor="middle">B5A</text>
+        <text x="645" y="318" class="reference-heading tone-blue" text-anchor="middle">Chain B</text>
+        <rect class="reference-box tone-blue" x="521" y="218" width="116" height="74" rx="12"/>
+        <text x="579.0" y="262.0" class="reference-heading" text-anchor="middle">B4B</text>
+        <polyline class="reference-line" points="637,255 661,255"/>
+        <rect class="reference-box tone-blue" x="661" y="218" width="116" height="74" rx="12"/>
+        <text x="719.0" y="262.0" class="reference-heading" text-anchor="middle">B5B</text>
+
+    </svg>
+</figure>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -1059,10 +1163,10 @@ Iterations</div>
     <div class="diagram-node">Repeat DAG mixing 64 times</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
     <div class="diagram-node">Generate final hash</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
     <div class="diagram-node"><strong>Is hash below difficulty target?</strong></div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span><div class="diagram-branch">
-    <div class="diagram-node">Yes<br>
+    <div class="diagram-node tone-green"><strong>Yes</strong><br>
 Valid nonce found<br>
 Broadcast block</div>
-    <div class="diagram-node">No<br>
+    <div class="diagram-node tone-red"><strong>No</strong><br>
 Change nonce<br>
 Repeat process</div></div>
 </figure>
@@ -1368,6 +1472,32 @@ HTTP • Port 8545</div><span class="diagram-arrow" aria-hidden="true"><span>→
 <h3><strong>1. Why Supporting Protocols are Required</strong></h3>
 <p>Ethereum provides decentralized computation through the EVM. However, a completely decentralized ecosystem also requires decentralized communication and decentralized storage.</p>
 <p>The textbook describes three complementary layers.</p>
+<figure class="reference-figure" id="ethereum-supporting-protocols" tabindex="0">
+    <svg viewBox="0 0 800 268" role="img" aria-labelledby="ethereum-supporting-protocols-title">
+        <title id="ethereum-supporting-protocols-title">The decentralized application uses computation, communication, and storage</title>
+        <defs><marker id="ethereum-supporting-protocols-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="reference-arrowhead" d="M 1 1 L 9 5 L 1 9"/></marker></defs>
+        <rect class="reference-box" x="217" y="18" width="366" height="63" rx="12"/>
+        <text x="400.0" y="56.5" class="reference-heading" text-anchor="middle">Decentralized Application</text>
+        <polyline class="reference-line" points="400,81 400,108.5"/>
+        <polyline class="reference-line" points="146.66666666666669,108.5 653.3333333333334,108.5"/>
+        <polyline class="reference-line" points="146.66666666666669,108.5 146.66666666666669,136"/>
+        <rect class="reference-box tone-blue" x="28.0" y="136" width="237.33333333333334" height="112" rx="12"/>
+        <text x="146.66666666666669" y="173.0" class="reference-heading" text-anchor="middle">Ethereum</text>
+        <text x="146.66666666666669" y="200.0" class="reference-label" text-anchor="middle">Computation</text>
+        <text x="146.66666666666669" y="227.0" class="reference-label" text-anchor="middle">Smart contracts</text>
+        <polyline class="reference-line" points="400.0,108.5 400.0,136"/>
+        <rect class="reference-box tone-amber" x="281.33333333333337" y="136" width="237.33333333333334" height="112" rx="12"/>
+        <text x="400.00000000000006" y="173.0" class="reference-heading" text-anchor="middle">Whisper</text>
+        <text x="400.00000000000006" y="200.0" class="reference-label" text-anchor="middle">Communication</text>
+        <text x="400.00000000000006" y="227.0" class="reference-label" text-anchor="middle">P2P messages</text>
+        <polyline class="reference-line" points="653.3333333333334,108.5 653.3333333333334,136"/>
+        <rect class="reference-box tone-green" x="534.6666666666667" y="136" width="237.33333333333334" height="112" rx="12"/>
+        <text x="653.3333333333334" y="173.0" class="reference-heading" text-anchor="middle">Swarm</text>
+        <text x="653.3333333333334" y="200.0" class="reference-label" text-anchor="middle">Storage</text>
+        <text x="653.3333333333334" y="227.0" class="reference-label" text-anchor="middle">Distributed files</text>
+
+    </svg>
+</figure>
 <p><strong>Remember:</strong></p>
 <ul>
 <li>Ethereum = Computation</li>
@@ -1419,6 +1549,36 @@ HTTP • Port 8545</div><span class="diagram-arrow" aria-hidden="true"><span>→
 <p>If file content changes, its content hash generally changes.</p>
 <h4><strong>Working of Swarm</strong></h4>
 <p>A file is divided into chunks, addressed cryptographically and distributed across storage nodes. Applications retrieve the content using its reference.</p>
+<figure class="reference-figure" id="swarm-storage" tabindex="0">
+    <svg viewBox="0 0 800 416" role="img" aria-labelledby="swarm-storage-title">
+        <title id="swarm-storage-title">Swarm chunks and hashes a file, distributes the chunks, then retrieves them by content hash</title>
+        <defs><marker id="swarm-storage-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="reference-arrowhead" d="M 1 1 L 9 5 L 1 9"/></marker></defs>
+        <rect class="reference-box" x="217" y="18" width="366" height="63" rx="12"/>
+        <text x="400.0" y="56.5" class="reference-heading" text-anchor="middle">Original File</text>
+        <polyline class="reference-line" points="400,81 400,105"/>
+        <rect class="reference-box tone-amber" x="217" y="105" width="366" height="60" rx="12"/>
+        <text x="400.0" y="142.0" class="reference-heading" text-anchor="middle">Chunking + Hashing</text>
+        <polyline class="reference-line" points="400,165 400,185.0"/>
+        <polyline class="reference-line" points="146.66666666666669,185.0 653.3333333333334,185.0"/>
+        <polyline class="reference-line" points="146.66666666666669,185.0 146.66666666666669,205"/>
+        <rect class="reference-box tone-green" x="28.0" y="205" width="237.33333333333334" height="85" rx="12"/>
+        <text x="146.66666666666669" y="241.5" class="reference-heading" text-anchor="middle">Node 1</text>
+        <text x="146.66666666666669" y="268.5" class="reference-label" text-anchor="middle">Data chunks</text>
+        <polyline class="reference-line" points="400.0,185.0 400.0,205"/>
+        <rect class="reference-box tone-green" x="281.33333333333337" y="205" width="237.33333333333334" height="85" rx="12"/>
+        <text x="400.00000000000006" y="241.5" class="reference-heading" text-anchor="middle">Node 2</text>
+        <text x="400.00000000000006" y="268.5" class="reference-label" text-anchor="middle">Data chunks</text>
+        <polyline class="reference-line" points="653.3333333333334,185.0 653.3333333333334,205"/>
+        <rect class="reference-box tone-green" x="534.6666666666667" y="205" width="237.33333333333334" height="85" rx="12"/>
+        <text x="653.3333333333334" y="241.5" class="reference-heading" text-anchor="middle">Node 3</text>
+        <text x="653.3333333333334" y="268.5" class="reference-label" text-anchor="middle">Data chunks</text>
+        <polyline class="reference-line" points="146.66666666666669,290 146.66666666666669,314 653.3333333333334,314 653.3333333333334,290"/>
+        <polyline class="reference-line" points="400,314 400,334" marker-end="url(#swarm-storage-arrow)"/>
+        <rect class="reference-box" x="180" y="334" width="440" height="62" rx="12"/>
+        <text x="400.0" y="372.0" class="reference-heading" text-anchor="middle">Retrieve using content hash</text>
+
+    </svg>
+</figure>
 <h3><strong>4. Whisper vs Swarm</strong></h3>
 <div class="table-scroll"><table>
 <thead>
@@ -1676,6 +1836,29 @@ Interaction interface</div></div><span class="diagram-arrow" aria-hidden="true">
 </tr>
 </tbody>
 </table></div>
+<figure class="reference-figure" id="bytecode-stack" tabindex="0">
+    <svg viewBox="0 0 800 238" role="img" aria-labelledby="bytecode-stack-title">
+        <title id="bytecode-stack-title">The stack holds 5, then 3 above 5, then 8 after ADD</title>
+        <defs><marker id="bytecode-stack-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="reference-arrowhead" d="M 1 1 L 9 5 L 1 9"/></marker></defs>
+        <text x="132" y="27" class="reference-heading" text-anchor="middle">PUSH1 5</text>
+        <polyline class="reference-line" points="20,58 20,217 244,217 244,58"/>
+        <rect class="reference-box tone-blue" x="34" y="161" width="196" height="45" rx="12"/>
+        <text x="132.0" y="190.5" class="reference-heading" text-anchor="middle">5</text>
+        <polyline class="reference-line" points="252,146 282,146" marker-end="url(#bytecode-stack-arrow)"/>
+        <text x="400" y="27" class="reference-heading" text-anchor="middle">PUSH1 3</text>
+        <polyline class="reference-line" points="288,58 288,217 512,217 512,58"/>
+        <rect class="reference-box tone-blue" x="302" y="161" width="196" height="45" rx="12"/>
+        <text x="400.0" y="190.5" class="reference-heading" text-anchor="middle">5</text>
+        <rect class="reference-box tone-blue" x="302" y="104" width="196" height="45" rx="12"/>
+        <text x="400.0" y="133.5" class="reference-heading" text-anchor="middle">3</text>
+        <polyline class="reference-line" points="520,146 550,146" marker-end="url(#bytecode-stack-arrow)"/>
+        <text x="668" y="27" class="reference-heading" text-anchor="middle">ADD</text>
+        <polyline class="reference-line" points="556,58 556,217 780,217 780,58"/>
+        <rect class="reference-box tone-blue" x="570" y="161" width="196" height="45" rx="12"/>
+        <text x="668.0" y="190.5" class="reference-heading" text-anchor="middle">8</text>
+
+    </svg>
+</figure>
 <div class="math-display">\[\boxed{Final\ stack\ value=8}\]</div>
 <h2 id="section-8"><strong>Module 6 – Important 2-mark Questions</strong></h2>
 <p>Tap any question to reveal its answer.</p>

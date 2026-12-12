@@ -8,6 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="shared.css">
+    <link rel="stylesheet" href="blockchain-visuals.css">
 
     <!-- MathJax for LaTeX rendering -->
     <script>
@@ -507,6 +508,36 @@ th {
 <li><strong>Forking:</strong> Modifying an existing blockchain's code or consensus rules.</li>
 </ul>
 <p>A hard fork is a change in blockchain protocol that is not backward-compatible with previous consensus rules. If both rule sets continue to be followed, the blockchain can split.</p>
+<figure class="reference-figure" id="hard-fork" tabindex="0">
+    <svg viewBox="0 0 800 334" role="img" aria-labelledby="hard-fork-title">
+        <title id="hard-fork-title">Shared blocks split into chains following new and old rules</title>
+        <defs><marker id="hard-fork-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="reference-arrowhead" d="M 1 1 L 9 5 L 1 9"/></marker></defs>
+        <text x="222" y="102" class="reference-label" text-anchor="middle">Shared history</text>
+        <rect class="reference-box" x="22" y="123" width="116" height="74" rx="12"/>
+        <text x="80.0" y="167.0" class="reference-heading" text-anchor="middle">Block</text>
+        <polyline class="reference-line" points="138,160 170,160"/>
+        <rect class="reference-box" x="170" y="123" width="116" height="74" rx="12"/>
+        <text x="228.0" y="167.0" class="reference-heading" text-anchor="middle">Block</text>
+        <polyline class="reference-line" points="286,160 318,160"/>
+        <rect class="reference-box" x="318" y="123" width="116" height="74" rx="12"/>
+        <text x="376.0" y="167.0" class="reference-heading" text-anchor="middle">Block</text>
+        <polyline class="reference-line" points="434,160 466,160 521,65"/>
+        <polyline class="reference-line" points="466,160 521,255"/>
+        <text x="645" y="20" class="reference-heading tone-green" text-anchor="middle">New rules</text>
+        <rect class="reference-box tone-green" x="521" y="28" width="116" height="74" rx="12"/>
+        <text x="579.0" y="72.0" class="reference-heading" text-anchor="middle">Block</text>
+        <polyline class="reference-line" points="637,65 661,65"/>
+        <rect class="reference-box tone-green" x="661" y="28" width="116" height="74" rx="12"/>
+        <text x="719.0" y="72.0" class="reference-heading" text-anchor="middle">Block</text>
+        <text x="645" y="318" class="reference-heading tone-blue" text-anchor="middle">Old rules</text>
+        <rect class="reference-box tone-blue" x="521" y="218" width="116" height="74" rx="12"/>
+        <text x="579.0" y="262.0" class="reference-heading" text-anchor="middle">Block</text>
+        <polyline class="reference-line" points="637,255 661,255"/>
+        <rect class="reference-box tone-blue" x="661" y="218" width="116" height="74" rx="12"/>
+        <text x="719.0" y="262.0" class="reference-heading" text-anchor="middle">Block</text>
+
+    </svg>
+</figure>
 <p><strong>Example:</strong> Ethereum and Ethereum Classic split following the 2016 DAO incident. We will study the DAO in detail in Module 4.</p>
 <h4><strong>5. Initial distribution of Altcoins</strong></h4>
 <p>There are four major methods described in your teacher's notes.</p>
@@ -543,11 +574,26 @@ th {
 <li><strong>One-way peg:</strong> Allows movement of assets in one direction.</li>
 <li><strong>Two-way peg:</strong> Allows movement of assets in both directions.</li>
 </ul>
-<p>Two-way pegged sidechain mechanism</p>
-<figure class="note-diagram diagram-bidirectional">
-    <div class="diagram-node">Main chain</div><span class="diagram-arrow" aria-hidden="true"><span>↔</span></span>
-    <div class="diagram-node">Two-way peg</div><span class="diagram-arrow" aria-hidden="true"><span>↔</span></span>
-    <div class="diagram-node">Sidechain</div>
+<figure class="reference-figure" id="two-way-peg" tabindex="0">
+    <svg viewBox="0 0 800 233" role="img" aria-labelledby="two-way-peg-title">
+        <title id="two-way-peg-title">Transferring and redeeming assets through a two-way peg</title>
+        <defs><marker id="two-way-peg-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="reference-arrowhead" d="M 1 1 L 9 5 L 1 9"/></marker></defs>
+        <rect class="reference-box tone-amber" x="22" y="48" width="216" height="160" rx="12"/>
+        <text x="130.0" y="109.0" class="reference-heading" text-anchor="middle">Main chain</text>
+        <text x="130.0" y="136.0" class="reference-label" text-anchor="middle">1 BTC</text>
+        <text x="130.0" y="163.0" class="reference-label" text-anchor="middle">Locked</text>
+        <rect class="reference-box tone-blue" x="562" y="48" width="216" height="160" rx="12"/>
+        <text x="670.0" y="109.0" class="reference-heading" text-anchor="middle">Sidechain</text>
+        <text x="670.0" y="136.0" class="reference-label" text-anchor="middle">1 BTC equivalent</text>
+        <text x="670.0" y="163.0" class="reference-label" text-anchor="middle">Available</text>
+        <polyline class="reference-line tone-blue" points="238,99 562,99" marker-end="url(#two-way-peg-arrow)"/>
+        <polyline class="reference-line tone-green" points="562,166 238,166" marker-end="url(#two-way-peg-arrow)"/>
+        <text x="400" y="83" class="reference-label" text-anchor="middle">Transfer</text>
+        <text x="400" y="151" class="reference-label" text-anchor="middle">Redeem</text>
+
+    </svg>
+
+    <figcaption>Two-way pegged sidechain mechanism</figcaption>
 </figure>
 <p><strong>Advantages of sidechains:</strong> Scalability, interoperability, experimentation with new features and reduced load on the main chain.</p>
 <h4><strong>7. Market capitalization</strong></h4>
@@ -894,13 +940,9 @@ th {
 <p>Miners repeatedly change the nonce until a valid hash is generated.</p>
 <h3><strong>3. Relationship between target and difficulty</strong></h3>
 <div class="math-display">\[\boxed{\text{Difficulty}\propto\frac{1}{\text{Target}}}\]</div>
-<figure class="note-diagram diagram-grid">
-    <div class="diagram-node"><strong>Higher target</strong><br>
-Lower difficulty<br>
-More hashes are valid</div>
-    <div class="diagram-node"><strong>Lower target</strong><br>
-Higher difficulty<br>
-Fewer hashes are valid</div>
+<figure class="reference-figure reference-parallel" id="target-and-difficulty">
+    <div class="reference-meter" style="--bar-size:77%"><strong>Higher target</strong><div class="reference-hash-range" aria-hidden="true"><span>Target</span></div><span aria-hidden="true">0</span><strong class="tone-green">Lower difficulty</strong><span>More hashes are valid</span></div>
+    <div class="reference-meter" style="--bar-size:23%"><strong>Lower target</strong><div class="reference-hash-range" aria-hidden="true"><span>Target</span></div><span aria-hidden="true">0</span><strong class="tone-red">Higher difficulty</strong><span>Fewer hashes are valid</span></div>
 </figure>
 <h3><strong>4. Bitcoin difficulty adjustment mechanism</strong></h3>
 <p>Bitcoin automatically adjusts mining difficulty to maintain an average block-generation time of approximately 10 minutes.</p>

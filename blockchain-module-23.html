@@ -8,6 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="shared.css">
+    <link rel="stylesheet" href="blockchain-visuals.css">
 
     <!-- MathJax for LaTeX rendering -->
     <script>
@@ -641,6 +642,29 @@ Distributed state and consensus</div>
 <h3><strong>1. Definition</strong></h3>
 <p>The Ethereum network is a peer-to-peer network of interconnected nodes that communicate, validate transactions, execute smart contracts and maintain the blockchain.</p>
 <h3><strong>2. Types of Ethereum Networks</strong></h3>
+<figure class="reference-figure" id="ethereum-networks" tabindex="0">
+    <svg viewBox="0 0 800 241" role="img" aria-labelledby="ethereum-networks-title">
+        <title id="ethereum-networks-title">Ethereum has production, testing and private networks</title>
+        <defs><marker id="ethereum-networks-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="reference-arrowhead" d="M 1 1 L 9 5 L 1 9"/></marker></defs>
+        <rect class="reference-box" x="217" y="18" width="366" height="63" rx="12"/>
+        <text x="400.0" y="56.5" class="reference-heading" text-anchor="middle">Ethereum Network</text>
+        <polyline class="reference-line" points="400,81 400,108.5"/>
+        <polyline class="reference-line" points="146.66666666666669,108.5 653.3333333333334,108.5"/>
+        <polyline class="reference-line" points="146.66666666666669,108.5 146.66666666666669,136"/>
+        <rect class="reference-box tone-blue" x="28.0" y="136" width="237.33333333333334" height="85" rx="12"/>
+        <text x="146.66666666666669" y="172.5" class="reference-heading" text-anchor="middle">Mainnet</text>
+        <text x="146.66666666666669" y="199.5" class="reference-label" text-anchor="middle">Production</text>
+        <polyline class="reference-line" points="400.0,108.5 400.0,136"/>
+        <rect class="reference-box tone-amber" x="281.33333333333337" y="136" width="237.33333333333334" height="85" rx="12"/>
+        <text x="400.00000000000006" y="172.5" class="reference-heading" text-anchor="middle">Testnet</text>
+        <text x="400.00000000000006" y="199.5" class="reference-label" text-anchor="middle">Testing</text>
+        <polyline class="reference-line" points="653.3333333333334,108.5 653.3333333333334,136"/>
+        <rect class="reference-box tone-green" x="534.6666666666667" y="136" width="237.33333333333334" height="85" rx="12"/>
+        <text x="653.3333333333334" y="172.5" class="reference-heading" text-anchor="middle">Private net</text>
+        <text x="653.3333333333334" y="199.5" class="reference-label" text-anchor="middle">Custom network</text>
+
+    </svg>
+</figure>
 <h4><strong>A. Mainnet</strong></h4>
 <p>Mainnet is the primary public Ethereum blockchain where actual transactions and smart contracts are executed.</p>
 <ul>
@@ -1079,11 +1103,42 @@ Hash of associated contract code</div>
 <h3><strong>7. World State</strong></h3>
 <p>The world state is a mapping between Ethereum addresses and their corresponding account states.</p>
 <p>Ethereum uses a <strong>Merkle Patricia Trie (MPT)</strong> to organize and cryptographically verify state information.</p>
-<p>Simplified representation of the world state trie.</p>
-<figure class="note-diagram diagram-flow">
-    <div class="diagram-node">World state</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
-    <div class="diagram-node">Merkle Patricia Trie (MPT)</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
-    <div class="diagram-node">Ethereum addresses → account states</div>
+<figure class="reference-figure" id="ethereum-world-state" tabindex="0">
+    <svg viewBox="0 0 800 391" role="img" aria-labelledby="ethereum-world-state-title">
+        <title id="ethereum-world-state-title">A block header commits to a state root that represents account states</title>
+        <defs><marker id="ethereum-world-state-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="reference-arrowhead" d="M 1 1 L 9 5 L 1 9"/></marker></defs>
+        <rect class="reference-box" x="217" y="18" width="366" height="63" rx="12"/>
+        <text x="400.0" y="56.5" class="reference-heading" text-anchor="middle">Block Header</text>
+        <polyline class="reference-line" points="400,81 400,105"/>
+        <rect class="reference-box tone-amber" x="217" y="105" width="366" height="60" rx="12"/>
+        <text x="400.0" y="142.0" class="reference-heading" text-anchor="middle">State Root Hash</text>
+        <polyline class="reference-line" points="400,165 400,185.0"/>
+        <polyline class="reference-line" points="146.66666666666669,185.0 653.3333333333334,185.0"/>
+        <polyline class="reference-line" points="146.66666666666669,185.0 146.66666666666669,205"/>
+        <rect class="reference-box tone-blue" x="28.0" y="205" width="237.33333333333334" height="166" rx="12"/>
+        <text x="146.66666666666669" y="243.0" class="reference-heading" text-anchor="middle">Account 1</text>
+        <text x="146.66666666666669" y="270.0" class="reference-label" text-anchor="middle">Nonce</text>
+        <text x="146.66666666666669" y="297.0" class="reference-label" text-anchor="middle">Balance</text>
+        <text x="146.66666666666669" y="324.0" class="reference-label" text-anchor="middle">Storage root</text>
+        <text x="146.66666666666669" y="351.0" class="reference-label" text-anchor="middle">Code hash</text>
+        <polyline class="reference-line" points="400.0,185.0 400.0,205"/>
+        <rect class="reference-box tone-blue" x="281.33333333333337" y="205" width="237.33333333333334" height="166" rx="12"/>
+        <text x="400.00000000000006" y="243.0" class="reference-heading" text-anchor="middle">Account 2</text>
+        <text x="400.00000000000006" y="270.0" class="reference-label" text-anchor="middle">Nonce</text>
+        <text x="400.00000000000006" y="297.0" class="reference-label" text-anchor="middle">Balance</text>
+        <text x="400.00000000000006" y="324.0" class="reference-label" text-anchor="middle">Storage root</text>
+        <text x="400.00000000000006" y="351.0" class="reference-label" text-anchor="middle">Code hash</text>
+        <polyline class="reference-line" points="653.3333333333334,185.0 653.3333333333334,205"/>
+        <rect class="reference-box tone-blue" x="534.6666666666667" y="205" width="237.33333333333334" height="166" rx="12"/>
+        <text x="653.3333333333334" y="243.0" class="reference-heading" text-anchor="middle">Account 3</text>
+        <text x="653.3333333333334" y="270.0" class="reference-label" text-anchor="middle">Nonce</text>
+        <text x="653.3333333333334" y="297.0" class="reference-label" text-anchor="middle">Balance</text>
+        <text x="653.3333333333334" y="324.0" class="reference-label" text-anchor="middle">Storage root</text>
+        <text x="653.3333333333334" y="351.0" class="reference-label" text-anchor="middle">Code hash</text>
+
+    </svg>
+
+    <figcaption>Simplified representation of the world state trie.</figcaption>
 </figure>
 <h3><strong>8. Transaction Receipts</strong></h3>
 <p>A transaction receipt records the outcome of transaction execution.</p>
@@ -1230,10 +1285,37 @@ Elements</div>
 </ul>
 <p><span class="ref-pill">EThereum.pptx</span></p>
 <h3><strong>3. Architecture of EVM</strong></h3>
-<figure class="note-diagram diagram-flow">
-    <div class="diagram-node">Bytecode instructions</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
-    <div class="diagram-node">Ethereum Virtual Machine</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
-    <div class="diagram-node">Stack • Memory • Storage</div>
+<figure class="reference-figure" id="evm-architecture" tabindex="0">
+    <svg viewBox="0 0 800 536" role="img" aria-labelledby="evm-architecture-title">
+        <title id="evm-architecture-title">Solidity source compiles to bytecode, which the EVM executes to update world state</title>
+        <defs><marker id="evm-architecture-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="reference-arrowhead" d="M 1 1 L 9 5 L 1 9"/></marker></defs>
+        <rect class="reference-box" x="218" y="20" width="364" height="47" rx="12"/>
+        <text x="400.0" y="50.5" class="reference-heading" text-anchor="middle">Smart Contract (Solidity)</text>
+        <polyline class="reference-line" points="400,67 400,87" marker-end="url(#evm-architecture-arrow)"/>
+        <rect class="reference-box" x="218" y="87" width="364" height="47" rx="12"/>
+        <text x="400.0" y="117.5" class="reference-heading" text-anchor="middle">Compiler</text>
+        <polyline class="reference-line" points="400,134 400,154" marker-end="url(#evm-architecture-arrow)"/>
+        <rect class="reference-box tone-amber" x="218" y="154" width="364" height="47" rx="12"/>
+        <text x="400.0" y="184.5" class="reference-heading" text-anchor="middle">EVM Bytecode</text>
+        <polyline class="reference-line" points="400,201 400,221" marker-end="url(#evm-architecture-arrow)"/>
+        <rect class="reference-box tone-blue" x="24" y="221" width="752" height="220" rx="15"/>
+        <text x="400" y="252" class="reference-heading" text-anchor="middle">Ethereum Virtual Machine</text>
+        <rect class="reference-box" x="52" y="270" width="696" height="48" rx="12"/>
+        <text x="400.0" y="301.0" class="reference-heading" text-anchor="middle">Execution Engine • Program Counter • Gas</text>
+        <rect class="reference-box" x="52" y="342" width="216" height="71" rx="12"/>
+        <text x="160.0" y="371.5" class="reference-heading" text-anchor="middle">Stack</text>
+        <text x="160.0" y="398.5" class="reference-label" text-anchor="middle">LIFO</text>
+        <rect class="reference-box" x="292" y="342" width="216" height="71" rx="12"/>
+        <text x="400.0" y="371.5" class="reference-heading" text-anchor="middle">Memory</text>
+        <text x="400.0" y="398.5" class="reference-label" text-anchor="middle">Temporary</text>
+        <rect class="reference-box" x="532" y="342" width="216" height="71" rx="12"/>
+        <text x="640.0" y="371.5" class="reference-heading" text-anchor="middle">Storage</text>
+        <text x="640.0" y="398.5" class="reference-label" text-anchor="middle">Persistent</text>
+        <polyline class="reference-line" points="400,441 400,469" marker-end="url(#evm-architecture-arrow)"/>
+        <rect class="reference-box tone-green" x="218" y="469" width="364" height="48" rx="12"/>
+        <text x="400.0" y="500.0" class="reference-heading" text-anchor="middle">Updated World State</text>
+
+    </svg>
 </figure>
 <h3><strong>4. Memory, Storage and Stack</strong></h3>
 <p>This comparison is particularly important for examinations.</p>
@@ -1297,15 +1379,15 @@ Elements</div>
 PUSH1 3
 ADD
 </code></pre>
-<p><strong>EVM Stack Simulation</strong></p>
-<p>Step 0/3</p>
-<p>PUSH1 5</p>
-<p>PUSH1 3</p>
-<p>ADD</p>
-<p>Top of stack</p>
-<p>Empty</p>
-<p>Ready to execute.</p>
-<p>Reset<br>Execute next instruction</p>
+<section id="evm-stack-simulation" class="reference-figure stack-widget" aria-labelledby="stack-title">
+    <div class="stack-header"><strong id="stack-title">EVM Stack Simulation</strong><span data-stack-step>Step 0/3</span></div>
+    <div class="stack-layout">
+        <ol class="stack-instructions"><li><code>PUSH1 5</code></li><li><code>PUSH1 3</code></li><li><code>ADD</code></li></ol>
+        <div class="stack-column"><span>Top of stack</span><div class="stack-values" data-stack-values>Empty</div></div>
+    </div>
+    <p role="status" data-stack-status>Ready to execute.</p>
+    <div class="stack-buttons"><button type="button" data-stack-reset>Reset</button><button type="button" data-stack-next>Execute next instruction</button></div>
+</section>
 <p>Final result:</p>
 <div class="math-display">\[\boxed{5+3=8}\]</div>
 <h3><strong>5. EVM Execution Environment</strong></h3>
@@ -2008,5 +2090,6 @@ Production deployment</div>
     </nav>
 </main>
 <script src="shared.js"></script>
+<script src="blockchain-stack.js"></script>
 </body>
 </html>
