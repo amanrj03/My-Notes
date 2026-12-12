@@ -3,11 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Blockchain &amp; Cryptography — 25 Modules Across 6 Units Complete Reference</title>
-    <meta name="description" content="25 modules across six units covering blockchain fundamentals, cryptography, consensus, Bitcoin, altcoins, smart contracts, Ethereum and Web3.">
+    <title>Blockchain &amp; Cryptography — 24 Modules Across 6 Units Complete Reference</title>
+    <meta name="description" content="24 current modules across six units covering blockchain fundamentals, cryptography, consensus, Bitcoin, altcoins, smart contracts, Ethereum and Web3.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="shared.css">
+    <link rel="stylesheet" href="blockchain-unit4.css">
+    <script>if (new URLSearchParams(location.search).get("notes") === "old") document.documentElement.dataset.notesEdition = "old";</script>
 <style>
 body {
     font-family: 'Inter', sans-serif;
@@ -364,9 +366,9 @@ body {
         <div class="nav-links">
             <a href="index.html" class="nav-link"><span class="icon">🏠</span> All Subjects</a>
             <div class="nav-dropdown">
-    <button class="nav-dropdown-btn active"><span class="icon">⛓️</span> Blockchain (25) ▾</button>
+    <button class="nav-dropdown-btn active"><span class="icon">⛓️</span> Blockchain (24) ▾</button>
     <div class="nav-dropdown-menu">
-        <a href="blockchain.html" class="nav-dropdown-header">📋 Blockchain Syllabus Hub (All 25)</a>
+        <a href="blockchain.html" class="nav-dropdown-header">📋 Blockchain Syllabus Hub (All 24)</a>
         <div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #0284c7; padding: 4px 14px; text-transform: uppercase;">Unit I: Blockchain & Distributed Systems Fundamentals</div>
         <a href="blockchain-module-1.html">Module 1: Growth, History of Blockchain & Bitcoin</a>
         <a href="blockchain-module-2.html">Module 2: Distributed Systems & Blockchain</a>
@@ -388,7 +390,7 @@ body {
         <a href="blockchain-module-15.html">Module 15: Bitcoin Wallets</a>
         <a href="blockchain-module-16.html">Module 16: Bitcoin Payments and Innovation</a>
         <a href="blockchain-module-17.html">Module 17: Advanced Protocols and Bitcoin Trading</a>
-        <a href="blockchain-module-18.html">Module 18: Old Notes: Bitcoin Investment, Buying and Selling Bitcoin</a>
+
         <div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #0284c7; padding: 4px 14px; text-transform: uppercase;">Unit V (Mods 19–22)</div>
         <a href="blockchain-module-19.html">Module 19: Alternative Coins: Foundations</a>
         <a href="blockchain-module-20.html">Module 20: Alternative Coins: Development</a>
@@ -460,7 +462,7 @@ body {
 <!-- HERO -->
 <section class="hub-hero">
     <div class="hub-hero-container">
-        <div class="hub-badge">⛓️ 25 Modules Across 6 Units • Complete Reference</div>
+        <div class="hub-badge">⛓️ 24 Modules Across 6 Units • Complete Reference</div>
         <h1 class="hub-hero-title">Blockchain &amp; Cryptography</h1>
         <p class="hub-hero-desc">Complete university syllabus mastery guide covering Bitcoin's history, Byzantine Generals problem, Consensus mechanisms (PoW, PoS, PBFT, Paxos, Raft), Symmetric/Asymmetric ciphers, RSA &amp; ECC, Digital Signatures, SHA-256, Bitcoin architecture, P2P network, HD Wallets, BIP70 Payments, SegWit &amp; Lightning Network, financial investment and trading, alternative coins, smart contracts, Ethereum, and Web3.</p>
         <div class="hub-hero-actions">
@@ -480,7 +482,7 @@ body {
     <div class="exam-banner-left">
         <div class="exam-banner-icon">🎯</div>
         <div>
-            <h3 class="exam-banner-title">Semester Exam &amp; Viva Focus Ready — 25 Modules</h3>
+            <h3 class="exam-banner-title">Semester Exam &amp; Viva Focus Ready — 24 Modules</h3>
             <p class="exam-banner-sub">Review university exam questions, revision sheets, and quizzes across the course.</p>
         </div>
     </div>
@@ -494,7 +496,6 @@ body {
         <a href="blockchain-module-15.html" class="exam-pill">Mod 15 Wallets &amp; BIP39</a>
         <a href="blockchain-module-16.html" class="exam-pill">Mod 16 BIP70 Payments</a>
         <a href="blockchain-module-17.html" class="exam-pill">Mod 17 SegWit &amp; Lightning</a>
-        <a href="blockchain-module-18.html" class="exam-pill">Mod 18 Order Book &amp; Trading</a>
     </div>
 </div>
 
@@ -819,12 +820,17 @@ body {
                 <span class="unit-badge">Unit 4</span>
                 <div>
                     <h2 class="unit-title">Bitcoin Network, Wallets, Payments, Innovations & Economics</h2>
-                    <p class="unit-subtitle">Modules 14–17 · New Notes, with the previous edition available on each module page</p>
+                    <p class="unit-subtitle">Choose an edition for Unit IV.</p>
                 </div>
             </div>
-            <div class="unit-count-pill">4 New Modules + Old Notes</div>
+            <div class="unit-count-pill unit4-new">4 Modules</div>
+            <div class="unit-count-pill unit4-old">5 Archived Modules</div>
         </div>
-        <div class="modules-grid">
+        <nav class="unit4-editions" aria-label="Unit IV notes edition">
+            <a href="blockchain.html#unit-4" class="unit4-edition-new">New Notes</a>
+            <a href="blockchain.html?notes=old#unit-4" class="unit4-edition-old">Old Notes</a>
+        </nav>
+        <div class="modules-grid unit4-new">
             
     <div class="bc-card" data-mod="14">
         <div class="mod-card-top">
@@ -905,26 +911,33 @@ body {
             </label>
         </div>
     </div>
-
-    <div class="bc-card" data-mod="18">
-        <div class="mod-card-top">
-            <span class="mod-num" style="color: #0284c7; background: rgba(2, 132, 199, 0.1);">Module 18</span>
-            <div class="bc-tags-row"><span class="mod-cat badge-cat-bc">CEX vs DEX</span><span class="mod-cat badge-cat-bc">Long vs Short</span><span class="mod-cat badge-cat-bc">CFDs & Margin Trading</span><span class="mod-cat badge-cat-bc">Order Book</span><span class="mod-cat badge-cat-bc">Bid-Ask Spread</span><span class="mod-cat badge-cat-bc">Market vs Limit Orders</span></div>
         </div>
-        <h3 class="mod-title"><a href="blockchain-module-18.html">Old Notes: Bitcoin Investment, Buying and Selling Bitcoin</a></h3>
-        <p class="mod-desc">Centralized (CEX) vs decentralized (DEX) exchanges, buying vs selling, investment vs trading, long vs short positions, trading instruments (CFDs, spread betting, margin trading), order book mechanics (bids, asks, spread = ask - bid), market orders vs limit orders, and investment risks.</p>
-        <div class="bc-exam-callout">
-            <span class="exam-icon">📌</span>
-            <div class="exam-text">🔥 10-Mark: Bitcoin Order Book Mechanics (Bid, Ask, Spread & Depth) | ⭐ 5-Mark: Market Orders vs Limit Orders & Long vs Short Positions</div>
-        </div>
-        <div class="mod-card-actions">
-            <a href="blockchain-module-18.html" class="btn-read" style="color: #0284c7;">Read Old Module 18 &rarr;</a>
-            <label class="completion-checkbox" title="Mark as Completed">
-                <input type="checkbox" onchange="toggleCardComplete('blockchain', 18, this)">
-                <span class="checkmark"></span>
-            </label>
-        </div>
-    </div>
+        <div class="modules-grid unit4-old">
+            <div class="bc-card">
+                <span class="mod-num">Module 14</span>
+                <h3 class="mod-title"><a href="blockchain-module-14.html?notes=old">The Bitcoin Network</a></h3>
+                <div class="mod-card-actions"><a href="blockchain-module-14.html?notes=old" class="btn-read">Read Old Notes &rarr;</a></div>
+            </div>
+            <div class="bc-card">
+                <span class="mod-num">Module 15</span>
+                <h3 class="mod-title"><a href="blockchain-module-15.html?notes=old">Bitcoin Wallets</a></h3>
+                <div class="mod-card-actions"><a href="blockchain-module-15.html?notes=old" class="btn-read">Read Old Notes &rarr;</a></div>
+            </div>
+            <div class="bc-card">
+                <span class="mod-num">Module 16</span>
+                <h3 class="mod-title"><a href="blockchain-module-16.html?notes=old">Bitcoin Payments</a></h3>
+                <div class="mod-card-actions"><a href="blockchain-module-16.html?notes=old" class="btn-read">Read Old Notes &rarr;</a></div>
+            </div>
+            <div class="bc-card">
+                <span class="mod-num">Module 17</span>
+                <h3 class="mod-title"><a href="blockchain-module-17.html?notes=old">Innovation in Bitcoin and Advanced Protocols</a></h3>
+                <div class="mod-card-actions"><a href="blockchain-module-17.html?notes=old" class="btn-read">Read Old Notes &rarr;</a></div>
+            </div>
+            <div class="bc-card">
+                <span class="mod-num">Module 18</span>
+                <h3 class="mod-title"><a href="blockchain-module-18.html">Bitcoin Investment, Buying and Selling Bitcoin</a></h3>
+                <div class="mod-card-actions"><a href="blockchain-module-18.html" class="btn-read">Read Old Notes &rarr;</a></div>
+            </div>
         </div>
     </section>
     <section class="unit-group-container" id="unit-5">
@@ -1075,7 +1088,7 @@ body {
             <h4>Courses</h4>
             <ul>
                 <li><a href="django.html">Django Full Course (45 Modules)</a></li>
-                <li><a href="blockchain.html">Blockchain &amp; Cryptography (25 Modules)</a></li>
+                <li><a href="blockchain.html">Blockchain &amp; Cryptography (24 Modules)</a></li>
                 <li><a href="maths.html">Mathematics: Number Theory (17 Modules)</a></li>
             </ul>
         </div>
@@ -1102,6 +1115,7 @@ body {
 </footer>
 
 <script src="shared.js"></script>
+<script src="blockchain-unit4.js"></script>
 <script>
 function toggleCardComplete(subject, modNum, checkbox) {
     var card = checkbox.closest('.bc-card');

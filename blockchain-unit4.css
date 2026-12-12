@@ -1,4 +1,4 @@
-﻿.unit4-old { display: none; }
+.unit4-old { display: none; }
 [data-notes-edition="old"] .unit4-old { display: revert; }
 [data-notes-edition="old"] .unit4-new { display: none; }
 
@@ -122,3 +122,6 @@ html:not([data-notes-edition="old"]) .unit4-edition-new,
 .unit4-widget [hidden] { display: none; }
 .module-content .unit4-flow { padding: 16px; list-style: none; }
 .module-content .unit4-flow > li { margin: 0; }
+#unit-4 .unit4-old { display: none; }
+[data-notes-edition="old"] #unit-4 .modules-grid.unit4-old { display: grid; }
+[data-notes-edition="old"] #unit-4 .unit-count-pill.unit4-old { display: revert; }
