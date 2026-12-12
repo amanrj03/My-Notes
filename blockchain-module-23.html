@@ -564,10 +564,10 @@ Distributed state and consensus</div>
 <div class="math-display">\[\boxed{\sigma_{t+1}=\Upsilon(\sigma_t,T)}\]</div>
 <p>Where:</p>
 <ul>
-<li><span class="math-inline">(\sigma_t)</span> = Current world state</li>
-<li><span class="math-inline">(T)</span> = Transaction</li>
-<li><span class="math-inline">(\Upsilon)</span> = State transition function</li>
-<li><span class="math-inline">(\sigma_{t+1})</span> = New world state</li>
+<li><span class="math-inline">\(\sigma_t\)</span> = Current world state</li>
+<li><span class="math-inline">\(T\)</span> = Transaction</li>
+<li><span class="math-inline">\(\Upsilon\)</span> = State transition function</li>
+<li><span class="math-inline">\(\sigma_{t+1}\)</span> = New world state</li>
 </ul>
 <h4><strong>Example</strong></h4>
 <p>Suppose Alice transfers 3 ETH to Bob, ignoring transaction fees for simplicity.</p>
@@ -857,7 +857,7 @@ secp256k1</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></
 </figure>
 <p>Mathematically:</p>
 <div class="math-display">\[Q=dG\]</div>
-<p>Where <span class="math-inline">(d)</span> is the private key, <span class="math-inline">(G)</span> is the generator point and <span class="math-inline">(Q)</span> is the public key.</p>
+<p>Where <span class="math-inline">\(d\)</span> is the private key, <span class="math-inline">\(G\)</span> is the generator point and <span class="math-inline">\(Q\)</span> is the public key.</p>
 <div class="math-display">\[Address=\operatorname{Last20Bytes}(\operatorname{Keccak256}(Q))\]</div>
 <h3><strong>3. Ethereum Accounts</strong></h3>
 <p>Ethereum traditionally defines two types of accounts.</p>
@@ -1183,31 +1183,31 @@ Hash of associated contract code</div>
 <tbody>
 <tr>
 <td>Wei</td>
-<td><span class="math-inline">(10^0)</span></td>
+<td><span class="math-inline">\(10^0\)</span></td>
 </tr>
 <tr>
 <td>Kwei</td>
-<td><span class="math-inline">(10^3)</span></td>
+<td><span class="math-inline">\(10^3\)</span></td>
 </tr>
 <tr>
 <td>Mwei</td>
-<td><span class="math-inline">(10^6)</span></td>
+<td><span class="math-inline">\(10^6\)</span></td>
 </tr>
 <tr>
 <td>Gwei</td>
-<td><span class="math-inline">(10^9)</span></td>
+<td><span class="math-inline">\(10^9\)</span></td>
 </tr>
 <tr>
 <td>Szabo</td>
-<td><span class="math-inline">(10^{12})</span></td>
+<td><span class="math-inline">\(10^{12}\)</span></td>
 </tr>
 <tr>
 <td>Finney</td>
-<td><span class="math-inline">(10^{15})</span></td>
+<td><span class="math-inline">\(10^{15}\)</span></td>
 </tr>
 <tr>
 <td>Ether</td>
-<td><span class="math-inline">(10^{18})</span></td>
+<td><span class="math-inline">\(10^{18}\)</span></td>
 </tr>
 </tbody>
 </table></div>
@@ -1464,23 +1464,23 @@ ADD
 </thead>
 <tbody>
 <tr>
-<td><span class="math-inline">(g)</span></td>
+<td><span class="math-inline">\(g\)</span></td>
 <td>Remaining gas</td>
 </tr>
 <tr>
-<td><span class="math-inline">(pc)</span></td>
+<td><span class="math-inline">\(pc\)</span></td>
 <td>Program counter</td>
 </tr>
 <tr>
-<td><span class="math-inline">(m)</span></td>
+<td><span class="math-inline">\(m\)</span></td>
 <td>Memory contents</td>
 </tr>
 <tr>
-<td><span class="math-inline">(i)</span></td>
+<td><span class="math-inline">\(i\)</span></td>
 <td>Number of active memory words</td>
 </tr>
 <tr>
-<td><span class="math-inline">(s)</span></td>
+<td><span class="math-inline">\(s\)</span></td>
 <td>Stack contents</td>
 </tr>
 </tbody>
@@ -1670,9 +1670,9 @@ ADD
 <div class="math-display">\[ECDSARECOVER(H,V,R,S)\]</div>
 <p>Where:</p>
 <ul>
-<li><span class="math-inline">(H)</span> = Message hash</li>
-<li><span class="math-inline">(V)</span> = Recovery identifier</li>
-<li><span class="math-inline">(R,S)</span> = Signature components</li>
+<li><span class="math-inline">\(H\)</span> = Message hash</li>
+<li><span class="math-inline">\(V\)</span> = Recovery identifier</li>
+<li><span class="math-inline">\(R,S\)</span> = Signature components</li>
 </ul>
 <p>It recovers the signing identity. The Ethereum <code>ECRECOVER</code> precompile returns the corresponding address.</p>
 <p><strong>Gas cost: 3,000 gas.</strong></p>
@@ -1681,7 +1681,7 @@ ADD
 <div class="math-display">\[ID(x)=x\]</div>
 <p>Gas cost:</p>
 <div class="math-display">\[\boxed{Gas=15+3\left\lceil\frac{D}{32}\right\rceil}\]</div>
-<p>Where <span class="math-inline">(D)</span> is the input size in bytes.</p>
+<p>Where <span class="math-inline">\(D\)</span> is the input size in bytes.</p>
 <p><strong>Numerical example:</strong> Calculate the gas cost for 100 bytes of input data.</p>
 <div class="math-display">\[Gas=15+3\left\lceil\frac{100}{32}\right\rceil\]</div>
 <div class="math-display">\[=15+3(4)\]</div>
@@ -2011,7 +2011,7 @@ Production deployment</div>
 <tbody>
 <tr>
 <td>Public key</td>
-<td><span class="math-inline">(Q=dG)</span></td>
+<td><span class="math-inline">\(Q=dG\)</span></td>
 </tr>
 <tr>
 <td>Ethereum address</td>
@@ -2023,7 +2023,7 @@ Production deployment</div>
 </tr>
 <tr>
 <td>State transition</td>
-<td><span class="math-inline">(\sigma'=\Upsilon(\sigma,T))</span></td>
+<td><span class="math-inline">\(\sigma'=\Upsilon(\sigma,T)\)</span></td>
 </tr>
 <tr>
 <td>Account state</td>
@@ -2031,11 +2031,11 @@ Production deployment</div>
 </tr>
 <tr>
 <td>Ether to Wei</td>
-<td><span class="math-inline">(1 ETH=10^{18} Wei)</span></td>
+<td><span class="math-inline">\(1 ETH=10^{18} Wei\)</span></td>
 </tr>
 <tr>
 <td>Ether to Gwei</td>
-<td><span class="math-inline">(1 ETH=10^9 Gwei)</span></td>
+<td><span class="math-inline">\(1 ETH=10^9 Gwei\)</span></td>
 </tr>
 <tr>
 <td>Transaction fee</td>
@@ -2051,11 +2051,11 @@ Production deployment</div>
 </tr>
 <tr>
 <td>Machine state</td>
-<td><span class="math-inline">(\mu=(g,pc,m,i,s))</span></td>
+<td><span class="math-inline">\(\mu=(g,pc,m,i,s)\)</span></td>
 </tr>
 <tr>
 <td>Identity precompile gas</td>
-<td><span class="math-inline">(15+3\lceil D/32\rceil)</span></td>
+<td><span class="math-inline">\(15+3\lceil D/32\rceil\)</span></td>
 </tr>
 <tr>
 <td>ECRECOVER gas</td>
@@ -2063,7 +2063,7 @@ Production deployment</div>
 </tr>
 <tr>
 <td>Modular exponentiation</td>
-<td><span class="math-inline">(a^b\bmod n)</span></td>
+<td><span class="math-inline">\(a^b\bmod n\)</span></td>
 </tr>
 <tr>
 <td>Native contracts (Istanbul)</td>
