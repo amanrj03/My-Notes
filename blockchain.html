@@ -8,7 +8,6 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="shared.css">
-    <link rel="stylesheet" href="blockchain-unit4.css">
     <script>if (new URLSearchParams(location.search).get("notes") === "old") document.documentElement.dataset.notesEdition = "old";</script>
 <style>
 body {
@@ -351,6 +350,84 @@ body {
     .exam-banner { margin-top: 15px; flex-direction: column; align-items: stretch; }
     .modules-grid { grid-template-columns: 1fr; }
     .unit-header-card { flex-direction: column; align-items: flex-start; }
+}
+
+/* Unit IV editions use the hub's own styles so both displays share one grid. */
+#unit-4 {
+    scroll-margin-top: 88px;
+}
+#unit-4 .modules-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+#unit-4 [data-unit4-view="old"],
+[data-notes-edition="old"] #unit-4 [data-unit4-view="new"] {
+    display: none;
+}
+[data-notes-edition="old"] #unit-4 .modules-grid[data-unit4-view="old"] {
+    display: grid;
+}
+[data-notes-edition="old"] #unit-4 .unit-count-pill[data-unit4-view="old"] {
+    display: inline-block;
+}
+.unit4-controls,
+.unit4-editions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.unit4-editions {
+    gap: 4px;
+    padding: 4px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-color);
+    border-radius: 9px;
+}
+.unit4-editions a {
+    padding: 6px 13px;
+    border-radius: 6px;
+    color: var(--text-heading);
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+}
+.unit4-editions a:hover {
+    text-decoration: underline;
+}
+.unit4-editions a:focus-visible {
+    outline: 2px solid var(--link-color);
+    outline-offset: 2px;
+}
+html:not([data-notes-edition="old"]) .unit4-edition-new,
+[data-notes-edition="old"] .unit4-edition-old {
+    background: #0369a1;
+    color: #fff;
+}
+#unit-4 .mod-num {
+    align-self: flex-start;
+    display: inline-block;
+    padding: 3px 9px;
+    background: rgba(2, 132, 199, 0.1);
+    border-radius: 6px;
+    color: var(--link-color);
+    font-size: 12px;
+    font-weight: 700;
+}
+#unit-4 .mod-card-top .mod-num {
+    margin-bottom: 7px;
+}
+#unit-4 .btn-read {
+    color: var(--link-color);
+}
+@media (max-width: 640px) {
+    #unit-4 .modules-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+    }
+    #unit-4 .bc-card {
+        padding: 18px;
+    }
 }
 </style>
 </head>
@@ -820,21 +897,22 @@ body {
                 <span class="unit-badge">Unit 4</span>
                 <div>
                     <h2 class="unit-title">Bitcoin Network, Wallets, Payments, Innovations & Economics</h2>
-                    <p class="unit-subtitle">Choose an edition for Unit IV.</p>
-                </div>
+                                </div>
             </div>
-            <div class="unit-count-pill unit4-new">4 Modules</div>
-            <div class="unit-count-pill unit4-old">5 Archived Modules</div>
+            <div class="unit4-controls">
+                <nav class="unit4-editions" aria-label="Unit IV notes edition">
+                    <a href="blockchain.html#unit-4" class="unit4-edition-new">New Notes</a>
+                    <a href="blockchain.html?notes=old#unit-4" class="unit4-edition-old">Old Notes</a>
+                </nav>
+                <span class="unit-count-pill" data-unit4-view="new">4 Modules</span>
+                <span class="unit-count-pill" data-unit4-view="old">5 Archived Modules</span>
+            </div>
         </div>
-        <nav class="unit4-editions" aria-label="Unit IV notes edition">
-            <a href="blockchain.html#unit-4" class="unit4-edition-new">New Notes</a>
-            <a href="blockchain.html?notes=old#unit-4" class="unit4-edition-old">Old Notes</a>
-        </nav>
-        <div class="modules-grid unit4-new">
+        <div class="modules-grid" data-unit4-view="new">
             
     <div class="bc-card" data-mod="14">
         <div class="mod-card-top">
-            <span class="mod-num" style="color: #0284c7; background: rgba(2, 132, 199, 0.1);">Module 14</span>
+            <span class="mod-num">Module 14</span>
             <div class="bc-tags-row"><span class="mod-cat badge-cat-bc">Bitcoin P2P</span><span class="mod-cat badge-cat-bc">Full vs SPV</span><span class="mod-cat badge-cat-bc">Protocol Messages</span><span class="mod-cat badge-cat-bc">Headers-First IBD</span><span class="mod-cat badge-cat-bc">Stratum</span></div>
         </div>
         <h3 class="mod-title"><a href="blockchain-module-14.html">The Bitcoin Network</a></h3>
@@ -844,7 +922,7 @@ body {
             <div class="exam-text">🔥 10-Mark: Full Node vs SPV Architecture & Merkle Proofs | ⭐ 5-Mark: Bitcoin P2P Handshake & Initial Block Download</div>
         </div>
         <div class="mod-card-actions">
-            <a href="blockchain-module-14.html" class="btn-read" style="color: #0284c7;">Read Module 14 &rarr;</a>
+            <a href="blockchain-module-14.html" class="btn-read">Read Module 14 &rarr;</a>
             <label class="completion-checkbox" title="Mark as Completed">
                 <input type="checkbox" onchange="toggleCardComplete('blockchain', 14, this)">
                 <span class="checkmark"></span>
@@ -854,7 +932,7 @@ body {
 
     <div class="bc-card" data-mod="15">
         <div class="mod-card-top">
-            <span class="mod-num" style="color: #0284c7; background: rgba(2, 132, 199, 0.1);">Module 15</span>
+            <span class="mod-num">Module 15</span>
             <div class="bc-tags-row"><span class="mod-cat badge-cat-bc">Private & Public Keys</span><span class="mod-cat badge-cat-bc">Address Pipeline</span><span class="mod-cat badge-cat-bc">HD Wallets BIP32/BIP44</span><span class="mod-cat badge-cat-bc">BIP39 Mnemonics</span><span class="mod-cat badge-cat-bc">Hot vs Cold</span><span class="mod-cat badge-cat-bc">UTXO Selection</span></div>
         </div>
         <h3 class="mod-title"><a href="blockchain-module-15.html">Bitcoin Wallets</a></h3>
@@ -864,7 +942,7 @@ body {
             <div class="exam-text">🔥 10-Mark: Bitcoin Key & Address Pipeline + HD Wallets (BIP32/BIP44) | ⭐ 5-Mark: Hot vs Cold Wallets & BIP39 Mnemonics</div>
         </div>
         <div class="mod-card-actions">
-            <a href="blockchain-module-15.html" class="btn-read" style="color: #0284c7;">Read Module 15 &rarr;</a>
+            <a href="blockchain-module-15.html" class="btn-read">Read Module 15 &rarr;</a>
             <label class="completion-checkbox" title="Mark as Completed">
                 <input type="checkbox" onchange="toggleCardComplete('blockchain', 15, this)">
                 <span class="checkmark"></span>
@@ -874,7 +952,7 @@ body {
 
     <div class="bc-card" data-mod="16">
         <div class="mod-card-top">
-            <span class="mod-num" style="color: #0284c7; background: rgba(2, 132, 199, 0.1);">Module 16</span>
+            <span class="mod-num">Module 16</span>
             <div class="bc-tags-row"><span class="mod-cat badge-cat-bc">Point of Sale (POS)</span><span class="mod-cat badge-cat-bc">QR Codes</span><span class="mod-cat badge-cat-bc">BIP21 URI</span><span class="mod-cat badge-cat-bc">Payment Processors</span><span class="mod-cat badge-cat-bc">BIP70 Protocol</span><span class="mod-cat badge-cat-bc">X.509 PKI</span></div>
         </div>
         <h3 class="mod-title"><a href="blockchain-module-16.html">Bitcoin Payments and Innovation</a></h3>
@@ -884,7 +962,7 @@ body {
             <div class="exam-text">🔥 10-Mark: Complete BIP70 Payment Protocol with X.509 MITM Protection | ⭐ 5-Mark: Point of Sale (POS) Systems & BIP21 URIs</div>
         </div>
         <div class="mod-card-actions">
-            <a href="blockchain-module-16.html" class="btn-read" style="color: #0284c7;">Read Module 16 &rarr;</a>
+            <a href="blockchain-module-16.html" class="btn-read">Read Module 16 &rarr;</a>
             <label class="completion-checkbox" title="Mark as Completed">
                 <input type="checkbox" onchange="toggleCardComplete('blockchain', 16, this)">
                 <span class="checkmark"></span>
@@ -894,7 +972,7 @@ body {
 
     <div class="bc-card" data-mod="17">
         <div class="mod-card-top">
-            <span class="mod-num" style="color: #0284c7; background: rgba(2, 132, 199, 0.1);">Module 17</span>
+            <span class="mod-num">Module 17</span>
             <div class="bc-tags-row"><span class="mod-cat badge-cat-bc">BIP Standards</span><span class="mod-cat badge-cat-bc">Soft vs Hard Forks</span><span class="mod-cat badge-cat-bc">SegWit (BIP141)</span><span class="mod-cat badge-cat-bc">Bitcoin Cash</span><span class="mod-cat badge-cat-bc">Bitcoin Gold</span><span class="mod-cat badge-cat-bc">Lightning Network</span></div>
         </div>
         <h3 class="mod-title"><a href="blockchain-module-17.html">Advanced Protocols and Bitcoin Trading</a></h3>
@@ -904,7 +982,7 @@ body {
             <div class="exam-text">🔥 10-Mark: Segregated Witness (SegWit BIP141) & Malleability Fix | ⭐ 5-Mark: Soft Fork vs Hard Fork & Lightning Network 3 Stages</div>
         </div>
         <div class="mod-card-actions">
-            <a href="blockchain-module-17.html" class="btn-read" style="color: #0284c7;">Read Module 17 &rarr;</a>
+            <a href="blockchain-module-17.html" class="btn-read">Read Module 17 &rarr;</a>
             <label class="completion-checkbox" title="Mark as Completed">
                 <input type="checkbox" onchange="toggleCardComplete('blockchain', 17, this)">
                 <span class="checkmark"></span>
@@ -912,30 +990,35 @@ body {
         </div>
     </div>
         </div>
-        <div class="modules-grid unit4-old">
+        <div class="modules-grid" data-unit4-view="old">
             <div class="bc-card">
                 <span class="mod-num">Module 14</span>
                 <h3 class="mod-title"><a href="blockchain-module-14.html?notes=old">The Bitcoin Network</a></h3>
+                <p class="mod-desc">Peer discovery, network messages, synchronization, full nodes, SPV, and Stratum.</p>
                 <div class="mod-card-actions"><a href="blockchain-module-14.html?notes=old" class="btn-read">Read Old Notes &rarr;</a></div>
             </div>
             <div class="bc-card">
                 <span class="mod-num">Module 15</span>
                 <h3 class="mod-title"><a href="blockchain-module-15.html?notes=old">Bitcoin Wallets</a></h3>
+                <p class="mod-desc">Private and public keys, addresses, wallet types, HD wallets, and seed phrases.</p>
                 <div class="mod-card-actions"><a href="blockchain-module-15.html?notes=old" class="btn-read">Read Old Notes &rarr;</a></div>
             </div>
             <div class="bc-card">
                 <span class="mod-num">Module 16</span>
                 <h3 class="mod-title"><a href="blockchain-module-16.html?notes=old">Bitcoin Payments</a></h3>
+                <p class="mod-desc">Point-of-sale payments, payment processors, Bitcoin URIs, and BIP70.</p>
                 <div class="mod-card-actions"><a href="blockchain-module-16.html?notes=old" class="btn-read">Read Old Notes &rarr;</a></div>
             </div>
             <div class="bc-card">
                 <span class="mod-num">Module 17</span>
                 <h3 class="mod-title"><a href="blockchain-module-17.html?notes=old">Innovation in Bitcoin and Advanced Protocols</a></h3>
+                <p class="mod-desc">Bitcoin Improvement Proposals, forks, SegWit, alternatives, and Lightning.</p>
                 <div class="mod-card-actions"><a href="blockchain-module-17.html?notes=old" class="btn-read">Read Old Notes &rarr;</a></div>
             </div>
             <div class="bc-card">
                 <span class="mod-num">Module 18</span>
                 <h3 class="mod-title"><a href="blockchain-module-18.html">Bitcoin Investment, Buying and Selling Bitcoin</a></h3>
+                <p class="mod-desc">Bitcoin exchanges, investment, order books, bid?ask spreads, and order types.</p>
                 <div class="mod-card-actions"><a href="blockchain-module-18.html" class="btn-read">Read Old Notes &rarr;</a></div>
             </div>
         </div>
