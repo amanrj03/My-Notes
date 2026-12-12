@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 22: Smart Contracts: Implementation — Blockchain Study Guide</title>
+    <meta name="description" content="Blockchain Oracles, Oracle Authenticity Proofs, Deploying Smart Contracts, The DAO">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="shared.css">
+
+    <!-- MathJax for LaTeX rendering -->
+    <script>
+    MathJax = {
+        tex: {
+            inlineMath: [['\\(', '\\)']],
+            displayMath: [['\\[', '\\]']],
+            processEscapes: true
+        },
+        options: {
+            skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+        }
+    };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+<style>
+@page { size: A4; margin: 15mm; }
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+    font-family: 'Inter', Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--text-body, #2d3748);
+    margin: 0; padding: 0;
+    background-color: var(--bg-body, #f3f5f8);
+}
+
+.page-container {
+    max-width: 1100px;
+    margin: 25px auto 40px;
+    padding: 40px 55px;
+    background-color: var(--bg-page, #ffffff);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    border-radius: 12px;
+}
+
+.module-banner {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #0284c7 100%);
+    border-radius: 10px;
+    padding: 28px 32px;
+    margin-bottom: 28px;
+    color: #fff;
+    box-shadow: 0 4px 15px rgba(2, 132, 199, 0.2);
+}
+.module-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.18);
+    font-size: 12px; font-weight: 700;
+    padding: 4px 16px; border-radius: 20px;
+    text-transform: uppercase; letter-spacing: 1.5px;
+    border: 1px solid rgba(255,255,255,0.25);
+    margin-bottom: 10px;
+}
+.module-banner-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 26px; font-weight: 700; line-height: 1.3;
+    margin: 0; color: #fff !important; border: none !important; padding: 0 !important;
+}
+
+.nav-toggle { margin-bottom: 24px; }
+.nav-toggle-btn {
+    display: inline-block;
+    background: #0284c7;
+    color: #fff;
+    padding: 8px 18px;
+    border-radius: 6px;
+    font-size: 13px; font-weight: 600;
+    cursor: pointer;
+    border: none;
+    text-decoration: none;
+    transition: background 0.2s;
+}
+.nav-toggle-btn:hover { background: #0369a1; }
+
+.nav-panel {
+    display: none;
+    background: var(--bg-subtle, #f8fafc);
+    border: 1px solid var(--border-color, #e2e8f0);
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-top: 8px;
+    column-count: 2;
+    column-gap: 24px;
+}
+.nav-panel.open { display: block !important; }
+
+.nav-item {
+    display: block;
+    padding: 6px 10px;
+    font-size: 13px;
+    color: var(--link-color, #0284c7);
+    text-decoration: none;
+    border-radius: 4px;
+    break-inside: avoid;
+    transition: all 0.15s;
+}
+.nav-item:hover { background: rgba(2, 132, 199, 0.1); color: #0284c7; }
+.nav-item.current {
+    background: #0284c7;
+    color: #fff !important;
+    font-weight: 600;
+}
+
+h1 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 24px;
+    color: var(--heading-color, #0f172a);
+    border-bottom: 2px solid #0284c7;
+    padding-bottom: 8px;
+    margin-top: 36px; margin-bottom: 18px;
+    line-height: 1.3;
+}
+h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 20px;
+    color: var(--heading-h2, #0369a1);
+    border-left: 5px solid #0284c7;
+    padding-left: 12px;
+    margin-top: 30px; margin-bottom: 14px;
+    line-height: 1.35;
+}
+h3 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 17px;
+    color: var(--heading-h3, #075985);
+    margin-top: 22px; margin-bottom: 10px;
+    line-height: 1.4;
+}
+
+p { margin-top: 0; margin-bottom: 14px; overflow-wrap: break-word; }
+ul, ol { margin-top: 0; margin-bottom: 16px; padding-left: 28px; }
+li { margin-bottom: 6px; }
+hr { border: none; border-top: 1px solid var(--border-color, #e2e8f0); margin: 28px 0; }
+
+code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13.5px;
+    background: var(--code-bg, #f1f5f9);
+    padding: 2px 6px;
+    border-radius: 4px;
+    border: 1px solid var(--border-color, #e2e8f0);
+}
+
+pre {
+    background: #0f172a;
+    color: #f8fafc;
+    padding: 16px;
+    border-radius: 8px;
+    overflow-x: auto;
+    font-size: 13.5px;
+}
+pre code { background: transparent; border: none; color: inherit; padding: 0; }
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 14px;
+}
+th, td {
+    border: 1px solid var(--border-color, #cbd5e1);
+    padding: 10px 14px;
+    text-align: left;
+}
+th {
+    background: var(--table-th-bg, #f1f5f9);
+    font-weight: 700;
+    color: var(--text-heading, #0f172a);
+}
+
+.ref-pill {
+    display: inline-flex;
+    align-items: center;
+    background: rgba(2, 132, 199, 0.08);
+    color: #0284c7;
+    border: 1px solid rgba(2, 132, 199, 0.2);
+    border-radius: 16px;
+    padding: 3px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    margin: 4px 4px 4px 0;
+}
+
+.exam-header-banner {
+    background: linear-gradient(135deg, #1e3a8a, #0284c7);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 16px;
+    padding: 10px 16px;
+    border-radius: 8px;
+    margin: 28px 0 16px 0;
+}
+
+.memory-trick-banner {
+    background: linear-gradient(135deg, #065f46, #10b981);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 15px;
+    padding: 10px 16px;
+    border-radius: 8px;
+    margin: 24px 0 14px 0;
+}
+
+.math-display {
+    margin: 18px 0;
+    overflow-x: auto;
+    text-align: center;
+}
+
+.prev-next {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 40px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border-color, #e2e8f0);
+}
+
+.pn-btn {
+    display: inline-block;
+    background: #0284c7;
+    color: #fff;
+    padding: 10px 22px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    transition: background 0.2s, transform 0.15s;
+}
+.pn-btn:hover { background: #0369a1; transform: translateY(-1px); }
+
+.pn-reader {
+    color: #64748b;
+    font-size: 13.5px;
+    text-decoration: none;
+    font-weight: 500;
+}
+.pn-reader:hover { color: #0284c7; }
+
+/* Dark mode overrides */
+[data-theme="dark"] .page-container {
+    background-color: var(--bg-page, #0b1120);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+[data-theme="dark"] code {
+    background: #1e293b;
+    border-color: #334155;
+    color: #38bdf8;
+}
+[data-theme="dark"] th {
+    background: #1e293b;
+    color: #f8fafc;
+}
+[data-theme="dark"] .nav-panel {
+    background: #0f172a;
+    border-color: #1e293b;
+}
+
+@media (max-width: 768px) {
+    .page-container { padding: 24px 18px; margin: 15px auto; }
+    .module-banner { padding: 20px; }
+    .module-banner-title { font-size: 20px; }
+    .nav-panel { column-count: 1; }
+}
+
+.notes-toc { margin: 0 0 28px; padding: 14px 18px; border: 1px solid var(--border-color); border-radius: 8px; background: var(--bg-subtle); }
+.notes-toc summary { cursor: pointer; font-weight: 700; }
+.notes-toc ul { margin-bottom: 0; }
+.module-content h2[id] { scroll-margin-top: 85px; }
+.module-content h2 { margin-top: 34px; border-bottom: 1px solid var(--border-color); padding-bottom: 7px; }
+.table-scroll { overflow-x: auto; }
+.note-diagram { display: flex; flex-wrap: wrap; align-items: stretch; justify-content: center; gap: 10px; margin: 20px 0; padding: 18px; border: 1px solid var(--border-color); border-radius: 10px; background: var(--bg-subtle); }
+.diagram-node { flex: 0 1 auto; min-width: 0; max-width: 100%; text-align: center; overflow-wrap: anywhere; padding: 10px 14px; border: 1px solid var(--border-color); border-radius: 8px; background: var(--bg-page); box-shadow: inset 0 3px #0284c7; }
+.diagram-arrow { align-self: center; color: var(--link-color); font-size: 20px; font-weight: 700; }
+.diagram-branch { display: flex; align-items: stretch; justify-content: center; gap: 10px; }
+.diagram-grid, .diagram-flow:has(> :nth-child(7)) { display: grid; grid-template-columns: minmax(0, 1fr); width: min(100%, 650px); margin-inline: auto; }
+.diagram-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr)); width: auto; }
+.diagram-flow:has(> :nth-child(7)) .diagram-arrow { justify-self: center; line-height: 1; transform: rotate(90deg); }
+@media (max-width: 600px) {
+    .diagram-flow, .diagram-bidirectional { flex-direction: column; }
+    .diagram-arrow { transform: rotate(90deg); line-height: 1; }
+    .diagram-branch > * { flex: 1; }
+}
+</style>
+</head>
+<body>
+
+<!-- GLOBAL NAVIGATION HEADER -->
+<header class="global-navbar">
+    <div class="nav-container">
+        <a href="index.html" class="nav-brand">
+            <span class="nav-brand-icon">⚡</span>
+            <span class="nav-brand-text">OmniCourse<span class="nav-brand-accent">.Hub</span></span>
+        </a>
+        <div class="nav-links">
+            <a href="index.html" class="nav-link"><span class="icon">🏠</span> All Subjects</a>
+            <div class="nav-dropdown">
+    <button class="nav-dropdown-btn active"><span class="icon">⛓️</span> Blockchain (25) ▾</button>
+    <div class="nav-dropdown-menu">
+        <a href="blockchain.html" class="nav-dropdown-header">📋 Blockchain Syllabus Hub (All 25)</a>
+        <div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #0284c7; padding: 4px 14px; text-transform: uppercase;">Unit I (Mods 1–4)</div>
+        <a href="blockchain-module-1.html">Module 1: Growth, History of Blockchain & Bitcoin</a>
+        <a href="blockchain-module-2.html">Module 2: Distributed Systems & Blockchain</a>
+        <a href="blockchain-module-3.html">Module 3: Consensus Protocols</a>
+        <a href="blockchain-module-4.html">Module 4: Decentralization</a>
+        <div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #0284c7; padding: 4px 14px; text-transform: uppercase;">Unit II (Mods 5–8)</div>
+        <a href="blockchain-module-5.html">Module 5: Symmetric Cryptography</a>
+        <a href="blockchain-module-6.html">Module 6: Public Key Cryptography</a>
+        <a href="blockchain-module-7.html">Module 7: Digital Signatures + Cryptographic Constructs</a>
+        <a href="blockchain-module-8.html">Module 8: SHA & Cryptographic Hash Functions</a>
+        <div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #0284c7; padding: 4px 14px; text-transform: uppercase;">Unit III (Mods 9–13)</div>
+        <a href="blockchain-module-9.html">Module 9: Consensus Problem, Analysis & Design</a>
+        <a href="blockchain-module-10.html">Module 10: Classification & Traditional Consensus (Paxos, Raft, PBFT)</a>
+        <a href="blockchain-module-11.html">Module 11: Blockchain Consensus (PoW, PoS, DPoS) & Selection</a>
+        <a href="blockchain-module-12.html">Module 12: Bitcoin Architecture, Keys & Transactions</a>
+        <a href="blockchain-module-13.html">Module 13: Bitcoin Blockchain, Network, Mining & Forks</a>
+        <div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #0284c7; padding: 4px 14px; text-transform: uppercase;">Unit IV (Mods 14–18)</div>
+        <a href="blockchain-module-14.html">Module 14: The Bitcoin Network</a>
+        <a href="blockchain-module-15.html">Module 15: Bitcoin Wallets</a>
+        <a href="blockchain-module-16.html">Module 16: Bitcoin Payments</a>
+        <a href="blockchain-module-17.html">Module 17: Innovation in Bitcoin and Advanced Protocols</a>
+        <a href="blockchain-module-18.html">Module 18: Bitcoin Investment, Buying and Selling Bitcoin</a>
+        <div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #0284c7; padding: 4px 14px; text-transform: uppercase;">Unit V (Mods 19–22)</div>
+        <a href="blockchain-module-19.html">Module 19: Alternative Coins: Foundations</a>
+        <a href="blockchain-module-20.html">Module 20: Alternative Coins: Development</a>
+        <a href="blockchain-module-21.html">Module 21: Smart Contracts: Foundations</a>
+        <a href="blockchain-module-22.html">Module 22: Smart Contracts: Implementation</a>
+        <div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #0284c7; padding: 4px 14px; text-transform: uppercase;">Unit VI (Mods 23–25)</div>
+        <a href="blockchain-module-23.html">Module 23: Ethereum 101</a>
+        <a href="blockchain-module-24.html">Module 24: Further Ethereum</a>
+        <a href="blockchain-module-25.html">Module 25: Introducing Web3</a>
+        <a href="blockchain_guide.html" class="nav-dropdown-special">📖 Full 8-Module Reader</a>
+    </div>
+</div>
+            <div class="nav-dropdown">
+                <button class="nav-dropdown-btn"><span class="icon">🐍</span> Django Course (45) ▾</button>
+                <div class="nav-dropdown-menu">
+                    <a href="django.html" class="nav-dropdown-header">📋 Django Syllabus Hub</a>
+                    <a href="module-1.html">Module 1: Introduction to Web &amp; Django</a>
+                    <a href="module-2.html">Module 2: Project Architecture</a>
+                    <a href="django_guide.html" class="nav-dropdown-special">📖 Full 45-Module Reader</a>
+                </div>
+            </div>
+            <div class="nav-dropdown">
+                <button class="nav-dropdown-btn"><span class="icon">📐</span> Mathematics (29) ▾</button>
+                <div class="nav-dropdown-menu">
+                    <a href="maths.html" class="nav-dropdown-header">📋 Mathematics Syllabus Hub (All 29)</a>
+                    <div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #7c3aed; padding: 4px 14px; text-transform: uppercase; background: rgba(124, 58, 237, 0.08);">Unit I: Divisibility & Base Expansions</div>
+                    <a href="maths-module-1.html">Module 1: Divisibility and the Division Algorithm</a>
+                    <a href="maths-module-2.html">Module 2: Modular Arithmetic and Congruences</a>
+                    <a href="maths-module-3.html">Module 3: Integer Representations and Base Expansions</a>
+                    <a href="maths-module-4.html">Module 4: Octal, Hexadecimal & Fast Base Conversions</a>
+                    <a href="maths-module-5.html">Module 5: Algorithms for Integer Operations</a>
+                    <div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #7c3aed; padding: 4px 14px; text-transform: uppercase; background: rgba(124, 58, 237, 0.08);">Unit II: Primes, Divisibility Tests & GCD</div>
+                    <a href="maths-module-6.html">Module 6: Prime and Composite Numbers</a>
+                    <a href="maths-module-7.html">Module 7: Fundamental Theorem of Arithmetic</a>
+                    <a href="maths-module-8.html">Module 8: Trial Division and the Sieve of Eratosthenes</a>
+                    <a href="maths-module-9.html">Module 9: Prime Number Theorem and Prime Distribution</a>
+                    <a href="maths-module-10.html">Module 10: GCD, LCM and the Euclidean Algorithm</a>
+                    <a href="maths-module-11.html">Module 11: GCD as a Linear Combination (Bézout's Theorem)</a>
+                    <div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #7c3aed; padding: 4px 14px; text-transform: uppercase; background: rgba(124, 58, 237, 0.08);">Unit III: Congruences, CRT & Fermat/Euler</div>
+                    <a href="maths-module-12.html">Module 12: Linear Congruences and Modular Inverses</a>
+                    <a href="maths-module-13.html">Module 13: Chinese Remainder Theorem (CRT)</a>
+                    <a href="maths-module-14.html">Module 14: Computer Arithmetic with Large Integers</a>
+                    <a href="maths-module-15.html">Module 15: Fermat's Little Theorem (FLT)</a>
+                    <a href="maths-module-16.html">Module 16: Applications of Congruences</a>
+                    <a href="maths-module-17.html">Module 17: Mixed MCQ Mastery and Final Revision</a>
+                    <div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #7c3aed; padding: 4px 14px; text-transform: uppercase; background: rgba(124, 58, 237, 0.08);">Unit IV: Classical Cryptography & Ciphers</div>
+                    <a href="maths-module-18.html">Module 18: Introduction to Cryptography & Security Models</a>
+                    <a href="maths-module-19.html">Module 19: Classical Cryptography & Substitution Ciphers</a>
+                    <a href="maths-module-20.html">Module 20: Shift Cipher and Caesar Cipher</a>
+                    <a href="maths-module-21.html">Module 21: Affine Cipher & Modular Inverses</a>
+                    <a href="maths-module-22.html">Module 22: Vigenère Polyalphabetic Cipher & Tableau</a>
+                    <a href="maths-module-23.html">Module 23: Hill Cipher & Matrix Cryptography</a>
+                    <a href="maths-module-24.html">Module 24: Permutation & Transposition Ciphers</a>
+                    <a href="maths-module-25.html">Module 25: Mathematical Cryptosystems & Attack Models</a>
+                    <div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #7c3aed; padding: 4px 14px; text-transform: uppercase; background: rgba(124, 58, 237, 0.08);">Unit V: Public Key Cryptography & Modern Protocols</div>
+                    <a href="maths-module-26.html">Module 26: Foundations of Public Key Cryptography & Fast Modular Exponentiation</a>
+                    <a href="maths-module-27.html">Module 27: Diffie-Hellman Key Exchange & Discrete Logarithm Problem</a>
+                    <a href="maths-module-28.html">Module 28: The RSA Cryptosystem: Key Generation, Encryption & Decryption</a>
+                    <a href="maths-module-29.html">Module 29: The ElGamal Cryptosystem & Comprehensive Unit V Exam Mastery</a>
+                </div>
+            </div>
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" onclick="toggleTheme()">
+                <span class="theme-toggle-icon">🌙</span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<main class="page-container">
+    <header class="module-banner">
+        <div class="module-badge">Unit V • Module 22 of 25</div>
+        <h1 class="module-banner-title">Module 4/7 – Smart Contracts: Implementation</h1>
+    </header>
+    <div class="nav-toggle">
+        <button class="nav-toggle-btn" onclick="document.getElementById('bcNavPanel').classList.toggle('open')">
+            📚 All 25 Blockchain Modules ▾
+        </button>
+        <div class="nav-panel" id="bcNavPanel">
+<div class="nav-unit-header" style="font-weight: 800; font-size: 11.5px; text-transform: uppercase; color: #0284c7; margin: 12px 0 6px 4px; letter-spacing: 0.5px; break-inside: avoid;">Unit I: Blockchain Fundamentals</div>
+<a class="nav-item" href="blockchain-module-1.html">1. Growth, History of Blockchain & Bitcoin</a>
+<a class="nav-item" href="blockchain-module-2.html">2. Distributed Systems & Blockchain</a>
+<a class="nav-item" href="blockchain-module-3.html">3. Consensus Protocols</a>
+<a class="nav-item" href="blockchain-module-4.html">4. Decentralization</a>
+<div class="nav-unit-header" style="font-weight: 800; font-size: 11.5px; text-transform: uppercase; color: #0284c7; margin: 12px 0 6px 4px; letter-spacing: 0.5px; break-inside: avoid;">Unit II: Cryptographic Primitives</div>
+<a class="nav-item" href="blockchain-module-5.html">5. Symmetric Cryptography</a>
+<a class="nav-item" href="blockchain-module-6.html">6. Public Key Cryptography</a>
+<a class="nav-item" href="blockchain-module-7.html">7. Digital Signatures + Cryptographic Constructs</a>
+<a class="nav-item" href="blockchain-module-8.html">8. SHA & Cryptographic Hash Functions</a>
+<div class="nav-unit-header" style="font-weight: 800; font-size: 11.5px; text-transform: uppercase; color: #0284c7; margin: 12px 0 6px 4px; letter-spacing: 0.5px; break-inside: avoid;">Unit III: Consensus & Bitcoin Core</div>
+<a class="nav-item" href="blockchain-module-9.html">9. Consensus Problem, Analysis & Design</a>
+<a class="nav-item" href="blockchain-module-10.html">10. Classification & Traditional Consensus (Paxos, Raft, PBFT)</a>
+<a class="nav-item" href="blockchain-module-11.html">11. Blockchain Consensus (PoW, PoS, DPoS) & Selection</a>
+<a class="nav-item" href="blockchain-module-12.html">12. Bitcoin Architecture, Keys & Transactions</a>
+<a class="nav-item" href="blockchain-module-13.html">13. Bitcoin Blockchain, Network, Mining & Forks</a>
+<div class="nav-unit-header" style="font-weight: 800; font-size: 11.5px; text-transform: uppercase; color: #0284c7; margin: 12px 0 6px 4px; letter-spacing: 0.5px; break-inside: avoid;">Unit IV: Bitcoin Network, Wallets, Payments & Economics</div>
+<a class="nav-item" href="blockchain-module-14.html">14. The Bitcoin Network</a>
+<a class="nav-item" href="blockchain-module-15.html">15. Bitcoin Wallets</a>
+<a class="nav-item" href="blockchain-module-16.html">16. Bitcoin Payments</a>
+<a class="nav-item" href="blockchain-module-17.html">17. Innovation in Bitcoin and Advanced Protocols</a>
+<a class="nav-item" href="blockchain-module-18.html">18. Bitcoin Investment, Buying and Selling Bitcoin</a>
+<div class="nav-unit-header" style="font-weight: 800; font-size: 11.5px; text-transform: uppercase; color: #0284c7; margin: 12px 0 6px 4px; letter-spacing: 0.5px; break-inside: avoid;">Unit V: Alternative Coins &amp; Smart Contracts</div>
+<a class="nav-item" href="blockchain-module-19.html">19. Alternative Coins: Foundations</a>
+<a class="nav-item" href="blockchain-module-20.html">20. Alternative Coins: Development</a>
+<a class="nav-item" href="blockchain-module-21.html">21. Smart Contracts: Foundations</a>
+<span class="nav-item current" aria-current="page">22. Smart Contracts: Implementation</span>
+<div class="nav-unit-header" style="font-weight: 800; font-size: 11.5px; text-transform: uppercase; color: #0284c7; margin: 12px 0 6px 4px; letter-spacing: 0.5px; break-inside: avoid;">Unit VI: Ethereum &amp; Web3</div>
+<a class="nav-item" href="blockchain-module-23.html">23. Ethereum 101</a>
+<a class="nav-item" href="blockchain-module-24.html">24. Further Ethereum</a>
+<a class="nav-item" href="blockchain-module-25.html">25. Introducing Web3</a>
+        </div>
+    </div>
+
+    <details class="notes-toc">
+        <summary>On this page</summary>
+        <ul><li><a href="#section-1">Topic 1: Blockchain Oracles</a></li><li><a href="#section-2">Topic 2: Oracle Authenticity Proofs</a></li><li><a href="#section-3">Topic 3: Deploying Smart Contracts</a></li><li><a href="#section-4">Topic 4: The DAO</a></li><li><a href="#section-5">Module 4 – Important 2-mark Questions</a></li><li><a href="#section-6">Most Important 10-mark Questions</a></li><li><a href="#section-7">Last-minute Revision</a></li><li><a href="#section-8">Unit V – Completed</a></li></ul>
+    </details>
+    <article class="module-content">
+<p>Unit V • CSE436 Blockchain</p>
+<p>Module 4 of 7</p>
+<p>In this module, we will cover the three remaining topics of Unit V:</p>
+<ul>
+<li>Blockchain Oracles</li>
+<li>Deploying Smart Contracts</li>
+<li>The DAO (Decentralized Autonomous Organization)</li>
+</ul>
+<p>Each topic will be prepared independently for 10-mark questions, followed by short revision questions.</p>
+<h2 id="section-1"><strong>Topic 1: Blockchain Oracles</strong></h2>
+<p><strong>Possible 10-mark question:</strong> Define blockchain oracles. Explain their working, types and the blockchain oracle problem.</p>
+<h3><strong>1. Definition</strong></h3>
+<p>A blockchain oracle is a mechanism that connects blockchain smart contracts with external data sources, services and systems.</p>
+<p>It acts as a bridge between the <strong>on-chain environment and the off-chain world</strong>.</p>
+<h3><strong>2. Why are Oracles required?</strong></h3>
+<p>Smart contracts cannot directly retrieve arbitrary external information from websites, APIs or physical sensors during deterministic blockchain execution.</p>
+<p>However, many smart contracts require information such as weather conditions, stock prices, flight delays, exchange rates and sensor readings.</p>
+<p>Oracles make this information available to smart contracts.</p>
+<h3><strong>3. Architecture and working</strong></h3>
+<p><strong>Working steps:</strong></p>
+<ol>
+<li>Smart contract requires external information.</li>
+<li>Oracle retrieves information from an external source.</li>
+<li>Oracle verifies or aggregates the information.</li>
+<li>Information is submitted to the blockchain.</li>
+<li>Smart contract evaluates the programmed conditions.</li>
+<li>Corresponding action is executed.</li>
+</ol>
+<h4><strong>Example: Flight delay insurance</strong></h4>
+<p>Suppose an insurance smart contract provides ₹5,000 compensation if a flight is delayed by at least three hours.</p>
+<p>Interactive Oracle Example</p>
+<p><strong>Flight delay reported by oracle</strong></p>
+<h3><strong>4 hours</strong></h3>
+<p>0h</p>
+<p>3h</p>
+<p>6h</p>
+<p>Smart contract condition: delay ≥ 3 hours</p>
+<p><strong>Condition satisfied</strong></p>
+<p>Compensation approved</p>
+<h2><strong>₹5,000</strong></h2>
+<p>The oracle provides the flight information, while the smart contract makes the payment decision.</p>
+<h3><strong>4. Types of Blockchain Oracles</strong></h3>
+<p>Oracles are broadly classified into <strong>inbound and outbound oracles</strong>.</p>
+<p>Textbook-oriented classification. Some oracle categories can overlap.</p>
+<h4><strong>A. Inbound Oracles</strong></h4>
+<p>Inbound oracles transfer information from external sources into blockchain smart contracts.</p>
+<p><strong>External world → Oracle → Blockchain</strong></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Explanation</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Software oracle</td>
+<td>Retrieves data from websites, APIs and databases.</td>
+<td>Weather API</td>
+</tr>
+<tr>
+<td>Hardware oracle</td>
+<td>Retrieves data from physical devices and sensors.</td>
+<td>Vehicle speed sensor</td>
+</tr>
+<tr>
+<td>Computation oracle</td>
+<td>Performs complex computations off-chain.</td>
+<td>Truebit</td>
+</tr>
+<tr>
+<td>Aggregation-based oracle</td>
+<td>Combines information from multiple sources.</td>
+<td>MakerDAO price feeds</td>
+</tr>
+<tr>
+<td>Crowd wisdom oracle</td>
+<td>Collects information from multiple human participants.</td>
+<td>Event result reporting</td>
+</tr>
+<tr>
+<td>Decentralized oracle</td>
+<td>Distributes reporting among multiple participants.</td>
+<td>Augur</td>
+</tr>
+<tr>
+<td>Smart oracle</td>
+<td>Provides oracle services and can execute contract code.</td>
+<td>Codius proposal</td>
+</tr>
+</tbody>
+</table></div>
+<h4><strong>B. Outbound Oracles</strong></h4>
+<p>Outbound oracles transfer blockchain information to external applications or devices.</p>
+<p>They are also called <strong>reverse oracles</strong>.</p>
+<p><strong>Blockchain → Oracle → External world</strong></p>
+<p>Example: After a trade is settled on a blockchain, an outbound oracle sends the settlement information to an enterprise accounting system.</p>
+<p><span class="ref-pill">Blockchain_Oracles.pptx</span></p>
+<p><span class="ref-pill">Blockchain_Oracles.pptx</span></p>
+<h3><strong>5. Aggregation-based Oracle: Numerical Example</strong></h3>
+<p>Suppose five external sources provide the following hypothetical Ethereum prices:</p>
+<figure class="note-diagram diagram-grid">
+    <div class="diagram-node">Feed A<br>
+$3,000</div>
+    <div class="diagram-node">Feed B<br>
+$3,010</div>
+    <div class="diagram-node">Feed C<br>
+$2,990</div>
+    <div class="diagram-node">Feed D<br>
+$3,005</div>
+    <div class="diagram-node">Feed E<br>
+$3,500</div>
+</figure>
+<p>Feed E is an unusually high value (outlier).</p>
+<p>Arrange the values in ascending order:</p>
+<div class="math-display">\[2990,\ 3000,\ 3005,\ 3010,\ 3500\]</div>
+<p>Median position:</p>
+<div class="math-display">\[\frac{n+1}{2}=\frac{5+1}{2}=3\]</div>
+<div class="math-display">\[\boxed{\text{Median price}=\\$3005}\]</div>
+<p>The median reduces the influence of the unusually high value.</p>
+<p>This is the numerical example used in your teacher's PPT. </p>
+<p><span class="ref-pill">Blockchain_Oracles.pptx</span></p>
+<h3><strong>6. Blockchain Oracle Problem</strong></h3>
+<p>The blockchain oracle problem is the conflict of trust between external data providers and a blockchain designed to minimize trusted intermediaries.</p>
+<p>Even if a blockchain executes a smart contract correctly, the result may be incorrect because the oracle provided inaccurate information.</p>
+<h4><strong>Causes</strong></h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Incorrect data source</td>
+<td>External website provides incorrect information.</td>
+</tr>
+<tr>
+<td>Malicious oracle</td>
+<td>Oracle intentionally modifies information.</td>
+</tr>
+<tr>
+<td>Oracle failure</td>
+<td>Oracle becomes unavailable.</td>
+</tr>
+<tr>
+<td>Centralization</td>
+<td>Dependence on a single trusted provider.</td>
+</tr>
+<tr>
+<td>Delayed data</td>
+<td>Smart contract receives outdated information.</td>
+</tr>
+</tbody>
+</table></div>
+<h4><strong>Solutions</strong></h4>
+<ul>
+<li>Use decentralized oracles.</li>
+<li>Retrieve data from multiple independent sources.</li>
+<li>Use aggregation and consensus mechanisms.</li>
+<li>Use cryptographic authenticity proofs.</li>
+<li>Use reputable data providers.</li>
+<li>Use hardware and software attestation.</li>
+</ul>
+<p><strong>Important:</strong> Authenticity does not guarantee factual accuracy. A digitally signed incorrect weather report is still incorrect.</p>
+<p><span class="ref-pill">Blockchain_Oracles.pptx</span></p>
+<h2 id="section-2"><strong>Topic 2: Oracle Authenticity Proofs</strong></h2>
+<p><strong>Possible 10-mark question:</strong> Explain software and network-assisted proofs and hardware device-assisted proofs used in blockchain oracles.</p>
+<p>Authenticity proofs provide evidence regarding the origin of external information or the environment in which oracle software executes.</p>
+<h3><strong>1. Classification</strong></h3>
+<figure class="note-diagram diagram-flow">
+    <div class="diagram-node"><strong>Oracle Authenticity Proofs</strong></div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span><div class="diagram-branch">
+    <div class="diagram-node"><strong>Software and network-assisted</strong><br>
+TLSNotary<br>
+TLS-N</div>
+    <div class="diagram-node"><strong>Hardware device-assisted</strong><br>
+Android proof<br>
+Ledger proof<br>
+Trusted hardware</div></div>
+</figure>
+<h3><strong>2. Software and Network-Assisted Proofs</strong></h3>
+<p>These techniques use software, network protocols and cryptographic evidence to verify external communication and data origin.</p>
+<h4><strong>A. TLSNotary</strong></h4>
+<p>TLSNotary is a technique for providing verifiable evidence of communication between a client and a web server.</p>
+<p><strong>Three important participants:</strong></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Participant</th>
+<th>Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Server</td>
+<td>Provides external information.</td>
+</tr>
+<tr>
+<td>Auditee</td>
+<td>Retrieves information from the server.</td>
+</tr>
+<tr>
+<td>Auditor</td>
+<td>Assists in verifying communication evidence.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The historical implementation discussed in your PPT used TLS 1.0/1.1, Provable as the auditee and a secure AWS instance as auditor.</p>
+<h4><strong>B. TLS-N</strong></h4>
+<p>TLS-N is a proposed extension of TLS that provides non-repudiation and verifiable evidence of TLS session content.</p>
+<p><strong>Characteristics:</strong></p>
+<ul>
+<li>Designed around TLS 1.3.</li>
+<li>Non-interactive proofs.</li>
+<li>Privacy-preserving verification.</li>
+<li>Non-repudiation of communication.</li>
+</ul>
+<p><strong>Non-repudiation:</strong> A security property that prevents a party from plausibly denying a provable communication or action.</p>
+<h4><strong>TLSNotary vs TLS-N</strong></h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>TLSNotary</th>
+<th>TLS-N</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Auditor-assisted proof</td>
+<td>Non-interactive proof</td>
+</tr>
+<tr>
+<td>Verifies web communication</td>
+<td>Verifies TLS session content</td>
+</tr>
+<tr>
+<td>Historical design used TLS 1.0/1.1</td>
+<td>Designed around TLS 1.3</td>
+</tr>
+</tbody>
+</table></div>
+<p><span class="ref-pill">Blockchain_Oracles.pptx</span></p>
+<h3><strong>3. Hardware Device-Assisted Proofs</strong></h3>
+<p>These techniques use the security features of hardware devices and processors to provide evidence of trustworthy execution.</p>
+<h4><strong>A. Android Proof</strong></h4>
+<p>Android proof uses device and application attestation to verify the integrity of the Android environment.</p>
+<p>Historical example: Google SafetyNet.</p>
+<h4><strong>B. Ledger Proof</strong></h4>
+<p>Ledger proof uses secure hardware wallet capabilities and application attestation to provide evidence of secure execution.</p>
+<p>Important examples include Ledger Nano S and Ledger Blue.</p>
+<p><strong>BOLOS:</strong> Blockchain Open Ledger Operating System.</p>
+<p>Application: Generation or attestation of random values for smart contracts.</p>
+<h4><strong>C. Trusted Hardware Proof</strong></h4>
+<p>Trusted hardware proofs use protected execution environments to isolate sensitive code and data.</p>
+<p>Important example: Intel SGX.</p>
+<p><strong>SGX:</strong> Software Guard Extensions.</p>
+<p><strong>TEE:</strong> Trusted Execution Environment.</p>
+<p><strong>Enclave:</strong> A protected area of a processor's execution environment where sensitive code and data can be isolated.</p>
+<h4><strong>Town Crier</strong></h4>
+<p>Town Crier is an oracle research design that uses Intel SGX and TLS-secured communication to provide verifiable external information to smart contracts.</p>
+<p><span class="ref-pill">Blockchain_Oracles.pptx</span></p>
+<p><span class="ref-pill">Blockchain_Oracles.pptx</span></p>
+<h3><strong>4. Blockchain Oracle Services</strong></h3>
+<p>These are also known as <strong>Oracle-as-a-Service platforms</strong>.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Service</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chainlink</td>
+<td>External data and price feeds</td>
+</tr>
+<tr>
+<td>Provable</td>
+<td>External data and authenticity proofs</td>
+</tr>
+<tr>
+<td>Witnet</td>
+<td>Decentralized data retrieval</td>
+</tr>
+<tr>
+<td>Town Crier</td>
+<td>SGX-assisted oracle design</td>
+</tr>
+<tr>
+<td>Realitio</td>
+<td>Question-and-answer resolution</td>
+</tr>
+<tr>
+<td>Truebit</td>
+<td>Off-chain computation</td>
+</tr>
+<tr>
+<td>iExec</td>
+<td>Decentralized computing</td>
+</tr>
+</tbody>
+</table></div>
+<p>These examples follow your lecture material; some represent historical implementations or research projects.</p>
+<p><span class="ref-pill">Blockchain_Oracles.pptx</span></p>
+<h2 id="section-3"><strong>Topic 3: Deploying Smart Contracts</strong></h2>
+<p><strong>Possible 10-mark question:</strong> Explain the process of developing and deploying smart contracts on blockchain platforms.</p>
+<h3><strong>1. Definition</strong></h3>
+<p>Smart contract deployment is the process of publishing executable smart contract code onto a blockchain network so that users and applications can interact with it.</p>
+<p>Blockchain provides decentralized consensus, security and tamper resistance to deployed contracts.</p>
+<h3><strong>2. Smart Contract Deployment Lifecycle</strong></h3>
+<figure class="note-diagram diagram-flow">
+    <div class="diagram-node">1. Define business requirements</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">2. Write smart contract source code</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">3. Compile source code</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">4. Test and verify contract</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">5. Select blockchain network</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">6. Submit deployment transaction</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">7. Network validates transaction</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">8. Contract address is generated</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">9. Interact with deployed contract</div>
+</figure>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Development</td>
+<td>Write business logic using a supported programming language.</td>
+</tr>
+<tr>
+<td>Compilation</td>
+<td>Convert source code into executable bytecode.</td>
+</tr>
+<tr>
+<td>Testing</td>
+<td>Verify functionality and identify bugs.</td>
+</tr>
+<tr>
+<td>Network selection</td>
+<td>Select a private network, testnet or mainnet.</td>
+</tr>
+<tr>
+<td>Deployment</td>
+<td>Submit a contract creation transaction.</td>
+</tr>
+<tr>
+<td>Validation</td>
+<td>Blockchain nodes validate and execute the transaction.</td>
+</tr>
+<tr>
+<td>Contract address</td>
+<td>A successfully deployed Ethereum contract receives an address.</td>
+</tr>
+<tr>
+<td>Interaction</td>
+<td>Users invoke contract functions using transactions or calls.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Your textbook broadly divides the development process into writing, testing and deployment. </p>
+<p><span class="ref-pill">Mastering_Blockchain_Third_Edition (1).pdf</span></p>
+<h3><strong>3. Smart Contracts on Bitcoin</strong></h3>
+<p>Bitcoin supports limited smart contract functionality through Bitcoin Script and transaction timelocks.</p>
+<h4><strong>Important Timelock Mechanisms</strong></h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Mechanism</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>nLockTime</code></td>
+<td>Restricts when a transaction can become eligible for inclusion in the blockchain.</td>
+</tr>
+<tr>
+<td><code>CHECKLOCKTIMEVERIFY</code> (CLTV)</td>
+<td>Enforces an absolute timelock through Bitcoin Script.</td>
+</tr>
+<tr>
+<td><code>CHECKSEQUENCEVERIFY</code> (CSV)</td>
+<td>Enforces a relative timelock based on the age of a transaction output.</td>
+</tr>
+</tbody>
+</table></div>
+<h4><strong>Example</strong></h4>
+<p>Alice wants to create a Bitcoin payment that Bob can spend only after three months.</p>
+<p>A suitable timelock can enforce the time-related condition.</p>
+<p>This represents a basic smart contract because the transaction is governed by a predefined rule.</p>
+<h3><strong>4. Smart Contracts on Ethereum</strong></h3>
+<p>Ethereum natively supports general-purpose smart contracts through the Ethereum Virtual Machine (EVM).</p>
+<p>Smart contracts can be written using Solidity or Vyper.</p>
+<h4><strong>Example: Simple Storage Contract</strong></h4>
+<pre><code>// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.0;
+
+contract SimpleStorage {
+    uint public value;
+
+    function set(uint x) public {
+        value = x;
+    }
+
+    function get() public view returns (uint) {
+        return value;
+    }
+}
+</code></pre>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pragma</code></td>
+<td>Specifies compiler version compatibility.</td>
+</tr>
+<tr>
+<td><code>contract</code></td>
+<td>Defines the smart contract.</td>
+</tr>
+<tr>
+<td><code>value</code></td>
+<td>Stores data on the blockchain.</td>
+</tr>
+<tr>
+<td><code>set()</code></td>
+<td>Updates stored data.</td>
+</tr>
+<tr>
+<td><code>get()</code></td>
+<td>Retrieves stored data.</td>
+</tr>
+<tr>
+<td><code>view</code></td>
+<td>Indicates that the function does not modify state.</td>
+</tr>
+</tbody>
+</table></div>
+<p>This is a simplified illustrative example for understanding deployment.</p>
+<h3><strong>5. Deployment Tools</strong></h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Remix IDE</td>
+<td>Writing, compiling, testing and deploying contracts.</td>
+</tr>
+<tr>
+<td>MetaMask</td>
+<td>Managing accounts and authorizing transactions.</td>
+</tr>
+<tr>
+<td>Solidity Compiler</td>
+<td>Converts Solidity source code into bytecode.</td>
+</tr>
+<tr>
+<td>Geth</td>
+<td>Ethereum execution client.</td>
+</tr>
+<tr>
+<td>EVM</td>
+<td>Executes Ethereum smart contract bytecode.</td>
+</tr>
+</tbody>
+</table></div>
+<p>We will study these tools in greater detail in Unit VI.</p>
+<h3><strong>6. Blockchain Platforms and Languages</strong></h3>
+<p>The following are examples discussed in your textbook.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Platform</th>
+<th>Programming language</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bitcoin</td>
+<td>Bitcoin Script</td>
+</tr>
+<tr>
+<td>Ethereum</td>
+<td>Solidity, Vyper</td>
+</tr>
+<tr>
+<td>Hyperledger Fabric</td>
+<td>Go, Java, JavaScript</td>
+</tr>
+<tr>
+<td>Lisk</td>
+<td>JavaScript (historical platform design)</td>
+</tr>
+<tr>
+<td>EOSIO</td>
+<td>C++</td>
+</tr>
+</tbody>
+</table></div>
+<p><span class="ref-pill">Mastering_Blockchain_Third_Edition (1).pdf</span></p>
+<h3><strong>7. Security Requirements</strong></h3>
+<p>Smart contracts must be carefully tested before deployment because vulnerabilities can result in significant financial losses.</p>
+<p>Important requirements include:</p>
+<ul>
+<li>Deterministic execution.</li>
+<li>Secure programming.</li>
+<li>Functional testing.</li>
+<li>Code validation and verification.</li>
+<li>Protection against unauthorized access.</li>
+<li>Identification of security vulnerabilities.</li>
+</ul>
+<p>One of the most significant historical examples of a smart contract vulnerability is <strong>The DAO attack</strong>.</p>
+<h2 id="section-4"><strong>Topic 4: The DAO</strong></h2>
+<p><strong>Very important 10-mark question:</strong> Explain the DAO, the DAO attack, reentrancy vulnerability and the Ethereum hard fork.</p>
+<h3><strong>1. Definition</strong></h3>
+<p><strong>DAO stands for Decentralized Autonomous Organization.</strong></p>
+<p>A DAO is an organization governed through blockchain-based rules and smart contracts, allowing participants to collectively make decisions without relying entirely on a centralized authority.</p>
+<h3><strong>2. Characteristics of DAO</strong></h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Characteristic</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Decentralization</td>
+<td>Decision-making is distributed among participants.</td>
+</tr>
+<tr>
+<td>Autonomy</td>
+<td>Programmed operations can execute automatically.</td>
+</tr>
+<tr>
+<td>Transparency</td>
+<td>Blockchain transactions can be publicly verified.</td>
+</tr>
+<tr>
+<td>Governance</td>
+<td>Participants can vote on proposals.</td>
+</tr>
+<tr>
+<td>Smart contracts</td>
+<td>Define and enforce programmed organizational rules.</td>
+</tr>
+<tr>
+<td>Reduced intermediaries</td>
+<td>Reduces dependence on centralized management.</td>
+</tr>
+</tbody>
+</table></div>
+<h3><strong>3. Working of DAO</strong></h3>
+<figure class="note-diagram diagram-flow">
+    <div class="diagram-node">Participants contribute funds</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">DAO issues governance tokens</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">Members submit proposals</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">Token holders vote</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">Proposal satisfies approval rules</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">Smart contract executes approved action</div>
+</figure>
+<p>This is a simplified governance model; actual DAO rules may differ.</p>
+<h3><strong>4. History of The DAO</strong></h3>
+<p>The DAO was a specific decentralized investment organization launched on Ethereum in 2016.</p>
+<figure class="note-diagram diagram-grid">
+    <div class="diagram-node"><strong>April</strong><br>
+2016<br>
+<strong>The DAO launched</strong><br>
+Created as a decentralized investment platform using Ethereum smart contracts.</div>
+    <div class="diagram-node"><strong>June</strong><br>
+2016<br>
+<strong>The DAO attack</strong><br>
+A reentrancy vulnerability was exploited in its smart contract.</div>
+    <div class="diagram-node"><strong>July</strong><br>
+2016<br>
+<strong>Ethereum hard fork</strong><br>
+The Ethereum community split over the decision to recover the affected funds.</div>
+</figure>
+<p>Financial impact of The DAO attack</p>
+<figure class="note-diagram diagram-grid">
+    <div class="diagram-node"><strong>3.6 million</strong><br>
+Ether diverted</div>
+    <div class="diagram-node"><strong>$50 million</strong><br>
+Approximate value at the time</div>
+</figure>
+<p>These are the historical figures given in your textbook. </p>
+<p><span class="ref-pill">Mastering_Blockchain_Third_Edition (1).pdf</span></p>
+<h3><strong>5. Reentrancy Vulnerability</strong></h3>
+<p>Reentrancy is a smart contract vulnerability in which an external contract can re-enter a function before the original execution has completed updating its internal state.</p>
+<h4><strong>Root cause</strong></h4>
+<p>The vulnerable contract transferred funds before correctly updating its internal balance.</p>
+<p>Consequently, repeated withdrawals were possible against an outdated balance.</p>
+<figure class="note-diagram diagram-grid">
+    <div class="diagram-node">Vulnerable design<br>
+Check balance<br>
+Transfer funds<br>
+Update balance<br>
+State updated too late</div>
+    <div class="diagram-node">Safer design<br>
+Check balance<br>
+Update balance<br>
+Transfer funds<br>
+State updated first</div>
+</figure>
+<h4><strong>Prevention</strong></h4>
+<p>A common defensive programming pattern is <strong>Checks-Effects-Interactions (CEI)</strong>.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Checks</td>
+<td>Validate input and conditions.</td>
+</tr>
+<tr>
+<td>Effects</td>
+<td>Update internal contract state.</td>
+</tr>
+<tr>
+<td>Interactions</td>
+<td>Perform external calls or transfers.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Other defensive measures include reentrancy guards, security audits and comprehensive testing.</p>
+<p>These prevention techniques supplement the textbook's explanation of the vulnerability.</p>
+<h3><strong>6. Ethereum Hard Fork</strong></h3>
+<p>After The DAO incident, the Ethereum community disagreed on how to handle the affected funds.</p>
+<p>One group supported a hard fork to recover the funds, while another supported preserving the original blockchain history.</p>
+<h3><strong>7. Ethereum vs Ethereum Classic</strong></h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Basis</th>
+<th>Ethereum (ETH)</th>
+<th>Ethereum Classic (ETC)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DAO recovery fork</td>
+<td>Accepted</td>
+<td>Rejected</td>
+</tr>
+<tr>
+<td>Original DAO history</td>
+<td>Introduced recovery-related state changes</td>
+<td>Continued without those changes</td>
+</tr>
+<tr>
+<td>Main argument in 2016</td>
+<td>Protect affected participants</td>
+<td>Preserve blockchain immutability</td>
+</tr>
+<tr>
+<td>Currency</td>
+<td>ETH</td>
+<td>ETC</td>
+</tr>
+</tbody>
+</table></div>
+<h3><strong>8. Lessons from The DAO Attack</strong></h3>
+<ul>
+<li>Smart contracts may contain programming vulnerabilities.</li>
+<li>Blockchain security does not guarantee smart contract security.</li>
+<li>Code must be thoroughly tested before deployment.</li>
+<li>Reentrancy vulnerabilities must be prevented.</li>
+<li>Immutability makes correcting deployed contract errors difficult.</li>
+<li>Decentralized governance can involve difficult community decisions.</li>
+<li>The principle of Code is Law has practical limitations.</li>
+</ul>
+<p><span class="ref-pill">Mastering_Blockchain_Third_Edition (1).pdf</span></p>
+<h2 id="section-5"><strong>Module 4 – Important 2-mark Questions</strong></h2>
+<p>Tap any question to reveal its answer.</p>
+<ol>
+<li>
+<p>What is a blockchain oracle?</p>
+</li>
+<li>
+<p>What is an inbound oracle?</p>
+</li>
+<li>
+<p>What is an outbound oracle?</p>
+</li>
+<li>
+<p>What is a reverse oracle?</p>
+</li>
+<li>
+<p>What is a software oracle?</p>
+</li>
+<li>
+<p>What is a hardware oracle?</p>
+</li>
+<li>
+<p>What is a computation oracle?</p>
+</li>
+<li>
+<p>What is the blockchain oracle problem?</p>
+</li>
+<li>
+<p>What is TLSNotary?</p>
+</li>
+<li>
+<p>What are the three participants in TLSNotary?</p>
+</li>
+<li>
+<p>What is TLS-N?</p>
+</li>
+<li>
+<p>What is BOLOS?</p>
+</li>
+<li>
+<p>What is SGX?</p>
+</li>
+<li>
+<p>What is TEE?</p>
+</li>
+<li>
+<p>What is Town Crier?</p>
+</li>
+<li>
+<p>Name four blockchain oracle services.</p>
+</li>
+<li>
+<p>What is smart contract deployment?</p>
+</li>
+<li>
+<p>What is CLTV?</p>
+</li>
+<li>
+<p>What is CSV?</p>
+</li>
+<li>
+<p>What is the full form of DAO?</p>
+</li>
+<li>
+<p>When did The DAO attack occur?</p>
+</li>
+<li>
+<p>Which vulnerability caused The DAO attack?</p>
+</li>
+<li>
+<p>How much Ether was diverted in The DAO attack?</p>
+</li>
+<li>
+<p>What is CEI?</p>
+</li>
+<li>
+<p>Which cryptocurrencies resulted from the Ethereum community split?</p>
+</li>
+</ol>
+<h2 id="section-6"><strong>Most Important 10-mark Questions</strong></h2>
+<p><strong>Revision checklist</strong></p>
+<p>0/6 revised</p>
+<ul>
+<li>Explain blockchain oracles, their architecture, working and types.</li>
+<li>Explain the blockchain oracle problem and its solutions.</li>
+<li>Explain software and network-assisted proofs: TLSNotary and TLS-N.</li>
+<li>Explain hardware-assisted proofs, including Android, Ledger and Town Crier.</li>
+<li>Explain the development and deployment of smart contracts.</li>
+<li>Explain The DAO attack, reentrancy vulnerability and Ethereum hard fork.</li>
+</ul>
+<h2 id="section-7"><strong>Last-minute Revision</strong></h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Keyword</th>
+<th>Remember</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Oracle</td>
+<td>Bridge between on-chain and off-chain</td>
+</tr>
+<tr>
+<td>Inbound</td>
+<td>External → Blockchain</td>
+</tr>
+<tr>
+<td>Outbound</td>
+<td>Blockchain → External</td>
+</tr>
+<tr>
+<td>Oracle problem</td>
+<td>Trust in external information</td>
+</tr>
+<tr>
+<td>TLSNotary</td>
+<td>Server, auditee, auditor</td>
+</tr>
+<tr>
+<td>TLS-N</td>
+<td>Non-repudiation</td>
+</tr>
+<tr>
+<td>Android proof</td>
+<td>Device attestation</td>
+</tr>
+<tr>
+<td>Ledger proof</td>
+<td>BOLOS</td>
+</tr>
+<tr>
+<td>Town Crier</td>
+<td>Intel SGX + TLS</td>
+</tr>
+<tr>
+<td>Deployment</td>
+<td>Write, compile, test, deploy</td>
+</tr>
+<tr>
+<td>CLTV</td>
+<td>Absolute timelock</td>
+</tr>
+<tr>
+<td>CSV</td>
+<td>Relative timelock</td>
+</tr>
+<tr>
+<td>DAO</td>
+<td>Decentralized Autonomous Organization</td>
+</tr>
+<tr>
+<td>DAO attack</td>
+<td>June 2016</td>
+</tr>
+<tr>
+<td>Vulnerability</td>
+<td>Reentrancy</td>
+</tr>
+<tr>
+<td>Loss</td>
+<td>3.6 million ETH</td>
+</tr>
+<tr>
+<td>Hard fork</td>
+<td>ETH and ETC</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Source coverage:</strong> I followed your Blockchain Oracles PPT and Chapter 10, pages 299–309, of <em>Mastering Blockchain</em>. The deployment example and defensive CEI pattern are supplementary explanations. Historical oracle technologies are presented according to your lecture notes rather than as current implementation recommendations.</p>
+<h2 id="section-8"><strong>Unit V – Completed</strong></h2>
+<figure class="note-diagram diagram-grid">
+    <div class="diagram-node">Alternative Coins – Foundations<br>
+Completed</div>
+    <div class="diagram-node">Alternative Coins – Development<br>
+Completed</div>
+    <div class="diagram-node">Smart Contracts – Foundations<br>
+Completed</div>
+    <div class="diagram-node">Smart Contracts – Implementation<br>
+Completed</div>
+</figure>
+<p><strong>Unit V coverage</strong></p>
+<h2><strong>100%</strong></h2>
+<p><strong>Overall syllabus progress</strong></p>
+<h2><strong>57.14%</strong></h2>
+<p> Unit V completed</p>
+<p> Unit VI pending</p>
+<p><strong>Up next: Module 5 – Ethereum 101</strong></p>
+<p>Ethereum overview, Ethereum network, ecosystem components, accounts, transactions, gas, EVM, smart contracts and Ethereum development environment.</p>
+<p><a class="pn-btn" href="blockchain-module-23.html">NEXT – Start Unit VI</a></p>
+    </article>
+    <nav class="prev-next" aria-label="Module navigation">
+        <a class="pn-btn" href="blockchain-module-21.html">&larr; Module 21</a>
+        <a class="pn-reader" href="blockchain.html#unit-5">Blockchain Hub</a>
+        <a class="pn-btn" href="blockchain-module-23.html">Module 23 &rarr;</a>
+    </nav>
+</main>
+<script src="shared.js"></script>
+</body>
+</html>

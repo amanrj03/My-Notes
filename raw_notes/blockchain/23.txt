@@ -1,0 +1,1077 @@
+# **Module 5/7 – Ethereum 101**
+
+Unit VI • CSE436 Blockchain
+
+Module 5 of 7
+
+We are now starting **Unit VI**. This module covers six syllabus topics:
+
+1. Ethereum – An Overview
+2. The Ethereum Network
+3. Components of the Ethereum Ecosystem
+4. Ethereum Virtual Machine (EVM)
+5. Ethereum Smart Contracts
+6. Ethereum Development Environment
+
+Each topic will be explained in an exam-ready format suitable for 10-mark questions.
+
+# **Topic 1: Ethereum – An Overview**
+
+**Possible 10-mark question:** Explain Ethereum, its architecture, features, working and advantages over Bitcoin.
+
+## **1. Definition**
+
+Ethereum is an open-source, decentralized blockchain platform that supports the execution of smart contracts and the development of decentralized applications (DApps).
+
+Ethereum can be considered a **distributed world computer**, where participating nodes maintain and verify a shared system state.
+
+## **2. History**
+
+| Year | Development                                                                   |
+| ---- | ----------------------------------------------------------------------------- |
+| 2013 | Vitalik Buterin proposed Ethereum in a white paper.                           |
+| 2014 | Gavin Wood described its technical specifications in the Yellow Paper.        |
+| 2015 | Ethereum officially launched.                                                 |
+| 2016 | The DAO incident resulted in the ETH and ETC chain split.                     |
+| 2022 | Ethereum transitioned from Proof of Work to Proof of Stake through The Merge. |
+
+**White paper:** Describes the vision, objectives and concepts of Ethereum.
+
+**Yellow paper:** Provides a formal mathematical and technical specification of Ethereum.
+
+## **3. Main features**
+
+| Feature             | Explanation                                                     |
+| ------------------- | --------------------------------------------------------------- |
+| Decentralization    | Operates through a distributed network of nodes.                |
+| Smart contracts     | Supports programmable business logic.                           |
+| EVM                 | Provides an execution environment for smart contracts.          |
+| Ether (ETH)         | Native cryptocurrency of Ethereum.                              |
+| Gas                 | Measures computational resources consumed.                      |
+| DApps               | Supports decentralized application development.                 |
+| Turing completeness | Supports general-purpose computation, bounded by available gas. |
+| Consensus           | Enables agreement on blockchain state.                          |
+
+## **4. Ethereum Architecture**
+
+**Users and DApps**
+
+Web applications and wallets
+
+**Transactions**
+
+Digitally signed requests
+
+**Smart Contracts**
+
+Programmable business logic
+
+**Ethereum Virtual Machine**
+
+Bytecode execution
+
+**Ethereum Blockchain**
+
+Distributed state and consensus
+
+## **5. Ethereum as a State Transition System**
+
+Ethereum maintains a global state known as the **world state**.
+
+When a valid transaction is executed, Ethereum transitions from an existing state to a new state.
+
+\\[ \boxed{\sigma\_{t+1}=\Upsilon(\sigma_t,T)} \\]
+
+Where:
+
+- \\(\sigma_t\\) = Current world state
+- \\(T\\) = Transaction
+- \\(\Upsilon\\) = State transition function
+- \\(\sigma\_{t+1}\\) = New world state
+
+### **Example**
+
+Suppose Alice transfers 3 ETH to Bob, ignoring transaction fees for simplicity.
+
+Initial state
+
+## **Alice: 10 ETH**
+
+## **Bob: 5 ETH**
+
+Final state
+
+## **Alice: 7 ETH**
+
+## **Bob: 8 ETH**
+
+Alice  3 ETH  Bob
+
+## **6. Bitcoin vs Ethereum**
+
+| Basis                 | Bitcoin                     | Ethereum                |
+| --------------------- | --------------------------- | ----------------------- |
+| Introduced            | 2009                        | 2015                    |
+| Primary purpose       | Digital currency            | Programmable blockchain |
+| Currency              | BTC                         | ETH                     |
+| State model           | UTXO                        | Account-based           |
+| Consensus today       | Proof of Work               | Proof of Stake          |
+| Programming           | Bitcoin Script              | Solidity, Vyper         |
+| Smart contracts       | Limited functionality       | General-purpose         |
+| Execution environment | Script interpreter          | EVM                     |
+| Applications          | Payments and value transfer | DApps, DeFi, NFTs, DAOs |
+
+# **Topic 2: The Ethereum Network**
+
+**Possible 10-mark question:** Explain the Ethereum network and differentiate between mainnet, testnet and private networks.
+
+## **1. Definition**
+
+The Ethereum network is a peer-to-peer network of interconnected nodes that communicate, validate transactions, execute smart contracts and maintain the blockchain.
+
+## **2. Types of Ethereum Networks**
+
+### **A. Mainnet**
+
+Mainnet is the primary public Ethereum blockchain where actual transactions and smart contracts are executed.
+
+- Uses real ETH.
+- Publicly accessible.
+- Used for production applications.
+- Transactions have real economic consequences.
+- Chain ID: 1.
+
+### **B. Testnet**
+
+A testnet is an independent blockchain network used to test smart contracts and applications before production deployment.
+
+- Uses test ETH.
+- Reduces financial risk during development.
+- Allows developers to identify errors.
+- Provides an environment similar to mainnet.
+
+| Historical textbook examples | Chain ID |
+| ---------------------------- | -------- |
+| Ropsten                      | 3        |
+| Rinkeby                      | 4        |
+| Kovan                        | 42       |
+| Goerli                       | 5        |
+
+These are historical testnets. Sepolia is a newer example suitable for application testing. Do not assume the older networks are still operational.
+
+### **C. Private Network**
+
+A private network is an independent Ethereum blockchain configured for a particular organization, developer or group of participants.
+
+- Custom genesis block.
+- Custom network configuration.
+- Controlled participation.
+- Suitable for enterprise applications and development.
+- Independent of public Ethereum mainnet.
+
+## **3. Mainnet vs Testnet vs Private Network**
+
+| Basis          | Mainnet          | Testnet        | Private network           |
+| -------------- | ---------------- | -------------- | ------------------------- |
+| Purpose        | Production       | Testing        | Custom applications       |
+| Currency       | Real ETH         | Test ETH       | Custom/test ETH           |
+| Access         | Public           | Usually public | Configurable              |
+| Financial risk | Real             | Generally low  | Depends on implementation |
+| Configuration  | Public protocol  | Test protocol  | Custom                    |
+| Example        | Ethereum mainnet | Sepolia        | Enterprise blockchain     |
+
+# **Topic 3: Components of the Ethereum Ecosystem**
+
+This is one of the most important topics in Unit VI. It can generate multiple independent 10-mark questions.
+
+## **1. Main components**
+
+| Component          | Purpose                                         |
+| ------------------ | ----------------------------------------------- |
+| Keys and addresses | Account identification and authentication       |
+| Accounts           | Maintain balances and contract state            |
+| Transactions       | Initiate blockchain operations                  |
+| Messages           | Communication between accounts during execution |
+| Ether              | Native cryptocurrency                           |
+| Gas                | Measures computational work                     |
+| World state        | Represents the current state of accounts        |
+| EVM                | Executes smart contract instructions            |
+
+## **2. Keys and Addresses**
+
+Ethereum uses elliptic curve cryptography with the **secp256k1** curve.
+
+| Component         | Description                                                       |
+| ----------------- | ----------------------------------------------------------------- |
+| Private key       | Secret 256-bit value used to authorize transactions.              |
+| Public key        | Derived from the private key using elliptic curve multiplication. |
+| Ethereum address  | 160-bit (20-byte) account identifier.                             |
+| Digital signature | Verifies transaction authorization and integrity.                 |
+
+### **Ethereum Address Generation**
+
+**Private Key**
+
+256 bits
+
+**Elliptic Curve Multiplication**
+
+secp256k1
+
+**Public Key**
+
+512 bits, excluding format prefix
+
+**Keccak-256 Hash**
+
+256-bit output
+
+**Extract Last 20 Bytes**
+
+160 bits
+
+**Ethereum Address**
+
+0x followed by 40 hexadecimal digits
+
+Mathematically:
+
+\\[ Q=dG \\]
+
+Where \\(d\\) is the private key, \\(G\\) is the generator point and \\(Q\\) is the public key.
+
+\\[ Address=\operatorname{Last20Bytes}(\operatorname{Keccak256}(Q)) \\]
+
+## **3. Ethereum Accounts**
+
+Ethereum traditionally defines two types of accounts.
+
+**Externally Owned Account (EOA)**
+
+Controlled using a private key.
+
+Example: User's MetaMask account.
+
+**Contract Account (CA)**
+
+Controlled through smart contract code.
+
+Example: Deployed insurance contract.
+
+### **EOA vs Contract Account**
+
+| Basis                         | EOA              | Contract Account      |
+| ----------------------------- | ---------------- | --------------------- |
+| Controlled by                 | Private key      | Contract code         |
+| Creation                      | Key generation   | Contract creation     |
+| Initiates signed transactions | Yes              | No, not independently |
+| Sends internal messages       | Not directly     | Yes                   |
+| Holds ETH                     | Yes              | Yes                   |
+| Executes contract code        | Traditionally no | Yes                   |
+| Has an address                | Yes              | Yes                   |
+
+This is the traditional account model used in your course.
+
+## **4. Ethereum Account State**
+
+**Very important:** Every Ethereum account state contains four fundamental fields.
+
+\\[ \boxed{Account=(Nonce,\ Balance,\ StorageRoot,\ CodeHash)} \\]
+
+### **Ethereum Account State**
+
+**Nonce**
+
+Transaction or creation counter
+
+**Balance**
+
+Amount of ETH in Wei
+
+**Storage Root**
+
+Root hash of account storage trie
+
+**Code Hash**
+
+Hash of associated contract code
+
+| Field        | Explanation                                                                    |
+| ------------ | ------------------------------------------------------------------------------ |
+| Nonce        | Number of transactions sent by an EOA or a contract creation counter for a CA. |
+| Balance      | Amount of Ether held, expressed in Wei.                                        |
+| Storage root | Root hash of the Merkle Patricia Trie containing account storage.              |
+| Code hash    | Keccak-256 hash of the associated contract code.                               |
+
+EThereum.pptx
+
+## **5. Transactions and Messages**
+
+### **Transaction**
+
+A transaction is a digitally signed instruction initiated by an externally owned account to perform an operation on Ethereum.
+
+### **Message**
+
+A message is a packet of data and value passed between accounts during Ethereum execution.
+
+### **Types of Transactions**
+
+**Ethereum Transactions**
+
+**Contract Creation**
+
+Deploys a new smart contract.
+
+Produces a contract address on successful execution.
+
+**Message Call**
+
+Transfers value or invokes an existing contract.
+
+May change the blockchain state.
+
+### **Transaction Structure**
+
+| Field     | Purpose                                                |
+| --------- | ------------------------------------------------------ |
+| Nonce     | Sender's transaction sequence number                   |
+| Gas price | Price per unit of gas in the legacy transaction format |
+| Gas limit | Maximum gas allowed                                    |
+| To        | Recipient address                                      |
+| Value     | Amount of Wei transferred                              |
+| Data      | Input data or contract creation code                   |
+| V, R, S   | Digital signature components                           |
+
+For modern EIP-1559 transactions, fee parameters include maximum fee and maximum priority fee.
+
+### **Transaction vs Message vs Local Call**
+
+| Basis                        | Transaction | Internal message      | Local call (`eth_call`) |
+| ---------------------------- | ----------- | --------------------- | ----------------------- |
+| Initiated by                 | EOA         | Executing contract    | User/application        |
+| Digitally signed transaction | Yes         | No separate signature | Not required            |
+| Broadcast                    | Yes         | No separate broadcast | No                      |
+| Gas                          | Charged     | Uses execution gas    | No on-chain fee         |
+| State change                 | Possible    | Possible              | Not persisted           |
+| Stored independently         | Yes         | No                    | No                      |
+
+
+
+EThereum.pptx
+
+EThereum.pptx
+
+
+
+## **6. Transaction Validation and Execution**
+
+Before execution, Ethereum performs checks including:
+
+1. Transaction format and encoding must be valid.
+2. Digital signature must be valid.
+3. Transaction nonce must match the sender's expected nonce.
+4. Gas limit must satisfy minimum requirements.
+5. Sender must have sufficient balance.
+
+**RLP:** Recursive Length Prefix, an encoding method used to serialize structured Ethereum data.
+
+### **Transaction Substate**
+
+A transaction substate maintains temporary execution-related information.
+
+| Component         | Function                                               |
+| ----------------- | ------------------------------------------------------ |
+| Self-destruct set | Historically tracked accounts scheduled for deletion.  |
+| Log series        | Stores event-related log entries.                      |
+| Refund balance    | Tracks eligible gas refunds.                           |
+| Touched accounts  | Tracks accounts involved in state-changing operations. |
+
+The behavior of `SELFDESTRUCT` has been restricted in modern Ethereum.
+
+EThereum.pptx
+
+## **7. World State**
+
+The world state is a mapping between Ethereum addresses and their corresponding account states.
+
+Ethereum uses a **Merkle Patricia Trie (MPT)** to organize and cryptographically verify state information.
+
+Simplified representation of the world state trie.
+
+## **8. Transaction Receipts**
+
+A transaction receipt records the outcome of transaction execution.
+
+Important fields include:
+
+| Field               | Purpose                                                 |
+| ------------------- | ------------------------------------------------------- |
+| Status              | Indicates success or failure in modern receipts.        |
+| Cumulative gas used | Total gas consumed in the block up to that transaction. |
+| Logs                | Events generated during execution.                      |
+| Bloom filter        | Helps efficiently search transaction logs.              |
+
+Older Ethereum receipts contained a post-transaction state root instead of the status field. Your PPT describes that historical structure.&#x20;
+
+EThereum.pptx
+
+
+
+## **9. Ether and its Denominations**
+
+Ether (ETH) is the native cryptocurrency of Ethereum, used for transaction fees, value transfer and staking.
+
+| Unit   | Value in Wei  |
+| ------ | ------------- |
+| Wei    | \\(10^0\\)    |
+| Kwei   | \\(10^3\\)    |
+| Mwei   | \\(10^6\\)    |
+| Gwei   | \\(10^9\\)    |
+| Szabo  | \\(10^{12}\\) |
+| Finney | \\(10^{15}\\) |
+| Ether  | \\(10^{18}\\) |
+
+**Important formulas:**
+
+\\[ 1\ ETH=10^{18}\ Wei \\]
+
+\\[ 1\ ETH=10^9\ Gwei \\]
+
+## **10. Gas in Ethereum**
+
+Gas is a unit used to measure the computational effort required to execute operations on Ethereum.
+
+| Term            | Meaning                                  |
+| --------------- | ---------------------------------------- |
+| Gas used        | Actual computational resources consumed. |
+| Gas limit       | Maximum gas allowed for execution.       |
+| Gas price       | Price per unit of gas.                   |
+| Transaction fee | Total cost of executing a transaction.   |
+
+\\[ \boxed{Fee=GasUsed\times EffectiveGasPrice} \\]
+
+### **Numerical Example**
+
+Given:
+
+- Gas used = 21,000
+- Effective gas price = 20 Gwei
+
+\\[ Fee=21000\times20 \\]
+
+\\[ =420000\ Gwei \\]
+
+\\[ =\frac{420000}{10^9}\ ETH \\]
+
+\\[ \boxed{Fee=0.00042\ ETH} \\]
+
+**Ethereum Gas Fee Calculator**
+
+Gas used
+
+Effective gas price (Gwei)
+
+Total transaction fee
+
+# **0.00042 ETH**
+
+420,000 Gwei
+
+### **Why is Gas required?**
+
+Gas prevents unlimited computation, discourages spam, allocates computational resources and compensates network participants through applicable fee mechanisms.
+
+# **Topic 4: Ethereum Virtual Machine (EVM)**
+
+**Very important 10-mark question:** Explain the architecture, characteristics, execution environment, machine state and working of EVM.
+
+## **1. Definition**
+
+The Ethereum Virtual Machine is a decentralized, stack-based virtual machine that executes smart contract bytecode and transforms the Ethereum blockchain from one valid state to another.
+
+## **2. Characteristics of EVM**
+
+These are important numerical facts from your teacher's PPT.
+
+Word size
+
+# **256 bits**
+
+Maximum stack depth
+
+# **1,024**
+
+Elements
+
+- Stack-based architecture.
+- Uses Last In, First Out (LIFO).
+- Turing-complete computation model, bounded by gas.
+- Deterministic execution.
+- Sandboxed and isolated environment.
+- No direct access to external networks or file systems.
+- Executes bytecode instructions called opcodes.
+
+EThereum.pptx
+
+## **3. Architecture of EVM**
+
+## **4. Memory, Storage and Stack**
+
+This comparison is particularly important for examinations.
+
+| Basis       | Stack            | Memory                     | Storage                 |
+| ----------- | ---------------- | -------------------------- | ----------------------- |
+| Purpose     | Computation      | Temporary data             | Permanent contract data |
+| Structure   | LIFO             | Byte array                 | Key-value store         |
+| Size        | 1,024 elements   | Limited practically by gas | Large, gas-constrained  |
+| Word size   | 256 bits         | Byte-addressable           | 256-bit keys and values |
+| Persistence | Temporary        | Temporary                  | Persistent              |
+| Cost        | Generally low    | Depends on expansion       | Generally expensive     |
+| Analogy     | CPU working area | RAM                        | Hard disk               |
+
+### **Stack Example**
+
+Suppose the EVM executes:
+
+```
+PUSH1 5
+PUSH1 3
+ADD
+```
+
+**EVM Stack Simulation**
+
+Step 0/3
+
+PUSH1 5
+
+PUSH1 3
+
+ADD
+
+Top of stack
+
+Empty
+
+Ready to execute.
+
+ResetExecute next instruction
+
+Final result:
+
+\\[ \boxed{5+3=8} \\]
+
+## **5. EVM Execution Environment**
+
+The execution environment provides the information required by the EVM to execute contract code.
+
+| Parameter                     | Purpose                                      |
+| ----------------------------- | -------------------------------------------- |
+| System state                  | Current blockchain state                     |
+| Available gas                 | Remaining execution resources                |
+| Contract address              | Account whose code is executing              |
+| Transaction origin            | Original transaction initiator               |
+| Sender address                | Immediate caller                             |
+| Gas price                     | Transaction gas price information            |
+| Input data                    | Arguments provided to the contract           |
+| Value                         | Amount of Wei transferred                    |
+| Bytecode                      | Instructions to execute                      |
+| Block header                  | Current block information                    |
+| Call depth                    | Current depth of nested execution            |
+| State modification permission | Determines whether state changes are allowed |
+
+EThereum.pptx
+
+## **6. EVM Machine State**
+
+The machine state is the internal execution state of the EVM, updated after each execution cycle.
+
+It is represented as a tuple:
+
+\\[ \boxed{\mu=(g,pc,m,i,s)} \\]
+
+| Symbol   | Meaning                       |
+| -------- | ----------------------------- |
+| \\(g\\)  | Remaining gas                 |
+| \\(pc\\) | Program counter               |
+| \\(m\\)  | Memory contents               |
+| \\(i\\)  | Number of active memory words |
+| \\(s\\)  | Stack contents                |
+
+**Program counter:** Identifies the position of the next instruction to execute.
+
+### **World State vs Machine State**
+
+| World state                           | Machine state                      |
+| ------------------------------------- | ---------------------------------- |
+| Global blockchain state               | Internal EVM execution state       |
+| Represents account information        | Represents computation information |
+| Persistent across transactions        | Temporary during execution         |
+| Contains balances and account storage | Contains stack, memory, gas and PC |
+
+## **7. Iterator Function**
+
+The iterator function determines the next machine state during each EVM execution cycle.
+
+Fetch next opcode
+
+Check gas and execution conditions
+
+Execute instruction
+
+Update stack and memory
+
+Deduct required gas
+
+Update program counter
+
+Repeat until execution terminates.
+
+## **8. EVM Halting Conditions**
+
+### **Normal termination**
+
+| Opcode         | Function                                                        |
+| -------------- | --------------------------------------------------------------- |
+| `STOP`         | Stops execution normally.                                       |
+| `RETURN`       | Returns output data.                                            |
+| `SELFDESTRUCT` | Terminates the current execution with protocol-defined effects. |
+
+### **Exceptional termination**
+
+- Insufficient gas.
+- Invalid instruction.
+- Stack underflow.
+- Stack overflow beyond 1,024 elements.
+- Invalid jump destination.
+
+The EVM also supports `REVERT`, which terminates execution and rolls back the relevant state changes.
+
+
+
+EThereum.pptx
+
+EThereum.pptx
+
+
+
+# **Topic 5: Ethereum Smart Contracts**
+
+**Possible 10-mark question:** Explain Ethereum smart contracts and the different native or precompiled contracts.
+
+## **1. Definition**
+
+An Ethereum smart contract is a program deployed at an Ethereum address whose bytecode is executed by the EVM when invoked.
+
+## **2. Working**
+
+Write Solidity source code
+
+Compile into bytecode
+
+Deploy contract on Ethereum
+
+Obtain contract address
+
+Invoke contract function
+
+EVM executes instructions
+
+Update state or return result
+
+## **3. Types of Ethereum Contracts**
+
+| User-defined smart contracts         | Native contracts                  |
+| ------------------------------------ | --------------------------------- |
+| Written by developers                | Built into Ethereum clients       |
+| Usually written in Solidity or Vyper | Implemented in client software    |
+| Deployed through contract creation   | Available at predefined addresses |
+| Execute custom business logic        | Perform specialized operations    |
+| Example: Voting contract             | Example: SHA-256 function         |
+
+## **4. Native or Precompiled Contracts**
+
+Native contracts are predefined functions implemented directly in Ethereum clients to efficiently perform specialized computational operations.
+
+Your teacher's PPT covers **nine native contracts from the Ethereum Istanbul release**.
+
+| Address | Native contract               | Purpose                                                  |
+| ------- | ----------------------------- | -------------------------------------------------------- |
+| `0x01`  | ECRECOVER                     | Recovers signing identity from an ECDSA signature        |
+| `0x02`  | SHA-256                       | Produces a 256-bit hash                                  |
+| `0x03`  | RIPEMD-160                    | Produces a 160-bit hash                                  |
+| `0x04`  | Identity                      | Returns input data unchanged                             |
+| `0x05`  | Modular exponentiation        | Performs large integer modular exponentiation            |
+| `0x06`  | Elliptic curve addition       | Adds elliptic curve points                               |
+| `0x07`  | Elliptic curve multiplication | Performs scalar multiplication                           |
+| `0x08`  | Elliptic curve pairing        | Supports cryptographic pairing and zk-SNARK verification |
+| `0x09`  | BLAKE2 compression            | Performs BLAKE2b compression operations                  |
+
+Modern Ethereum has additional precompiles, but these nine are the ones specified in your lecture material.
+
+EThereum.pptx
+
+## **5. Important Native Contract Formulas**
+
+### **A. ECDSA Recovery**
+
+\\[ ECDSARECOVER(H,V,R,S) \\]
+
+Where:
+
+- \\(H\\) = Message hash
+- \\(V\\) = Recovery identifier
+- \\(R,S\\) = Signature components
+
+It recovers the signing identity. The Ethereum `ECRECOVER` precompile returns the corresponding address.
+
+**Gas cost: 3,000 gas.**
+
+### **B. Identity Function**
+
+The identity function returns its input unchanged.
+
+\\[ ID(x)=x \\]
+
+Gas cost:
+
+\\[ \boxed{Gas=15+3\left\lceil\frac{D}{32}\right\rceil} \\]
+
+Where \\(D\\) is the input size in bytes.
+
+**Numerical example:** Calculate the gas cost for 100 bytes of input data.
+
+\\[ Gas=15+3\left\lceil\frac{100}{32}\right\rceil \\]
+
+\\[ =15+3(4) \\]
+
+\\[ \boxed{Gas=27} \\]
+
+### **C. Modular Exponentiation**
+
+\\[ Result=a^b\bmod n \\]
+
+Example:
+
+\\[ 5^3\bmod13=125\bmod13 \\]
+
+\\[ \boxed{Result=8} \\]
+
+This native function supports operations used in RSA and other cryptographic systems.
+
+# **Topic 6: Ethereum Development Environment**
+
+**Possible 10-mark question:** Explain the Ethereum development environment, its components and the process of deploying a smart contract using Remix and MetaMask.
+
+## **1. Definition**
+
+The Ethereum development environment is a collection of programming languages, compilers, blockchain clients, wallets and testing tools used to develop, test and deploy decentralized applications and smart contracts.
+
+## **2. Components**
+
+| Component             | Example  | Purpose                            |
+| --------------------- | -------- | ---------------------------------- |
+| Programming language  | Solidity | Writing smart contracts            |
+| IDE                   | Remix    | Development and debugging          |
+| Compiler              | solc     | Generating bytecode and ABI        |
+| Wallet                | MetaMask | Account and transaction management |
+| Ethereum client       | Geth     | Connecting to Ethereum             |
+| Local simulator       | Ganache  | Local blockchain testing           |
+| Development framework | Truffle  | Development and testing            |
+| Test network          | Sepolia  | Public testing                     |
+| Production network    | Mainnet  | Final deployment                   |
+
+Ganache and Truffle are historical tools covered by your textbook.
+
+## **3. Development Lifecycle**
+
+**Local Development**
+
+Write, compile and test contracts
+
+**Private Network / Simulator**
+
+Test contract functionality
+
+**Public Testnet**
+
+Test under network conditions
+
+**Mainnet**
+
+Production deployment
+
+Mastering_Blockchain_Third_Edition (1).pdf
+
+## **4. Components of a Private Ethereum Network**
+
+Three important components from your textbook:
+
+| Component      | Explanation                                                    |
+| -------------- | -------------------------------------------------------------- |
+| Network ID     | Identifies the peer-to-peer network.                           |
+| Genesis file   | JSON configuration defining the initial blockchain state.      |
+| Data directory | Stores blockchain data, configuration and local account files. |
+
+### **Genesis Block**
+
+The genesis block is the first block of a blockchain, generally numbered zero.
+
+### **Genesis File**
+
+A genesis file defines the configuration used to initialize a blockchain.
+
+| Field        | Purpose                                                |
+| ------------ | ------------------------------------------------------ |
+| `chainId`    | Identifies the chain for transaction signing.          |
+| `gasLimit`   | Defines initial block gas limit.                       |
+| `difficulty` | Defines initial difficulty in historical PoW networks. |
+| `alloc`      | Specifies initial account balances.                    |
+| `timestamp`  | Genesis block timestamp.                               |
+| `parentHash` | Zero hash because there is no preceding block.         |
+| `config`     | Protocol configuration parameters.                     |
+
+Mastering_Blockchain_Third_Edition (1).pdf
+
+## **5. Remix IDE**
+
+Remix is a browser-based integrated development environment for Ethereum smart contract development.
+
+Its main functions include writing Solidity code, compiling contracts, testing, debugging, deployment and interacting with deployed contracts.
+
+## **6. MetaMask**
+
+MetaMask is a cryptocurrency wallet that allows users to manage Ethereum accounts, connect to decentralized applications and authorize blockchain transactions.
+
+Its functions include account management, transaction signing, network selection and contract interaction.
+
+## **7. Deploying a Smart Contract using Remix and MetaMask**
+
+1. Open Remix IDE.
+2. Create a Solidity source file.
+3. Write the smart contract code.
+4. Compile the contract to generate bytecode and ABI.
+5. Connect MetaMask to the desired Ethereum network.
+6. Select the wallet-connected deployment environment in Remix.
+7. Click Deploy and authorize the transaction using MetaMask.
+8. Wait for transaction confirmation.
+9. Obtain the deployed contract address.
+10. Interact with contract functions.
+
+## **8. ABI vs Bytecode**
+
+| ABI                                             | Bytecode                         |
+| ----------------------------------------------- | -------------------------------- |
+| Application Binary Interface                    | Executable machine instructions  |
+| Usually represented as JSON                     | Represented as hexadecimal bytes |
+| Describes contract functions and events         | Implements contract logic        |
+| Used by applications to interact with contracts | Executed by EVM                  |
+
+We will cover actual Web3-based contract deployment and interaction in Module 7.
+
+# **Module 5 – Important 2-mark Questions**
+
+Tap a question to reveal its answer.
+
+1\.
+
+Who proposed Ethereum?
+
+2\.
+
+Who authored the Ethereum Yellow Paper?
+
+3\.
+
+What is Ethereum?
+
+4\.
+
+What is mainnet?
+
+5\.
+
+What is a testnet?
+
+6\.
+
+What are the two traditional Ethereum account types?
+
+7\.
+
+What is the size of an Ethereum address?
+
+8\.
+
+Which elliptic curve does Ethereum use?
+
+9\.
+
+Which hash function is used for Ethereum address generation?
+
+10\.
+
+Name the four fields of an Ethereum account.
+
+11\.
+
+What is nonce?
+
+12\.
+
+What is RLP?
+
+13\.
+
+What is MPT?
+
+14\.
+
+What is world state?
+
+15\.
+
+What is gas?
+
+16\.
+
+What is the transaction fee formula?
+
+17\.
+
+How many Wei are in one Ether?
+
+18\.
+
+How many Gwei are in one Ether?
+
+19\.
+
+What is EVM?
+
+20\.
+
+What is the EVM word size?
+
+21\.
+
+What is the maximum EVM stack depth?
+
+22\.
+
+Which data structure does the EVM stack follow?
+
+23\.
+
+What is the program counter?
+
+24\.
+
+What are the five machine state components?
+
+25\.
+
+What is a native contract?
+
+26\.
+
+How many precompiled contracts existed in Istanbul?
+
+27\.
+
+What is the address of SHA-256 precompile?
+
+28\.
+
+What is the address of the identity precompile?
+
+29\.
+
+What is the address of ECRECOVER?
+
+30\.
+
+What is the full form of ABI?
+
+31\.
+
+What is Remix?
+
+32\.
+
+What is MetaMask?
+
+33\.
+
+What is Geth?
+
+34\.
+
+What is a genesis block?
+
+# **Most Important 10-mark Questions**
+
+**Revision checklist**
+
+0/9 revised
+
+Explain Ethereum architecture, features and differences from Bitcoin.
+
+Explain mainnet, testnet and private Ethereum networks.
+
+Explain Ethereum accounts, keys, addresses and account state.
+
+Explain Ethereum transactions, messages and transaction validation.
+
+Explain gas and Ether denominations with numerical examples.
+
+Explain EVM architecture, stack, memory and storage.
+
+Explain EVM execution environment, machine state and iterator function.
+
+Explain the nine native or precompiled Ethereum contracts.
+
+Explain the Ethereum development environment and deployment using Remix and MetaMask.
+
+# **Last-minute Formula Sheet**
+
+| Concept                     | Formula / Value                         |
+| --------------------------- | --------------------------------------- |
+| Public key                  | \\(Q=dG\\)                              |
+| Ethereum address            | Last 20 bytes of Keccak-256             |
+| Address size                | 160 bits                                |
+| State transition            | \\(\sigma'=\Upsilon(\sigma,T)\\)        |
+| Account state               | Nonce, balance, storage root, code hash |
+| Ether to Wei                | \\(1 ETH=10^{18} Wei\\)                 |
+| Ether to Gwei               | \\(1 ETH=10^9 Gwei\\)                   |
+| Transaction fee             | Gas used × Effective gas price          |
+| EVM word size               | 256 bits                                |
+| Stack depth                 | 1,024                                   |
+| Machine state               | \\(\mu=(g,pc,m,i,s)\\)                  |
+| Identity precompile gas     | \\(15+3\lceil D/32\rceil\\)             |
+| ECRECOVER gas               | 3,000                                   |
+| Modular exponentiation      | \\(a^b\bmod n\\)                        |
+| Native contracts (Istanbul) | 9                                       |
+
+**Source coverage:** I used your Ethereum PPT as the primary material and Chapters 11 and 13 of *Mastering Blockchain* as supplementary material. The diagrams and numerical examples are simplified for examination preparation. Historical PoW terminology, older testnets and native contract counts have been distinguished from modern Ethereum behavior.
+
+**Module 5 completed**
+
+# **71.43%**
+
+5 of 7 modules completed
+
+&#x20;Unit V completed
+
+&#x20;Ethereum 101 completed
+
+&#x20;Further Ethereum pending
+
+&#x20;Introducing Web3 pending
+
+**Up next: Module 6 – Further Ethereum**
+
+Blocks and block headers, genesis block, block validation, wallets, client software, nodes, miners, Ethash, APIs, DApps, Whisper, Swarm and programming languages.
+
+NEXT – Start Module 6

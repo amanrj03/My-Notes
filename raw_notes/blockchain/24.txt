@@ -1,0 +1,1125 @@
+# **Module 6/7 – Further Ethereum**
+
+Unit VI • CSE436 Blockchain
+
+Module 6 of 7
+
+**Syllabus coverage:**
+
+1. Blocks and Blockchain
+2. Wallets and Client Software
+3. Nodes and Miners
+4. APIs, Tools and DApps
+5. Supporting Protocols – Whisper and Swarm
+6. Programming Languages
+
+We will focus on examination-ready definitions, working mechanisms, diagrams, comparisons and numerical formulas.
+
+**Important:** Your textbook covers Ethereum's historical Proof of Work architecture. Learn that architecture for the examination, but remember that Ethereum mainnet transitioned to Proof of Stake in September 2022.
+
+# **Topic 1: Blocks and Blockchain**
+
+**Possible 10-mark question:** Explain the structure of an Ethereum block, its header fields and block validation mechanism.
+
+## **1. Definition**
+
+An Ethereum block is a data structure containing a collection of transactions, blockchain state information and other metadata required for validation.
+
+Each block is cryptographically connected to its previous block, forming a blockchain.
+
+## **2. Structure of an Ethereum Block**
+
+According to your textbook, a traditional Ethereum block consists of three main components:
+
+Traditional Ethereum PoW block structure.
+
+| Component        | Purpose                                                     |
+| ---------------- | ----------------------------------------------------------- |
+| Block header     | Contains block metadata and cryptographic roots.            |
+| Transaction list | Contains all transactions included in the block.            |
+| Uncle headers    | Contains eligible stale block headers under historical PoW. |
+
+Mastering_Blockchain_Third_Edition (1).pdf
+
+## **3. Ethereum Block Header**
+
+**Very important: Learn all 15 traditional block header fields.**
+
+| Field             | Explanation                                                 |
+| ----------------- | ----------------------------------------------------------- |
+| Parent hash       | Keccak-256 hash of the previous block header.               |
+| Ommers hash       | Hash of the list of uncle block headers.                    |
+| Beneficiary       | 160-bit address receiving applicable block rewards or fees. |
+| State root        | Root hash of the world state trie.                          |
+| Transactions root | Root hash of the transaction trie.                          |
+| Receipts root     | Root hash of the transaction receipt trie.                  |
+| Logs bloom        | Bloom filter used for searching event logs.                 |
+| Difficulty        | Mining difficulty under PoW.                                |
+| Number            | Block number.                                               |
+| Gas limit         | Maximum permitted gas consumption in the block.             |
+| Gas used          | Total gas consumed by included transactions.                |
+| Timestamp         | Block creation time in Unix time.                           |
+| Extra data        | Optional data of up to 32 bytes.                            |
+| MixHash           | Value used in historical PoW verification.                  |
+| Nonce             | 64-bit value used in historical PoW verification.           |
+
+EThereum.pptx
+
+### **Three Important Merkle Patricia Tries**
+
+**State Trie**
+
+Account states
+
+**Transaction Trie**
+
+Block transactions
+
+**Receipt Trie**
+
+Transaction outcomes
+
+Their root hashes are stored in the block header and used during block verification.
+
+## **4. Genesis Block**
+
+The genesis block is the first block of a blockchain.
+
+- Block number is zero.
+- Has no previous block.
+- Parent hash is zero.
+- Defines the initial blockchain state.
+- Establishes the starting network configuration.
+
+## **5. Uncle Blocks (Ommers)**
+
+An uncle block is an eligible, valid but stale block that is not part of the canonical blockchain.
+
+Under historical Ethereum PoW, uncle blocks could be referenced by later blocks and their miners could receive partial rewards.
+
+### **Important rules**
+
+- Maximum two uncle blocks per block.
+- Maximum eligible depth of six blocks.
+- Uncle blocks must satisfy validation requirements.
+- Rewards encouraged participation and reduced the disadvantage of network delays.
+
+Ethereum mainnet no longer produces PoW uncle blocks after The Merge.
+
+## **6. Block Validation Mechanism**
+
+Before accepting a block, an Ethereum node checks:
+
+1. Whether the parent block exists and is valid.
+2. Whether the timestamp is valid.
+3. Whether transactions are valid.
+4. Whether uncle blocks satisfy eligibility rules under PoW.
+5. Whether difficulty, nonce and Proof of Work are valid under PoW.
+6. Whether gas consumption is within the block gas limit.
+7. Whether the calculated trie roots match the block header.
+
+### **How a node processes a received block**
+
+Receive new block
+
+Separate header and body
+
+Construct transaction trie
+
+Execute transactions using EVM
+
+Construct receipt and state tries
+
+Compare all three calculated root hashes
+
+Roots match
+
+Accept valid block
+
+Roots differ
+
+Reject block
+
+
+
+EThereum.pptx
+
+EThereum.pptx
+
+
+
+## **7. Block Finalization**
+
+In the historical PoW architecture described in your PPT, block finalization involves four steps.
+
+| Step                       | Function                                            |
+| -------------------------- | --------------------------------------------------- |
+| Ommers validation          | Validate eligible uncle blocks.                     |
+| Transaction validation     | Verify transactions and cumulative gas consumption. |
+| Reward application         | Apply miner and applicable uncle rewards.           |
+| State and nonce validation | Verify the final state and PoW nonce.               |
+
+### **Historical Ethereum Mining Rewards**
+
+0 ETH2 ETH4 ETH6 ETHOriginalByzantiumConstantinople
+
+The miner also received an inclusion reward of 1/32 of the base block reward per eligible uncle included.
+
+**Numerical example:** If the base block reward is 2 ETH and two uncle headers are included:
+
+\\[ Reward=2+2\left(\frac{2}{32}\right) \\]
+
+\\[ \boxed{Reward=2.125\ ETH} \\]
+
+Transaction fees are excluded from this example.
+
+## **8. Block Difficulty Mechanism**
+
+Difficulty determines how difficult it is to produce a valid PoW block.
+
+In the historical adjustment algorithm described in your lecture PPT:
+
+| Time difference between blocks | Difficulty adjustment |
+| ------------------------------ | --------------------- |
+| 0–9 seconds                    | Increases             |
+| 10–19 seconds                  | Remains unchanged     |
+| 20 seconds or more             | Decreases             |
+
+This describes the timestamp adjustment component of the historical Homestead-style algorithm.
+
+Ignoring the difficulty bomb and minimum difficulty:
+
+\\[ D\_{new}=D_p+ \left\lfloor\frac{D_p}{2048}\right\rfloor \max\left(1-\left\lfloor\frac{\Delta t}{10}\right\rfloor,-99\right) \\]
+
+Where \\(D_p\\) is parent difficulty and \\(\Delta t\\) is the time difference in seconds.
+
+### **Numerical Example**
+
+Given parent difficulty = 2,048,000 and time difference = 25 seconds:
+
+\\[ \frac{2048000}{2048}=1000 \\]
+
+\\[ 1-\left\lfloor\frac{25}{10}\right\rfloor=-1 \\]
+
+\\[ D\_{new}=2048000-1000 \\]
+
+\\[ \boxed{D\_{new}=2047000} \\]
+
+### **Difficulty Bomb (Ice Age)**
+
+The difficulty bomb was a mechanism introduced to exponentially increase Ethereum mining difficulty over time.
+
+Its purpose was to discourage continued PoW mining and encourage the transition to Proof of Stake.
+
+EThereum.pptx
+
+# **Topic 2: Wallets and Client Software**
+
+**Possible 10-mark question:** Explain Ethereum wallets, different Ethereum clients and the Ethereum keystore mechanism.
+
+## **1. Ethereum Wallet**
+
+An Ethereum wallet is a software or hardware application used to manage cryptographic keys, access Ethereum accounts, sign transactions and interact with decentralized applications.
+
+A wallet stores or manages keys rather than physically storing Ether. Account balances are maintained on the blockchain.
+
+### **Types of Wallets**
+
+| Wallet type     | Description                                    | Example                 |
+| --------------- | ---------------------------------------------- | ----------------------- |
+| Software wallet | Runs as a software application                 | MetaMask                |
+| Hardware wallet | Stores private keys using specialized hardware | Ledger                  |
+| Hot wallet      | Connected to the internet                      | Browser wallet          |
+| Cold wallet     | Keeps private keys offline                     | Offline hardware wallet |
+
+## **2. Ethereum Client Software**
+
+An Ethereum client is a software implementation of the Ethereum protocol that enables a computer to participate in the Ethereum network.
+
+### **Important Ethereum Clients**
+
+| Client       | Programming language | Description                                                              |
+| ------------ | -------------------- | ------------------------------------------------------------------------ |
+| Geth         | Go                   | Ethereum client used to run nodes and interact with the blockchain.      |
+| Eth          | C++                  | Historical Ethereum client implementation.                               |
+| Parity       | Rust                 | Historical Ethereum client developed by Parity Technologies.             |
+| Trinity      | Python               | Historical Python-based Ethereum client.                                 |
+| Light client | Varies               | Verifies blockchain information without downloading all blockchain data. |
+
+These are the clients listed in your teacher's PPT. Some are now discontinued or superseded.
+
+EThereum.pptx
+
+## **3. Geth (Go Ethereum)**
+
+Geth is an implementation of the Ethereum execution protocol written in the Go programming language.
+
+### **Functions of Geth**
+
+- Connect to the Ethereum network.
+- Synchronize blockchain information.
+- Validate transactions.
+- Execute smart contracts.
+- Provide JSON-RPC APIs.
+- Manage local accounts.
+- Support private network development.
+
+## **4. Ethereum Keystore**
+
+An Ethereum keystore is a password-protected file containing an encrypted private key and the information required to decrypt it.
+
+Keystore files are generally stored in the `keystore` directory and commonly have filenames beginning with `UTC`.
+
+### **Components of a Keystore File**
+
+| Component  | Purpose                             |
+| ---------- | ----------------------------------- |
+| Address    | Ethereum account address            |
+| Cipher     | Encryption algorithm                |
+| Ciphertext | Encrypted private key               |
+| IV         | Initialization vector               |
+| KDF        | Key Derivation Function             |
+| Salt       | Random value used in key derivation |
+| MAC        | Message Authentication Code         |
+| Version    | Keystore format version             |
+
+### **Keystore Decryption Mechanism**
+
+User Password
+
+**Key Derivation Function**
+
+Password + Salt + KDF parameters
+
+Derived Key
+
+Calculate and verify MAC
+
+MAC matches
+
+AES-128-CTR decryption
+
+Private key recovered
+
+MAC differs
+
+Verification failed
+
+### **Important Algorithms**
+
+| Algorithm   | Purpose                                |
+| ----------- | -------------------------------------- |
+| Scrypt      | Derives a key from the password.       |
+| AES-128-CTR | Encrypts and decrypts the private key. |
+| Keccak-256  | Used in keystore MAC calculation.      |
+
+Your PPT describes the hashing step using SHA3-256 terminology; Ethereum's standard keystore uses Keccak-256.
+
+EThereum.pptx
+
+# **Topic 3: Nodes and Miners**
+
+**Possible 10-mark question:** Explain Ethereum nodes, miners, consensus mechanisms and the Ethash algorithm.
+
+## **1. Ethereum Node**
+
+An Ethereum node is a computer running Ethereum client software that participates in the blockchain network.
+
+### **Types of Nodes**
+
+| Node type    | Function                                                     |
+| ------------ | ------------------------------------------------------------ |
+| Full node    | Independently validates blockchain transactions and blocks.  |
+| Light node   | Retrieves and verifies limited blockchain information.       |
+| Archive node | Maintains historical blockchain states for detailed queries. |
+| Mining node  | Historically performed PoW computations to produce blocks.   |
+
+## **2. Ethereum Miners**
+
+Under historical Proof of Work, miners were participants who performed computational work to generate valid blocks and receive rewards.
+
+### **Functions of Miners**
+
+- Collect pending transactions.
+- Construct candidate blocks.
+- Execute transactions.
+- Calculate block hashes using Ethash.
+- Find a valid nonce.
+- Broadcast valid blocks.
+- Receive applicable mining rewards.
+
+### **Node vs Miner**
+
+| Node                                 | Miner                                        |
+| ------------------------------------ | -------------------------------------------- |
+| Participates in the network          | Performs mining computations                 |
+| Validates blockchain information     | Produces candidate blocks                    |
+| Mining hardware not required         | Historically required computational hardware |
+| Does not necessarily receive rewards | Receives rewards for successful mining       |
+| Maintains network integrity          | Contributes to PoW consensus                 |
+
+## **3. Ethereum Consensus Mechanism**
+
+A consensus mechanism enables distributed blockchain participants to agree on a valid blockchain history.
+
+Historically, Ethereum used:
+
+- Proof of Work.
+- Ethash mining algorithm.
+- Chain selection based on accumulated difficulty.
+- Uncle block inclusion and rewards.
+
+Modern Ethereum uses Proof of Stake, where validators replace miners.
+
+## **4. Forks in Ethereum**
+
+A fork occurs when a blockchain diverges into different chains or adopts different protocol rules.
+
+| Fork type          | Explanation                                                  |
+| ------------------ | ------------------------------------------------------------ |
+| Hard fork          | Protocol change that is incompatible with older rules.       |
+| Soft fork          | Backward-compatible restriction of protocol rules.           |
+| Temporary fork     | Occurs when competing valid blocks are produced.             |
+| Unintentional fork | Occurs due to software bugs or inconsistent implementations. |
+
+### **Important Historical Ethereum Upgrades**
+
+| Upgrade   | Block number |
+| --------- | ------------ |
+| Homestead | 1,150,000    |
+| Byzantium | 4,370,000    |
+
+EThereum.pptx
+
+# **Topic 4: Ethash Algorithm**
+
+**Very important 10-mark question:** Explain the Ethash Proof of Work algorithm, DAG, working, advantages and limitations.
+
+## **1. Definition**
+
+Ethash is a memory-hard Proof of Work algorithm historically used by Ethereum to generate and validate blocks.
+
+It evolved from the **Dagger-Hashimoto algorithm**.
+
+Its main objective was to discourage mining centralization by making mining dependent on substantial memory resources.
+
+## **2. Important Characteristics**
+
+Epoch length
+
+# **30,000**
+
+Blocks
+
+DAG mixing rounds
+
+# **64**
+
+Iterations
+
+Ethash is memory-hard, supports efficient verification, uses a large dataset called DAG and repeatedly searches for a valid nonce.
+
+## **3. DAG (Directed Acyclic Graph)**
+
+In Ethash, DAG refers to a large pseudo-randomly generated dataset used during mining computations.
+
+### **Characteristics of DAG**
+
+- Generated for each epoch.
+- One epoch consists of 30,000 blocks.
+- Dataset size increases over time.
+- Requires significant memory.
+- Provides resistance against specialized mining hardware.
+- Used to perform repeated memory accesses during hashing.
+
+## **4. Working of Ethash**
+
+Candidate block header + Nonce
+
+Generate initial hash and mix
+
+Select data from DAG
+
+Mix retrieved data with current mix
+
+Repeat DAG mixing 64 times
+
+Generate final hash
+
+**Is hash below difficulty target?**
+
+Yes
+
+Valid nonce found
+
+Broadcast block
+
+No
+
+Change nonce
+
+Repeat process
+
+The final hash must satisfy:
+
+\\[ \boxed{Hash\<Target} \\]
+
+Difficulty and target are inversely related:
+
+\\[ Target\approx\frac{2^{256}}{Difficulty} \\]
+
+Higher difficulty means a smaller target and therefore a lower probability of finding a valid hash.
+
+Mastering_Blockchain_Third_Edition (1).pdf
+
+## **5. Epoch Numerical Example**
+
+Find the Ethash epoch number for block 150,500.
+
+Formula:
+
+\\[ Epoch=\left\lfloor\frac{BlockNumber}{30000}\right\rfloor \\]
+
+Substituting:
+
+\\[ Epoch=\left\lfloor\frac{150500}{30000}\right\rfloor \\]
+
+\\[ \boxed{Epoch=5} \\]
+
+**Ethash Epoch Calculator**
+
+Block number
+
+Epoch number
+
+# **5**
+
+Epoch starting block: 150,000
+
+## **6. Ethash vs Bitcoin SHA-256**
+
+| Basis                 | Ethash                       | SHA-256 mining          |
+| --------------------- | ---------------------------- | ----------------------- |
+| Blockchain            | Historical Ethereum          | Bitcoin                 |
+| Algorithm type        | Memory-hard PoW              | Hash-based PoW          |
+| Memory requirement    | High                         | Comparatively low       |
+| DAG required          | Yes                          | No                      |
+| ASIC resistance       | Designed to discourage ASICs | ASIC mining widely used |
+| Difficulty adjustment | Every block historically     | Every 2,016 blocks      |
+
+## **7. Advantages and Limitations**
+
+| Advantages                    | Limitations                     |
+| ----------------------------- | ------------------------------- |
+| Memory-hard design            | High memory requirements        |
+| Efficient verification        | High electricity consumption    |
+| Discourages ASIC dominance    | ASICs were eventually developed |
+| Supports decentralized mining | Mining pool centralization      |
+| Adjustable difficulty         | Environmental impact            |
+
+**ASIC:** Application-Specific Integrated Circuit.
+
+Ethash was designed to resist ASIC mining, but it was not completely ASIC-proof.
+
+EThereum.pptx
+
+# **Topic 5: APIs, Tools and DApps**
+
+**Possible 10-mark question:** Explain decentralized applications, Ethereum development tools and the Geth JSON-RPC API.
+
+## **1. Decentralized Applications (DApps)**
+
+A decentralized application is an application whose core business logic operates using smart contracts on a decentralized blockchain network.
+
+### **Architecture of a DApp**
+
+**User Interface**
+
+HTML, CSS, JavaScript, React
+
+**Web3 Library**
+
+Application-to-blockchain communication
+
+**Wallet**
+
+Account management and transaction signing
+
+**Ethereum Client**
+
+Geth / JSON-RPC interface
+
+**Smart Contract**
+
+Decentralized business logic
+
+**Ethereum Blockchain**
+
+Distributed state and execution
+
+### **Traditional Application vs DApp**
+
+| Traditional application           | DApp                                 |
+| --------------------------------- | ------------------------------------ |
+| Centralized backend               | Smart contract-based core logic      |
+| Central database                  | Distributed blockchain state         |
+| Centralized administration        | Can support decentralized governance |
+| Server executes business logic    | EVM executes smart contract logic    |
+| Depends on central infrastructure | Can reduce central points of failure |
+
+### **Example: Decentralized Voting**
+
+A voting DApp allows users to connect their wallets, submit votes through smart contracts and verify recorded results on the blockchain.
+
+## **2. Ethereum Development Tools**
+
+| Tool     | Purpose                                         |
+| -------- | ----------------------------------------------- |
+| Geth     | Ethereum client                                 |
+| Remix    | Smart contract development IDE                  |
+| MetaMask | Wallet and transaction signing                  |
+| Truffle  | Historical smart contract development framework |
+| Ganache  | Historical local blockchain simulator           |
+| Web3.js  | JavaScript library for Ethereum interaction     |
+| solc     | Solidity compiler                               |
+
+## **3. JSON-RPC API**
+
+JSON-RPC is a remote procedure call protocol that uses JSON-formatted messages to allow external applications to communicate with Ethereum nodes.
+
+**RPC:** Remote Procedure Call.
+
+The conventional HTTP JSON-RPC port for Geth is **8545**, when the HTTP RPC service is enabled.
+
+### **Architecture**
+
+Frontend Application
+
+Web3.js
+
+**JSON-RPC API**
+
+HTTP • Port 8545
+
+Geth Client
+
+Ethereum Blockchain
+
+Applications can also communicate directly with JSON-RPC without using Web3.js.
+
+EThereum.pptx
+
+## **4. JSON-RPC Request Structure**
+
+Example request to obtain the latest block number:
+
+```
+{
+  "jsonrpc": "2.0",
+  "method": "eth_blockNumber",
+  "params": [],
+  "id": 1
+}
+```
+
+| Field   | Meaning             |
+| ------- | ------------------- |
+| jsonrpc | Protocol version    |
+| method  | Function to execute |
+| params  | Function arguments  |
+| id      | Request identifier  |
+
+Example response:
+
+```
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": "0x10"
+}
+```
+
+The result is hexadecimal.
+
+\\[ (10)\_{16}=(16)\_{10} \\]
+
+Therefore, the returned block number is 16.
+
+## **5. Important JSON-RPC Methods**
+
+| Method                      | Purpose                                                        |
+| --------------------------- | -------------------------------------------------------------- |
+| `eth_blockNumber`           | Returns latest block number.                                   |
+| `eth_getBalance`            | Returns account balance.                                       |
+| `eth_accounts`              | Returns available client-managed accounts.                     |
+| `eth_getBlockByNumber`      | Retrieves block information.                                   |
+| `eth_sendTransaction`       | Submits a transaction through a suitable client.               |
+| `eth_getTransactionReceipt` | Retrieves transaction receipt.                                 |
+| `eth_call`                  | Simulates contract execution without persisting state changes. |
+| `eth_gasPrice`              | Returns a suggested gas price.                                 |
+| `net_version`               | Returns network identifier.                                    |
+| `web3_clientVersion`        | Returns client version.                                        |
+
+These method examples supplement the API architecture described in your lecture notes.
+
+# **Topic 6: Supporting Protocols – Whisper and Swarm**
+
+**Very important 10-mark question:** Explain Whisper and Swarm protocols and their role in the Ethereum decentralized ecosystem.
+
+## **1. Why Supporting Protocols are Required**
+
+Ethereum provides decentralized computation through the EVM. However, a completely decentralized ecosystem also requires decentralized communication and decentralized storage.
+
+The textbook describes three complementary layers.
+
+**Remember:**
+
+- Ethereum = Computation
+- Whisper = Communication
+- Swarm = Storage
+
+## **2. Whisper Protocol**
+
+Whisper is a historical decentralized peer-to-peer messaging protocol designed to enable secure communication between Ethereum nodes and decentralized applications.
+
+### **Features**
+
+- Decentralized messaging.
+- Encrypted communication.
+- Uses the DEVp2p networking protocol.
+- Designed for small data transfers.
+- Does not require blockchain consensus for each message.
+- Supports temporary or ephemeral messages.
+- Uses Time to Live (TTL).
+- Designed for censorship-resistant communication.
+
+### **Working of Whisper**
+
+Sender creates message
+
+Message is encrypted
+
+Message propagates through P2P network
+
+Intended recipient processes message
+
+Message expires according to TTL
+
+### **TTL (Time to Live)**
+
+TTL defines how long a message remains valid within the messaging network.
+
+For example, if a message has a TTL of 60 seconds, it expires after its specified lifetime.
+
+### **Dark Communication**
+
+Dark communication refers to communication designed to conceal information about message contents and communicating participants.
+
+Whisper aimed to provide such privacy, although this does not guarantee absolute anonymity.
+
+## **3. Swarm Protocol**
+
+Swarm is a decentralized, distributed peer-to-peer storage platform designed to provide storage services for decentralized applications.
+
+### **Features**
+
+- Distributed file storage.
+- Peer-to-peer architecture.
+- Content-based addressing.
+- Fault tolerance.
+- Designed to resist censorship and DDoS attacks.
+- Reduces dependence on centralized storage servers.
+- Historically associated with the `bzz` protocol.
+
+### **Content Addressing**
+
+Instead of identifying a file only through its location, Swarm identifies content using cryptographic hashes.
+
+\\[ ContentAddress=Hash(FileContent) \\]
+
+If file content changes, its content hash generally changes.
+
+### **Working of Swarm**
+
+A file is divided into chunks, addressed cryptographically and distributed across storage nodes. Applications retrieve the content using its reference.
+
+## **4. Whisper vs Swarm**
+
+| Basis               | Whisper            | Swarm                              |
+| ------------------- | ------------------ | ---------------------------------- |
+| Primary purpose     | Communication      | Storage                            |
+| Data type           | Messages           | Files and data chunks              |
+| Persistence         | Temporary          | Persistent storage when maintained |
+| Architecture        | Peer-to-peer       | Peer-to-peer                       |
+| Historical protocol | `shh`              | `bzz`                              |
+| Main application    | DApp communication | DApp content storage               |
+| Important concept   | TTL                | Content addressing                 |
+
+Whisper is covered here as a historical Ethereum supporting protocol, not as a recommended current Geth feature.
+
+
+
+Mastering_Blockchain_Third_Edition (1).pdf
+
+Mastering_Blockchain_Third_Edition (1).pdf
+
+
+
+# **Topic 7: Ethereum Programming Languages**
+
+**Possible 10-mark question:** Explain different Ethereum programming languages, runtime bytecode and opcodes.
+
+## **1. Introduction**
+
+Ethereum smart contracts are written using supported programming languages and compiled into bytecode that can be executed by the Ethereum Virtual Machine.
+
+## **2. Important Programming Languages**
+
+| Language | Description                                                            |
+| -------- | ---------------------------------------------------------------------- |
+| Solidity | High-level, contract-oriented language with JavaScript-like syntax.    |
+| Vyper    | Python-like language focused on security, simplicity and auditability. |
+| Serpent  | Historical Python-like smart contract language.                        |
+| LLL      | Low-level Lisp-like Language providing lower-level EVM control.        |
+
+Serpent and LLL are historical languages included in your syllabus material.
+
+EThereum.pptx
+
+## **3. Solidity**
+
+Solidity is a high-level programming language designed for writing smart contracts that execute on the EVM.
+
+### **Example**
+
+```
+pragma solidity ^0.8.0;
+
+contract Test {
+    uint public number = 10;
+
+    function update(uint x) public {
+        number = x;
+    }
+}
+```
+
+The Solidity compiler converts this source code into EVM bytecode.
+
+## **4. Compilation Process**
+
+Solidity Source Code
+
+Solidity Compiler (solc)
+
+**Bytecode**
+
+Executable instructions
+
+**ABI**
+
+Interaction interface
+
+Contract Deployment
+
+EVM Execution
+
+## **5. Runtime Bytecode**
+
+Runtime bytecode is the executable code stored at a deployed smart contract's address and executed by the EVM when the contract is invoked.
+
+### **Creation Bytecode vs Runtime Bytecode**
+
+| Creation bytecode                      | Runtime bytecode                    |
+| -------------------------------------- | ----------------------------------- |
+| Executes during deployment             | Executes after deployment           |
+| Includes initialization logic          | Contains operational contract logic |
+| Produces deployed contract code        | Stored at the contract address      |
+| Generally executed once per deployment | Can execute repeatedly              |
+
+## **6. Opcodes**
+
+An opcode (operation code) is a machine-level instruction that tells the EVM which operation to perform.
+
+### **Important EVM Opcodes**
+
+| Opcode | Hexadecimal | Function                        |
+| ------ | ----------- | ------------------------------- |
+| STOP   | `0x00`      | Stops execution                 |
+| ADD    | `0x01`      | Addition                        |
+| MUL    | `0x02`      | Multiplication                  |
+| SUB    | `0x03`      | Subtraction                     |
+| DIV    | `0x04`      | Division                        |
+| POP    | `0x50`      | Removes stack element           |
+| MLOAD  | `0x51`      | Reads memory                    |
+| MSTORE | `0x52`      | Writes memory                   |
+| SLOAD  | `0x54`      | Reads persistent storage        |
+| SSTORE | `0x55`      | Writes persistent storage       |
+| JUMP   | `0x56`      | Unconditional jump              |
+| PUSH1  | `0x60`      | Pushes one-byte immediate value |
+| CALL   | `0xF1`      | Performs message call           |
+| RETURN | `0xF3`      | Returns execution output        |
+| REVERT | `0xFD`      | Reverts execution changes       |
+
+### **Bytecode Numerical Example**
+
+Consider the following bytecode:
+
+```
+6005600301
+```
+
+Divide it into instructions:
+
+| Bytecode | Instruction | Operation       |
+| -------- | ----------- | --------------- |
+| `60 05`  | PUSH1 5     | Push 5          |
+| `60 03`  | PUSH1 3     | Push 3          |
+| `01`     | ADD         | Add both values |
+
+\\[ \boxed{Final\ stack\ value=8} \\]
+
+# **Module 6 – Important 2-mark Questions**
+
+Tap any question to reveal its answer.
+
+1\.
+
+What are the three components of a traditional Ethereum block?
+
+2\.
+
+What is a genesis block?
+
+3\.
+
+What is an uncle block?
+
+4\.
+
+Maximum number of uncles per Ethereum PoW block?
+
+5\.
+
+Maximum eligible depth of an uncle block?
+
+6\.
+
+Name the three Ethereum tries.
+
+7\.
+
+What is a state root?
+
+8\.
+
+What is block finalization?
+
+9\.
+
+What is the difficulty bomb?
+
+10\.
+
+What was the Constantinople block reward?
+
+11\.
+
+What is Geth?
+
+12\.
+
+Which language was Parity written in?
+
+13\.
+
+Which language was Trinity written in?
+
+14\.
+
+What is an Ethereum keystore?
+
+15\.
+
+What encryption algorithm is used in Ethereum keystore?
+
+16\.
+
+What is Ethash?
+
+17\.
+
+What was the predecessor of Ethash?
+
+18\.
+
+What is DAG?
+
+19\.
+
+How many blocks are in an Ethash epoch?
+
+20\.
+
+How many DAG mixing rounds are used in Ethash?
+
+21\.
+
+What is ASIC?
+
+22\.
+
+What is DApp?
+
+23\.
+
+What is RPC?
+
+24\.
+
+What is the conventional Geth HTTP RPC port?
+
+25\.
+
+What is Whisper?
+
+26\.
+
+What is Swarm?
+
+27\.
+
+What is TTL?
+
+28\.
+
+What is the historical Whisper protocol identifier?
+
+29\.
+
+What is the historical Swarm protocol identifier?
+
+30\.
+
+What are the three layers of the decentralized Ethereum ecosystem?
+
+31\.
+
+What is LLL?
+
+32\.
+
+What is Serpent?
+
+33\.
+
+What is solc?
+
+34\.
+
+What is runtime bytecode?
+
+35\.
+
+What is an opcode?
+
+# **Most Important 10-mark Questions**
+
+**Revision checklist**
+
+0/9 revised
+
+Explain Ethereum block structure and its 15 header fields.
+
+Explain block validation and block finalization mechanisms.
+
+Explain the Ethereum difficulty adjustment mechanism and difficulty bomb.
+
+Explain Ethereum wallets, clients and keystore decryption.
+
+Explain Ethereum nodes, miners and forks.
+
+Explain Ethash algorithm with DAG and working diagram.
+
+Explain DApps, development tools and Geth JSON-RPC API.
+
+Explain Whisper and Swarm protocols with architecture and comparison.
+
+Explain Ethereum programming languages, runtime bytecode and opcodes.
+
+# **Last-minute Revision Sheet**
+
+| Concept                      | Remember                    |
+| ---------------------------- | --------------------------- |
+| Traditional block components | 3                           |
+| Traditional header fields    | 15                          |
+| Genesis block number         | 0                           |
+| Maximum uncles               | 2                           |
+| Uncle eligibility depth      | 6                           |
+| Ethereum tries               | State, transaction, receipt |
+| Historical block reward      | 5 → 3 → 2 ETH               |
+| Uncle inclusion reward       | 1/32 of base reward         |
+| Difficulty bomb              | Ice Age                     |
+| Geth                         | Go                          |
+| Eth                          | C++                         |
+| Parity                       | Rust                        |
+| Trinity                      | Python                      |
+| Keystore encryption          | AES-128-CTR                 |
+| Ethash predecessor           | Dagger-Hashimoto            |
+| Epoch length                 | 30,000 blocks               |
+| Ethash mixing                | 64 rounds                   |
+| JSON-RPC port                | 8545                        |
+| Whisper                      | Communication               |
+| Swarm                        | Storage                     |
+| EVM                          | Computation                 |
+| TTL                          | Time to Live                |
+| Solidity compiler            | solc                        |
+| Runtime bytecode             | Executable contract code    |
+| Opcode                       | Machine instruction         |
+
+**Source coverage:** I followed your Ethereum PPT and Chapter 12 (pages 341–386) of *Mastering Blockchain*. The numerical examples, opcode table and simplified diagrams are supplementary teaching examples. Historical mining rewards, clients, difficulty adjustment and Whisper terminology are retained for your examination, with distinctions from modern Ethereum where necessary.
+
+**Module 6 completed**
+
+# **85.71%**
+
+6 of 7 modules completed
+
+Alternative Coins – Foundations
+
+Completed
+
+Alternative Coins – Development
+
+Completed
+
+Smart Contracts – Foundations
+
+Completed
+
+Smart Contracts – Implementation
+
+Completed
+
+Ethereum 101
+
+Completed
+
+Further Ethereum
+
+Completed
+
+Introducing Web3
+
+Pending
+
+**Up next: Module 7 – Introducing Web3**
+
+- Web3 architecture
+- Contract deployment
+- Exploring Web3 with Geth
+- Web3 commands and contract interaction
+
+After Module 7, both Unit V and Unit VI will be completed.
+
+NEXT – Start Final Module

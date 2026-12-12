@@ -1,0 +1,720 @@
+# **Module 2/7 – Alternative Coins: Development**
+
+Unit V • CSE436 Blockchain
+
+Module 2 of 7
+
+**Syllabus coverage:** Bitcoin limitations, extended protocols on top of Bitcoin, development of altcoins and Initial Coin Offerings (ICOs).&#x20;
+
+BLOCKCHAIN SYLLABUS.pdf
+
+
+
+Your Altcoins PPT ends at difficulty retargeting. Therefore, for this module, we will primarily follow Chapter 9, pages 276–287, of your *Mastering Blockchain* textbook.
+
+# **Topic 1: Bitcoin Limitations**
+
+**Possible 10-mark question:** Explain the limitations of Bitcoin and various techniques used to improve its privacy and anonymity.
+
+## **1. Major limitations of Bitcoin**
+
+| Limitation            | Explanation                                            |
+| --------------------- | ------------------------------------------------------ |
+| Privacy               | Transactions are publicly visible.                     |
+| Anonymity             | Users may be identified through transaction analysis.  |
+| Scalability           | Limited transaction-processing capacity.               |
+| Energy consumption    | PoW requires substantial computational power.          |
+| Transaction speed     | Average block-generation time is 10 minutes.           |
+| Mining centralization | Large mining pools can dominate hashing power.         |
+| Programmability       | Limited scripting capabilities compared with Ethereum. |
+
+The primary limitation emphasized in your textbook's corresponding section is **privacy and anonymity**.
+
+## **2. Privacy and anonymity**
+
+Bitcoin is **pseudonymous, not completely anonymous**.
+
+Users transact using Bitcoin addresses rather than directly using their real names. However, their identities may be discovered by analyzing publicly available information.
+
+### **Techniques used to trace Bitcoin transactions**
+
+| Technique          | Purpose                                                     |
+| ------------------ | ----------------------------------------------------------- |
+| Transaction graph  | Analyzes the flow of transactions.                          |
+| Address graph      | Identifies relationships between Bitcoin addresses.         |
+| Entity graph       | Groups addresses potentially controlled by the same entity. |
+| Traffic analysis   | May associate transactions with IP addresses.               |
+| Public information | Links publicly disclosed Bitcoin addresses with identities. |
+
+Using a new address for every transaction improves privacy but does not guarantee anonymity.&#x20;
+
+Mastering_Blockchain_Third_Edition (1).pdf
+
+
+
+## **3. Techniques to improve Bitcoin privacy**
+
+The textbook classifies privacy solutions into three categories.
+
+### **A. Mixing protocols**
+
+Mixing protocols improve transaction privacy by making the relationship between transaction inputs and outputs more difficult to identify.
+
+**CoinJoin:** A privacy-enhancing technique in which multiple users combine their transactions into a single shared transaction, signed by all participants.
+
+CoinJoin concept — simplified from textbook Figure 9.4.
+
+**Advantages:** Improved transaction privacy and reduced direct linkability.
+
+**Limitation:** Does not guarantee complete anonymity.
+
+### **B. Third-party mixing protocols**
+
+These protocols use an intermediary or coordinated service to improve transaction privacy.
+
+Examples from the textbook include CoinShuffle, Coinmux and Darksend.
+
+**Limitations:**
+
+- Centralized services may know sender and receiver relationships.
+- Risk of theft by an untrustworthy intermediary.
+- Denial-of-service attacks may interrupt shared transactions.
+
+**CoinShuffle:** A decentralized mixing protocol that does not require a trusted third party.
+
+### **C. Inherent anonymity**
+
+Inherent anonymity means privacy mechanisms are built directly into the cryptocurrency's design.
+
+| Cryptocurrency | Privacy technology    |
+| -------------- | --------------------- |
+| Zcash          | Zero-Knowledge Proofs |
+| Monero         | Ring signatures       |
+| Dash           | CoinJoin-based mixing |
+
+**Zero-Knowledge Proof (ZKP):** A cryptographic technique that allows a party to prove a statement is true without revealing the underlying secret information.
+
+**Ring signature:** A digital signature that proves one member of a group signed a message without revealing which member.
+
+Mastering_Blockchain_Third_Edition (1).pdf
+
+## **4. Other Bitcoin privacy protocols**
+
+### **CoinSwap**
+
+CoinSwap is a privacy mechanism based on atomic swaps that aims to reduce the linkability between senders and receivers.
+
+It uses multisignature transactions and hash-locked transactions to provide secure exchanges without relying on a trusted intermediary.
+
+**Atomic swap:** Exchange of cryptocurrencies between parties without requiring a trusted central authority.
+
+### **TumbleBit**
+
+TumbleBit is a Bitcoin-compatible, anonymous, off-chain payment protocol introduced in 2016.
+
+It uses an untrusted intermediary called a **tumbler** and cryptographic RSA puzzles.
+
+| Phase          | Function                          |
+| -------------- | --------------------------------- |
+| Escrow phase   | Payment channels are established. |
+| Payment phase  | Payments are processed.           |
+| Cash-out phase | Payment channels are closed.      |
+
+**TumbleBit++:** An improved version that also provides confidentiality of transaction amounts.
+
+Mastering_Blockchain_Third_Edition (1).pdf
+
+### **Dandelion Protocol**
+
+Dandelion is a proposed network-layer privacy protocol designed to make it difficult to trace a Bitcoin transaction back to its originating node and IP address.
+
+Dandelion routing — simplified from textbook Figure 9.5.
+
+**Three stages:**
+
+1. **Private graph construction:** A subset of network peers is selected.
+2. **Stem phase:** Transactions propagate along a random line of nodes.
+3. **Fluff phase:** Transactions are broadcast throughout the network.
+
+**Dandelion++** is an improved version of the original proposal.
+
+Remember that Dandelion is discussed as a proposal in the textbook, not as a universally deployed Bitcoin feature.&#x20;
+
+Mastering_Blockchain_Third_Edition (1).pdf
+
+
+
+# **Topic 2: Extended Protocols on Top of Bitcoin**
+
+**Possible 10-mark question:** Explain extended protocols on top of Bitcoin, including Colored Coins and Counterparty.
+
+Extended protocols are additional mechanisms developed on top of the Bitcoin blockchain to provide functionality beyond ordinary cryptocurrency transactions.
+
+## **1. Colored Coins**
+
+### **Definition**
+
+Colored Coins are a set of methods used to represent digital or real-world assets on the Bitcoin blockchain by associating additional metadata with bitcoins.
+
+The term **coloring** means assigning asset-related information to a bitcoin, not changing its physical appearance.
+
+### **Working**
+
+Ordinary Bitcoin
+
+Associate asset metadata
+
+Record using OP_RETURN
+
+Colored Coin
+
+Track and transfer asset ownership
+
+### **Important characteristics**
+
+- Uses the existing Bitcoin blockchain.
+- Metadata can represent ownership and asset information.
+- Metadata may be stored using `OP_RETURN` or multisignature-based methods.
+- Metadata can be represented using JSON objects.
+- Metadata can be encrypted for privacy.
+- Requires a wallet capable of interpreting Colored Coins.
+- Does not require modification of the core Bitcoin protocol.
+
+**OP_RETURN:** A Bitcoin Script opcode commonly used to record small amounts of arbitrary data in a provably unspendable transaction output.
+
+### **Applications**
+
+| Application    | Purpose                                 |
+| -------------- | --------------------------------------- |
+| Shares         | Represent company ownership.            |
+| Bonds          | Represent financial instruments.        |
+| Certificates   | Verify digital certificates.            |
+| Commodities    | Represent ownership of physical assets. |
+| Voting         | Represent voting rights.                |
+| Smart property | Digitally manage asset ownership.       |
+
+### **Example**
+
+A company issues 1,000 digital shares using Colored Coins. Each designated coin represents a share according to the asset protocol's rules.
+
+Ownership can be tracked through the Bitcoin blockchain.
+
+### **Advantages and limitations**
+
+| Advantages                           | Limitations                               |
+| ------------------------------------ | ----------------------------------------- |
+| Uses existing Bitcoin security       | Requires specialized wallets              |
+| Verifiable ownership records         | Limited on-chain metadata capacity        |
+| Reduced dependency on intermediaries | External assets require legal recognition |
+| Easy tracking of digital assets      | Dependent on Bitcoin network performance  |
+
+Mastering_Blockchain_Third_Edition (1).pdf
+
+## **2. Counterparty**
+
+### **Definition**
+
+Counterparty is a protocol built on top of Bitcoin that enables users to create, issue, manage and exchange custom digital assets and tokens.
+
+Its native currency is called **XCP**.
+
+XCP was initially created using the Proof of Burn mechanism.
+
+### **Architecture of Counterparty**
+
+**Counterwallet**
+
+Web wallet for BTC and XCP
+
+**Counterparty Server**
+
+Core protocol
+
+**Counterblock**
+
+Additional services
+
+**armory_utxsvr**
+
+Offline Armory transactions
+
+**Bitcoin Blockchain**
+
+Underlying transaction and security layer
+
+| Component           | Function                                         |
+| ------------------- | ------------------------------------------------ |
+| Counterparty Server | Reference client implementing the core protocol. |
+| Counterblock        | Provides additional services.                    |
+| Counterwallet       | Web wallet supporting Bitcoin and XCP.           |
+| armory_utxsvr       | Supports offline Armory transactions.            |
+
+### **Working of Counterparty**
+
+1. User creates a custom asset.
+2. Asset information is encoded into a Bitcoin transaction.
+3. Transaction data is embedded using mechanisms such as `OP_RETURN`.
+4. Bitcoin records the transaction.
+5. Counterparty software interprets the embedded information and applies its own asset rules.
+
+**Embedded consensus:** A mechanism in which additional protocol transactions are embedded inside Bitcoin transactions and interpreted according to the additional protocol's rules.
+
+### **Applications**
+
+Digital asset issuance, custom tokens, decentralized asset exchange and financial instruments.
+
+## **3. BTC Relay**
+
+BTC Relay is a historical interoperability mechanism that allows Ethereum smart contracts to verify information about Bitcoin transactions.
+
+Bitcoin blockchain
+
+Relayers obtain block headers
+
+BTC Relay smart contract
+
+Verify Bitcoin PoW and transaction inclusion
+
+It demonstrates interoperability between Bitcoin and Ethereum using block headers and transaction inclusion proofs.
+
+The architecture and BTC Relay discussion above follow the historical implementations described in your textbook.&#x20;
+
+Mastering_Blockchain_Third_Edition (1).pdf
+
+
+
+## **Colored Coins vs Counterparty**
+
+| Basis           | Colored Coins                        | Counterparty                     |
+| --------------- | ------------------------------------ | -------------------------------- |
+| Purpose         | Represent assets                     | Create and manage custom tokens  |
+| Blockchain      | Bitcoin                              | Bitcoin                          |
+| Mechanism       | Asset metadata                       | Embedded protocol transactions   |
+| Native currency | No separate native currency required | XCP                              |
+| Tools           | Specialized wallets                  | Counterparty clients and wallets |
+| Functionality   | Asset representation                 | Asset issuance and exchange      |
+
+# **Topic 3: Development of Altcoins**
+
+**Possible 10-mark question:** Explain the development of alternative cryptocurrencies and the various parameters considered while creating a new altcoin.
+
+## **1. Introduction**
+
+Altcoin development is the process of creating a new cryptocurrency by modifying an existing cryptocurrency's source code or developing a new blockchain from scratch.
+
+### **Two approaches**
+
+| Forking existing code          | Developing from scratch             |
+| ------------------------------ | ----------------------------------- |
+| Reuses existing source code    | Creates an entirely new codebase    |
+| Comparatively easier           | Comparatively difficult             |
+| Requires less development time | Requires more development time      |
+| Modifies existing parameters   | Provides greater design flexibility |
+
+Common programming languages include C++, Go and Rust.
+
+## **2. Ten important parameters for developing Altcoins**
+
+**Very important for 10 marks. Remember all ten parameters.**
+
+| Parameter                         | Explanation                                                                                      |
+| --------------------------------- | ------------------------------------------------------------------------------------------------ |
+| **1. Consensus algorithm**        | Determines how network participants agree on valid blocks. Examples: PoW, PoS and PoC.           |
+| **2. Hashing algorithm**          | Determines the cryptographic hashing mechanism. Examples: SHA-256, Scrypt, X11, X13 and X15.     |
+| **3. Difficulty adjustment**      | Determines how mining difficulty changes. Examples: KGW, DGW and DigiShield.                     |
+| **4. Inter-block time**           | Expected time between two consecutive blocks.                                                    |
+| **5. Block reward**               | Reward provided to a participant for producing a valid block.                                    |
+| **6. Reward halving rate**        | Interval after which the block subsidy is reduced by half.                                       |
+| **7. Block and transaction size** | Influences transaction-processing capacity and network requirements.                             |
+| **8. Interest rate**              | Determines staking-related returns in certain PoS systems.                                       |
+| **9. Coinage**                    | Determines how long coins must remain unspent to become eligible for certain staking mechanisms. |
+| **10. Total coin supply**         | Maximum number of coins that can be generated, if a maximum exists.                              |
+
+Mastering_Blockchain_Third_Edition (1).pdf
+
+### **Important examples**
+
+| Parameter             | Bitcoin    | Litecoin    |
+| --------------------- | ---------- | ----------- |
+| Consensus             | PoW        | PoW         |
+| Hashing               | SHA-256d   | Scrypt      |
+| Block time            | 10 minutes | 2.5 minutes |
+| Maximum supply        | 21 million | 84 million  |
+| Initial block subsidy | 50 BTC     | 50 LTC      |
+
+Expected block-generation time (minutes)
+
+Bitcoin
+
+10 min
+
+Litecoin
+
+2.5 min
+
+Litecoin generates blocks approximately four times as frequently as Bitcoin.
+
+## **3. Block reward halving**
+
+Reward halving is a mechanism in which the block subsidy is reduced by 50% after a predefined interval to control the issuance of new coins.
+
+Bitcoin's subsidy halves every 210,000 blocks, approximately four years.
+
+**Formula:**
+
+\\[ R_n=\frac{R_0}{2^n} \\]
+
+Where:
+
+- \\(R_0\\) = Initial block subsidy
+- \\(n\\) = Number of halvings
+- \\(R_n\\) = New block subsidy
+
+**Example:** Initial subsidy is 50 BTC. Find the subsidy after three halvings.
+
+\\[ R_3=\frac{50}{2^3}=\boxed{6.25\ BTC} \\]
+
+## **4. Development lifecycle of an Altcoin**
+
+Define purpose and requirements
+
+Fork existing code or develop new blockchain
+
+Select consensus and hashing algorithms
+
+Configure rewards, supply and block time
+
+Test network functionality and security
+
+Launch blockchain and distribute coins
+
+Maintain network and encourage adoption
+
+The major challenge is not simply writing the code but attracting users, maintaining security and ensuring the long-term sustainability of the cryptocurrency.
+
+## **5. Token vs Cryptocurrency (Native Coin)**
+
+| Basis       | Native coin                           | Token                                |
+| ----------- | ------------------------------------- | ------------------------------------ |
+| Blockchain  | Has its own blockchain                | Uses an existing blockchain          |
+| Creation    | Blockchain protocol                   | Usually smart contracts              |
+| Purpose     | Payments, fees and network incentives | Represents assets, rights or utility |
+| Development | Comparatively complex                 | Comparatively easier                 |
+| Examples    | BTC, ETH, LTC                         | USDT, BAT, 0x                        |
+
+**Tokenization:** The process of representing the value, ownership or rights of an asset using digital tokens on a blockchain.
+
+Mastering_Blockchain_Third_Edition (1).pdf
+
+# **Topic 4: Initial Coin Offerings (ICOs)**
+
+**Possible 10-mark question:** Explain Initial Coin Offerings, their working, advantages, limitations and differences from IPOs.
+
+## **1. Definition**
+
+An Initial Coin Offering (ICO) is a blockchain-based crowdfunding mechanism in which a project raises funds by issuing and selling newly created cryptocurrency coins or tokens to investors.
+
+ICOs are also known as **token sales** or **crowdsales**.
+
+**Crowdfunding:** Raising funds from a large number of individuals, usually through the internet.
+
+## **2. Objectives of ICO**
+
+- Raise capital for blockchain projects.
+- Fund cryptocurrency development.
+- Distribute newly created tokens.
+- Attract early users and investors.
+- Support the development of decentralized applications.
+- Establish a community around the project.
+
+## **3. Working of ICO**
+
+Develop blockchain project idea
+
+Publish whitepaper
+
+Create cryptocurrency or tokens
+
+Announce token sale
+
+Investors contribute BTC, ETH or fiat currency
+
+Distribute new tokens to investors
+
+Use collected funds for project development
+
+**Whitepaper:** A document explaining a project's objectives, technology, token distribution, funding requirements and development roadmap.
+
+### **Example**
+
+Suppose a blockchain startup creates 1,000,000 tokens and offers 500,000 tokens at ₹10 each.
+
+\\[ \text{Funds Raised}=\text{Tokens Sold}\times\text{Token Price} \\]
+
+\\[ =500000\times10 \\]
+
+\\[ \boxed{₹50,00,000} \\]
+
+If all offered tokens are sold, the startup raises ₹50 lakh.
+
+## **4. Advantages and disadvantages of ICO**
+
+| Advantages                                       | Disadvantages                                     |
+| ------------------------------------------------ | ------------------------------------------------- |
+| Easy fundraising mechanism                       | Risk of fraudulent projects                       |
+| Global participation                             | Regulatory uncertainty                            |
+| Reduced dependence on traditional intermediaries | Token price volatility                            |
+| Faster access to capital                         | Possibility of project failure                    |
+| Early access to project tokens                   | Limited investor protection in some jurisdictions |
+| Supports blockchain innovation                   | Smart contract security risks                     |
+
+## **5. ICO vs IPO**
+
+**IPO:** Initial Public Offering.
+
+| Basis          | ICO                                              | IPO                                  |
+| -------------- | ------------------------------------------------ | ------------------------------------ |
+| Full form      | Initial Coin Offering                            | Initial Public Offering              |
+| Purpose        | Raise funds for blockchain projects              | Raise capital for companies          |
+| Asset issued   | Digital tokens or coins                          | Company shares                       |
+| Payment        | Cryptocurrency or fiat                           | Generally fiat currency              |
+| Ownership      | Does not necessarily provide company ownership   | Generally provides equity ownership  |
+| Regulation     | Depends on jurisdiction and token classification | Established securities regulations   |
+| Technology     | Blockchain-based                                 | Traditional financial infrastructure |
+| Intermediaries | Often fewer                                      | Usually financial intermediaries     |
+
+**Important:** Your 2020 textbook describes ICOs as largely unregulated. For an accurate answer, remember that ICOs can be subject to securities and other financial regulations depending on their structure and jurisdiction.
+
+## **6. Regulatory concerns**
+
+| Term       | Meaning                                                                                       |
+| ---------- | --------------------------------------------------------------------------------------------- |
+| SEC        | Securities and Exchange Commission                                                            |
+| KYC        | Know Your Customer                                                                            |
+| AML        | Anti-Money Laundering                                                                         |
+| Howey Test | A US legal test used to determine whether an arrangement qualifies as an investment contract. |
+
+These mechanisms address concerns regarding fraud, money laundering and investor protection.
+
+## **7. Examples of successful ICOs**
+
+Historical fundraising examples from your textbook:
+
+Ethereum (2014)
+
+$18 million
+
+Tezos
+
+$232 million
+
+Filecoin
+
+Over $250 million
+
+EOS
+
+Over $4 billion
+
+Historical fundraising figures, not current market values.
+
+Mastering_Blockchain_Third_Edition (1).pdf
+
+# **Topic 5: ERC-20 Standard**
+
+This is a subsection of ICOs in your textbook, so it is important for short questions and can also be included in a 10-mark ICO answer.
+
+## **1. Definition**
+
+ERC-20 is a technical standard defining a common interface for creating and managing fungible tokens on the Ethereum blockchain.
+
+**ERC:** Ethereum Request for Comments.
+
+**EIP:** Ethereum Improvement Proposal.
+
+ERC-20 is defined under EIP-20.
+
+**Fungible token:** A token whose individual units are interchangeable and have equivalent value.
+
+## **2. ERC-20 functions**
+
+| Function         | Purpose                                                           |
+| ---------------- | ----------------------------------------------------------------- |
+| `totalSupply()`  | Returns the total token supply.                                   |
+| `balanceOf()`    | Returns the token balance of an account.                          |
+| `transfer()`     | Transfers tokens to another account.                              |
+| `transferFrom()` | Transfers tokens on behalf of an authorized account.              |
+| `approve()`      | Authorizes another account to spend a specified number of tokens. |
+| `allowance()`    | Returns the remaining authorized spending amount.                 |
+
+### **Additional token attributes**
+
+| Attribute  | Purpose                                                |
+| ---------- | ------------------------------------------------------ |
+| `name`     | Token name                                             |
+| `symbol`   | Token abbreviation                                     |
+| `decimals` | Number of decimal places used to represent token units |
+
+These three metadata attributes are optional in the original ERC-20 standard.
+
+### **Events**
+
+| Event      | Purpose                     |
+| ---------- | --------------------------- |
+| `Transfer` | Records token transfers.    |
+| `Approval` | Records spending approvals. |
+
+## **3. Advantages of ERC-20**
+
+- Standardized token development.
+- Easier token creation and issuance.
+- Compatibility with supporting Ethereum wallets.
+- Improved interoperability.
+- Simplifies ICO implementation.
+- Supports integration with decentralized applications.
+
+**Important:** ERC-20 defines an interface, not a mandatory internal implementation. It is also not compulsory to use ERC-20 for an ICO.
+
+Mastering_Blockchain_Third_Edition (1).pdf
+
+# **Module 2 – Important 2-mark questions**
+
+Tap any question to reveal its answer.
+
+1\.
+
+Is Bitcoin anonymous?
+
+2\.
+
+What is CoinJoin?
+
+3\.
+
+What is CoinShuffle?
+
+4\.
+
+What is CoinSwap?
+
+5\.
+
+What is TumbleBit?
+
+6\.
+
+What are the phases of TumbleBit?
+
+7\.
+
+What is Dandelion?
+
+8\.
+
+What are Stem and Fluff phases?
+
+9\.
+
+What are Colored Coins?
+
+10\.
+
+What is OP_RETURN?
+
+11\.
+
+What is Counterparty?
+
+12\.
+
+What is XCP?
+
+13\.
+
+What is embedded consensus?
+
+14\.
+
+What is BTC Relay?
+
+15\.
+
+What is reward halving?
+
+16\.
+
+What is the maximum supply of Bitcoin?
+
+17\.
+
+What is an ICO?
+
+18\.
+
+What is a whitepaper?
+
+19\.
+
+What is ERC-20?
+
+20\.
+
+What is KYC?
+
+21\.
+
+What is AML?
+
+22\.
+
+What is the Howey Test?
+
+# **Most important 10-mark questions**
+
+**Revision checklist**
+
+0/6 revised
+
+Explain Bitcoin limitations and techniques for improving privacy and anonymity.
+
+Explain CoinJoin, CoinSwap, TumbleBit and Dandelion protocols.
+
+Explain Colored Coins and Counterparty with their architecture and applications.
+
+Explain the ten parameters considered during Altcoin development.
+
+Explain ICO, its working, advantages, disadvantages and comparison with IPO.
+
+Explain the ERC-20 token standard and its functions.
+
+# **Last-minute revision**
+
+| Keyword             | Remember                          |
+| ------------------- | --------------------------------- |
+| Bitcoin privacy     | Pseudonymous                      |
+| CoinJoin            | Combined transaction              |
+| CoinSwap            | Atomic swaps                      |
+| TumbleBit           | Anonymous off-chain payments      |
+| Dandelion           | Stem + Fluff                      |
+| Colored Coins       | Asset metadata                    |
+| Counterparty        | XCP                               |
+| BTC Relay           | Bitcoin–Ethereum interoperability |
+| Altcoin development | Ten parameters                    |
+| Halving             | Reward ÷ 2                        |
+| Native coin         | Own blockchain                    |
+| Token               | Existing blockchain               |
+| ICO                 | Cryptocurrency crowdfunding       |
+| IPO                 | Company shares                    |
+| ERC-20              | Fungible token standard           |
+
+**Module 2 completed**
+
+Overall progress: 2/7 modules (28.6%)
+
+Entire Alternative Coins section completed.
+
+**Up next: Module 3 – Smart Contracts: Foundations**
+
+History, definition, characteristics, working, Ricardian contracts and smart contract templates.
+
+NEXT – Start Module 3

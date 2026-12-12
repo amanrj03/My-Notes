@@ -1,0 +1,652 @@
+# **Module 1/7 – Alternative Coins: Foundations**
+
+Unit V • CSE436 Blockchain
+
+Module 1 of 7
+
+**Syllabus coverage:** Introduction to altcoins, theoretical foundations, difficulty adjustment and retargeting algorithms.&#x20;
+
+BLOCKCHAIN SYLLABUS.pdf
+
+
+
+# **Topic 1: Introduction to Altcoins**
+
+**Possible 10-mark question:** What are alternative coins? Explain their features and methods of initial coin distribution.
+
+### **1. Definition**
+
+Altcoins (Alternative Coins) are cryptocurrencies other than Bitcoin, developed to provide alternative features, consensus mechanisms, transaction speeds, privacy or functionality.
+
+Namecoin, introduced in 2011, was an early altcoin.
+
+### **2. Why are Altcoins required?**
+
+- **Transaction speed:** Faster transaction confirmation.
+- **Scalability:** Support for increased transaction volumes.
+- **Privacy:** Improved transaction confidentiality.
+- **Energy efficiency:** Alternatives to energy-intensive mining.
+- **Consensus:** Introduction of alternative consensus mechanisms.
+- **Functionality:** Support for smart contracts and specialized applications.
+
+### **3. Examples of Altcoins**
+
+| Altcoin  | Main feature                 |
+| -------- | ---------------------------- |
+| Litecoin | Faster block generation      |
+| Namecoin | Decentralized naming system  |
+| Ethereum | Smart contracts and DApps    |
+| Zcash    | Enhanced transaction privacy |
+| Dash     | Fast payments                |
+
+### **4. How are Altcoins created?**
+
+There are two common approaches:
+
+- **New blockchain:** Developing a separate blockchain with its own rules.
+- **Forking:** Modifying an existing blockchain's code or consensus rules.
+
+A hard fork is a change in blockchain protocol that is not backward-compatible with previous consensus rules. If both rule sets continue to be followed, the blockchain can split.
+
+**Example:** Ethereum and Ethereum Classic split following the 2016 DAO incident. We will study the DAO in detail in Module 4.
+
+### **5. Initial distribution of Altcoins**
+
+There are four major methods described in your teacher's notes.
+
+| Method             | Explanation                                                                               |
+| ------------------ | ----------------------------------------------------------------------------------------- |
+| New blockchain     | Coins are issued through the rules of a newly created blockchain.                         |
+| Proof of Burn      | Existing coins are permanently destroyed to qualify for new coins.                        |
+| Proof of Ownership | Users prove ownership of existing coins to qualify for new coins without destroying them. |
+| Pegged sidechain   | Assets are transferred between linked blockchains using a peg mechanism.                  |
+
+Altcoins_Slides_updated pat1.pptx
+
+### **6. Sidechains and pegging**
+
+A **sidechain** is a separate blockchain connected to another blockchain through a mechanism called a peg.
+
+- **One-way peg:** Allows movement of assets in one direction.
+- **Two-way peg:** Allows movement of assets in both directions.
+
+Two-way pegged sidechain mechanism
+
+**Advantages of sidechains:** Scalability, interoperability, experimentation with new features and reduced load on the main chain.
+
+### **7. Market capitalization**
+
+Market capitalization represents the market value of all circulating coins.
+
+\\[ \text{Market Cap}=\text{Coin Price}\times\text{Circulating Supply} \\]
+
+**Example:** If the coin price is ₹20 and circulating supply is 10,000 coins:
+
+\\[ 20\times10000=\boxed{₹2,00,000} \\]
+
+# **Topic 2: Theoretical Foundations of Altcoins**
+
+**Possible 10-mark question:** Explain the theoretical foundations of alternative coins and various alternatives to Proof of Work.
+
+The theoretical foundations of altcoins focus on improving blockchain consensus, reducing computational requirements, preventing mining centralization and introducing alternative mining mechanisms.
+
+## **1. Properties of a good mining puzzle**
+
+| Property              | Explanation                                                                                    |
+| --------------------- | ---------------------------------------------------------------------------------------------- |
+| Progress freeness     | Previous unsuccessful attempts do not increase the probability of success of the next attempt. |
+| Adjustable difficulty | Mining difficulty can change according to network hashing power.                               |
+| Quick verification    | The solution should be difficult to find but easy to verify.                                   |
+| ASIC resistance       | Reduces the advantage of specialized mining hardware.                                          |
+| Memory hardness       | Requires substantial memory to solve mining puzzles.                                           |
+| Chained hashing       | Uses multiple hash functions sequentially.                                                     |
+
+**ASIC:** Application-Specific Integrated Circuit.
+
+### **ASIC-resistant algorithms**
+
+| Algorithm | Cryptocurrency | Approach                         |
+| --------- | -------------- | -------------------------------- |
+| SHA-256d  | Bitcoin        | Double SHA-256 hashing           |
+| Scrypt    | Litecoin       | Memory-intensive hashing         |
+| X11       | Dash           | Combination of 11 hash functions |
+
+Scrypt and X11 were initially intended to resist ASIC mining, but specialized hardware was subsequently developed for both.&#x20;
+
+Mastering_Blockchain_Third_Edition (1).pdf
+
+
+
+## **2. Proof of Work (PoW)**
+
+Proof of Work is a consensus mechanism in which miners perform computational work to find a valid block hash.
+
+**Working:**
+
+1. Collect and verify transactions.
+2. Create a candidate block.
+3. Change the nonce and calculate the hash.
+4. Repeat until the hash satisfies the target.
+5. Broadcast the block for verification.
+6. Receive the mining reward if the block is accepted.
+
+**Advantages:** Security, decentralized consensus and easy verification.
+
+**Disadvantages:** High electricity consumption, expensive hardware and mining centralization.
+
+**Example:** Bitcoin.
+
+## **3. Proof of Stake (PoS)**
+
+Proof of Stake is a consensus mechanism in which participants stake cryptocurrency to become eligible to propose or validate blocks.
+
+It is also known as **virtual mining**. Peercoin introduced an early implementation in 2012.
+
+Lock cryptocurrency as stake
+
+Validator selection
+
+Propose and validate block
+
+Block added to blockchain
+
+Validator receives reward
+
+**Validator:** A network participant responsible for proposing or verifying blocks according to consensus rules.
+
+**Slashing:** A penalty involving the loss of staked cryptocurrency for certain serious violations of consensus rules.
+
+**Advantages:**
+
+- Lower energy consumption.
+- Reduced hardware requirements.
+- Economic incentives for honest participation.
+- No continuous competitive hash calculations.
+
+**Disadvantages:**
+
+- Potential concentration of stake.
+- Nothing-at-stake problem in some designs.
+- Complex validator selection and penalty mechanisms.
+
+**Example:** Ethereum, since September 2022.
+
+### **PoW vs PoS (Important comparison)**
+
+| Parameter          | PoW                                  | PoS                          |
+| ------------------ | ------------------------------------ | ---------------------------- |
+| Participants       | Miners                               | Validators                   |
+| Main resource      | Computational power                  | Cryptocurrency stake         |
+| Energy consumption | High                                 | Comparatively low            |
+| Block selection    | Valid hash                           | Consensus selection rules    |
+| Hardware           | Specialized hardware may be required | Lower hardware requirements  |
+| Security           | Cost of computational work           | Economic stake and penalties |
+| Example            | Bitcoin                              | Ethereum                     |
+
+Altcoins_Slides_updated pat1.pptx
+
+## **4. Proof of Coinage**
+
+Proof of Coinage is a mechanism in which the amount of cryptocurrency held and its holding duration influence mining or staking eligibility.
+
+**Formula:**
+
+\\[ \text{Coin Age}=\text{Number of Coins}\times\text{Days Held} \\]
+
+**Example:**
+
+| User  | Coins | Days | Coin age |
+| ----- | ----- | ---- | -------- |
+| Alice | 10    | 30   | 300      |
+| Bob   | 10    | 5    | 50       |
+
+Alice has a higher coin age and may receive greater eligibility under coin-age-based rules.
+
+Coin age may reset when used for block creation.
+
+**Example:** Peercoin.
+
+## **5. Proof of Deposit (PoD)**
+
+Proof of Deposit is a PoS-related mechanism in which coins are temporarily locked for a specified period or number of blocks to participate in mining.
+
+Available coins
+
+Locked coins
+
+Released coins
+
+**Key point:** Coins are temporarily frozen, not permanently destroyed.
+
+## **6. Proof of Burn (PoB)**
+
+Proof of Burn is a mechanism in which participants permanently destroy existing cryptocurrency to demonstrate economic commitment or obtain eligibility for mining or new coin distribution.
+
+**Working:** Existing coins are sent to an unspendable destination. The blockchain records proof of destruction, which can be used under the new coin's rules.
+
+| Proof of Deposit                             | Proof of Burn                |
+| -------------------------------------------- | ---------------------------- |
+| Temporary locking                            | Permanent destruction        |
+| Coins can be recovered after the lock period | Coins cannot be recovered    |
+| Temporary economic commitment                | Permanent economic sacrifice |
+
+## **7. Proof of Activity (PoA)**
+
+Proof of Activity is a hybrid consensus mechanism combining Proof of Work and Proof of Stake.
+
+Miner produces candidate block (PoW)
+
+Stakeholders are selected (PoS)
+
+Stakeholders digitally sign block
+
+Block accepted under protocol rules
+
+**Advantage:** Combines computational and stake-based security.
+
+**Limitation:** More complex than using a single consensus mechanism.
+
+In the specific textbook formulation, three stakeholders are randomly selected to sign the block.
+
+## **8. Nothing-at-Stake problem**
+
+The nothing-at-stake problem occurs when validators support multiple competing blockchain branches because doing so involves little or no additional economic cost.
+
+This can create difficulties in reaching consensus.
+
+Slashing and other economic penalties can discourage such behavior.
+
+Mastering_Blockchain_Third_Edition (1).pdf
+
+## **9. Other alternatives to PoW**
+
+These are covered in the textbook's theoretical foundations section, so study their definitions for short questions.
+
+| Mechanism                 | Explanation                                                                                                              |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| Proof of Useful Work      | Mining computations also solve useful scientific problems. Example: Primecoin, which finds special prime number chains.  |
+| Proof of Storage          | Participants demonstrate that they store required data. Also discussed as proof of retrievability in the textbook.       |
+| Non-outsourceable puzzles | Mining puzzles designed to discourage centralized mining pools by making it difficult to outsource mining work securely. |
+
+Mastering_Blockchain_Third_Edition (1).pdf
+
+Mastering_Blockchain_Third_Edition (1).pdf
+
+# **Topic 3: Difficulty Adjustment**
+
+**Possible 10-mark question:** Explain mining difficulty and the difficulty adjustment mechanism in Bitcoin with a suitable numerical example.
+
+## **1. Important terminology**
+
+| Term        | Definition                                                         |
+| ----------- | ------------------------------------------------------------------ |
+| Hash        | Fixed-length output generated by a hash function.                  |
+| Nonce       | A changeable value used by miners to generate different hashes.    |
+| Hash rate   | Number of hash calculations performed per second.                  |
+| Target      | Maximum acceptable numerical value of a valid block hash.          |
+| Difficulty  | Measurement of how difficult it is to find a valid block hash.     |
+| Retargeting | Recalculation of the mining target based on block-generation time. |
+
+Bitcoin uses double SHA-256 hashing, producing a 256-bit hash.
+
+## **2. Mining target**
+
+A block satisfies the Proof of Work requirement when:
+
+\\[ \boxed{\text{Block Hash}\leq\text{Target}} \\]
+
+For example, assume the target is 500.
+
+| Nonce | Generated hash (illustrative) | Result  |
+| ----- | ----------------------------- | ------- |
+| 1     | 750                           | Invalid |
+| 2     | 680                           | Invalid |
+| 3     | 450                           | Valid   |
+| 4     | 500                           | Valid   |
+
+Miners repeatedly change the nonce until a valid hash is generated.
+
+## **3. Relationship between target and difficulty**
+
+\\[ \boxed{\text{Difficulty}\propto\frac{1}{\text{Target}}} \\]
+
+**Higher target**
+
+Lower difficulty
+
+More hashes are valid
+
+**Lower target**
+
+Higher difficulty
+
+Fewer hashes are valid
+
+## **4. Bitcoin difficulty adjustment mechanism**
+
+Bitcoin automatically adjusts mining difficulty to maintain an average block-generation time of approximately 10 minutes.
+
+Block interval
+
+# **10 min**
+
+Adjustment interval
+
+# **2,016**
+
+blocks
+
+Expected duration
+
+# **14 days**
+
+Expected time:
+
+\\[ 2016\times10=20160\text{ minutes} \\]
+
+\\[ =\frac{20160}{60\times24}=14\text{ days} \\]
+
+### **Retargeting formula (Very important)**
+
+\\[ \boxed{T\_{new}=T\_{old}\times \frac{\text{Actual Time}}{\text{Expected Time}}} \\]
+
+For difficulty, the relationship is reversed:
+
+\\[ \boxed{D\_{new}=D\_{old}\times \frac{\text{Expected Time}}{\text{Actual Time}}} \\]
+
+| Actual mining time | Target    | Difficulty |
+| ------------------ | --------- | ---------- |
+| Less than 14 days  | Decreases | Increases  |
+| Equal to 14 days   | Unchanged | Unchanged  |
+| More than 14 days  | Increases | Decreases  |
+
+Bitcoin also limits the adjustment factor to a maximum fourfold change in either direction per retargeting period.
+
+Altcoins_Slides_updated pat1.pptx
+
+## **5. Solved numerical examples**
+
+### **Example 1: Blocks are generated faster**
+
+Suppose the old difficulty is 100 and 2,016 blocks are generated in 7 days. Calculate the new difficulty.
+
+**Solution:**
+
+\\[ D\_{new}=100\times\frac{14}{7} \\]
+
+\\[ \boxed{D\_{new}=200} \\]
+
+Difficulty doubles because blocks are being generated too quickly.
+
+### **Example 2: Blocks are generated slower**
+
+Old difficulty = 300
+
+Actual time = 21 days
+
+Expected time = 14 days
+
+\\[ D\_{new}=300\times\frac{14}{21} \\]
+
+\\[ \boxed{D\_{new}=200} \\]
+
+Difficulty decreases because blocks are being generated too slowly.
+
+### **Interactive numerical practice**
+
+Old difficulty
+
+Actual time for 2,016 blocks
+
+**7 days**
+
+1
+
+14
+
+28
+
+56
+
+New difficulty
+
+# **200**
+
+\\[ D\_{new}=100\times\frac{14}{7} \\]
+
+Blocks generated faster → difficulty increases.
+
+## **6. Why do altcoins need different difficulty algorithms?**
+
+Bitcoin's 2,016-block adjustment interval may be unsuitable for smaller cryptocurrencies because their hashing power can change suddenly.
+
+A **multipool** is a mining pool that switches between cryptocurrencies depending on mining profitability.
+
+Large mining pool joins network
+
+Hash rate increases
+
+Blocks generated rapidly
+
+Mining difficulty increases
+
+Large mining pool leaves
+
+Remaining miners struggle to mine blocks
+
+Therefore, alternative retargeting algorithms are required to respond quickly to changes in hashing power.
+
+# **Topic 4: Difficulty Retargeting Algorithms**
+
+**Possible 10-mark question:** Explain various difficulty adjustment and retargeting algorithms used in alternative cryptocurrencies.
+
+There are four major alternative algorithms in your syllabus's corresponding textbook section.
+
+## **1. Kimoto Gravity Well (KGW)**
+
+Kimoto Gravity Well is an adaptive difficulty retargeting algorithm that adjusts mining difficulty using information from recently generated blocks.
+
+**Working:**
+
+- Examines a variable number of previous blocks.
+- Compares actual and expected block-generation times.
+- Recalculates difficulty at every block.
+- Responds rapidly to changes in hashing power.
+
+**Advantages:** Faster adjustment and reduced problems caused by multipools.
+
+**Limitation:** Certain versions are vulnerable to time-warp attacks.
+
+**First used in:** Megacoin.
+
+## **2. Dark Gravity Wave (DGW)**
+
+Dark Gravity Wave is a difficulty adjustment algorithm that uses previous block-generation times and average difficulty values to calculate new mining difficulty.
+
+**Working:**
+
+- Collects information from recent blocks.
+- Calculates average difficulty.
+- Compares actual and expected mining times.
+- Adjusts difficulty using smoothed historical observations.
+
+**Advantages:**
+
+- Rapid difficulty adjustment.
+- More stable difficulty changes.
+- Designed to mitigate weaknesses of KGW.
+
+**Example:** Dash, formerly Darkcoin.
+
+## **3. DigiShield**
+
+DigiShield is a difficulty retargeting algorithm designed to protect blockchain networks against sudden increases or decreases in hashing power.
+
+**Working:**
+
+- Measures recent block-generation times.
+- Compares them with expected block times.
+- Adjusts mining difficulty frequently.
+- Uses damping or adjustment limits depending on implementation.
+
+**Advantages:**
+
+- Rapid recovery when miners leave.
+- Protection against sudden hash-rate fluctuations.
+- Helps maintain consistent block production.
+
+## **4. MIDAS**
+
+**MIDAS:** Multi-Interval Difficulty Adjustment System.
+
+MIDAS is a retargeting algorithm that uses multiple historical block-time intervals to adjust mining difficulty.
+
+**Working:**
+
+- Observes multiple previous time intervals.
+- Identifies changes in block-generation speed.
+- Adjusts difficulty according to observed changes.
+- Responds to sudden changes in hashing power.
+
+**Advantages:** Adaptive adjustment and improved responsiveness to abrupt hash-rate changes.
+
+## **Comparison of retargeting algorithms**
+
+| Algorithm  | Adjustment approach     | Main feature                          |
+| ---------- | ----------------------- | ------------------------------------- |
+| Bitcoin    | Every 2,016 blocks      | Long adjustment interval              |
+| KGW        | Every block             | Rapid adaptive adjustment             |
+| DGW        | Recent block averages   | Smooth adjustment                     |
+| DigiShield | Frequent adjustment     | Rapid recovery from hash-rate changes |
+| MIDAS      | Multiple time intervals | Responsive difficulty adjustment      |
+
+Altcoins_Slides_updated pat1.pptx
+
+**Exam note:** Learn the working principles of all four algorithms. Their exact implementation formulas vary across cryptocurrencies. Your teacher's notes emphasize the conceptual working, so I have not presented historical implementation-specific equations as universal formulas.
+
+# **Module 1 – Important 2-mark questions**
+
+1\.
+
+What is an altcoin?
+
+2\.
+
+What is a hard fork?
+
+3\.
+
+What is a sidechain?
+
+4\.
+
+What is a two-way peg?
+
+5\.
+
+What is progress freeness?
+
+6\.
+
+What is ASIC?
+
+7\.
+
+What is virtual mining?
+
+8\.
+
+What is coin age?
+
+9\.
+
+What is Proof of Activity?
+
+10\.
+
+What is slashing?
+
+11\.
+
+What is nothing-at-stake?
+
+12\.
+
+What is a nonce?
+
+13\.
+
+What is mining difficulty?
+
+14\.
+
+What is the Bitcoin retargeting interval?
+
+15\.
+
+What is the Bitcoin block-generation interval?
+
+16\.
+
+What is a multipool?
+
+17\.
+
+Where was KGW first implemented?
+
+18\.
+
+Which cryptocurrency introduced DGW?
+
+19\.
+
+What is MIDAS?
+
+# **Most important 10-mark questions**
+
+**Revision checklist**
+
+0/7 revised
+
+Explain altcoins and different methods of initial coin distribution.
+
+Explain the theoretical foundations of altcoins and alternatives to Proof of Work.
+
+Explain Proof of Stake and compare it with Proof of Work.
+
+Explain different types of stake: Coinage, Deposit, Burn and Activity.
+
+Explain difficulty adjustment in Bitcoin with formulas and numerical examples.
+
+Explain KGW, DGW, DigiShield and MIDAS retargeting algorithms.
+
+Explain sidechains and one-way and two-way pegging.
+
+# **Last-minute revision**
+
+| Concept    | Remember                          |
+| ---------- | --------------------------------- |
+| PoW        | Computational work                |
+| PoS        | Cryptocurrency stake              |
+| PoCoinage  | Coins × Time                      |
+| PoDeposit  | Temporary locking                 |
+| PoBurn     | Permanent destruction             |
+| PoActivity | PoW + PoS                         |
+| PoStorage  | Data storage                      |
+| KGW        | Megacoin                          |
+| DGW        | Dash                              |
+| DigiShield | Rapid recovery                    |
+| MIDAS      | Multiple intervals                |
+| Target ↑   | Difficulty ↓                      |
+| Target ↓   | Difficulty ↑                      |
+| Bitcoin    | 2,016 blocks, 14 days, 10 minutes |
+
+**Module 1 completed**
+
+Overall syllabus progress: 1/7 modules (14.3%)
+
+**Up next: Module 2 – Alternative Coins: Development**
+
+Bitcoin limitations, privacy and anonymity, extended Bitcoin protocols, development of altcoins and Initial Coin Offerings (ICOs).
+
+NEXT – Start Module 2

@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 21: Smart Contracts: Foundations — Blockchain Study Guide</title>
+    <meta name="description" content="Smart Contracts – History and Definition, Ricardian Contracts, Smart Contract Templates">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="shared.css">
+
+    <!-- MathJax for LaTeX rendering -->
+    <script>
+    MathJax = {
+        tex: {
+            inlineMath: [['\\(', '\\)']],
+            displayMath: [['\\[', '\\]']],
+            processEscapes: true
+        },
+        options: {
+            skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+        }
+    };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+<style>
+@page { size: A4; margin: 15mm; }
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+    font-family: 'Inter', Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--text-body, #2d3748);
+    margin: 0; padding: 0;
+    background-color: var(--bg-body, #f3f5f8);
+}
+
+.page-container {
+    max-width: 1100px;
+    margin: 25px auto 40px;
+    padding: 40px 55px;
+    background-color: var(--bg-page, #ffffff);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    border-radius: 12px;
+}
+
+.module-banner {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #0284c7 100%);
+    border-radius: 10px;
+    padding: 28px 32px;
+    margin-bottom: 28px;
+    color: #fff;
+    box-shadow: 0 4px 15px rgba(2, 132, 199, 0.2);
+}
+.module-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.18);
+    font-size: 12px; font-weight: 700;
+    padding: 4px 16px; border-radius: 20px;
+    text-transform: uppercase; letter-spacing: 1.5px;
+    border: 1px solid rgba(255,255,255,0.25);
+    margin-bottom: 10px;
+}
+.module-banner-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 26px; font-weight: 700; line-height: 1.3;
+    margin: 0; color: #fff !important; border: none !important; padding: 0 !important;
+}
+
+.nav-toggle { margin-bottom: 24px; }
+.nav-toggle-btn {
+    display: inline-block;
+    background: #0284c7;
+    color: #fff;
+    padding: 8px 18px;
+    border-radius: 6px;
+    font-size: 13px; font-weight: 600;
+    cursor: pointer;
+    border: none;
+    text-decoration: none;
+    transition: background 0.2s;
+}
+.nav-toggle-btn:hover { background: #0369a1; }
+
+.nav-panel {
+    display: none;
+    background: var(--bg-subtle, #f8fafc);
+    border: 1px solid var(--border-color, #e2e8f0);
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-top: 8px;
+    column-count: 2;
+    column-gap: 24px;
+}
+.nav-panel.open { display: block !important; }
+
+.nav-item {
+    display: block;
+    padding: 6px 10px;
+    font-size: 13px;
+    color: var(--link-color, #0284c7);
+    text-decoration: none;
+    border-radius: 4px;
+    break-inside: avoid;
+    transition: all 0.15s;
+}
+.nav-item:hover { background: rgba(2, 132, 199, 0.1); color: #0284c7; }
+.nav-item.current {
+    background: #0284c7;
+    color: #fff !important;
+    font-weight: 600;
+}
+
+h1 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 24px;
+    color: var(--heading-color, #0f172a);
+    border-bottom: 2px solid #0284c7;
+    padding-bottom: 8px;
+    margin-top: 36px; margin-bottom: 18px;
+    line-height: 1.3;
+}
+h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 20px;
+    color: var(--heading-h2, #0369a1);
+    border-left: 5px solid #0284c7;
+    padding-left: 12px;
+    margin-top: 30px; margin-bottom: 14px;
+    line-height: 1.35;
+}
+h3 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 17px;
+    color: var(--heading-h3, #075985);
+    margin-top: 22px; margin-bottom: 10px;
+    line-height: 1.4;
+}
+
+p { margin-top: 0; margin-bottom: 14px; overflow-wrap: break-word; }
+ul, ol { margin-top: 0; margin-bottom: 16px; padding-left: 28px; }
+li { margin-bottom: 6px; }
+hr { border: none; border-top: 1px solid var(--border-color, #e2e8f0); margin: 28px 0; }
+
+code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13.5px;
+    background: var(--code-bg, #f1f5f9);
+    padding: 2px 6px;
+    border-radius: 4px;
+    border: 1px solid var(--border-color, #e2e8f0);
+}
+
+pre {
+    background: #0f172a;
+    color: #f8fafc;
+    padding: 16px;
+    border-radius: 8px;
+    overflow-x: auto;
+    font-size: 13.5px;
+}
+pre code { background: transparent; border: none; color: inherit; padding: 0; }
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 14px;
+}
+th, td {
+    border: 1px solid var(--border-color, #cbd5e1);
+    padding: 10px 14px;
+    text-align: left;
+}
+th {
+    background: var(--table-th-bg, #f1f5f9);
+    font-weight: 700;
+    color: var(--text-heading, #0f172a);
+}
+
+.ref-pill {
+    display: inline-flex;
+    align-items: center;
+    background: rgba(2, 132, 199, 0.08);
+    color: #0284c7;
+    border: 1px solid rgba(2, 132, 199, 0.2);
+    border-radius: 16px;
+    padding: 3px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    margin: 4px 4px 4px 0;
+}
+
+.exam-header-banner {
+    background: linear-gradient(135deg, #1e3a8a, #0284c7);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 16px;
+    padding: 10px 16px;
+    border-radius: 8px;
+    margin: 28px 0 16px 0;
+}
+
+.memory-trick-banner {
+    background: linear-gradient(135deg, #065f46, #10b981);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 15px;
+    padding: 10px 16px;
+    border-radius: 8px;
+    margin: 24px 0 14px 0;
+}
+
+.math-display {
+    margin: 18px 0;
+    overflow-x: auto;
+    text-align: center;
+}
+
+.prev-next {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 40px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border-color, #e2e8f0);
+}
+
+.pn-btn {
+    display: inline-block;
+    background: #0284c7;
+    color: #fff;
+    padding: 10px 22px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    transition: background 0.2s, transform 0.15s;
+}
+.pn-btn:hover { background: #0369a1; transform: translateY(-1px); }
+
+.pn-reader {
+    color: #64748b;
+    font-size: 13.5px;
+    text-decoration: none;
+    font-weight: 500;
+}
+.pn-reader:hover { color: #0284c7; }
+
+/* Dark mode overrides */
+[data-theme="dark"] .page-container {
+    background-color: var(--bg-page, #0b1120);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+[data-theme="dark"] code {
+    background: #1e293b;
+    border-color: #334155;
+    color: #38bdf8;
+}
+[data-theme="dark"] th {
+    background: #1e293b;
+    color: #f8fafc;
+}
+[data-theme="dark"] .nav-panel {
+    background: #0f172a;
+    border-color: #1e293b;
+}
+
+@media (max-width: 768px) {
+    .page-container { padding: 24px 18px; margin: 15px auto; }
+    .module-banner { padding: 20px; }
+    .module-banner-title { font-size: 20px; }
+    .nav-panel { column-count: 1; }
+}
+
+.notes-toc { margin: 0 0 28px; padding: 14px 18px; border: 1px solid var(--border-color); border-radius: 8px; background: var(--bg-subtle); }
+.notes-toc summary { cursor: pointer; font-weight: 700; }
+.notes-toc ul { margin-bottom: 0; }
+.module-content h2[id] { scroll-margin-top: 85px; }
+.module-content h2 { margin-top: 34px; border-bottom: 1px solid var(--border-color); padding-bottom: 7px; }
+.table-scroll { overflow-x: auto; }
+.note-diagram { display: flex; flex-wrap: wrap; align-items: stretch; justify-content: center; gap: 10px; margin: 20px 0; padding: 18px; border: 1px solid var(--border-color); border-radius: 10px; background: var(--bg-subtle); }
+.diagram-node { flex: 0 1 auto; min-width: 0; max-width: 100%; text-align: center; overflow-wrap: anywhere; padding: 10px 14px; border: 1px solid var(--border-color); border-radius: 8px; background: var(--bg-page); box-shadow: inset 0 3px #0284c7; }
+.diagram-arrow { align-self: center; color: var(--link-color); font-size: 20px; font-weight: 700; }
+.diagram-branch { display: flex; align-items: stretch; justify-content: center; gap: 10px; }
+.diagram-grid, .diagram-flow:has(> :nth-child(7)) { display: grid; grid-template-columns: minmax(0, 1fr); width: min(100%, 650px); margin-inline: auto; }
+.diagram-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr)); width: auto; }
+.diagram-flow:has(> :nth-child(7)) .diagram-arrow { justify-self: center; line-height: 1; transform: rotate(90deg); }
+@media (max-width: 600px) {
+    .diagram-flow, .diagram-bidirectional { flex-direction: column; }
+    .diagram-arrow { transform: rotate(90deg); line-height: 1; }
+    .diagram-branch > * { flex: 1; }
+}
+</style>
+</head>
+<body>
+
+<!-- GLOBAL NAVIGATION HEADER -->
+<header class="global-navbar">
+    <div class="nav-container">
+        <a href="index.html" class="nav-brand">
+            <span class="nav-brand-icon">⚡</span>
+            <span class="nav-brand-text">OmniCourse<span class="nav-brand-accent">.Hub</span></span>
+        </a>
+        <div class="nav-links">
+            <a href="index.html" class="nav-link"><span class="icon">🏠</span> All Subjects</a>
+            <div class="nav-dropdown">
+    <button class="nav-dropdown-btn active"><span class="icon">⛓️</span> Blockchain (25) ▾</button>
+    <div class="nav-dropdown-menu">
+        <a href="blockchain.html" class="nav-dropdown-header">📋 Blockchain Syllabus Hub (All 25)</a>
+        <div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #0284c7; padding: 4px 14px; text-transform: uppercase;">Unit I (Mods 1–4)</div>
+        <a href="blockchain-module-1.html">Module 1: Growth, History of Blockchain & Bitcoin</a>
+        <a href="blockchain-module-2.html">Module 2: Distributed Systems & Blockchain</a>
+        <a href="blockchain-module-3.html">Module 3: Consensus Protocols</a>
+        <a href="blockchain-module-4.html">Module 4: Decentralization</a>
+        <div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #0284c7; padding: 4px 14px; text-transform: uppercase;">Unit II (Mods 5–8)</div>
+        <a href="blockchain-module-5.html">Module 5: Symmetric Cryptography</a>
+        <a href="blockchain-module-6.html">Module 6: Public Key Cryptography</a>
+        <a href="blockchain-module-7.html">Module 7: Digital Signatures + Cryptographic Constructs</a>
+        <a href="blockchain-module-8.html">Module 8: SHA & Cryptographic Hash Functions</a>
+        <div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #0284c7; padding: 4px 14px; text-transform: uppercase;">Unit III (Mods 9–13)</div>
+        <a href="blockchain-module-9.html">Module 9: Consensus Problem, Analysis & Design</a>
+        <a href="blockchain-module-10.html">Module 10: Classification & Traditional Consensus (Paxos, Raft, PBFT)</a>
+        <a href="blockchain-module-11.html">Module 11: Blockchain Consensus (PoW, PoS, DPoS) & Selection</a>
+        <a href="blockchain-module-12.html">Module 12: Bitcoin Architecture, Keys & Transactions</a>
+        <a href="blockchain-module-13.html">Module 13: Bitcoin Blockchain, Network, Mining & Forks</a>
+        <div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #0284c7; padding: 4px 14px; text-transform: uppercase;">Unit IV (Mods 14–18)</div>
+        <a href="blockchain-module-14.html">Module 14: The Bitcoin Network</a>
+        <a href="blockchain-module-15.html">Module 15: Bitcoin Wallets</a>
+        <a href="blockchain-module-16.html">Module 16: Bitcoin Payments</a>
+        <a href="blockchain-module-17.html">Module 17: Innovation in Bitcoin and Advanced Protocols</a>
+        <a href="blockchain-module-18.html">Module 18: Bitcoin Investment, Buying and Selling Bitcoin</a>
+        <div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #0284c7; padding: 4px 14px; text-transform: uppercase;">Unit V (Mods 19–22)</div>
+        <a href="blockchain-module-19.html">Module 19: Alternative Coins: Foundations</a>
+        <a href="blockchain-module-20.html">Module 20: Alternative Coins: Development</a>
+        <a href="blockchain-module-21.html">Module 21: Smart Contracts: Foundations</a>
+        <a href="blockchain-module-22.html">Module 22: Smart Contracts: Implementation</a>
+        <div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #0284c7; padding: 4px 14px; text-transform: uppercase;">Unit VI (Mods 23–25)</div>
+        <a href="blockchain-module-23.html">Module 23: Ethereum 101</a>
+        <a href="blockchain-module-24.html">Module 24: Further Ethereum</a>
+        <a href="blockchain-module-25.html">Module 25: Introducing Web3</a>
+        <a href="blockchain_guide.html" class="nav-dropdown-special">📖 Full 8-Module Reader</a>
+    </div>
+</div>
+            <div class="nav-dropdown">
+                <button class="nav-dropdown-btn"><span class="icon">🐍</span> Django Course (45) ▾</button>
+                <div class="nav-dropdown-menu">
+                    <a href="django.html" class="nav-dropdown-header">📋 Django Syllabus Hub</a>
+                    <a href="module-1.html">Module 1: Introduction to Web &amp; Django</a>
+                    <a href="module-2.html">Module 2: Project Architecture</a>
+                    <a href="django_guide.html" class="nav-dropdown-special">📖 Full 45-Module Reader</a>
+                </div>
+            </div>
+            <div class="nav-dropdown">
+                <button class="nav-dropdown-btn"><span class="icon">📐</span> Mathematics (29) ▾</button>
+                <div class="nav-dropdown-menu">
+                    <a href="maths.html" class="nav-dropdown-header">📋 Mathematics Syllabus Hub (All 29)</a>
+                    <div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #7c3aed; padding: 4px 14px; text-transform: uppercase; background: rgba(124, 58, 237, 0.08);">Unit I: Divisibility & Base Expansions</div>
+                    <a href="maths-module-1.html">Module 1: Divisibility and the Division Algorithm</a>
+                    <a href="maths-module-2.html">Module 2: Modular Arithmetic and Congruences</a>
+                    <a href="maths-module-3.html">Module 3: Integer Representations and Base Expansions</a>
+                    <a href="maths-module-4.html">Module 4: Octal, Hexadecimal & Fast Base Conversions</a>
+                    <a href="maths-module-5.html">Module 5: Algorithms for Integer Operations</a>
+                    <div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #7c3aed; padding: 4px 14px; text-transform: uppercase; background: rgba(124, 58, 237, 0.08);">Unit II: Primes, Divisibility Tests & GCD</div>
+                    <a href="maths-module-6.html">Module 6: Prime and Composite Numbers</a>
+                    <a href="maths-module-7.html">Module 7: Fundamental Theorem of Arithmetic</a>
+                    <a href="maths-module-8.html">Module 8: Trial Division and the Sieve of Eratosthenes</a>
+                    <a href="maths-module-9.html">Module 9: Prime Number Theorem and Prime Distribution</a>
+                    <a href="maths-module-10.html">Module 10: GCD, LCM and the Euclidean Algorithm</a>
+                    <a href="maths-module-11.html">Module 11: GCD as a Linear Combination (Bézout's Theorem)</a>
+                    <div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #7c3aed; padding: 4px 14px; text-transform: uppercase; background: rgba(124, 58, 237, 0.08);">Unit III: Congruences, CRT & Fermat/Euler</div>
+                    <a href="maths-module-12.html">Module 12: Linear Congruences and Modular Inverses</a>
+                    <a href="maths-module-13.html">Module 13: Chinese Remainder Theorem (CRT)</a>
+                    <a href="maths-module-14.html">Module 14: Computer Arithmetic with Large Integers</a>
+                    <a href="maths-module-15.html">Module 15: Fermat's Little Theorem (FLT)</a>
+                    <a href="maths-module-16.html">Module 16: Applications of Congruences</a>
+                    <a href="maths-module-17.html">Module 17: Mixed MCQ Mastery and Final Revision</a>
+                    <div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #7c3aed; padding: 4px 14px; text-transform: uppercase; background: rgba(124, 58, 237, 0.08);">Unit IV: Classical Cryptography & Ciphers</div>
+                    <a href="maths-module-18.html">Module 18: Introduction to Cryptography & Security Models</a>
+                    <a href="maths-module-19.html">Module 19: Classical Cryptography & Substitution Ciphers</a>
+                    <a href="maths-module-20.html">Module 20: Shift Cipher and Caesar Cipher</a>
+                    <a href="maths-module-21.html">Module 21: Affine Cipher & Modular Inverses</a>
+                    <a href="maths-module-22.html">Module 22: Vigenère Polyalphabetic Cipher & Tableau</a>
+                    <a href="maths-module-23.html">Module 23: Hill Cipher & Matrix Cryptography</a>
+                    <a href="maths-module-24.html">Module 24: Permutation & Transposition Ciphers</a>
+                    <a href="maths-module-25.html">Module 25: Mathematical Cryptosystems & Attack Models</a>
+                    <div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #7c3aed; padding: 4px 14px; text-transform: uppercase; background: rgba(124, 58, 237, 0.08);">Unit V: Public Key Cryptography & Modern Protocols</div>
+                    <a href="maths-module-26.html">Module 26: Foundations of Public Key Cryptography & Fast Modular Exponentiation</a>
+                    <a href="maths-module-27.html">Module 27: Diffie-Hellman Key Exchange & Discrete Logarithm Problem</a>
+                    <a href="maths-module-28.html">Module 28: The RSA Cryptosystem: Key Generation, Encryption & Decryption</a>
+                    <a href="maths-module-29.html">Module 29: The ElGamal Cryptosystem & Comprehensive Unit V Exam Mastery</a>
+                </div>
+            </div>
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" onclick="toggleTheme()">
+                <span class="theme-toggle-icon">🌙</span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<main class="page-container">
+    <header class="module-banner">
+        <div class="module-badge">Unit V • Module 21 of 25</div>
+        <h1 class="module-banner-title">Module 3/7 – Smart Contracts: Foundations</h1>
+    </header>
+    <div class="nav-toggle">
+        <button class="nav-toggle-btn" onclick="document.getElementById('bcNavPanel').classList.toggle('open')">
+            📚 All 25 Blockchain Modules ▾
+        </button>
+        <div class="nav-panel" id="bcNavPanel">
+<div class="nav-unit-header" style="font-weight: 800; font-size: 11.5px; text-transform: uppercase; color: #0284c7; margin: 12px 0 6px 4px; letter-spacing: 0.5px; break-inside: avoid;">Unit I: Blockchain Fundamentals</div>
+<a class="nav-item" href="blockchain-module-1.html">1. Growth, History of Blockchain & Bitcoin</a>
+<a class="nav-item" href="blockchain-module-2.html">2. Distributed Systems & Blockchain</a>
+<a class="nav-item" href="blockchain-module-3.html">3. Consensus Protocols</a>
+<a class="nav-item" href="blockchain-module-4.html">4. Decentralization</a>
+<div class="nav-unit-header" style="font-weight: 800; font-size: 11.5px; text-transform: uppercase; color: #0284c7; margin: 12px 0 6px 4px; letter-spacing: 0.5px; break-inside: avoid;">Unit II: Cryptographic Primitives</div>
+<a class="nav-item" href="blockchain-module-5.html">5. Symmetric Cryptography</a>
+<a class="nav-item" href="blockchain-module-6.html">6. Public Key Cryptography</a>
+<a class="nav-item" href="blockchain-module-7.html">7. Digital Signatures + Cryptographic Constructs</a>
+<a class="nav-item" href="blockchain-module-8.html">8. SHA & Cryptographic Hash Functions</a>
+<div class="nav-unit-header" style="font-weight: 800; font-size: 11.5px; text-transform: uppercase; color: #0284c7; margin: 12px 0 6px 4px; letter-spacing: 0.5px; break-inside: avoid;">Unit III: Consensus & Bitcoin Core</div>
+<a class="nav-item" href="blockchain-module-9.html">9. Consensus Problem, Analysis & Design</a>
+<a class="nav-item" href="blockchain-module-10.html">10. Classification & Traditional Consensus (Paxos, Raft, PBFT)</a>
+<a class="nav-item" href="blockchain-module-11.html">11. Blockchain Consensus (PoW, PoS, DPoS) & Selection</a>
+<a class="nav-item" href="blockchain-module-12.html">12. Bitcoin Architecture, Keys & Transactions</a>
+<a class="nav-item" href="blockchain-module-13.html">13. Bitcoin Blockchain, Network, Mining & Forks</a>
+<div class="nav-unit-header" style="font-weight: 800; font-size: 11.5px; text-transform: uppercase; color: #0284c7; margin: 12px 0 6px 4px; letter-spacing: 0.5px; break-inside: avoid;">Unit IV: Bitcoin Network, Wallets, Payments & Economics</div>
+<a class="nav-item" href="blockchain-module-14.html">14. The Bitcoin Network</a>
+<a class="nav-item" href="blockchain-module-15.html">15. Bitcoin Wallets</a>
+<a class="nav-item" href="blockchain-module-16.html">16. Bitcoin Payments</a>
+<a class="nav-item" href="blockchain-module-17.html">17. Innovation in Bitcoin and Advanced Protocols</a>
+<a class="nav-item" href="blockchain-module-18.html">18. Bitcoin Investment, Buying and Selling Bitcoin</a>
+<div class="nav-unit-header" style="font-weight: 800; font-size: 11.5px; text-transform: uppercase; color: #0284c7; margin: 12px 0 6px 4px; letter-spacing: 0.5px; break-inside: avoid;">Unit V: Alternative Coins &amp; Smart Contracts</div>
+<a class="nav-item" href="blockchain-module-19.html">19. Alternative Coins: Foundations</a>
+<a class="nav-item" href="blockchain-module-20.html">20. Alternative Coins: Development</a>
+<span class="nav-item current" aria-current="page">21. Smart Contracts: Foundations</span>
+<a class="nav-item" href="blockchain-module-22.html">22. Smart Contracts: Implementation</a>
+<div class="nav-unit-header" style="font-weight: 800; font-size: 11.5px; text-transform: uppercase; color: #0284c7; margin: 12px 0 6px 4px; letter-spacing: 0.5px; break-inside: avoid;">Unit VI: Ethereum &amp; Web3</div>
+<a class="nav-item" href="blockchain-module-23.html">23. Ethereum 101</a>
+<a class="nav-item" href="blockchain-module-24.html">24. Further Ethereum</a>
+<a class="nav-item" href="blockchain-module-25.html">25. Introducing Web3</a>
+        </div>
+    </div>
+
+    <details class="notes-toc">
+        <summary>On this page</summary>
+        <ul><li><a href="#section-1">Topic 1: Smart Contracts – History and Definition</a></li><li><a href="#section-2">Topic 2: Ricardian Contracts</a></li><li><a href="#section-3">Topic 3: Smart Contract Templates</a></li><li><a href="#section-4">Module 3 – Important 2-mark questions</a></li><li><a href="#section-5">Most important 10-mark questions</a></li><li><a href="#section-6">Last-minute revision</a></li></ul>
+    </details>
+    <article class="module-content">
+<p>Unit V • CSE436 Blockchain</p>
+<p>Module 3 of 7</p>
+<p><strong>Syllabus coverage:</strong> History, definition, Ricardian contracts and smart contract templates.</p>
+<p>We will cover Oracles, deploying smart contracts and DAO in Module 4, completing Unit V. I have cross-checked these topics with your official syllabus. </p>
+<p><span class="ref-pill">BLOCKCHAIN SYLLABUS.pdf</span></p>
+<h2 id="section-1"><strong>Topic 1: Smart Contracts – History and Definition</strong></h2>
+<p><strong>Possible 10-mark question:</strong> Explain smart contracts, their history, characteristics, working, advantages and applications.</p>
+<h3><strong>1. History of Smart Contracts</strong></h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Year</th>
+<th>Development</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1990s</td>
+<td>Nick Szabo introduced the concept of smart contracts.</td>
+</tr>
+<tr>
+<td>2009</td>
+<td>Bitcoin implemented limited smart contract functionality using Bitcoin Script.</td>
+</tr>
+<tr>
+<td>2015</td>
+<td>Ethereum introduced a general-purpose blockchain platform for smart contracts.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Nick Szabo proposed smart contracts to achieve the following objectives:</p>
+<ul>
+<li>Automatically execute contractual terms.</li>
+<li>Reduce dependency on trusted intermediaries.</li>
+<li>Reduce fraud and transaction costs.</li>
+<li>Minimize accidental and malicious exceptions.</li>
+<li>Enforce payment terms and contractual conditions.</li>
+</ul>
+<p><span class="ref-pill">Mastering_Blockchain_Third_Edition (1).pdf</span></p>
+<h3><strong>2. Definition</strong></h3>
+<p><strong>Learn this textbook definition for the examination:</strong></p>
+<p>A smart contract is a secure and unstoppable computer program representing an agreement that is automatically executable and enforceable.</p>
+<p>In simple words, a smart contract is a program that executes predefined business logic when specified conditions are satisfied.</p>
+<p><strong>Basic principle:</strong> If a condition is satisfied, execute the corresponding action.</p>
+<h3><strong>3. Working of Smart Contracts</strong></h3>
+<figure class="note-diagram diagram-flow">
+    <div class="diagram-node">Parties define agreement</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">Convert agreement into code</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">Deploy on blockchain</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">Receive transaction or input</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">Check predefined conditions</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span><div class="diagram-branch">
+    <div class="diagram-node">Condition satisfied<br>
+Execute action</div>
+    <div class="diagram-node">Condition not satisfied<br>
+Reject or skip action</div></div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">Result recorded on blockchain</div>
+</figure>
+<h4><strong>Example: Vending Machine</strong></h4>
+<p>A vending machine is a simple analogy for a smart contract.</p>
+<ul>
+<li>Customer inserts ₹20.</li>
+<li>Machine checks the payment.</li>
+<li>If sufficient payment is received, the product is delivered.</li>
+<li>Otherwise, the product is not delivered.</li>
+</ul>
+<p>No shopkeeper is required to execute the transaction.</p>
+<h3><strong>4. Six properties of Smart Contracts</strong></h3>
+<p><strong>Very important — these are the exact six properties listed in your textbook.</strong></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Automatically executable</strong></td>
+<td>Executes programmed instructions when triggered without requiring manual execution of each step.</td>
+</tr>
+<tr>
+<td><strong>Enforceable</strong></td>
+<td>Programmed contractual conditions are enforced automatically.</td>
+</tr>
+<tr>
+<td><strong>Secure</strong></td>
+<td>Provides tamper resistance and security guarantees.</td>
+</tr>
+<tr>
+<td><strong>Deterministic</strong></td>
+<td>Same input and initial state produce the same output.</td>
+</tr>
+<tr>
+<td><strong>Semantically sound</strong></td>
+<td>Contract is meaningful and understandable to humans and computers.</td>
+</tr>
+<tr>
+<td><strong>Unstoppable</strong></td>
+<td>Ideally, adversaries or unfavorable conditions cannot disrupt valid execution.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The textbook considers the first four properties fundamental, while the last two may be relaxed depending on the application.</p>
+<p><span class="ref-pill">Mastering_Blockchain_Third_Edition (1).pdf</span></p>
+<h4><strong>Deterministic property</strong></h4>
+<p>Suppose a contract calculates:</p>
+<div class="math-display">\[f(x)=x+10\]</div>
+<p>If the input is 20:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Node</th>
+<th>Input</th>
+<th>Output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Node A</td>
+<td>20</td>
+<td>30</td>
+</tr>
+<tr>
+<td>Node B</td>
+<td>20</td>
+<td>30</td>
+</tr>
+<tr>
+<td>Node C</td>
+<td>20</td>
+<td>30</td>
+</tr>
+</tbody>
+</table></div>
+<p>All nodes must produce the same result to maintain consensus.</p>
+<h4><strong>Code is Law</strong></h4>
+<p>It is the principle that contractual rules are enforced through computer code rather than relying entirely on a third-party arbitrator.</p>
+<p>Technical enforcement does not necessarily mean legal enforceability.</p>
+<h3><strong>5. Advantages and limitations</strong></h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Advantages</th>
+<th>Limitations</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Automation</td>
+<td>Programming errors</td>
+</tr>
+<tr>
+<td>Reduced intermediaries</td>
+<td>Difficulty modifying deployed code</td>
+</tr>
+<tr>
+<td>Reduced operational costs</td>
+<td>Security vulnerabilities</td>
+</tr>
+<tr>
+<td>Transparency</td>
+<td>Legal uncertainties</td>
+</tr>
+<tr>
+<td>Faster execution</td>
+<td>Dependency on external data</td>
+</tr>
+<tr>
+<td>Tamper resistance</td>
+<td>Limited handling of complex exceptions</td>
+</tr>
+</tbody>
+</table></div>
+<h3><strong>6. Applications</strong></h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Application</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Banking</td>
+<td>Automated payments</td>
+</tr>
+<tr>
+<td>Insurance</td>
+<td>Automated claim processing</td>
+</tr>
+<tr>
+<td>Supply chain</td>
+<td>Payment after delivery confirmation</td>
+</tr>
+<tr>
+<td>Real estate</td>
+<td>Digital ownership transfer</td>
+</tr>
+<tr>
+<td>Trade finance</td>
+<td>Automated settlement</td>
+</tr>
+<tr>
+<td>Identity management</td>
+<td>Digital identity verification</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section-2"><strong>Topic 2: Ricardian Contracts</strong></h2>
+<p><strong>Possible 10-mark question:</strong> Explain Ricardian contracts, their properties, Bowtie model and differences from smart contracts.</p>
+<p>This topic follows your <code>Ricardian_Contracts.pptx</code>.</p>
+<h3><strong>1. Definition</strong></h3>
+<p>A Ricardian contract is a digitally signed agreement that is human-readable, machine-readable and identified using a secure cryptographic hash.</p>
+<p>It establishes a bridge between legal agreements and computer-based transaction systems.</p>
+<h3><strong>2. History</strong></h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Introduced by</td>
+<td>Ian Grigg</td>
+</tr>
+<tr>
+<td>Period</td>
+<td>Late 1990s</td>
+</tr>
+<tr>
+<td>Original application</td>
+<td>Ricardo bond trading and payment system</td>
+</tr>
+<tr>
+<td>Purpose</td>
+<td>Connect legal agreements with digital financial transactions</td>
+</tr>
+</tbody>
+</table></div>
+<h3><strong>3. Why are Ricardian contracts required?</strong></h3>
+<p>Traditional legal contracts are understandable to humans but difficult for computers to process automatically.</p>
+<p>Executable smart contracts are understandable to computers but may not express the complete legal meaning of an agreement.</p>
+<p>Ricardian contracts bridge this gap.</p>
+<h3><strong>4. Seven properties of Ricardian Contracts</strong></h3>
+<p><strong>Remember all seven for a 10-mark answer.</strong></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Offered by issuer</td>
+<td>An issuer offers the contract to holders.</td>
+</tr>
+<tr>
+<td>2. Valuable right</td>
+<td>Represents a valuable right managed by the issuer.</td>
+</tr>
+<tr>
+<td>3. Human-readable</td>
+<td>Contains understandable legal prose.</td>
+</tr>
+<tr>
+<td>4. Machine-readable</td>
+<td>Contains structured data that software can parse.</td>
+</tr>
+<tr>
+<td>5. Digitally signed</td>
+<td>Supports authentication and integrity verification.</td>
+</tr>
+<tr>
+<td>6. Keys and server information</td>
+<td>Contains relevant cryptographic keys and server information.</td>
+</tr>
+<tr>
+<td>7. Unique secure identifier</td>
+<td>Uses a cryptographic hash to identify the agreement.</td>
+</tr>
+</tbody>
+</table></div>
+<p><span class="ref-pill">Ricardian_Contracts.pptx</span></p>
+<h3><strong>5. Ricardian Contract Tuple</strong></h3>
+<p>A Ricardian contract can be represented as a tuple of three objects.</p>
+<div class="math-display">\[\boxed{RC=(Prose,\ Parameters,\ Code)}\]</div>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Prose</td>
+<td>Legal contract written in natural language.</td>
+</tr>
+<tr>
+<td>Parameters</td>
+<td>Structured values connecting legal prose and executable code.</td>
+</tr>
+<tr>
+<td>Code</td>
+<td>Computer-understandable implementation of contractual logic.</td>
+</tr>
+</tbody>
+</table></div>
+<h4><strong>Example: Loan agreement</strong></h4>
+<p><strong>Prose:</strong> The borrower shall repay ₹1,00,000 over 12 months at 8% annual interest.</p>
+<p><strong>Parameters:</strong></p>
+<pre><code>principal = 100000
+currency = INR
+interest_rate = 0.08
+duration = 12 months
+</code></pre>
+<p><strong>Code:</strong> Implements the relevant repayment calculation and payment rules.</p>
+<h3><strong>6. Ricardian Bowtie Model</strong></h3>
+<p><strong>Very important diagram for examination.</strong></p>
+<p>Simplified Bowtie model based on your lecture PPT.</p>
+<figure class="note-diagram diagram-flow">
+    <div class="diagram-node">World of Law</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">Cryptographic hash</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">World of Accountancy</div>
+</figure>
+<h4><strong>Working of Bowtie Model</strong></h4>
+<ol>
+<li>A legal contract is prepared.</li>
+<li>Machine-readable tags are included.</li>
+<li>The issuer digitally signs the contract.</li>
+<li>A cryptographic hash of the document is generated.</li>
+<li>The first transaction references the contract hash.</li>
+<li>Subsequent transactions reference the same hash.</li>
+</ol>
+<p>The hash connects the <strong>World of Law</strong> with the <strong>World of Accountancy</strong>.</p>
+<p><strong>Genesis transaction:</strong> The first operational transaction referencing the Ricardian contract's hash. It is not the same as a blockchain's genesis block.</p>
+<p><span class="ref-pill">Ricardian_Contracts.pptx</span></p>
+<h3><strong>7. Semantic Richness and Performance Richness</strong></h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Semantic richness</th>
+<th>Performance richness</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Describes the meaning of an agreement.</td>
+<td>Describes what the computer can execute.</td>
+</tr>
+<tr>
+<td>Focuses on rights and obligations.</td>
+<td>Focuses on executable actions.</td>
+</tr>
+<tr>
+<td>Associated with denotational semantics.</td>
+<td>Associated with operational semantics.</td>
+</tr>
+<tr>
+<td>Example: Legal repayment obligation.</td>
+<td>Example: Automated repayment calculation.</td>
+</tr>
+</tbody>
+</table></div>
+<p>An ideal smart legal contract combines both semantic and performance richness.</p>
+<p><strong>Denotational semantics:</strong> What the contract means.</p>
+<p><strong>Operational semantics:</strong> How the contract executes or behaves.</p>
+<h3><strong>8. Ricardian Contract vs Smart Contract</strong></h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Basis</th>
+<th>Ricardian Contract</th>
+<th>Smart Contract</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Primary purpose</td>
+<td>Represent legal agreements</td>
+<td>Execute programmed logic</td>
+</tr>
+<tr>
+<td>Readability</td>
+<td>Human and machine-readable</td>
+<td>Primarily machine-readable</td>
+</tr>
+<tr>
+<td>Main focus</td>
+<td>Legal meaning</td>
+<td>Automatic execution</td>
+</tr>
+<tr>
+<td>Identification</td>
+<td>Cryptographic document hash</td>
+<td>Deployed program identity</td>
+</tr>
+<tr>
+<td>Digital signature</td>
+<td>Defining property</td>
+<td>Used in transaction authorization</td>
+</tr>
+<tr>
+<td>Execution</td>
+<td>Not necessarily automatic</td>
+<td>Executes programmed rules</td>
+</tr>
+<tr>
+<td>Legal terms</td>
+<td>Explicitly represented</td>
+<td>Not necessarily represented</td>
+</tr>
+</tbody>
+</table></div>
+<p>Both types of contracts can complement each other.</p>
+<p><span class="ref-pill">Ricardian_Contracts.pptx</span></p>
+<h2 id="section-3"><strong>Topic 3: Smart Contract Templates</strong></h2>
+<p><strong>Possible 10-mark question:</strong> Explain smart contract templates, their architecture, working, DSL and CLACK.</p>
+<p>This topic follows your <code>Smart_Contract_Templates.pptx</code>.</p>
+<h3><strong>1. Definition</strong></h3>
+<p>A smart contract template is a reusable standardized framework for creating smart legal agreements by combining legal prose, structured parameters and executable business logic.</p>
+<p>Smart contract templates extend the concept of Ricardian contracts.</p>
+<p>They were proposed by <strong>Christopher D. Clack and colleagues in 2016</strong>, particularly for financial agreements.</p>
+<h3><strong>2. Components of Smart Contract Templates</strong></h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Legal prose</td>
+<td>Standard legal terms and conditions.</td>
+</tr>
+<tr>
+<td>Parameters</td>
+<td>Variable values such as amount, duration and interest rate.</td>
+</tr>
+<tr>
+<td>Executable code</td>
+<td>Implements selected contractual rules.</td>
+</tr>
+</tbody>
+</table></div>
+<h3><strong>3. Working of Smart Contract Templates</strong></h3>
+<figure class="note-diagram diagram-flow">
+    <div class="diagram-node"><strong>Standard Template</strong><br>
+Reusable clauses and placeholders</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node"><strong>Enter Parameters</strong><br>
+Name, amount, rate and duration</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node"><strong>Final Agreement</strong><br>
+Legal terms and structured data</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node"><strong>Review and Signature</strong></div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node"><strong>Execution</strong><br>
+Linked code or workflow</div>
+</figure>
+<h3><strong>4. Example: Bank Loan Template</strong></h3>
+<p>A bank creates a common loan template containing repayment obligations, default conditions, dispute resolution and borrower rights.</p>
+<p><strong>Interactive smart contract template</strong></p>
+<p>Change the parameters to generate different agreements using the same template.</p>
+<p>Borrower name</p>
+<p>Principal (₹)</p>
+<p>Annual interest (%)</p>
+<p>Duration (months)</p>
+<p><span>12</span> · <span>24</span> · <span>36</span></p>
+<p><strong>Generated agreement</strong></p>
+<p>The borrower, Priya, agrees to repay a principal amount of ₹1,00,000 at an annual interest rate of 8% over a period of 12 months.</p>
+<p>Illustrative agreement only. The legal structure remains unchanged while parameters change.</p>
+<p>This reduces repetitive drafting and improves consistency.</p>
+<h3><strong>5. Contract Lifecycle</strong></h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Creation</td>
+<td>Design the reusable contract template.</td>
+</tr>
+<tr>
+<td>Formatting</td>
+<td>Insert parameters and organize contractual terms.</td>
+</tr>
+<tr>
+<td>Review</td>
+<td>Verify terms and obtain required approvals.</td>
+</tr>
+<tr>
+<td>Execution</td>
+<td>Perform the relevant contractual logic.</td>
+</tr>
+<tr>
+<td>Serialization</td>
+<td>Convert contract information into a format suitable for storage or transmission.</td>
+</tr>
+</tbody>
+</table></div>
+<p><span class="ref-pill">Smart_Contract_Templates.pptx</span></p>
+<h3><strong>6. Domain-Specific Language (DSL)</strong></h3>
+<p>A Domain-Specific Language is a programming or specification language designed for a particular application domain.</p>
+<p>Examples of domains include insurance products, financial derivatives and trading strategies.</p>
+<h4><strong>DSL vs GPL</strong></h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>DSL</th>
+<th>GPL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Domain-Specific Language</td>
+<td>General-Purpose Language</td>
+</tr>
+<tr>
+<td>Designed for a specific domain</td>
+<td>Designed for multiple domains</td>
+</tr>
+<tr>
+<td>Specialized vocabulary</td>
+<td>Broad programming capabilities</td>
+</tr>
+<tr>
+<td>Focused functionality</td>
+<td>General functionality</td>
+</tr>
+<tr>
+<td>Example: Financial contract language</td>
+<td>Example: Java, Python</td>
+</tr>
+</tbody>
+</table></div>
+<h3><strong>7. CLACK</strong></h3>
+<p><strong>Full form:</strong> Common Language for Augmented Contract Knowledge.</p>
+<p>CLACK is a proposed language for representing and processing smart contract templates.</p>
+<h4><strong>Objectives of CLACK</strong></h4>
+<ul>
+<li>Represent legal prose.</li>
+<li>Connect legal terms with executable logic.</li>
+<li>Support cross-platform execution.</li>
+<li>Support cryptographic functions.</li>
+<li>Improve the representation of financial contracts.</li>
+</ul>
+<p>CLACK is a research proposal, not a widely deployed programming language.</p>
+<h3><strong>8. Solidity and Vyper</strong></h3>
+<p>Solidity and Vyper are programming languages used to develop Ethereum smart contracts.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Template layer</th>
+<th>Implementation layer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Legal clauses</td>
+<td>Executable code</td>
+</tr>
+<tr>
+<td>Contract parameters</td>
+<td>Business logic</td>
+</tr>
+<tr>
+<td>Rights and obligations</td>
+<td>Programmed operations</td>
+</tr>
+</tbody>
+</table></div>
+<p>A template is not itself a deployed smart contract. Solidity or Vyper may be used to implement its executable rules.</p>
+<h3><strong>9. Graphical Contract Modeling</strong></h3>
+<p>Your PPT also describes a proposed graphical approach that allows domain experts to model contracts without directly writing programming code.</p>
+<figure class="note-diagram diagram-flow">
+    <div class="diagram-node">Choose contract type</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">Define terms and parameters</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">Connect conditions and outcomes</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">Generate contract model</div>
+</figure>
+<h3><strong>10. Advantages and limitations</strong></h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Advantages</th>
+<th>Limitations</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reusability</td>
+<td>Complex legal exceptions</td>
+</tr>
+<tr>
+<td>Standardization</td>
+<td>Legal and code alignment</td>
+</tr>
+<tr>
+<td>Reduced repetitive work</td>
+<td>Security concerns</td>
+</tr>
+<tr>
+<td>Easy customization</td>
+<td>Version management</td>
+</tr>
+<tr>
+<td>Structured processing</td>
+<td>Legal enforceability challenges</td>
+</tr>
+<tr>
+<td>Consistency</td>
+<td>Deployment correctness</td>
+</tr>
+</tbody>
+</table></div>
+<p><span class="ref-pill">Smart_Contract_Templates.pptx</span></p>
+<h2 id="section-4"><strong>Module 3 – Important 2-mark questions</strong></h2>
+<p>Tap a question to reveal its answer.</p>
+<ol>
+<li>
+<p>Who introduced smart contracts?</p>
+</li>
+<li>
+<p>Define a smart contract.</p>
+</li>
+<li>
+<p>What are the six properties of smart contracts?</p>
+</li>
+<li>
+<p>What is determinism?</p>
+</li>
+<li>
+<p>What is Code is Law?</p>
+</li>
+<li>
+<p>Who introduced Ricardian contracts?</p>
+</li>
+<li>
+<p>What was the first application of Ricardian contracts?</p>
+</li>
+<li>
+<p>What is a Ricardian contract?</p>
+</li>
+<li>
+<p>What are the three components of a Ricardian contract?</p>
+</li>
+<li>
+<p>What is the Bowtie model?</p>
+</li>
+<li>
+<p>What is a genesis transaction?</p>
+</li>
+<li>
+<p>What is semantic richness?</p>
+</li>
+<li>
+<p>What is performance richness?</p>
+</li>
+<li>
+<p>What is denotational semantics?</p>
+</li>
+<li>
+<p>What is operational semantics?</p>
+</li>
+<li>
+<p>What is a smart contract template?</p>
+</li>
+<li>
+<p>Who proposed smart contract templates?</p>
+</li>
+<li>
+<p>What is DSL?</p>
+</li>
+<li>
+<p>What is GPL?</p>
+</li>
+<li>
+<p>What is the full form of CLACK?</p>
+</li>
+<li>
+<p>What is serialization?</p>
+</li>
+<li>
+<p>Name two Ethereum smart contract languages.</p>
+</li>
+</ol>
+<h2 id="section-5"><strong>Most important 10-mark questions</strong></h2>
+<p><strong>Revision checklist</strong></p>
+<p>0/5 revised</p>
+<ul>
+<li>Explain smart contracts, their history, working and six properties.</li>
+<li>Explain Ricardian contracts and their seven defining properties.</li>
+<li>Explain the Ricardian Bowtie model with a diagram.</li>
+<li>Differentiate between Ricardian contracts and smart contracts.</li>
+<li>Explain smart contract templates, their working, DSL and CLACK.</li>
+</ul>
+<h2 id="section-6"><strong>Last-minute revision</strong></h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Keyword</th>
+<th>Remember</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Smart contracts</td>
+<td>Nick Szabo</td>
+</tr>
+<tr>
+<td>Smart contract properties</td>
+<td>Six</td>
+</tr>
+<tr>
+<td>Ricardian contracts</td>
+<td>Ian Grigg</td>
+</tr>
+<tr>
+<td>Ricardian properties</td>
+<td>Seven</td>
+</tr>
+<tr>
+<td>Ricardian tuple</td>
+<td>Prose, parameters, code</td>
+</tr>
+<tr>
+<td>Bowtie model</td>
+<td>Law → Hash → Accountancy</td>
+</tr>
+<tr>
+<td>Denotational semantics</td>
+<td>Meaning</td>
+</tr>
+<tr>
+<td>Operational semantics</td>
+<td>Execution</td>
+</tr>
+<tr>
+<td>Templates</td>
+<td>Reusable legal framework</td>
+</tr>
+<tr>
+<td>Christopher Clack</td>
+<td>Smart contract templates, 2016</td>
+</tr>
+<tr>
+<td>DSL</td>
+<td>Domain-Specific Language</td>
+</tr>
+<tr>
+<td>CLACK</td>
+<td>Common Language for Augmented Contract Knowledge</td>
+</tr>
+<tr>
+<td>Serialization</td>
+<td>Storage and transmission format</td>
+</tr>
+</tbody>
+</table></div>
+<p>I used your lecture PPTs for Ricardian contracts and templates, and your textbook for smart contract history and definitions. The diagrams are simplified for examination writing.</p>
+<p><strong>Module 3 completed</strong></p>
+<p>Overall progress: 3/7 modules (42.86%)</p>
+<p><strong>Up next: Module 4 – Smart Contracts: Advanced</strong></p>
+<p>Oracles, types of oracles, deploying smart contracts and the DAO.</p>
+<p>After Module 4, your entire Unit V will be completed.</p>
+<p><a class="pn-btn" href="blockchain-module-22.html">NEXT – Start Module 4</a></p>
+    </article>
+    <nav class="prev-next" aria-label="Module navigation">
+        <a class="pn-btn" href="blockchain-module-20.html">&larr; Module 20</a>
+        <a class="pn-reader" href="blockchain.html#unit-5">Blockchain Hub</a>
+        <a class="pn-btn" href="blockchain-module-22.html">Module 22 &rarr;</a>
+    </nav>
+</main>
+<script src="shared.js"></script>
+</body>
+</html>

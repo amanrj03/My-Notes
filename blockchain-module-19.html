@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 19: Alternative Coins: Foundations — Blockchain Study Guide</title>
+    <meta name="description" content="Introduction to Altcoins, Theoretical Foundations of Altcoins, Difficulty Adjustment, Difficulty Retargeting Algorithms">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="shared.css">
+
+    <!-- MathJax for LaTeX rendering -->
+    <script>
+    MathJax = {
+        tex: {
+            inlineMath: [['\\(', '\\)']],
+            displayMath: [['\\[', '\\]']],
+            processEscapes: true
+        },
+        options: {
+            skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+        }
+    };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+<style>
+@page { size: A4; margin: 15mm; }
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+    font-family: 'Inter', Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--text-body, #2d3748);
+    margin: 0; padding: 0;
+    background-color: var(--bg-body, #f3f5f8);
+}
+
+.page-container {
+    max-width: 1100px;
+    margin: 25px auto 40px;
+    padding: 40px 55px;
+    background-color: var(--bg-page, #ffffff);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    border-radius: 12px;
+}
+
+.module-banner {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #0284c7 100%);
+    border-radius: 10px;
+    padding: 28px 32px;
+    margin-bottom: 28px;
+    color: #fff;
+    box-shadow: 0 4px 15px rgba(2, 132, 199, 0.2);
+}
+.module-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.18);
+    font-size: 12px; font-weight: 700;
+    padding: 4px 16px; border-radius: 20px;
+    text-transform: uppercase; letter-spacing: 1.5px;
+    border: 1px solid rgba(255,255,255,0.25);
+    margin-bottom: 10px;
+}
+.module-banner-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 26px; font-weight: 700; line-height: 1.3;
+    margin: 0; color: #fff !important; border: none !important; padding: 0 !important;
+}
+
+.nav-toggle { margin-bottom: 24px; }
+.nav-toggle-btn {
+    display: inline-block;
+    background: #0284c7;
+    color: #fff;
+    padding: 8px 18px;
+    border-radius: 6px;
+    font-size: 13px; font-weight: 600;
+    cursor: pointer;
+    border: none;
+    text-decoration: none;
+    transition: background 0.2s;
+}
+.nav-toggle-btn:hover { background: #0369a1; }
+
+.nav-panel {
+    display: none;
+    background: var(--bg-subtle, #f8fafc);
+    border: 1px solid var(--border-color, #e2e8f0);
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-top: 8px;
+    column-count: 2;
+    column-gap: 24px;
+}
+.nav-panel.open { display: block !important; }
+
+.nav-item {
+    display: block;
+    padding: 6px 10px;
+    font-size: 13px;
+    color: var(--link-color, #0284c7);
+    text-decoration: none;
+    border-radius: 4px;
+    break-inside: avoid;
+    transition: all 0.15s;
+}
+.nav-item:hover { background: rgba(2, 132, 199, 0.1); color: #0284c7; }
+.nav-item.current {
+    background: #0284c7;
+    color: #fff !important;
+    font-weight: 600;
+}
+
+h1 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 24px;
+    color: var(--heading-color, #0f172a);
+    border-bottom: 2px solid #0284c7;
+    padding-bottom: 8px;
+    margin-top: 36px; margin-bottom: 18px;
+    line-height: 1.3;
+}
+h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 20px;
+    color: var(--heading-h2, #0369a1);
+    border-left: 5px solid #0284c7;
+    padding-left: 12px;
+    margin-top: 30px; margin-bottom: 14px;
+    line-height: 1.35;
+}
+h3 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 17px;
+    color: var(--heading-h3, #075985);
+    margin-top: 22px; margin-bottom: 10px;
+    line-height: 1.4;
+}
+
+p { margin-top: 0; margin-bottom: 14px; overflow-wrap: break-word; }
+ul, ol { margin-top: 0; margin-bottom: 16px; padding-left: 28px; }
+li { margin-bottom: 6px; }
+hr { border: none; border-top: 1px solid var(--border-color, #e2e8f0); margin: 28px 0; }
+
+code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13.5px;
+    background: var(--code-bg, #f1f5f9);
+    padding: 2px 6px;
+    border-radius: 4px;
+    border: 1px solid var(--border-color, #e2e8f0);
+}
+
+pre {
+    background: #0f172a;
+    color: #f8fafc;
+    padding: 16px;
+    border-radius: 8px;
+    overflow-x: auto;
+    font-size: 13.5px;
+}
+pre code { background: transparent; border: none; color: inherit; padding: 0; }
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 14px;
+}
+th, td {
+    border: 1px solid var(--border-color, #cbd5e1);
+    padding: 10px 14px;
+    text-align: left;
+}
+th {
+    background: var(--table-th-bg, #f1f5f9);
+    font-weight: 700;
+    color: var(--text-heading, #0f172a);
+}
+
+.ref-pill {
+    display: inline-flex;
+    align-items: center;
+    background: rgba(2, 132, 199, 0.08);
+    color: #0284c7;
+    border: 1px solid rgba(2, 132, 199, 0.2);
+    border-radius: 16px;
+    padding: 3px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    margin: 4px 4px 4px 0;
+}
+
+.exam-header-banner {
+    background: linear-gradient(135deg, #1e3a8a, #0284c7);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 16px;
+    padding: 10px 16px;
+    border-radius: 8px;
+    margin: 28px 0 16px 0;
+}
+
+.memory-trick-banner {
+    background: linear-gradient(135deg, #065f46, #10b981);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 15px;
+    padding: 10px 16px;
+    border-radius: 8px;
+    margin: 24px 0 14px 0;
+}
+
+.math-display {
+    margin: 18px 0;
+    overflow-x: auto;
+    text-align: center;
+}
+
+.prev-next {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 40px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border-color, #e2e8f0);
+}
+
+.pn-btn {
+    display: inline-block;
+    background: #0284c7;
+    color: #fff;
+    padding: 10px 22px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    transition: background 0.2s, transform 0.15s;
+}
+.pn-btn:hover { background: #0369a1; transform: translateY(-1px); }
+
+.pn-reader {
+    color: #64748b;
+    font-size: 13.5px;
+    text-decoration: none;
+    font-weight: 500;
+}
+.pn-reader:hover { color: #0284c7; }
+
+/* Dark mode overrides */
+[data-theme="dark"] .page-container {
+    background-color: var(--bg-page, #0b1120);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+[data-theme="dark"] code {
+    background: #1e293b;
+    border-color: #334155;
+    color: #38bdf8;
+}
+[data-theme="dark"] th {
+    background: #1e293b;
+    color: #f8fafc;
+}
+[data-theme="dark"] .nav-panel {
+    background: #0f172a;
+    border-color: #1e293b;
+}
+
+@media (max-width: 768px) {
+    .page-container { padding: 24px 18px; margin: 15px auto; }
+    .module-banner { padding: 20px; }
+    .module-banner-title { font-size: 20px; }
+    .nav-panel { column-count: 1; }
+}
+
+.notes-toc { margin: 0 0 28px; padding: 14px 18px; border: 1px solid var(--border-color); border-radius: 8px; background: var(--bg-subtle); }
+.notes-toc summary { cursor: pointer; font-weight: 700; }
+.notes-toc ul { margin-bottom: 0; }
+.module-content h2[id] { scroll-margin-top: 85px; }
+.module-content h2 { margin-top: 34px; border-bottom: 1px solid var(--border-color); padding-bottom: 7px; }
+.table-scroll { overflow-x: auto; }
+.note-diagram { display: flex; flex-wrap: wrap; align-items: stretch; justify-content: center; gap: 10px; margin: 20px 0; padding: 18px; border: 1px solid var(--border-color); border-radius: 10px; background: var(--bg-subtle); }
+.diagram-node { flex: 0 1 auto; min-width: 0; max-width: 100%; text-align: center; overflow-wrap: anywhere; padding: 10px 14px; border: 1px solid var(--border-color); border-radius: 8px; background: var(--bg-page); box-shadow: inset 0 3px #0284c7; }
+.diagram-arrow { align-self: center; color: var(--link-color); font-size: 20px; font-weight: 700; }
+.diagram-branch { display: flex; align-items: stretch; justify-content: center; gap: 10px; }
+.diagram-grid, .diagram-flow:has(> :nth-child(7)) { display: grid; grid-template-columns: minmax(0, 1fr); width: min(100%, 650px); margin-inline: auto; }
+.diagram-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr)); width: auto; }
+.diagram-flow:has(> :nth-child(7)) .diagram-arrow { justify-self: center; line-height: 1; transform: rotate(90deg); }
+@media (max-width: 600px) {
+    .diagram-flow, .diagram-bidirectional { flex-direction: column; }
+    .diagram-arrow { transform: rotate(90deg); line-height: 1; }
+    .diagram-branch > * { flex: 1; }
+}
+</style>
+</head>
+<body>
+
+<!-- GLOBAL NAVIGATION HEADER -->
+<header class="global-navbar">
+    <div class="nav-container">
+        <a href="index.html" class="nav-brand">
+            <span class="nav-brand-icon">⚡</span>
+            <span class="nav-brand-text">OmniCourse<span class="nav-brand-accent">.Hub</span></span>
+        </a>
+        <div class="nav-links">
+            <a href="index.html" class="nav-link"><span class="icon">🏠</span> All Subjects</a>
+            <div class="nav-dropdown">
+    <button class="nav-dropdown-btn active"><span class="icon">⛓️</span> Blockchain (25) ▾</button>
+    <div class="nav-dropdown-menu">
+        <a href="blockchain.html" class="nav-dropdown-header">📋 Blockchain Syllabus Hub (All 25)</a>
+        <div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #0284c7; padding: 4px 14px; text-transform: uppercase;">Unit I (Mods 1–4)</div>
+        <a href="blockchain-module-1.html">Module 1: Growth, History of Blockchain & Bitcoin</a>
+        <a href="blockchain-module-2.html">Module 2: Distributed Systems & Blockchain</a>
+        <a href="blockchain-module-3.html">Module 3: Consensus Protocols</a>
+        <a href="blockchain-module-4.html">Module 4: Decentralization</a>
+        <div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #0284c7; padding: 4px 14px; text-transform: uppercase;">Unit II (Mods 5–8)</div>
+        <a href="blockchain-module-5.html">Module 5: Symmetric Cryptography</a>
+        <a href="blockchain-module-6.html">Module 6: Public Key Cryptography</a>
+        <a href="blockchain-module-7.html">Module 7: Digital Signatures + Cryptographic Constructs</a>
+        <a href="blockchain-module-8.html">Module 8: SHA & Cryptographic Hash Functions</a>
+        <div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #0284c7; padding: 4px 14px; text-transform: uppercase;">Unit III (Mods 9–13)</div>
+        <a href="blockchain-module-9.html">Module 9: Consensus Problem, Analysis & Design</a>
+        <a href="blockchain-module-10.html">Module 10: Classification & Traditional Consensus (Paxos, Raft, PBFT)</a>
+        <a href="blockchain-module-11.html">Module 11: Blockchain Consensus (PoW, PoS, DPoS) & Selection</a>
+        <a href="blockchain-module-12.html">Module 12: Bitcoin Architecture, Keys & Transactions</a>
+        <a href="blockchain-module-13.html">Module 13: Bitcoin Blockchain, Network, Mining & Forks</a>
+        <div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #0284c7; padding: 4px 14px; text-transform: uppercase;">Unit IV (Mods 14–18)</div>
+        <a href="blockchain-module-14.html">Module 14: The Bitcoin Network</a>
+        <a href="blockchain-module-15.html">Module 15: Bitcoin Wallets</a>
+        <a href="blockchain-module-16.html">Module 16: Bitcoin Payments</a>
+        <a href="blockchain-module-17.html">Module 17: Innovation in Bitcoin and Advanced Protocols</a>
+        <a href="blockchain-module-18.html">Module 18: Bitcoin Investment, Buying and Selling Bitcoin</a>
+        <div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #0284c7; padding: 4px 14px; text-transform: uppercase;">Unit V (Mods 19–22)</div>
+        <a href="blockchain-module-19.html">Module 19: Alternative Coins: Foundations</a>
+        <a href="blockchain-module-20.html">Module 20: Alternative Coins: Development</a>
+        <a href="blockchain-module-21.html">Module 21: Smart Contracts: Foundations</a>
+        <a href="blockchain-module-22.html">Module 22: Smart Contracts: Implementation</a>
+        <div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #0284c7; padding: 4px 14px; text-transform: uppercase;">Unit VI (Mods 23–25)</div>
+        <a href="blockchain-module-23.html">Module 23: Ethereum 101</a>
+        <a href="blockchain-module-24.html">Module 24: Further Ethereum</a>
+        <a href="blockchain-module-25.html">Module 25: Introducing Web3</a>
+        <a href="blockchain_guide.html" class="nav-dropdown-special">📖 Full 8-Module Reader</a>
+    </div>
+</div>
+            <div class="nav-dropdown">
+                <button class="nav-dropdown-btn"><span class="icon">🐍</span> Django Course (45) ▾</button>
+                <div class="nav-dropdown-menu">
+                    <a href="django.html" class="nav-dropdown-header">📋 Django Syllabus Hub</a>
+                    <a href="module-1.html">Module 1: Introduction to Web &amp; Django</a>
+                    <a href="module-2.html">Module 2: Project Architecture</a>
+                    <a href="django_guide.html" class="nav-dropdown-special">📖 Full 45-Module Reader</a>
+                </div>
+            </div>
+            <div class="nav-dropdown">
+                <button class="nav-dropdown-btn"><span class="icon">📐</span> Mathematics (29) ▾</button>
+                <div class="nav-dropdown-menu">
+                    <a href="maths.html" class="nav-dropdown-header">📋 Mathematics Syllabus Hub (All 29)</a>
+                    <div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #7c3aed; padding: 4px 14px; text-transform: uppercase; background: rgba(124, 58, 237, 0.08);">Unit I: Divisibility & Base Expansions</div>
+                    <a href="maths-module-1.html">Module 1: Divisibility and the Division Algorithm</a>
+                    <a href="maths-module-2.html">Module 2: Modular Arithmetic and Congruences</a>
+                    <a href="maths-module-3.html">Module 3: Integer Representations and Base Expansions</a>
+                    <a href="maths-module-4.html">Module 4: Octal, Hexadecimal & Fast Base Conversions</a>
+                    <a href="maths-module-5.html">Module 5: Algorithms for Integer Operations</a>
+                    <div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #7c3aed; padding: 4px 14px; text-transform: uppercase; background: rgba(124, 58, 237, 0.08);">Unit II: Primes, Divisibility Tests & GCD</div>
+                    <a href="maths-module-6.html">Module 6: Prime and Composite Numbers</a>
+                    <a href="maths-module-7.html">Module 7: Fundamental Theorem of Arithmetic</a>
+                    <a href="maths-module-8.html">Module 8: Trial Division and the Sieve of Eratosthenes</a>
+                    <a href="maths-module-9.html">Module 9: Prime Number Theorem and Prime Distribution</a>
+                    <a href="maths-module-10.html">Module 10: GCD, LCM and the Euclidean Algorithm</a>
+                    <a href="maths-module-11.html">Module 11: GCD as a Linear Combination (Bézout's Theorem)</a>
+                    <div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #7c3aed; padding: 4px 14px; text-transform: uppercase; background: rgba(124, 58, 237, 0.08);">Unit III: Congruences, CRT & Fermat/Euler</div>
+                    <a href="maths-module-12.html">Module 12: Linear Congruences and Modular Inverses</a>
+                    <a href="maths-module-13.html">Module 13: Chinese Remainder Theorem (CRT)</a>
+                    <a href="maths-module-14.html">Module 14: Computer Arithmetic with Large Integers</a>
+                    <a href="maths-module-15.html">Module 15: Fermat's Little Theorem (FLT)</a>
+                    <a href="maths-module-16.html">Module 16: Applications of Congruences</a>
+                    <a href="maths-module-17.html">Module 17: Mixed MCQ Mastery and Final Revision</a>
+                    <div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #7c3aed; padding: 4px 14px; text-transform: uppercase; background: rgba(124, 58, 237, 0.08);">Unit IV: Classical Cryptography & Ciphers</div>
+                    <a href="maths-module-18.html">Module 18: Introduction to Cryptography & Security Models</a>
+                    <a href="maths-module-19.html">Module 19: Classical Cryptography & Substitution Ciphers</a>
+                    <a href="maths-module-20.html">Module 20: Shift Cipher and Caesar Cipher</a>
+                    <a href="maths-module-21.html">Module 21: Affine Cipher & Modular Inverses</a>
+                    <a href="maths-module-22.html">Module 22: Vigenère Polyalphabetic Cipher & Tableau</a>
+                    <a href="maths-module-23.html">Module 23: Hill Cipher & Matrix Cryptography</a>
+                    <a href="maths-module-24.html">Module 24: Permutation & Transposition Ciphers</a>
+                    <a href="maths-module-25.html">Module 25: Mathematical Cryptosystems & Attack Models</a>
+                    <div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #7c3aed; padding: 4px 14px; text-transform: uppercase; background: rgba(124, 58, 237, 0.08);">Unit V: Public Key Cryptography & Modern Protocols</div>
+                    <a href="maths-module-26.html">Module 26: Foundations of Public Key Cryptography & Fast Modular Exponentiation</a>
+                    <a href="maths-module-27.html">Module 27: Diffie-Hellman Key Exchange & Discrete Logarithm Problem</a>
+                    <a href="maths-module-28.html">Module 28: The RSA Cryptosystem: Key Generation, Encryption & Decryption</a>
+                    <a href="maths-module-29.html">Module 29: The ElGamal Cryptosystem & Comprehensive Unit V Exam Mastery</a>
+                </div>
+            </div>
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" onclick="toggleTheme()">
+                <span class="theme-toggle-icon">🌙</span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<main class="page-container">
+    <header class="module-banner">
+        <div class="module-badge">Unit V • Module 19 of 25</div>
+        <h1 class="module-banner-title">Module 1/7 – Alternative Coins: Foundations</h1>
+    </header>
+    <div class="nav-toggle">
+        <button class="nav-toggle-btn" onclick="document.getElementById('bcNavPanel').classList.toggle('open')">
+            📚 All 25 Blockchain Modules ▾
+        </button>
+        <div class="nav-panel" id="bcNavPanel">
+<div class="nav-unit-header" style="font-weight: 800; font-size: 11.5px; text-transform: uppercase; color: #0284c7; margin: 12px 0 6px 4px; letter-spacing: 0.5px; break-inside: avoid;">Unit I: Blockchain Fundamentals</div>
+<a class="nav-item" href="blockchain-module-1.html">1. Growth, History of Blockchain & Bitcoin</a>
+<a class="nav-item" href="blockchain-module-2.html">2. Distributed Systems & Blockchain</a>
+<a class="nav-item" href="blockchain-module-3.html">3. Consensus Protocols</a>
+<a class="nav-item" href="blockchain-module-4.html">4. Decentralization</a>
+<div class="nav-unit-header" style="font-weight: 800; font-size: 11.5px; text-transform: uppercase; color: #0284c7; margin: 12px 0 6px 4px; letter-spacing: 0.5px; break-inside: avoid;">Unit II: Cryptographic Primitives</div>
+<a class="nav-item" href="blockchain-module-5.html">5. Symmetric Cryptography</a>
+<a class="nav-item" href="blockchain-module-6.html">6. Public Key Cryptography</a>
+<a class="nav-item" href="blockchain-module-7.html">7. Digital Signatures + Cryptographic Constructs</a>
+<a class="nav-item" href="blockchain-module-8.html">8. SHA & Cryptographic Hash Functions</a>
+<div class="nav-unit-header" style="font-weight: 800; font-size: 11.5px; text-transform: uppercase; color: #0284c7; margin: 12px 0 6px 4px; letter-spacing: 0.5px; break-inside: avoid;">Unit III: Consensus & Bitcoin Core</div>
+<a class="nav-item" href="blockchain-module-9.html">9. Consensus Problem, Analysis & Design</a>
+<a class="nav-item" href="blockchain-module-10.html">10. Classification & Traditional Consensus (Paxos, Raft, PBFT)</a>
+<a class="nav-item" href="blockchain-module-11.html">11. Blockchain Consensus (PoW, PoS, DPoS) & Selection</a>
+<a class="nav-item" href="blockchain-module-12.html">12. Bitcoin Architecture, Keys & Transactions</a>
+<a class="nav-item" href="blockchain-module-13.html">13. Bitcoin Blockchain, Network, Mining & Forks</a>
+<div class="nav-unit-header" style="font-weight: 800; font-size: 11.5px; text-transform: uppercase; color: #0284c7; margin: 12px 0 6px 4px; letter-spacing: 0.5px; break-inside: avoid;">Unit IV: Bitcoin Network, Wallets, Payments & Economics</div>
+<a class="nav-item" href="blockchain-module-14.html">14. The Bitcoin Network</a>
+<a class="nav-item" href="blockchain-module-15.html">15. Bitcoin Wallets</a>
+<a class="nav-item" href="blockchain-module-16.html">16. Bitcoin Payments</a>
+<a class="nav-item" href="blockchain-module-17.html">17. Innovation in Bitcoin and Advanced Protocols</a>
+<a class="nav-item" href="blockchain-module-18.html">18. Bitcoin Investment, Buying and Selling Bitcoin</a>
+<div class="nav-unit-header" style="font-weight: 800; font-size: 11.5px; text-transform: uppercase; color: #0284c7; margin: 12px 0 6px 4px; letter-spacing: 0.5px; break-inside: avoid;">Unit V: Alternative Coins &amp; Smart Contracts</div>
+<span class="nav-item current" aria-current="page">19. Alternative Coins: Foundations</span>
+<a class="nav-item" href="blockchain-module-20.html">20. Alternative Coins: Development</a>
+<a class="nav-item" href="blockchain-module-21.html">21. Smart Contracts: Foundations</a>
+<a class="nav-item" href="blockchain-module-22.html">22. Smart Contracts: Implementation</a>
+<div class="nav-unit-header" style="font-weight: 800; font-size: 11.5px; text-transform: uppercase; color: #0284c7; margin: 12px 0 6px 4px; letter-spacing: 0.5px; break-inside: avoid;">Unit VI: Ethereum &amp; Web3</div>
+<a class="nav-item" href="blockchain-module-23.html">23. Ethereum 101</a>
+<a class="nav-item" href="blockchain-module-24.html">24. Further Ethereum</a>
+<a class="nav-item" href="blockchain-module-25.html">25. Introducing Web3</a>
+        </div>
+    </div>
+
+    <details class="notes-toc">
+        <summary>On this page</summary>
+        <ul><li><a href="#section-1">Topic 1: Introduction to Altcoins</a></li><li><a href="#section-2">Topic 2: Theoretical Foundations of Altcoins</a></li><li><a href="#section-3">Topic 3: Difficulty Adjustment</a></li><li><a href="#section-4">Topic 4: Difficulty Retargeting Algorithms</a></li><li><a href="#section-5">Module 1 – Important 2-mark questions</a></li><li><a href="#section-6">Most important 10-mark questions</a></li><li><a href="#section-7">Last-minute revision</a></li></ul>
+    </details>
+    <article class="module-content">
+<p>Unit V • CSE436 Blockchain</p>
+<p>Module 1 of 7</p>
+<p><strong>Syllabus coverage:</strong> Introduction to altcoins, theoretical foundations, difficulty adjustment and retargeting algorithms. </p>
+<p><span class="ref-pill">BLOCKCHAIN SYLLABUS.pdf</span></p>
+<h2 id="section-1"><strong>Topic 1: Introduction to Altcoins</strong></h2>
+<p><strong>Possible 10-mark question:</strong> What are alternative coins? Explain their features and methods of initial coin distribution.</p>
+<h4><strong>1. Definition</strong></h4>
+<p>Altcoins (Alternative Coins) are cryptocurrencies other than Bitcoin, developed to provide alternative features, consensus mechanisms, transaction speeds, privacy or functionality.</p>
+<p>Namecoin, introduced in 2011, was an early altcoin.</p>
+<h4><strong>2. Why are Altcoins required?</strong></h4>
+<ul>
+<li><strong>Transaction speed:</strong> Faster transaction confirmation.</li>
+<li><strong>Scalability:</strong> Support for increased transaction volumes.</li>
+<li><strong>Privacy:</strong> Improved transaction confidentiality.</li>
+<li><strong>Energy efficiency:</strong> Alternatives to energy-intensive mining.</li>
+<li><strong>Consensus:</strong> Introduction of alternative consensus mechanisms.</li>
+<li><strong>Functionality:</strong> Support for smart contracts and specialized applications.</li>
+</ul>
+<h4><strong>3. Examples of Altcoins</strong></h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Altcoin</th>
+<th>Main feature</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Litecoin</td>
+<td>Faster block generation</td>
+</tr>
+<tr>
+<td>Namecoin</td>
+<td>Decentralized naming system</td>
+</tr>
+<tr>
+<td>Ethereum</td>
+<td>Smart contracts and DApps</td>
+</tr>
+<tr>
+<td>Zcash</td>
+<td>Enhanced transaction privacy</td>
+</tr>
+<tr>
+<td>Dash</td>
+<td>Fast payments</td>
+</tr>
+</tbody>
+</table></div>
+<h4><strong>4. How are Altcoins created?</strong></h4>
+<p>There are two common approaches:</p>
+<ul>
+<li><strong>New blockchain:</strong> Developing a separate blockchain with its own rules.</li>
+<li><strong>Forking:</strong> Modifying an existing blockchain's code or consensus rules.</li>
+</ul>
+<p>A hard fork is a change in blockchain protocol that is not backward-compatible with previous consensus rules. If both rule sets continue to be followed, the blockchain can split.</p>
+<p><strong>Example:</strong> Ethereum and Ethereum Classic split following the 2016 DAO incident. We will study the DAO in detail in Module 4.</p>
+<h4><strong>5. Initial distribution of Altcoins</strong></h4>
+<p>There are four major methods described in your teacher's notes.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>New blockchain</td>
+<td>Coins are issued through the rules of a newly created blockchain.</td>
+</tr>
+<tr>
+<td>Proof of Burn</td>
+<td>Existing coins are permanently destroyed to qualify for new coins.</td>
+</tr>
+<tr>
+<td>Proof of Ownership</td>
+<td>Users prove ownership of existing coins to qualify for new coins without destroying them.</td>
+</tr>
+<tr>
+<td>Pegged sidechain</td>
+<td>Assets are transferred between linked blockchains using a peg mechanism.</td>
+</tr>
+</tbody>
+</table></div>
+<p><span class="ref-pill">Altcoins_Slides_updated pat1.pptx</span></p>
+<h4><strong>6. Sidechains and pegging</strong></h4>
+<p>A <strong>sidechain</strong> is a separate blockchain connected to another blockchain through a mechanism called a peg.</p>
+<ul>
+<li><strong>One-way peg:</strong> Allows movement of assets in one direction.</li>
+<li><strong>Two-way peg:</strong> Allows movement of assets in both directions.</li>
+</ul>
+<p>Two-way pegged sidechain mechanism</p>
+<figure class="note-diagram diagram-bidirectional">
+    <div class="diagram-node">Main chain</div><span class="diagram-arrow" aria-hidden="true"><span>↔</span></span>
+    <div class="diagram-node">Two-way peg</div><span class="diagram-arrow" aria-hidden="true"><span>↔</span></span>
+    <div class="diagram-node">Sidechain</div>
+</figure>
+<p><strong>Advantages of sidechains:</strong> Scalability, interoperability, experimentation with new features and reduced load on the main chain.</p>
+<h4><strong>7. Market capitalization</strong></h4>
+<p>Market capitalization represents the market value of all circulating coins.</p>
+<div class="math-display">\[\text{Market Cap}=\text{Coin Price}\times\text{Circulating Supply}\]</div>
+<p><strong>Example:</strong> If the coin price is ₹20 and circulating supply is 10,000 coins:</p>
+<div class="math-display">\[20\times10000=\boxed{₹2,00,000}\]</div>
+<h2 id="section-2"><strong>Topic 2: Theoretical Foundations of Altcoins</strong></h2>
+<p><strong>Possible 10-mark question:</strong> Explain the theoretical foundations of alternative coins and various alternatives to Proof of Work.</p>
+<p>The theoretical foundations of altcoins focus on improving blockchain consensus, reducing computational requirements, preventing mining centralization and introducing alternative mining mechanisms.</p>
+<h3><strong>1. Properties of a good mining puzzle</strong></h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Progress freeness</td>
+<td>Previous unsuccessful attempts do not increase the probability of success of the next attempt.</td>
+</tr>
+<tr>
+<td>Adjustable difficulty</td>
+<td>Mining difficulty can change according to network hashing power.</td>
+</tr>
+<tr>
+<td>Quick verification</td>
+<td>The solution should be difficult to find but easy to verify.</td>
+</tr>
+<tr>
+<td>ASIC resistance</td>
+<td>Reduces the advantage of specialized mining hardware.</td>
+</tr>
+<tr>
+<td>Memory hardness</td>
+<td>Requires substantial memory to solve mining puzzles.</td>
+</tr>
+<tr>
+<td>Chained hashing</td>
+<td>Uses multiple hash functions sequentially.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>ASIC:</strong> Application-Specific Integrated Circuit.</p>
+<h4><strong>ASIC-resistant algorithms</strong></h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Algorithm</th>
+<th>Cryptocurrency</th>
+<th>Approach</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SHA-256d</td>
+<td>Bitcoin</td>
+<td>Double SHA-256 hashing</td>
+</tr>
+<tr>
+<td>Scrypt</td>
+<td>Litecoin</td>
+<td>Memory-intensive hashing</td>
+</tr>
+<tr>
+<td>X11</td>
+<td>Dash</td>
+<td>Combination of 11 hash functions</td>
+</tr>
+</tbody>
+</table></div>
+<p>Scrypt and X11 were initially intended to resist ASIC mining, but specialized hardware was subsequently developed for both. </p>
+<p><span class="ref-pill">Mastering_Blockchain_Third_Edition (1).pdf</span></p>
+<h3><strong>2. Proof of Work (PoW)</strong></h3>
+<p>Proof of Work is a consensus mechanism in which miners perform computational work to find a valid block hash.</p>
+<p><strong>Working:</strong></p>
+<ol>
+<li>Collect and verify transactions.</li>
+<li>Create a candidate block.</li>
+<li>Change the nonce and calculate the hash.</li>
+<li>Repeat until the hash satisfies the target.</li>
+<li>Broadcast the block for verification.</li>
+<li>Receive the mining reward if the block is accepted.</li>
+</ol>
+<p><strong>Advantages:</strong> Security, decentralized consensus and easy verification.</p>
+<p><strong>Disadvantages:</strong> High electricity consumption, expensive hardware and mining centralization.</p>
+<p><strong>Example:</strong> Bitcoin.</p>
+<h3><strong>3. Proof of Stake (PoS)</strong></h3>
+<p>Proof of Stake is a consensus mechanism in which participants stake cryptocurrency to become eligible to propose or validate blocks.</p>
+<p>It is also known as <strong>virtual mining</strong>. Peercoin introduced an early implementation in 2012.</p>
+<figure class="note-diagram diagram-flow">
+    <div class="diagram-node">Lock cryptocurrency as stake</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">Validator selection</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">Propose and validate block</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">Block added to blockchain</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">Validator receives reward</div>
+</figure>
+<p><strong>Validator:</strong> A network participant responsible for proposing or verifying blocks according to consensus rules.</p>
+<p><strong>Slashing:</strong> A penalty involving the loss of staked cryptocurrency for certain serious violations of consensus rules.</p>
+<p><strong>Advantages:</strong></p>
+<ul>
+<li>Lower energy consumption.</li>
+<li>Reduced hardware requirements.</li>
+<li>Economic incentives for honest participation.</li>
+<li>No continuous competitive hash calculations.</li>
+</ul>
+<p><strong>Disadvantages:</strong></p>
+<ul>
+<li>Potential concentration of stake.</li>
+<li>Nothing-at-stake problem in some designs.</li>
+<li>Complex validator selection and penalty mechanisms.</li>
+</ul>
+<p><strong>Example:</strong> Ethereum, since September 2022.</p>
+<h4><strong>PoW vs PoS (Important comparison)</strong></h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>PoW</th>
+<th>PoS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Participants</td>
+<td>Miners</td>
+<td>Validators</td>
+</tr>
+<tr>
+<td>Main resource</td>
+<td>Computational power</td>
+<td>Cryptocurrency stake</td>
+</tr>
+<tr>
+<td>Energy consumption</td>
+<td>High</td>
+<td>Comparatively low</td>
+</tr>
+<tr>
+<td>Block selection</td>
+<td>Valid hash</td>
+<td>Consensus selection rules</td>
+</tr>
+<tr>
+<td>Hardware</td>
+<td>Specialized hardware may be required</td>
+<td>Lower hardware requirements</td>
+</tr>
+<tr>
+<td>Security</td>
+<td>Cost of computational work</td>
+<td>Economic stake and penalties</td>
+</tr>
+<tr>
+<td>Example</td>
+<td>Bitcoin</td>
+<td>Ethereum</td>
+</tr>
+</tbody>
+</table></div>
+<p><span class="ref-pill">Altcoins_Slides_updated pat1.pptx</span></p>
+<h3><strong>4. Proof of Coinage</strong></h3>
+<p>Proof of Coinage is a mechanism in which the amount of cryptocurrency held and its holding duration influence mining or staking eligibility.</p>
+<p><strong>Formula:</strong></p>
+<div class="math-display">\[\text{Coin Age}=\text{Number of Coins}\times\text{Days Held}\]</div>
+<p><strong>Example:</strong></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>User</th>
+<th>Coins</th>
+<th>Days</th>
+<th>Coin age</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Alice</td>
+<td>10</td>
+<td>30</td>
+<td>300</td>
+</tr>
+<tr>
+<td>Bob</td>
+<td>10</td>
+<td>5</td>
+<td>50</td>
+</tr>
+</tbody>
+</table></div>
+<p>Alice has a higher coin age and may receive greater eligibility under coin-age-based rules.</p>
+<p>Coin age may reset when used for block creation.</p>
+<p><strong>Example:</strong> Peercoin.</p>
+<h3><strong>5. Proof of Deposit (PoD)</strong></h3>
+<p>Proof of Deposit is a PoS-related mechanism in which coins are temporarily locked for a specified period or number of blocks to participate in mining.</p>
+<figure class="note-diagram diagram-flow">
+    <div class="diagram-node">Available coins</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">Locked coins</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">Released coins</div>
+</figure>
+<p><strong>Key point:</strong> Coins are temporarily frozen, not permanently destroyed.</p>
+<h3><strong>6. Proof of Burn (PoB)</strong></h3>
+<p>Proof of Burn is a mechanism in which participants permanently destroy existing cryptocurrency to demonstrate economic commitment or obtain eligibility for mining or new coin distribution.</p>
+<p><strong>Working:</strong> Existing coins are sent to an unspendable destination. The blockchain records proof of destruction, which can be used under the new coin's rules.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Proof of Deposit</th>
+<th>Proof of Burn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Temporary locking</td>
+<td>Permanent destruction</td>
+</tr>
+<tr>
+<td>Coins can be recovered after the lock period</td>
+<td>Coins cannot be recovered</td>
+</tr>
+<tr>
+<td>Temporary economic commitment</td>
+<td>Permanent economic sacrifice</td>
+</tr>
+</tbody>
+</table></div>
+<h3><strong>7. Proof of Activity (PoA)</strong></h3>
+<p>Proof of Activity is a hybrid consensus mechanism combining Proof of Work and Proof of Stake.</p>
+<figure class="note-diagram diagram-flow">
+    <div class="diagram-node">Miner produces candidate block (PoW)</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">Stakeholders are selected (PoS)</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">Stakeholders digitally sign block</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">Block accepted under protocol rules</div>
+</figure>
+<p><strong>Advantage:</strong> Combines computational and stake-based security.</p>
+<p><strong>Limitation:</strong> More complex than using a single consensus mechanism.</p>
+<p>In the specific textbook formulation, three stakeholders are randomly selected to sign the block.</p>
+<h3><strong>8. Nothing-at-Stake problem</strong></h3>
+<p>The nothing-at-stake problem occurs when validators support multiple competing blockchain branches because doing so involves little or no additional economic cost.</p>
+<p>This can create difficulties in reaching consensus.</p>
+<p>Slashing and other economic penalties can discourage such behavior.</p>
+<p><span class="ref-pill">Mastering_Blockchain_Third_Edition (1).pdf</span></p>
+<h3><strong>9. Other alternatives to PoW</strong></h3>
+<p>These are covered in the textbook's theoretical foundations section, so study their definitions for short questions.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Mechanism</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Proof of Useful Work</td>
+<td>Mining computations also solve useful scientific problems. Example: Primecoin, which finds special prime number chains.</td>
+</tr>
+<tr>
+<td>Proof of Storage</td>
+<td>Participants demonstrate that they store required data. Also discussed as proof of retrievability in the textbook.</td>
+</tr>
+<tr>
+<td>Non-outsourceable puzzles</td>
+<td>Mining puzzles designed to discourage centralized mining pools by making it difficult to outsource mining work securely.</td>
+</tr>
+</tbody>
+</table></div>
+<p><span class="ref-pill">Mastering_Blockchain_Third_Edition (1).pdf</span></p>
+<p><span class="ref-pill">Mastering_Blockchain_Third_Edition (1).pdf</span></p>
+<h2 id="section-3"><strong>Topic 3: Difficulty Adjustment</strong></h2>
+<p><strong>Possible 10-mark question:</strong> Explain mining difficulty and the difficulty adjustment mechanism in Bitcoin with a suitable numerical example.</p>
+<h3><strong>1. Important terminology</strong></h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hash</td>
+<td>Fixed-length output generated by a hash function.</td>
+</tr>
+<tr>
+<td>Nonce</td>
+<td>A changeable value used by miners to generate different hashes.</td>
+</tr>
+<tr>
+<td>Hash rate</td>
+<td>Number of hash calculations performed per second.</td>
+</tr>
+<tr>
+<td>Target</td>
+<td>Maximum acceptable numerical value of a valid block hash.</td>
+</tr>
+<tr>
+<td>Difficulty</td>
+<td>Measurement of how difficult it is to find a valid block hash.</td>
+</tr>
+<tr>
+<td>Retargeting</td>
+<td>Recalculation of the mining target based on block-generation time.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Bitcoin uses double SHA-256 hashing, producing a 256-bit hash.</p>
+<h3><strong>2. Mining target</strong></h3>
+<p>A block satisfies the Proof of Work requirement when:</p>
+<div class="math-display">\[\boxed{\text{Block Hash}\leq\text{Target}}\]</div>
+<p>For example, assume the target is 500.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Nonce</th>
+<th>Generated hash (illustrative)</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>750</td>
+<td>Invalid</td>
+</tr>
+<tr>
+<td>2</td>
+<td>680</td>
+<td>Invalid</td>
+</tr>
+<tr>
+<td>3</td>
+<td>450</td>
+<td>Valid</td>
+</tr>
+<tr>
+<td>4</td>
+<td>500</td>
+<td>Valid</td>
+</tr>
+</tbody>
+</table></div>
+<p>Miners repeatedly change the nonce until a valid hash is generated.</p>
+<h3><strong>3. Relationship between target and difficulty</strong></h3>
+<div class="math-display">\[\boxed{\text{Difficulty}\propto\frac{1}{\text{Target}}}\]</div>
+<figure class="note-diagram diagram-grid">
+    <div class="diagram-node"><strong>Higher target</strong><br>
+Lower difficulty<br>
+More hashes are valid</div>
+    <div class="diagram-node"><strong>Lower target</strong><br>
+Higher difficulty<br>
+Fewer hashes are valid</div>
+</figure>
+<h3><strong>4. Bitcoin difficulty adjustment mechanism</strong></h3>
+<p>Bitcoin automatically adjusts mining difficulty to maintain an average block-generation time of approximately 10 minutes.</p>
+<figure class="note-diagram diagram-grid">
+    <div class="diagram-node">Block interval<br>
+<strong>10 min</strong></div>
+    <div class="diagram-node">Adjustment interval<br>
+<strong>2,016</strong><br>
+blocks</div>
+    <div class="diagram-node">Expected duration<br>
+<strong>14 days</strong></div>
+</figure>
+<p>Expected time:</p>
+<div class="math-display">\[2016\times10=20160\text{ minutes}\]</div>
+<div class="math-display">\[=\frac{20160}{60\times24}=14\text{ days}\]</div>
+<h4><strong>Retargeting formula (Very important)</strong></h4>
+<div class="math-display">\[\boxed{T_{new}=T_{old}\times \frac{\text{Actual Time}}{\text{Expected Time}}}\]</div>
+<p>For difficulty, the relationship is reversed:</p>
+<div class="math-display">\[\boxed{D_{new}=D_{old}\times \frac{\text{Expected Time}}{\text{Actual Time}}}\]</div>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Actual mining time</th>
+<th>Target</th>
+<th>Difficulty</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Less than 14 days</td>
+<td>Decreases</td>
+<td>Increases</td>
+</tr>
+<tr>
+<td>Equal to 14 days</td>
+<td>Unchanged</td>
+<td>Unchanged</td>
+</tr>
+<tr>
+<td>More than 14 days</td>
+<td>Increases</td>
+<td>Decreases</td>
+</tr>
+</tbody>
+</table></div>
+<p>Bitcoin also limits the adjustment factor to a maximum fourfold change in either direction per retargeting period.</p>
+<p><span class="ref-pill">Altcoins_Slides_updated pat1.pptx</span></p>
+<h3><strong>5. Solved numerical examples</strong></h3>
+<h4><strong>Example 1: Blocks are generated faster</strong></h4>
+<p>Suppose the old difficulty is 100 and 2,016 blocks are generated in 7 days. Calculate the new difficulty.</p>
+<p><strong>Solution:</strong></p>
+<div class="math-display">\[D_{new}=100\times\frac{14}{7}\]</div>
+<div class="math-display">\[\boxed{D_{new}=200}\]</div>
+<p>Difficulty doubles because blocks are being generated too quickly.</p>
+<h4><strong>Example 2: Blocks are generated slower</strong></h4>
+<p>Old difficulty = 300</p>
+<p>Actual time = 21 days</p>
+<p>Expected time = 14 days</p>
+<div class="math-display">\[D_{new}=300\times\frac{14}{21}\]</div>
+<div class="math-display">\[\boxed{D_{new}=200}\]</div>
+<p>Difficulty decreases because blocks are being generated too slowly.</p>
+<h4><strong>Interactive numerical practice</strong></h4>
+<p>Old difficulty</p>
+<p>Actual time for 2,016 blocks</p>
+<p><strong>7 days</strong></p>
+<p>1</p>
+<p>14</p>
+<p>28</p>
+<p>56</p>
+<p>New difficulty</p>
+<h2><strong>200</strong></h2>
+<div class="math-display">\[D_{new}=100\times\frac{14}{7}\]</div>
+<p>Blocks generated faster → difficulty increases.</p>
+<h3><strong>6. Why do altcoins need different difficulty algorithms?</strong></h3>
+<p>Bitcoin's 2,016-block adjustment interval may be unsuitable for smaller cryptocurrencies because their hashing power can change suddenly.</p>
+<p>A <strong>multipool</strong> is a mining pool that switches between cryptocurrencies depending on mining profitability.</p>
+<figure class="note-diagram diagram-flow">
+    <div class="diagram-node">Large mining pool joins network</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">Hash rate increases</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">Blocks generated rapidly</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">Mining difficulty increases</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">Large mining pool leaves</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">Remaining miners struggle to mine blocks</div>
+</figure>
+<p>Therefore, alternative retargeting algorithms are required to respond quickly to changes in hashing power.</p>
+<h2 id="section-4"><strong>Topic 4: Difficulty Retargeting Algorithms</strong></h2>
+<p><strong>Possible 10-mark question:</strong> Explain various difficulty adjustment and retargeting algorithms used in alternative cryptocurrencies.</p>
+<p>There are four major alternative algorithms in your syllabus's corresponding textbook section.</p>
+<h3><strong>1. Kimoto Gravity Well (KGW)</strong></h3>
+<p>Kimoto Gravity Well is an adaptive difficulty retargeting algorithm that adjusts mining difficulty using information from recently generated blocks.</p>
+<p><strong>Working:</strong></p>
+<ul>
+<li>Examines a variable number of previous blocks.</li>
+<li>Compares actual and expected block-generation times.</li>
+<li>Recalculates difficulty at every block.</li>
+<li>Responds rapidly to changes in hashing power.</li>
+</ul>
+<p><strong>Advantages:</strong> Faster adjustment and reduced problems caused by multipools.</p>
+<p><strong>Limitation:</strong> Certain versions are vulnerable to time-warp attacks.</p>
+<p><strong>First used in:</strong> Megacoin.</p>
+<h3><strong>2. Dark Gravity Wave (DGW)</strong></h3>
+<p>Dark Gravity Wave is a difficulty adjustment algorithm that uses previous block-generation times and average difficulty values to calculate new mining difficulty.</p>
+<p><strong>Working:</strong></p>
+<ul>
+<li>Collects information from recent blocks.</li>
+<li>Calculates average difficulty.</li>
+<li>Compares actual and expected mining times.</li>
+<li>Adjusts difficulty using smoothed historical observations.</li>
+</ul>
+<p><strong>Advantages:</strong></p>
+<ul>
+<li>Rapid difficulty adjustment.</li>
+<li>More stable difficulty changes.</li>
+<li>Designed to mitigate weaknesses of KGW.</li>
+</ul>
+<p><strong>Example:</strong> Dash, formerly Darkcoin.</p>
+<h3><strong>3. DigiShield</strong></h3>
+<p>DigiShield is a difficulty retargeting algorithm designed to protect blockchain networks against sudden increases or decreases in hashing power.</p>
+<p><strong>Working:</strong></p>
+<ul>
+<li>Measures recent block-generation times.</li>
+<li>Compares them with expected block times.</li>
+<li>Adjusts mining difficulty frequently.</li>
+<li>Uses damping or adjustment limits depending on implementation.</li>
+</ul>
+<p><strong>Advantages:</strong></p>
+<ul>
+<li>Rapid recovery when miners leave.</li>
+<li>Protection against sudden hash-rate fluctuations.</li>
+<li>Helps maintain consistent block production.</li>
+</ul>
+<h3><strong>4. MIDAS</strong></h3>
+<p><strong>MIDAS:</strong> Multi-Interval Difficulty Adjustment System.</p>
+<p>MIDAS is a retargeting algorithm that uses multiple historical block-time intervals to adjust mining difficulty.</p>
+<p><strong>Working:</strong></p>
+<ul>
+<li>Observes multiple previous time intervals.</li>
+<li>Identifies changes in block-generation speed.</li>
+<li>Adjusts difficulty according to observed changes.</li>
+<li>Responds to sudden changes in hashing power.</li>
+</ul>
+<p><strong>Advantages:</strong> Adaptive adjustment and improved responsiveness to abrupt hash-rate changes.</p>
+<h3><strong>Comparison of retargeting algorithms</strong></h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Algorithm</th>
+<th>Adjustment approach</th>
+<th>Main feature</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bitcoin</td>
+<td>Every 2,016 blocks</td>
+<td>Long adjustment interval</td>
+</tr>
+<tr>
+<td>KGW</td>
+<td>Every block</td>
+<td>Rapid adaptive adjustment</td>
+</tr>
+<tr>
+<td>DGW</td>
+<td>Recent block averages</td>
+<td>Smooth adjustment</td>
+</tr>
+<tr>
+<td>DigiShield</td>
+<td>Frequent adjustment</td>
+<td>Rapid recovery from hash-rate changes</td>
+</tr>
+<tr>
+<td>MIDAS</td>
+<td>Multiple time intervals</td>
+<td>Responsive difficulty adjustment</td>
+</tr>
+</tbody>
+</table></div>
+<p><span class="ref-pill">Altcoins_Slides_updated pat1.pptx</span></p>
+<p><strong>Exam note:</strong> Learn the working principles of all four algorithms. Their exact implementation formulas vary across cryptocurrencies. Your teacher's notes emphasize the conceptual working, so I have not presented historical implementation-specific equations as universal formulas.</p>
+<h2 id="section-5"><strong>Module 1 – Important 2-mark questions</strong></h2>
+<ol>
+<li>
+<p>What is an altcoin?</p>
+</li>
+<li>
+<p>What is a hard fork?</p>
+</li>
+<li>
+<p>What is a sidechain?</p>
+</li>
+<li>
+<p>What is a two-way peg?</p>
+</li>
+<li>
+<p>What is progress freeness?</p>
+</li>
+<li>
+<p>What is ASIC?</p>
+</li>
+<li>
+<p>What is virtual mining?</p>
+</li>
+<li>
+<p>What is coin age?</p>
+</li>
+<li>
+<p>What is Proof of Activity?</p>
+</li>
+<li>
+<p>What is slashing?</p>
+</li>
+<li>
+<p>What is nothing-at-stake?</p>
+</li>
+<li>
+<p>What is a nonce?</p>
+</li>
+<li>
+<p>What is mining difficulty?</p>
+</li>
+<li>
+<p>What is the Bitcoin retargeting interval?</p>
+</li>
+<li>
+<p>What is the Bitcoin block-generation interval?</p>
+</li>
+<li>
+<p>What is a multipool?</p>
+</li>
+<li>
+<p>Where was KGW first implemented?</p>
+</li>
+<li>
+<p>Which cryptocurrency introduced DGW?</p>
+</li>
+<li>
+<p>What is MIDAS?</p>
+</li>
+</ol>
+<h2 id="section-6"><strong>Most important 10-mark questions</strong></h2>
+<p><strong>Revision checklist</strong></p>
+<p>0/7 revised</p>
+<ul>
+<li>Explain altcoins and different methods of initial coin distribution.</li>
+<li>Explain the theoretical foundations of altcoins and alternatives to Proof of Work.</li>
+<li>Explain Proof of Stake and compare it with Proof of Work.</li>
+<li>Explain different types of stake: Coinage, Deposit, Burn and Activity.</li>
+<li>Explain difficulty adjustment in Bitcoin with formulas and numerical examples.</li>
+<li>Explain KGW, DGW, DigiShield and MIDAS retargeting algorithms.</li>
+<li>Explain sidechains and one-way and two-way pegging.</li>
+</ul>
+<h2 id="section-7"><strong>Last-minute revision</strong></h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Remember</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PoW</td>
+<td>Computational work</td>
+</tr>
+<tr>
+<td>PoS</td>
+<td>Cryptocurrency stake</td>
+</tr>
+<tr>
+<td>PoCoinage</td>
+<td>Coins × Time</td>
+</tr>
+<tr>
+<td>PoDeposit</td>
+<td>Temporary locking</td>
+</tr>
+<tr>
+<td>PoBurn</td>
+<td>Permanent destruction</td>
+</tr>
+<tr>
+<td>PoActivity</td>
+<td>PoW + PoS</td>
+</tr>
+<tr>
+<td>PoStorage</td>
+<td>Data storage</td>
+</tr>
+<tr>
+<td>KGW</td>
+<td>Megacoin</td>
+</tr>
+<tr>
+<td>DGW</td>
+<td>Dash</td>
+</tr>
+<tr>
+<td>DigiShield</td>
+<td>Rapid recovery</td>
+</tr>
+<tr>
+<td>MIDAS</td>
+<td>Multiple intervals</td>
+</tr>
+<tr>
+<td>Target ↑</td>
+<td>Difficulty ↓</td>
+</tr>
+<tr>
+<td>Target ↓</td>
+<td>Difficulty ↑</td>
+</tr>
+<tr>
+<td>Bitcoin</td>
+<td>2,016 blocks, 14 days, 10 minutes</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Module 1 completed</strong></p>
+<p>Overall syllabus progress: 1/7 modules (14.3%)</p>
+<p><strong>Up next: Module 2 – Alternative Coins: Development</strong></p>
+<p>Bitcoin limitations, privacy and anonymity, extended Bitcoin protocols, development of altcoins and Initial Coin Offerings (ICOs).</p>
+<p><a class="pn-btn" href="blockchain-module-20.html">NEXT – Start Module 2</a></p>
+    </article>
+    <nav class="prev-next" aria-label="Module navigation">
+        <a class="pn-btn" href="blockchain-module-18.html">&larr; Module 18</a>
+        <a class="pn-reader" href="blockchain.html#unit-5">Blockchain Hub</a>
+        <a class="pn-btn" href="blockchain-module-20.html">Module 20 &rarr;</a>
+    </nav>
+</main>
+<script src="shared.js"></script>
+</body>
+</html>

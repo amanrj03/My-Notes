@@ -1,0 +1,1456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 20: Alternative Coins: Development — Blockchain Study Guide</title>
+    <meta name="description" content="Bitcoin Limitations, Extended Protocols on Top of Bitcoin, Development of Altcoins, Initial Coin Offerings (ICOs), ERC-20 Standard">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="shared.css">
+
+    <!-- MathJax for LaTeX rendering -->
+    <script>
+    MathJax = {
+        tex: {
+            inlineMath: [['\\(', '\\)']],
+            displayMath: [['\\[', '\\]']],
+            processEscapes: true
+        },
+        options: {
+            skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+        }
+    };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+<style>
+@page { size: A4; margin: 15mm; }
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+    font-family: 'Inter', Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--text-body, #2d3748);
+    margin: 0; padding: 0;
+    background-color: var(--bg-body, #f3f5f8);
+}
+
+.page-container {
+    max-width: 1100px;
+    margin: 25px auto 40px;
+    padding: 40px 55px;
+    background-color: var(--bg-page, #ffffff);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    border-radius: 12px;
+}
+
+.module-banner {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #0284c7 100%);
+    border-radius: 10px;
+    padding: 28px 32px;
+    margin-bottom: 28px;
+    color: #fff;
+    box-shadow: 0 4px 15px rgba(2, 132, 199, 0.2);
+}
+.module-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.18);
+    font-size: 12px; font-weight: 700;
+    padding: 4px 16px; border-radius: 20px;
+    text-transform: uppercase; letter-spacing: 1.5px;
+    border: 1px solid rgba(255,255,255,0.25);
+    margin-bottom: 10px;
+}
+.module-banner-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 26px; font-weight: 700; line-height: 1.3;
+    margin: 0; color: #fff !important; border: none !important; padding: 0 !important;
+}
+
+.nav-toggle { margin-bottom: 24px; }
+.nav-toggle-btn {
+    display: inline-block;
+    background: #0284c7;
+    color: #fff;
+    padding: 8px 18px;
+    border-radius: 6px;
+    font-size: 13px; font-weight: 600;
+    cursor: pointer;
+    border: none;
+    text-decoration: none;
+    transition: background 0.2s;
+}
+.nav-toggle-btn:hover { background: #0369a1; }
+
+.nav-panel {
+    display: none;
+    background: var(--bg-subtle, #f8fafc);
+    border: 1px solid var(--border-color, #e2e8f0);
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-top: 8px;
+    column-count: 2;
+    column-gap: 24px;
+}
+.nav-panel.open { display: block !important; }
+
+.nav-item {
+    display: block;
+    padding: 6px 10px;
+    font-size: 13px;
+    color: var(--link-color, #0284c7);
+    text-decoration: none;
+    border-radius: 4px;
+    break-inside: avoid;
+    transition: all 0.15s;
+}
+.nav-item:hover { background: rgba(2, 132, 199, 0.1); color: #0284c7; }
+.nav-item.current {
+    background: #0284c7;
+    color: #fff !important;
+    font-weight: 600;
+}
+
+h1 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 24px;
+    color: var(--heading-color, #0f172a);
+    border-bottom: 2px solid #0284c7;
+    padding-bottom: 8px;
+    margin-top: 36px; margin-bottom: 18px;
+    line-height: 1.3;
+}
+h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 20px;
+    color: var(--heading-h2, #0369a1);
+    border-left: 5px solid #0284c7;
+    padding-left: 12px;
+    margin-top: 30px; margin-bottom: 14px;
+    line-height: 1.35;
+}
+h3 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 17px;
+    color: var(--heading-h3, #075985);
+    margin-top: 22px; margin-bottom: 10px;
+    line-height: 1.4;
+}
+
+p { margin-top: 0; margin-bottom: 14px; overflow-wrap: break-word; }
+ul, ol { margin-top: 0; margin-bottom: 16px; padding-left: 28px; }
+li { margin-bottom: 6px; }
+hr { border: none; border-top: 1px solid var(--border-color, #e2e8f0); margin: 28px 0; }
+
+code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13.5px;
+    background: var(--code-bg, #f1f5f9);
+    padding: 2px 6px;
+    border-radius: 4px;
+    border: 1px solid var(--border-color, #e2e8f0);
+}
+
+pre {
+    background: #0f172a;
+    color: #f8fafc;
+    padding: 16px;
+    border-radius: 8px;
+    overflow-x: auto;
+    font-size: 13.5px;
+}
+pre code { background: transparent; border: none; color: inherit; padding: 0; }
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 14px;
+}
+th, td {
+    border: 1px solid var(--border-color, #cbd5e1);
+    padding: 10px 14px;
+    text-align: left;
+}
+th {
+    background: var(--table-th-bg, #f1f5f9);
+    font-weight: 700;
+    color: var(--text-heading, #0f172a);
+}
+
+.ref-pill {
+    display: inline-flex;
+    align-items: center;
+    background: rgba(2, 132, 199, 0.08);
+    color: #0284c7;
+    border: 1px solid rgba(2, 132, 199, 0.2);
+    border-radius: 16px;
+    padding: 3px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    margin: 4px 4px 4px 0;
+}
+
+.exam-header-banner {
+    background: linear-gradient(135deg, #1e3a8a, #0284c7);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 16px;
+    padding: 10px 16px;
+    border-radius: 8px;
+    margin: 28px 0 16px 0;
+}
+
+.memory-trick-banner {
+    background: linear-gradient(135deg, #065f46, #10b981);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 15px;
+    padding: 10px 16px;
+    border-radius: 8px;
+    margin: 24px 0 14px 0;
+}
+
+.math-display {
+    margin: 18px 0;
+    overflow-x: auto;
+    text-align: center;
+}
+
+.prev-next {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 40px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border-color, #e2e8f0);
+}
+
+.pn-btn {
+    display: inline-block;
+    background: #0284c7;
+    color: #fff;
+    padding: 10px 22px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    transition: background 0.2s, transform 0.15s;
+}
+.pn-btn:hover { background: #0369a1; transform: translateY(-1px); }
+
+.pn-reader {
+    color: #64748b;
+    font-size: 13.5px;
+    text-decoration: none;
+    font-weight: 500;
+}
+.pn-reader:hover { color: #0284c7; }
+
+/* Dark mode overrides */
+[data-theme="dark"] .page-container {
+    background-color: var(--bg-page, #0b1120);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+[data-theme="dark"] code {
+    background: #1e293b;
+    border-color: #334155;
+    color: #38bdf8;
+}
+[data-theme="dark"] th {
+    background: #1e293b;
+    color: #f8fafc;
+}
+[data-theme="dark"] .nav-panel {
+    background: #0f172a;
+    border-color: #1e293b;
+}
+
+@media (max-width: 768px) {
+    .page-container { padding: 24px 18px; margin: 15px auto; }
+    .module-banner { padding: 20px; }
+    .module-banner-title { font-size: 20px; }
+    .nav-panel { column-count: 1; }
+}
+
+.notes-toc { margin: 0 0 28px; padding: 14px 18px; border: 1px solid var(--border-color); border-radius: 8px; background: var(--bg-subtle); }
+.notes-toc summary { cursor: pointer; font-weight: 700; }
+.notes-toc ul { margin-bottom: 0; }
+.module-content h2[id] { scroll-margin-top: 85px; }
+.module-content h2 { margin-top: 34px; border-bottom: 1px solid var(--border-color); padding-bottom: 7px; }
+.table-scroll { overflow-x: auto; }
+.note-diagram { display: flex; flex-wrap: wrap; align-items: stretch; justify-content: center; gap: 10px; margin: 20px 0; padding: 18px; border: 1px solid var(--border-color); border-radius: 10px; background: var(--bg-subtle); }
+.diagram-node { flex: 0 1 auto; min-width: 0; max-width: 100%; text-align: center; overflow-wrap: anywhere; padding: 10px 14px; border: 1px solid var(--border-color); border-radius: 8px; background: var(--bg-page); box-shadow: inset 0 3px #0284c7; }
+.diagram-arrow { align-self: center; color: var(--link-color); font-size: 20px; font-weight: 700; }
+.diagram-branch { display: flex; align-items: stretch; justify-content: center; gap: 10px; }
+.diagram-grid, .diagram-flow:has(> :nth-child(7)) { display: grid; grid-template-columns: minmax(0, 1fr); width: min(100%, 650px); margin-inline: auto; }
+.diagram-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr)); width: auto; }
+.diagram-flow:has(> :nth-child(7)) .diagram-arrow { justify-self: center; line-height: 1; transform: rotate(90deg); }
+@media (max-width: 600px) {
+    .diagram-flow, .diagram-bidirectional { flex-direction: column; }
+    .diagram-arrow { transform: rotate(90deg); line-height: 1; }
+    .diagram-branch > * { flex: 1; }
+}
+</style>
+</head>
+<body>
+
+<!-- GLOBAL NAVIGATION HEADER -->
+<header class="global-navbar">
+    <div class="nav-container">
+        <a href="index.html" class="nav-brand">
+            <span class="nav-brand-icon">⚡</span>
+            <span class="nav-brand-text">OmniCourse<span class="nav-brand-accent">.Hub</span></span>
+        </a>
+        <div class="nav-links">
+            <a href="index.html" class="nav-link"><span class="icon">🏠</span> All Subjects</a>
+            <div class="nav-dropdown">
+    <button class="nav-dropdown-btn active"><span class="icon">⛓️</span> Blockchain (25) ▾</button>
+    <div class="nav-dropdown-menu">
+        <a href="blockchain.html" class="nav-dropdown-header">📋 Blockchain Syllabus Hub (All 25)</a>
+        <div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #0284c7; padding: 4px 14px; text-transform: uppercase;">Unit I (Mods 1–4)</div>
+        <a href="blockchain-module-1.html">Module 1: Growth, History of Blockchain & Bitcoin</a>
+        <a href="blockchain-module-2.html">Module 2: Distributed Systems & Blockchain</a>
+        <a href="blockchain-module-3.html">Module 3: Consensus Protocols</a>
+        <a href="blockchain-module-4.html">Module 4: Decentralization</a>
+        <div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #0284c7; padding: 4px 14px; text-transform: uppercase;">Unit II (Mods 5–8)</div>
+        <a href="blockchain-module-5.html">Module 5: Symmetric Cryptography</a>
+        <a href="blockchain-module-6.html">Module 6: Public Key Cryptography</a>
+        <a href="blockchain-module-7.html">Module 7: Digital Signatures + Cryptographic Constructs</a>
+        <a href="blockchain-module-8.html">Module 8: SHA & Cryptographic Hash Functions</a>
+        <div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #0284c7; padding: 4px 14px; text-transform: uppercase;">Unit III (Mods 9–13)</div>
+        <a href="blockchain-module-9.html">Module 9: Consensus Problem, Analysis & Design</a>
+        <a href="blockchain-module-10.html">Module 10: Classification & Traditional Consensus (Paxos, Raft, PBFT)</a>
+        <a href="blockchain-module-11.html">Module 11: Blockchain Consensus (PoW, PoS, DPoS) & Selection</a>
+        <a href="blockchain-module-12.html">Module 12: Bitcoin Architecture, Keys & Transactions</a>
+        <a href="blockchain-module-13.html">Module 13: Bitcoin Blockchain, Network, Mining & Forks</a>
+        <div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #0284c7; padding: 4px 14px; text-transform: uppercase;">Unit IV (Mods 14–18)</div>
+        <a href="blockchain-module-14.html">Module 14: The Bitcoin Network</a>
+        <a href="blockchain-module-15.html">Module 15: Bitcoin Wallets</a>
+        <a href="blockchain-module-16.html">Module 16: Bitcoin Payments</a>
+        <a href="blockchain-module-17.html">Module 17: Innovation in Bitcoin and Advanced Protocols</a>
+        <a href="blockchain-module-18.html">Module 18: Bitcoin Investment, Buying and Selling Bitcoin</a>
+        <div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #0284c7; padding: 4px 14px; text-transform: uppercase;">Unit V (Mods 19–22)</div>
+        <a href="blockchain-module-19.html">Module 19: Alternative Coins: Foundations</a>
+        <a href="blockchain-module-20.html">Module 20: Alternative Coins: Development</a>
+        <a href="blockchain-module-21.html">Module 21: Smart Contracts: Foundations</a>
+        <a href="blockchain-module-22.html">Module 22: Smart Contracts: Implementation</a>
+        <div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #0284c7; padding: 4px 14px; text-transform: uppercase;">Unit VI (Mods 23–25)</div>
+        <a href="blockchain-module-23.html">Module 23: Ethereum 101</a>
+        <a href="blockchain-module-24.html">Module 24: Further Ethereum</a>
+        <a href="blockchain-module-25.html">Module 25: Introducing Web3</a>
+        <a href="blockchain_guide.html" class="nav-dropdown-special">📖 Full 8-Module Reader</a>
+    </div>
+</div>
+            <div class="nav-dropdown">
+                <button class="nav-dropdown-btn"><span class="icon">🐍</span> Django Course (45) ▾</button>
+                <div class="nav-dropdown-menu">
+                    <a href="django.html" class="nav-dropdown-header">📋 Django Syllabus Hub</a>
+                    <a href="module-1.html">Module 1: Introduction to Web &amp; Django</a>
+                    <a href="module-2.html">Module 2: Project Architecture</a>
+                    <a href="django_guide.html" class="nav-dropdown-special">📖 Full 45-Module Reader</a>
+                </div>
+            </div>
+            <div class="nav-dropdown">
+                <button class="nav-dropdown-btn"><span class="icon">📐</span> Mathematics (29) ▾</button>
+                <div class="nav-dropdown-menu">
+                    <a href="maths.html" class="nav-dropdown-header">📋 Mathematics Syllabus Hub (All 29)</a>
+                    <div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #7c3aed; padding: 4px 14px; text-transform: uppercase; background: rgba(124, 58, 237, 0.08);">Unit I: Divisibility & Base Expansions</div>
+                    <a href="maths-module-1.html">Module 1: Divisibility and the Division Algorithm</a>
+                    <a href="maths-module-2.html">Module 2: Modular Arithmetic and Congruences</a>
+                    <a href="maths-module-3.html">Module 3: Integer Representations and Base Expansions</a>
+                    <a href="maths-module-4.html">Module 4: Octal, Hexadecimal & Fast Base Conversions</a>
+                    <a href="maths-module-5.html">Module 5: Algorithms for Integer Operations</a>
+                    <div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #7c3aed; padding: 4px 14px; text-transform: uppercase; background: rgba(124, 58, 237, 0.08);">Unit II: Primes, Divisibility Tests & GCD</div>
+                    <a href="maths-module-6.html">Module 6: Prime and Composite Numbers</a>
+                    <a href="maths-module-7.html">Module 7: Fundamental Theorem of Arithmetic</a>
+                    <a href="maths-module-8.html">Module 8: Trial Division and the Sieve of Eratosthenes</a>
+                    <a href="maths-module-9.html">Module 9: Prime Number Theorem and Prime Distribution</a>
+                    <a href="maths-module-10.html">Module 10: GCD, LCM and the Euclidean Algorithm</a>
+                    <a href="maths-module-11.html">Module 11: GCD as a Linear Combination (Bézout's Theorem)</a>
+                    <div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #7c3aed; padding: 4px 14px; text-transform: uppercase; background: rgba(124, 58, 237, 0.08);">Unit III: Congruences, CRT & Fermat/Euler</div>
+                    <a href="maths-module-12.html">Module 12: Linear Congruences and Modular Inverses</a>
+                    <a href="maths-module-13.html">Module 13: Chinese Remainder Theorem (CRT)</a>
+                    <a href="maths-module-14.html">Module 14: Computer Arithmetic with Large Integers</a>
+                    <a href="maths-module-15.html">Module 15: Fermat's Little Theorem (FLT)</a>
+                    <a href="maths-module-16.html">Module 16: Applications of Congruences</a>
+                    <a href="maths-module-17.html">Module 17: Mixed MCQ Mastery and Final Revision</a>
+                    <div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #7c3aed; padding: 4px 14px; text-transform: uppercase; background: rgba(124, 58, 237, 0.08);">Unit IV: Classical Cryptography & Ciphers</div>
+                    <a href="maths-module-18.html">Module 18: Introduction to Cryptography & Security Models</a>
+                    <a href="maths-module-19.html">Module 19: Classical Cryptography & Substitution Ciphers</a>
+                    <a href="maths-module-20.html">Module 20: Shift Cipher and Caesar Cipher</a>
+                    <a href="maths-module-21.html">Module 21: Affine Cipher & Modular Inverses</a>
+                    <a href="maths-module-22.html">Module 22: Vigenère Polyalphabetic Cipher & Tableau</a>
+                    <a href="maths-module-23.html">Module 23: Hill Cipher & Matrix Cryptography</a>
+                    <a href="maths-module-24.html">Module 24: Permutation & Transposition Ciphers</a>
+                    <a href="maths-module-25.html">Module 25: Mathematical Cryptosystems & Attack Models</a>
+                    <div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #7c3aed; padding: 4px 14px; text-transform: uppercase; background: rgba(124, 58, 237, 0.08);">Unit V: Public Key Cryptography & Modern Protocols</div>
+                    <a href="maths-module-26.html">Module 26: Foundations of Public Key Cryptography & Fast Modular Exponentiation</a>
+                    <a href="maths-module-27.html">Module 27: Diffie-Hellman Key Exchange & Discrete Logarithm Problem</a>
+                    <a href="maths-module-28.html">Module 28: The RSA Cryptosystem: Key Generation, Encryption & Decryption</a>
+                    <a href="maths-module-29.html">Module 29: The ElGamal Cryptosystem & Comprehensive Unit V Exam Mastery</a>
+                </div>
+            </div>
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" onclick="toggleTheme()">
+                <span class="theme-toggle-icon">🌙</span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<main class="page-container">
+    <header class="module-banner">
+        <div class="module-badge">Unit V • Module 20 of 25</div>
+        <h1 class="module-banner-title">Module 2/7 – Alternative Coins: Development</h1>
+    </header>
+    <div class="nav-toggle">
+        <button class="nav-toggle-btn" onclick="document.getElementById('bcNavPanel').classList.toggle('open')">
+            📚 All 25 Blockchain Modules ▾
+        </button>
+        <div class="nav-panel" id="bcNavPanel">
+<div class="nav-unit-header" style="font-weight: 800; font-size: 11.5px; text-transform: uppercase; color: #0284c7; margin: 12px 0 6px 4px; letter-spacing: 0.5px; break-inside: avoid;">Unit I: Blockchain Fundamentals</div>
+<a class="nav-item" href="blockchain-module-1.html">1. Growth, History of Blockchain & Bitcoin</a>
+<a class="nav-item" href="blockchain-module-2.html">2. Distributed Systems & Blockchain</a>
+<a class="nav-item" href="blockchain-module-3.html">3. Consensus Protocols</a>
+<a class="nav-item" href="blockchain-module-4.html">4. Decentralization</a>
+<div class="nav-unit-header" style="font-weight: 800; font-size: 11.5px; text-transform: uppercase; color: #0284c7; margin: 12px 0 6px 4px; letter-spacing: 0.5px; break-inside: avoid;">Unit II: Cryptographic Primitives</div>
+<a class="nav-item" href="blockchain-module-5.html">5. Symmetric Cryptography</a>
+<a class="nav-item" href="blockchain-module-6.html">6. Public Key Cryptography</a>
+<a class="nav-item" href="blockchain-module-7.html">7. Digital Signatures + Cryptographic Constructs</a>
+<a class="nav-item" href="blockchain-module-8.html">8. SHA & Cryptographic Hash Functions</a>
+<div class="nav-unit-header" style="font-weight: 800; font-size: 11.5px; text-transform: uppercase; color: #0284c7; margin: 12px 0 6px 4px; letter-spacing: 0.5px; break-inside: avoid;">Unit III: Consensus & Bitcoin Core</div>
+<a class="nav-item" href="blockchain-module-9.html">9. Consensus Problem, Analysis & Design</a>
+<a class="nav-item" href="blockchain-module-10.html">10. Classification & Traditional Consensus (Paxos, Raft, PBFT)</a>
+<a class="nav-item" href="blockchain-module-11.html">11. Blockchain Consensus (PoW, PoS, DPoS) & Selection</a>
+<a class="nav-item" href="blockchain-module-12.html">12. Bitcoin Architecture, Keys & Transactions</a>
+<a class="nav-item" href="blockchain-module-13.html">13. Bitcoin Blockchain, Network, Mining & Forks</a>
+<div class="nav-unit-header" style="font-weight: 800; font-size: 11.5px; text-transform: uppercase; color: #0284c7; margin: 12px 0 6px 4px; letter-spacing: 0.5px; break-inside: avoid;">Unit IV: Bitcoin Network, Wallets, Payments & Economics</div>
+<a class="nav-item" href="blockchain-module-14.html">14. The Bitcoin Network</a>
+<a class="nav-item" href="blockchain-module-15.html">15. Bitcoin Wallets</a>
+<a class="nav-item" href="blockchain-module-16.html">16. Bitcoin Payments</a>
+<a class="nav-item" href="blockchain-module-17.html">17. Innovation in Bitcoin and Advanced Protocols</a>
+<a class="nav-item" href="blockchain-module-18.html">18. Bitcoin Investment, Buying and Selling Bitcoin</a>
+<div class="nav-unit-header" style="font-weight: 800; font-size: 11.5px; text-transform: uppercase; color: #0284c7; margin: 12px 0 6px 4px; letter-spacing: 0.5px; break-inside: avoid;">Unit V: Alternative Coins &amp; Smart Contracts</div>
+<a class="nav-item" href="blockchain-module-19.html">19. Alternative Coins: Foundations</a>
+<span class="nav-item current" aria-current="page">20. Alternative Coins: Development</span>
+<a class="nav-item" href="blockchain-module-21.html">21. Smart Contracts: Foundations</a>
+<a class="nav-item" href="blockchain-module-22.html">22. Smart Contracts: Implementation</a>
+<div class="nav-unit-header" style="font-weight: 800; font-size: 11.5px; text-transform: uppercase; color: #0284c7; margin: 12px 0 6px 4px; letter-spacing: 0.5px; break-inside: avoid;">Unit VI: Ethereum &amp; Web3</div>
+<a class="nav-item" href="blockchain-module-23.html">23. Ethereum 101</a>
+<a class="nav-item" href="blockchain-module-24.html">24. Further Ethereum</a>
+<a class="nav-item" href="blockchain-module-25.html">25. Introducing Web3</a>
+        </div>
+    </div>
+
+    <details class="notes-toc">
+        <summary>On this page</summary>
+        <ul><li><a href="#section-1">Topic 1: Bitcoin Limitations</a></li><li><a href="#section-2">Topic 2: Extended Protocols on Top of Bitcoin</a></li><li><a href="#section-3">Topic 3: Development of Altcoins</a></li><li><a href="#section-4">Topic 4: Initial Coin Offerings (ICOs)</a></li><li><a href="#section-5">Topic 5: ERC-20 Standard</a></li><li><a href="#section-6">Module 2 – Important 2-mark questions</a></li><li><a href="#section-7">Most important 10-mark questions</a></li><li><a href="#section-8">Last-minute revision</a></li></ul>
+    </details>
+    <article class="module-content">
+<p>Unit V • CSE436 Blockchain</p>
+<p>Module 2 of 7</p>
+<p><strong>Syllabus coverage:</strong> Bitcoin limitations, extended protocols on top of Bitcoin, development of altcoins and Initial Coin Offerings (ICOs). </p>
+<p><span class="ref-pill">BLOCKCHAIN SYLLABUS.pdf</span></p>
+<p>Your Altcoins PPT ends at difficulty retargeting. Therefore, for this module, we will primarily follow Chapter 9, pages 276–287, of your <em>Mastering Blockchain</em> textbook.</p>
+<h2 id="section-1"><strong>Topic 1: Bitcoin Limitations</strong></h2>
+<p><strong>Possible 10-mark question:</strong> Explain the limitations of Bitcoin and various techniques used to improve its privacy and anonymity.</p>
+<h3><strong>1. Major limitations of Bitcoin</strong></h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Limitation</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Privacy</td>
+<td>Transactions are publicly visible.</td>
+</tr>
+<tr>
+<td>Anonymity</td>
+<td>Users may be identified through transaction analysis.</td>
+</tr>
+<tr>
+<td>Scalability</td>
+<td>Limited transaction-processing capacity.</td>
+</tr>
+<tr>
+<td>Energy consumption</td>
+<td>PoW requires substantial computational power.</td>
+</tr>
+<tr>
+<td>Transaction speed</td>
+<td>Average block-generation time is 10 minutes.</td>
+</tr>
+<tr>
+<td>Mining centralization</td>
+<td>Large mining pools can dominate hashing power.</td>
+</tr>
+<tr>
+<td>Programmability</td>
+<td>Limited scripting capabilities compared with Ethereum.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The primary limitation emphasized in your textbook's corresponding section is <strong>privacy and anonymity</strong>.</p>
+<h3><strong>2. Privacy and anonymity</strong></h3>
+<p>Bitcoin is <strong>pseudonymous, not completely anonymous</strong>.</p>
+<p>Users transact using Bitcoin addresses rather than directly using their real names. However, their identities may be discovered by analyzing publicly available information.</p>
+<h4><strong>Techniques used to trace Bitcoin transactions</strong></h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Technique</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Transaction graph</td>
+<td>Analyzes the flow of transactions.</td>
+</tr>
+<tr>
+<td>Address graph</td>
+<td>Identifies relationships between Bitcoin addresses.</td>
+</tr>
+<tr>
+<td>Entity graph</td>
+<td>Groups addresses potentially controlled by the same entity.</td>
+</tr>
+<tr>
+<td>Traffic analysis</td>
+<td>May associate transactions with IP addresses.</td>
+</tr>
+<tr>
+<td>Public information</td>
+<td>Links publicly disclosed Bitcoin addresses with identities.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Using a new address for every transaction improves privacy but does not guarantee anonymity. </p>
+<p><span class="ref-pill">Mastering_Blockchain_Third_Edition (1).pdf</span></p>
+<h3><strong>3. Techniques to improve Bitcoin privacy</strong></h3>
+<p>The textbook classifies privacy solutions into three categories.</p>
+<h4><strong>A. Mixing protocols</strong></h4>
+<p>Mixing protocols improve transaction privacy by making the relationship between transaction inputs and outputs more difficult to identify.</p>
+<p><strong>CoinJoin:</strong> A privacy-enhancing technique in which multiple users combine their transactions into a single shared transaction, signed by all participants.</p>
+<p>CoinJoin concept — simplified from textbook Figure 9.4.</p>
+<figure class="note-diagram diagram-flow">
+    <div class="diagram-node">Multiple users</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">Single shared transaction</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">Signed by all participants</div>
+</figure>
+<p><strong>Advantages:</strong> Improved transaction privacy and reduced direct linkability.</p>
+<p><strong>Limitation:</strong> Does not guarantee complete anonymity.</p>
+<h4><strong>B. Third-party mixing protocols</strong></h4>
+<p>These protocols use an intermediary or coordinated service to improve transaction privacy.</p>
+<p>Examples from the textbook include CoinShuffle, Coinmux and Darksend.</p>
+<p><strong>Limitations:</strong></p>
+<ul>
+<li>Centralized services may know sender and receiver relationships.</li>
+<li>Risk of theft by an untrustworthy intermediary.</li>
+<li>Denial-of-service attacks may interrupt shared transactions.</li>
+</ul>
+<p><strong>CoinShuffle:</strong> A decentralized mixing protocol that does not require a trusted third party.</p>
+<h4><strong>C. Inherent anonymity</strong></h4>
+<p>Inherent anonymity means privacy mechanisms are built directly into the cryptocurrency's design.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Cryptocurrency</th>
+<th>Privacy technology</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Zcash</td>
+<td>Zero-Knowledge Proofs</td>
+</tr>
+<tr>
+<td>Monero</td>
+<td>Ring signatures</td>
+</tr>
+<tr>
+<td>Dash</td>
+<td>CoinJoin-based mixing</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Zero-Knowledge Proof (ZKP):</strong> A cryptographic technique that allows a party to prove a statement is true without revealing the underlying secret information.</p>
+<p><strong>Ring signature:</strong> A digital signature that proves one member of a group signed a message without revealing which member.</p>
+<p><span class="ref-pill">Mastering_Blockchain_Third_Edition (1).pdf</span></p>
+<h3><strong>4. Other Bitcoin privacy protocols</strong></h3>
+<h4><strong>CoinSwap</strong></h4>
+<p>CoinSwap is a privacy mechanism based on atomic swaps that aims to reduce the linkability between senders and receivers.</p>
+<p>It uses multisignature transactions and hash-locked transactions to provide secure exchanges without relying on a trusted intermediary.</p>
+<p><strong>Atomic swap:</strong> Exchange of cryptocurrencies between parties without requiring a trusted central authority.</p>
+<h4><strong>TumbleBit</strong></h4>
+<p>TumbleBit is a Bitcoin-compatible, anonymous, off-chain payment protocol introduced in 2016.</p>
+<p>It uses an untrusted intermediary called a <strong>tumbler</strong> and cryptographic RSA puzzles.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Escrow phase</td>
+<td>Payment channels are established.</td>
+</tr>
+<tr>
+<td>Payment phase</td>
+<td>Payments are processed.</td>
+</tr>
+<tr>
+<td>Cash-out phase</td>
+<td>Payment channels are closed.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>TumbleBit++:</strong> An improved version that also provides confidentiality of transaction amounts.</p>
+<p><span class="ref-pill">Mastering_Blockchain_Third_Edition (1).pdf</span></p>
+<h4><strong>Dandelion Protocol</strong></h4>
+<p>Dandelion is a proposed network-layer privacy protocol designed to make it difficult to trace a Bitcoin transaction back to its originating node and IP address.</p>
+<p>Dandelion routing — simplified from textbook Figure 9.5.</p>
+<figure class="note-diagram diagram-flow">
+    <div class="diagram-node">Private graph construction</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">Stem phase</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">Fluff phase</div>
+</figure>
+<p><strong>Three stages:</strong></p>
+<ol>
+<li><strong>Private graph construction:</strong> A subset of network peers is selected.</li>
+<li><strong>Stem phase:</strong> Transactions propagate along a random line of nodes.</li>
+<li><strong>Fluff phase:</strong> Transactions are broadcast throughout the network.</li>
+</ol>
+<p><strong>Dandelion++</strong> is an improved version of the original proposal.</p>
+<p>Remember that Dandelion is discussed as a proposal in the textbook, not as a universally deployed Bitcoin feature. </p>
+<p><span class="ref-pill">Mastering_Blockchain_Third_Edition (1).pdf</span></p>
+<h2 id="section-2"><strong>Topic 2: Extended Protocols on Top of Bitcoin</strong></h2>
+<p><strong>Possible 10-mark question:</strong> Explain extended protocols on top of Bitcoin, including Colored Coins and Counterparty.</p>
+<p>Extended protocols are additional mechanisms developed on top of the Bitcoin blockchain to provide functionality beyond ordinary cryptocurrency transactions.</p>
+<h3><strong>1. Colored Coins</strong></h3>
+<h4><strong>Definition</strong></h4>
+<p>Colored Coins are a set of methods used to represent digital or real-world assets on the Bitcoin blockchain by associating additional metadata with bitcoins.</p>
+<p>The term <strong>coloring</strong> means assigning asset-related information to a bitcoin, not changing its physical appearance.</p>
+<h4><strong>Working</strong></h4>
+<figure class="note-diagram diagram-flow">
+    <div class="diagram-node">Ordinary Bitcoin</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">Associate asset metadata</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">Record using OP_RETURN</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">Colored Coin</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">Track and transfer asset ownership</div>
+</figure>
+<h4><strong>Important characteristics</strong></h4>
+<ul>
+<li>Uses the existing Bitcoin blockchain.</li>
+<li>Metadata can represent ownership and asset information.</li>
+<li>Metadata may be stored using <code>OP_RETURN</code> or multisignature-based methods.</li>
+<li>Metadata can be represented using JSON objects.</li>
+<li>Metadata can be encrypted for privacy.</li>
+<li>Requires a wallet capable of interpreting Colored Coins.</li>
+<li>Does not require modification of the core Bitcoin protocol.</li>
+</ul>
+<p><strong>OP_RETURN:</strong> A Bitcoin Script opcode commonly used to record small amounts of arbitrary data in a provably unspendable transaction output.</p>
+<h4><strong>Applications</strong></h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Application</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Shares</td>
+<td>Represent company ownership.</td>
+</tr>
+<tr>
+<td>Bonds</td>
+<td>Represent financial instruments.</td>
+</tr>
+<tr>
+<td>Certificates</td>
+<td>Verify digital certificates.</td>
+</tr>
+<tr>
+<td>Commodities</td>
+<td>Represent ownership of physical assets.</td>
+</tr>
+<tr>
+<td>Voting</td>
+<td>Represent voting rights.</td>
+</tr>
+<tr>
+<td>Smart property</td>
+<td>Digitally manage asset ownership.</td>
+</tr>
+</tbody>
+</table></div>
+<h4><strong>Example</strong></h4>
+<p>A company issues 1,000 digital shares using Colored Coins. Each designated coin represents a share according to the asset protocol's rules.</p>
+<p>Ownership can be tracked through the Bitcoin blockchain.</p>
+<h4><strong>Advantages and limitations</strong></h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Advantages</th>
+<th>Limitations</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Uses existing Bitcoin security</td>
+<td>Requires specialized wallets</td>
+</tr>
+<tr>
+<td>Verifiable ownership records</td>
+<td>Limited on-chain metadata capacity</td>
+</tr>
+<tr>
+<td>Reduced dependency on intermediaries</td>
+<td>External assets require legal recognition</td>
+</tr>
+<tr>
+<td>Easy tracking of digital assets</td>
+<td>Dependent on Bitcoin network performance</td>
+</tr>
+</tbody>
+</table></div>
+<p><span class="ref-pill">Mastering_Blockchain_Third_Edition (1).pdf</span></p>
+<h3><strong>2. Counterparty</strong></h3>
+<h4><strong>Definition</strong></h4>
+<p>Counterparty is a protocol built on top of Bitcoin that enables users to create, issue, manage and exchange custom digital assets and tokens.</p>
+<p>Its native currency is called <strong>XCP</strong>.</p>
+<p>XCP was initially created using the Proof of Burn mechanism.</p>
+<h4><strong>Architecture of Counterparty</strong></h4>
+<figure class="note-diagram diagram-flow">
+    <div class="diagram-node"><strong>Counterwallet</strong><br>
+Web wallet for BTC and XCP</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node"><strong>Counterparty Server</strong><br>
+Core protocol</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node"><strong>Counterblock</strong><br>
+Additional services</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node"><strong>armory_utxsvr</strong><br>
+Offline Armory transactions</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node"><strong>Bitcoin Blockchain</strong><br>
+Underlying transaction and security layer</div>
+</figure>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Counterparty Server</td>
+<td>Reference client implementing the core protocol.</td>
+</tr>
+<tr>
+<td>Counterblock</td>
+<td>Provides additional services.</td>
+</tr>
+<tr>
+<td>Counterwallet</td>
+<td>Web wallet supporting Bitcoin and XCP.</td>
+</tr>
+<tr>
+<td>armory_utxsvr</td>
+<td>Supports offline Armory transactions.</td>
+</tr>
+</tbody>
+</table></div>
+<h4><strong>Working of Counterparty</strong></h4>
+<ol>
+<li>User creates a custom asset.</li>
+<li>Asset information is encoded into a Bitcoin transaction.</li>
+<li>Transaction data is embedded using mechanisms such as <code>OP_RETURN</code>.</li>
+<li>Bitcoin records the transaction.</li>
+<li>Counterparty software interprets the embedded information and applies its own asset rules.</li>
+</ol>
+<p><strong>Embedded consensus:</strong> A mechanism in which additional protocol transactions are embedded inside Bitcoin transactions and interpreted according to the additional protocol's rules.</p>
+<h4><strong>Applications</strong></h4>
+<p>Digital asset issuance, custom tokens, decentralized asset exchange and financial instruments.</p>
+<h3><strong>3. BTC Relay</strong></h3>
+<p>BTC Relay is a historical interoperability mechanism that allows Ethereum smart contracts to verify information about Bitcoin transactions.</p>
+<figure class="note-diagram diagram-flow">
+    <div class="diagram-node">Bitcoin blockchain</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">Relayers obtain block headers</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">BTC Relay smart contract</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">Verify Bitcoin PoW and transaction inclusion</div>
+</figure>
+<p>It demonstrates interoperability between Bitcoin and Ethereum using block headers and transaction inclusion proofs.</p>
+<p>The architecture and BTC Relay discussion above follow the historical implementations described in your textbook. </p>
+<p><span class="ref-pill">Mastering_Blockchain_Third_Edition (1).pdf</span></p>
+<h3><strong>Colored Coins vs Counterparty</strong></h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Basis</th>
+<th>Colored Coins</th>
+<th>Counterparty</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Purpose</td>
+<td>Represent assets</td>
+<td>Create and manage custom tokens</td>
+</tr>
+<tr>
+<td>Blockchain</td>
+<td>Bitcoin</td>
+<td>Bitcoin</td>
+</tr>
+<tr>
+<td>Mechanism</td>
+<td>Asset metadata</td>
+<td>Embedded protocol transactions</td>
+</tr>
+<tr>
+<td>Native currency</td>
+<td>No separate native currency required</td>
+<td>XCP</td>
+</tr>
+<tr>
+<td>Tools</td>
+<td>Specialized wallets</td>
+<td>Counterparty clients and wallets</td>
+</tr>
+<tr>
+<td>Functionality</td>
+<td>Asset representation</td>
+<td>Asset issuance and exchange</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section-3"><strong>Topic 3: Development of Altcoins</strong></h2>
+<p><strong>Possible 10-mark question:</strong> Explain the development of alternative cryptocurrencies and the various parameters considered while creating a new altcoin.</p>
+<h3><strong>1. Introduction</strong></h3>
+<p>Altcoin development is the process of creating a new cryptocurrency by modifying an existing cryptocurrency's source code or developing a new blockchain from scratch.</p>
+<h4><strong>Two approaches</strong></h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Forking existing code</th>
+<th>Developing from scratch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reuses existing source code</td>
+<td>Creates an entirely new codebase</td>
+</tr>
+<tr>
+<td>Comparatively easier</td>
+<td>Comparatively difficult</td>
+</tr>
+<tr>
+<td>Requires less development time</td>
+<td>Requires more development time</td>
+</tr>
+<tr>
+<td>Modifies existing parameters</td>
+<td>Provides greater design flexibility</td>
+</tr>
+</tbody>
+</table></div>
+<p>Common programming languages include C++, Go and Rust.</p>
+<h3><strong>2. Ten important parameters for developing Altcoins</strong></h3>
+<p><strong>Very important for 10 marks. Remember all ten parameters.</strong></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1. Consensus algorithm</strong></td>
+<td>Determines how network participants agree on valid blocks. Examples: PoW, PoS and PoC.</td>
+</tr>
+<tr>
+<td><strong>2. Hashing algorithm</strong></td>
+<td>Determines the cryptographic hashing mechanism. Examples: SHA-256, Scrypt, X11, X13 and X15.</td>
+</tr>
+<tr>
+<td><strong>3. Difficulty adjustment</strong></td>
+<td>Determines how mining difficulty changes. Examples: KGW, DGW and DigiShield.</td>
+</tr>
+<tr>
+<td><strong>4. Inter-block time</strong></td>
+<td>Expected time between two consecutive blocks.</td>
+</tr>
+<tr>
+<td><strong>5. Block reward</strong></td>
+<td>Reward provided to a participant for producing a valid block.</td>
+</tr>
+<tr>
+<td><strong>6. Reward halving rate</strong></td>
+<td>Interval after which the block subsidy is reduced by half.</td>
+</tr>
+<tr>
+<td><strong>7. Block and transaction size</strong></td>
+<td>Influences transaction-processing capacity and network requirements.</td>
+</tr>
+<tr>
+<td><strong>8. Interest rate</strong></td>
+<td>Determines staking-related returns in certain PoS systems.</td>
+</tr>
+<tr>
+<td><strong>9. Coinage</strong></td>
+<td>Determines how long coins must remain unspent to become eligible for certain staking mechanisms.</td>
+</tr>
+<tr>
+<td><strong>10. Total coin supply</strong></td>
+<td>Maximum number of coins that can be generated, if a maximum exists.</td>
+</tr>
+</tbody>
+</table></div>
+<p><span class="ref-pill">Mastering_Blockchain_Third_Edition (1).pdf</span></p>
+<h4><strong>Important examples</strong></h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Bitcoin</th>
+<th>Litecoin</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Consensus</td>
+<td>PoW</td>
+<td>PoW</td>
+</tr>
+<tr>
+<td>Hashing</td>
+<td>SHA-256d</td>
+<td>Scrypt</td>
+</tr>
+<tr>
+<td>Block time</td>
+<td>10 minutes</td>
+<td>2.5 minutes</td>
+</tr>
+<tr>
+<td>Maximum supply</td>
+<td>21 million</td>
+<td>84 million</td>
+</tr>
+<tr>
+<td>Initial block subsidy</td>
+<td>50 BTC</td>
+<td>50 LTC</td>
+</tr>
+</tbody>
+</table></div>
+<p>Expected block-generation time (minutes)</p>
+<figure class="note-diagram diagram-grid">
+    <div class="diagram-node">Bitcoin<br>
+10 min</div>
+    <div class="diagram-node">Litecoin<br>
+2.5 min</div>
+</figure>
+<p>Litecoin generates blocks approximately four times as frequently as Bitcoin.</p>
+<h3><strong>3. Block reward halving</strong></h3>
+<p>Reward halving is a mechanism in which the block subsidy is reduced by 50% after a predefined interval to control the issuance of new coins.</p>
+<p>Bitcoin's subsidy halves every 210,000 blocks, approximately four years.</p>
+<p><strong>Formula:</strong></p>
+<div class="math-display">\[R_n=\frac{R_0}{2^n}\]</div>
+<p>Where:</p>
+<ul>
+<li><span class="math-inline">(R_0)</span> = Initial block subsidy</li>
+<li><span class="math-inline">(n)</span> = Number of halvings</li>
+<li><span class="math-inline">(R_n)</span> = New block subsidy</li>
+</ul>
+<p><strong>Example:</strong> Initial subsidy is 50 BTC. Find the subsidy after three halvings.</p>
+<div class="math-display">\[R_3=\frac{50}{2^3}=\boxed{6.25\ BTC}\]</div>
+<h3><strong>4. Development lifecycle of an Altcoin</strong></h3>
+<figure class="note-diagram diagram-flow">
+    <div class="diagram-node">Define purpose and requirements</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">Fork existing code or develop new blockchain</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">Select consensus and hashing algorithms</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">Configure rewards, supply and block time</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">Test network functionality and security</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">Launch blockchain and distribute coins</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">Maintain network and encourage adoption</div>
+</figure>
+<p>The major challenge is not simply writing the code but attracting users, maintaining security and ensuring the long-term sustainability of the cryptocurrency.</p>
+<h3><strong>5. Token vs Cryptocurrency (Native Coin)</strong></h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Basis</th>
+<th>Native coin</th>
+<th>Token</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Blockchain</td>
+<td>Has its own blockchain</td>
+<td>Uses an existing blockchain</td>
+</tr>
+<tr>
+<td>Creation</td>
+<td>Blockchain protocol</td>
+<td>Usually smart contracts</td>
+</tr>
+<tr>
+<td>Purpose</td>
+<td>Payments, fees and network incentives</td>
+<td>Represents assets, rights or utility</td>
+</tr>
+<tr>
+<td>Development</td>
+<td>Comparatively complex</td>
+<td>Comparatively easier</td>
+</tr>
+<tr>
+<td>Examples</td>
+<td>BTC, ETH, LTC</td>
+<td>USDT, BAT, 0x</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Tokenization:</strong> The process of representing the value, ownership or rights of an asset using digital tokens on a blockchain.</p>
+<p><span class="ref-pill">Mastering_Blockchain_Third_Edition (1).pdf</span></p>
+<h2 id="section-4"><strong>Topic 4: Initial Coin Offerings (ICOs)</strong></h2>
+<p><strong>Possible 10-mark question:</strong> Explain Initial Coin Offerings, their working, advantages, limitations and differences from IPOs.</p>
+<h3><strong>1. Definition</strong></h3>
+<p>An Initial Coin Offering (ICO) is a blockchain-based crowdfunding mechanism in which a project raises funds by issuing and selling newly created cryptocurrency coins or tokens to investors.</p>
+<p>ICOs are also known as <strong>token sales</strong> or <strong>crowdsales</strong>.</p>
+<p><strong>Crowdfunding:</strong> Raising funds from a large number of individuals, usually through the internet.</p>
+<h3><strong>2. Objectives of ICO</strong></h3>
+<ul>
+<li>Raise capital for blockchain projects.</li>
+<li>Fund cryptocurrency development.</li>
+<li>Distribute newly created tokens.</li>
+<li>Attract early users and investors.</li>
+<li>Support the development of decentralized applications.</li>
+<li>Establish a community around the project.</li>
+</ul>
+<h3><strong>3. Working of ICO</strong></h3>
+<figure class="note-diagram diagram-flow">
+    <div class="diagram-node">Develop blockchain project idea</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">Publish whitepaper</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">Create cryptocurrency or tokens</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">Announce token sale</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">Investors contribute BTC, ETH or fiat currency</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">Distribute new tokens to investors</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">Use collected funds for project development</div>
+</figure>
+<p><strong>Whitepaper:</strong> A document explaining a project's objectives, technology, token distribution, funding requirements and development roadmap.</p>
+<h4><strong>Example</strong></h4>
+<p>Suppose a blockchain startup creates 1,000,000 tokens and offers 500,000 tokens at ₹10 each.</p>
+<div class="math-display">\[\text{Funds Raised}=\text{Tokens Sold}\times\text{Token Price}\]</div>
+<div class="math-display">\[=500000\times10\]</div>
+<div class="math-display">\[\boxed{₹50,00,000}\]</div>
+<p>If all offered tokens are sold, the startup raises ₹50 lakh.</p>
+<h3><strong>4. Advantages and disadvantages of ICO</strong></h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Advantages</th>
+<th>Disadvantages</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Easy fundraising mechanism</td>
+<td>Risk of fraudulent projects</td>
+</tr>
+<tr>
+<td>Global participation</td>
+<td>Regulatory uncertainty</td>
+</tr>
+<tr>
+<td>Reduced dependence on traditional intermediaries</td>
+<td>Token price volatility</td>
+</tr>
+<tr>
+<td>Faster access to capital</td>
+<td>Possibility of project failure</td>
+</tr>
+<tr>
+<td>Early access to project tokens</td>
+<td>Limited investor protection in some jurisdictions</td>
+</tr>
+<tr>
+<td>Supports blockchain innovation</td>
+<td>Smart contract security risks</td>
+</tr>
+</tbody>
+</table></div>
+<h3><strong>5. ICO vs IPO</strong></h3>
+<p><strong>IPO:</strong> Initial Public Offering.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Basis</th>
+<th>ICO</th>
+<th>IPO</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Full form</td>
+<td>Initial Coin Offering</td>
+<td>Initial Public Offering</td>
+</tr>
+<tr>
+<td>Purpose</td>
+<td>Raise funds for blockchain projects</td>
+<td>Raise capital for companies</td>
+</tr>
+<tr>
+<td>Asset issued</td>
+<td>Digital tokens or coins</td>
+<td>Company shares</td>
+</tr>
+<tr>
+<td>Payment</td>
+<td>Cryptocurrency or fiat</td>
+<td>Generally fiat currency</td>
+</tr>
+<tr>
+<td>Ownership</td>
+<td>Does not necessarily provide company ownership</td>
+<td>Generally provides equity ownership</td>
+</tr>
+<tr>
+<td>Regulation</td>
+<td>Depends on jurisdiction and token classification</td>
+<td>Established securities regulations</td>
+</tr>
+<tr>
+<td>Technology</td>
+<td>Blockchain-based</td>
+<td>Traditional financial infrastructure</td>
+</tr>
+<tr>
+<td>Intermediaries</td>
+<td>Often fewer</td>
+<td>Usually financial intermediaries</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Important:</strong> Your 2020 textbook describes ICOs as largely unregulated. For an accurate answer, remember that ICOs can be subject to securities and other financial regulations depending on their structure and jurisdiction.</p>
+<h3><strong>6. Regulatory concerns</strong></h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SEC</td>
+<td>Securities and Exchange Commission</td>
+</tr>
+<tr>
+<td>KYC</td>
+<td>Know Your Customer</td>
+</tr>
+<tr>
+<td>AML</td>
+<td>Anti-Money Laundering</td>
+</tr>
+<tr>
+<td>Howey Test</td>
+<td>A US legal test used to determine whether an arrangement qualifies as an investment contract.</td>
+</tr>
+</tbody>
+</table></div>
+<p>These mechanisms address concerns regarding fraud, money laundering and investor protection.</p>
+<h3><strong>7. Examples of successful ICOs</strong></h3>
+<p>Historical fundraising examples from your textbook:</p>
+<figure class="note-diagram diagram-grid">
+    <div class="diagram-node">Ethereum (2014)<br>
+$18 million</div>
+    <div class="diagram-node">Tezos<br>
+$232 million</div>
+    <div class="diagram-node">Filecoin<br>
+Over $250 million</div>
+    <div class="diagram-node">EOS<br>
+Over $4 billion</div>
+</figure>
+<p>Historical fundraising figures, not current market values.</p>
+<p><span class="ref-pill">Mastering_Blockchain_Third_Edition (1).pdf</span></p>
+<h2 id="section-5"><strong>Topic 5: ERC-20 Standard</strong></h2>
+<p>This is a subsection of ICOs in your textbook, so it is important for short questions and can also be included in a 10-mark ICO answer.</p>
+<h3><strong>1. Definition</strong></h3>
+<p>ERC-20 is a technical standard defining a common interface for creating and managing fungible tokens on the Ethereum blockchain.</p>
+<p><strong>ERC:</strong> Ethereum Request for Comments.</p>
+<p><strong>EIP:</strong> Ethereum Improvement Proposal.</p>
+<p>ERC-20 is defined under EIP-20.</p>
+<p><strong>Fungible token:</strong> A token whose individual units are interchangeable and have equivalent value.</p>
+<h3><strong>2. ERC-20 functions</strong></h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>totalSupply()</code></td>
+<td>Returns the total token supply.</td>
+</tr>
+<tr>
+<td><code>balanceOf()</code></td>
+<td>Returns the token balance of an account.</td>
+</tr>
+<tr>
+<td><code>transfer()</code></td>
+<td>Transfers tokens to another account.</td>
+</tr>
+<tr>
+<td><code>transferFrom()</code></td>
+<td>Transfers tokens on behalf of an authorized account.</td>
+</tr>
+<tr>
+<td><code>approve()</code></td>
+<td>Authorizes another account to spend a specified number of tokens.</td>
+</tr>
+<tr>
+<td><code>allowance()</code></td>
+<td>Returns the remaining authorized spending amount.</td>
+</tr>
+</tbody>
+</table></div>
+<h4><strong>Additional token attributes</strong></h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>Token name</td>
+</tr>
+<tr>
+<td><code>symbol</code></td>
+<td>Token abbreviation</td>
+</tr>
+<tr>
+<td><code>decimals</code></td>
+<td>Number of decimal places used to represent token units</td>
+</tr>
+</tbody>
+</table></div>
+<p>These three metadata attributes are optional in the original ERC-20 standard.</p>
+<h4><strong>Events</strong></h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Event</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Transfer</code></td>
+<td>Records token transfers.</td>
+</tr>
+<tr>
+<td><code>Approval</code></td>
+<td>Records spending approvals.</td>
+</tr>
+</tbody>
+</table></div>
+<h3><strong>3. Advantages of ERC-20</strong></h3>
+<ul>
+<li>Standardized token development.</li>
+<li>Easier token creation and issuance.</li>
+<li>Compatibility with supporting Ethereum wallets.</li>
+<li>Improved interoperability.</li>
+<li>Simplifies ICO implementation.</li>
+<li>Supports integration with decentralized applications.</li>
+</ul>
+<p><strong>Important:</strong> ERC-20 defines an interface, not a mandatory internal implementation. It is also not compulsory to use ERC-20 for an ICO.</p>
+<p><span class="ref-pill">Mastering_Blockchain_Third_Edition (1).pdf</span></p>
+<h2 id="section-6"><strong>Module 2 – Important 2-mark questions</strong></h2>
+<p>Tap any question to reveal its answer.</p>
+<ol>
+<li>
+<p>Is Bitcoin anonymous?</p>
+</li>
+<li>
+<p>What is CoinJoin?</p>
+</li>
+<li>
+<p>What is CoinShuffle?</p>
+</li>
+<li>
+<p>What is CoinSwap?</p>
+</li>
+<li>
+<p>What is TumbleBit?</p>
+</li>
+<li>
+<p>What are the phases of TumbleBit?</p>
+</li>
+<li>
+<p>What is Dandelion?</p>
+</li>
+<li>
+<p>What are Stem and Fluff phases?</p>
+</li>
+<li>
+<p>What are Colored Coins?</p>
+</li>
+<li>
+<p>What is OP_RETURN?</p>
+</li>
+<li>
+<p>What is Counterparty?</p>
+</li>
+<li>
+<p>What is XCP?</p>
+</li>
+<li>
+<p>What is embedded consensus?</p>
+</li>
+<li>
+<p>What is BTC Relay?</p>
+</li>
+<li>
+<p>What is reward halving?</p>
+</li>
+<li>
+<p>What is the maximum supply of Bitcoin?</p>
+</li>
+<li>
+<p>What is an ICO?</p>
+</li>
+<li>
+<p>What is a whitepaper?</p>
+</li>
+<li>
+<p>What is ERC-20?</p>
+</li>
+<li>
+<p>What is KYC?</p>
+</li>
+<li>
+<p>What is AML?</p>
+</li>
+<li>
+<p>What is the Howey Test?</p>
+</li>
+</ol>
+<h2 id="section-7"><strong>Most important 10-mark questions</strong></h2>
+<p><strong>Revision checklist</strong></p>
+<p>0/6 revised</p>
+<ul>
+<li>Explain Bitcoin limitations and techniques for improving privacy and anonymity.</li>
+<li>Explain CoinJoin, CoinSwap, TumbleBit and Dandelion protocols.</li>
+<li>Explain Colored Coins and Counterparty with their architecture and applications.</li>
+<li>Explain the ten parameters considered during Altcoin development.</li>
+<li>Explain ICO, its working, advantages, disadvantages and comparison with IPO.</li>
+<li>Explain the ERC-20 token standard and its functions.</li>
+</ul>
+<h2 id="section-8"><strong>Last-minute revision</strong></h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Keyword</th>
+<th>Remember</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bitcoin privacy</td>
+<td>Pseudonymous</td>
+</tr>
+<tr>
+<td>CoinJoin</td>
+<td>Combined transaction</td>
+</tr>
+<tr>
+<td>CoinSwap</td>
+<td>Atomic swaps</td>
+</tr>
+<tr>
+<td>TumbleBit</td>
+<td>Anonymous off-chain payments</td>
+</tr>
+<tr>
+<td>Dandelion</td>
+<td>Stem + Fluff</td>
+</tr>
+<tr>
+<td>Colored Coins</td>
+<td>Asset metadata</td>
+</tr>
+<tr>
+<td>Counterparty</td>
+<td>XCP</td>
+</tr>
+<tr>
+<td>BTC Relay</td>
+<td>Bitcoin–Ethereum interoperability</td>
+</tr>
+<tr>
+<td>Altcoin development</td>
+<td>Ten parameters</td>
+</tr>
+<tr>
+<td>Halving</td>
+<td>Reward ÷ 2</td>
+</tr>
+<tr>
+<td>Native coin</td>
+<td>Own blockchain</td>
+</tr>
+<tr>
+<td>Token</td>
+<td>Existing blockchain</td>
+</tr>
+<tr>
+<td>ICO</td>
+<td>Cryptocurrency crowdfunding</td>
+</tr>
+<tr>
+<td>IPO</td>
+<td>Company shares</td>
+</tr>
+<tr>
+<td>ERC-20</td>
+<td>Fungible token standard</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Module 2 completed</strong></p>
+<p>Overall progress: 2/7 modules (28.6%)</p>
+<p>Entire Alternative Coins section completed.</p>
+<p><strong>Up next: Module 3 – Smart Contracts: Foundations</strong></p>
+<p>History, definition, characteristics, working, Ricardian contracts and smart contract templates.</p>
+<p><a class="pn-btn" href="blockchain-module-21.html">NEXT – Start Module 3</a></p>
+    </article>
+    <nav class="prev-next" aria-label="Module navigation">
+        <a class="pn-btn" href="blockchain-module-19.html">&larr; Module 19</a>
+        <a class="pn-reader" href="blockchain.html#unit-5">Blockchain Hub</a>
+        <a class="pn-btn" href="blockchain-module-21.html">Module 21 &rarr;</a>
+    </nav>
+</main>
+<script src="shared.js"></script>
+</body>
+</html>

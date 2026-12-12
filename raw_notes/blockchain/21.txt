@@ -1,0 +1,550 @@
+# **Module 3/7 – Smart Contracts: Foundations**
+
+Unit V • CSE436 Blockchain
+
+Module 3 of 7
+
+**Syllabus coverage:** History, definition, Ricardian contracts and smart contract templates.
+
+We will cover Oracles, deploying smart contracts and DAO in Module 4, completing Unit V. I have cross-checked these topics with your official syllabus.&#x20;
+
+BLOCKCHAIN SYLLABUS.pdf
+
+
+
+# **Topic 1: Smart Contracts – History and Definition**
+
+**Possible 10-mark question:** Explain smart contracts, their history, characteristics, working, advantages and applications.
+
+## **1. History of Smart Contracts**
+
+| Year  | Development                                                                    |
+| ----- | ------------------------------------------------------------------------------ |
+| 1990s | Nick Szabo introduced the concept of smart contracts.                          |
+| 2009  | Bitcoin implemented limited smart contract functionality using Bitcoin Script. |
+| 2015  | Ethereum introduced a general-purpose blockchain platform for smart contracts. |
+
+Nick Szabo proposed smart contracts to achieve the following objectives:
+
+- Automatically execute contractual terms.
+- Reduce dependency on trusted intermediaries.
+- Reduce fraud and transaction costs.
+- Minimize accidental and malicious exceptions.
+- Enforce payment terms and contractual conditions.
+
+Mastering_Blockchain_Third_Edition (1).pdf
+
+## **2. Definition**
+
+**Learn this textbook definition for the examination:**
+
+A smart contract is a secure and unstoppable computer program representing an agreement that is automatically executable and enforceable.
+
+In simple words, a smart contract is a program that executes predefined business logic when specified conditions are satisfied.
+
+**Basic principle:** If a condition is satisfied, execute the corresponding action.
+
+## **3. Working of Smart Contracts**
+
+Parties define agreement
+
+Convert agreement into code
+
+Deploy on blockchain
+
+Receive transaction or input
+
+Check predefined conditions
+
+Condition satisfied
+
+Execute action
+
+Condition not satisfied
+
+Reject or skip action
+
+Result recorded on blockchain
+
+### **Example: Vending Machine**
+
+A vending machine is a simple analogy for a smart contract.
+
+- Customer inserts ₹20.
+- Machine checks the payment.
+- If sufficient payment is received, the product is delivered.
+- Otherwise, the product is not delivered.
+
+No shopkeeper is required to execute the transaction.
+
+## **4. Six properties of Smart Contracts**
+
+**Very important — these are the exact six properties listed in your textbook.**
+
+| Property                     | Explanation                                                                                      |
+| ---------------------------- | ------------------------------------------------------------------------------------------------ |
+| **Automatically executable** | Executes programmed instructions when triggered without requiring manual execution of each step. |
+| **Enforceable**              | Programmed contractual conditions are enforced automatically.                                    |
+| **Secure**                   | Provides tamper resistance and security guarantees.                                              |
+| **Deterministic**            | Same input and initial state produce the same output.                                            |
+| **Semantically sound**       | Contract is meaningful and understandable to humans and computers.                               |
+| **Unstoppable**              | Ideally, adversaries or unfavorable conditions cannot disrupt valid execution.                   |
+
+The textbook considers the first four properties fundamental, while the last two may be relaxed depending on the application.
+
+Mastering_Blockchain_Third_Edition (1).pdf
+
+### **Deterministic property**
+
+Suppose a contract calculates:
+
+\\[ f(x)=x+10 \\]
+
+If the input is 20:
+
+| Node   | Input | Output |
+| ------ | ----- | ------ |
+| Node A | 20    | 30     |
+| Node B | 20    | 30     |
+| Node C | 20    | 30     |
+
+All nodes must produce the same result to maintain consensus.
+
+### **Code is Law**
+
+It is the principle that contractual rules are enforced through computer code rather than relying entirely on a third-party arbitrator.
+
+Technical enforcement does not necessarily mean legal enforceability.
+
+## **5. Advantages and limitations**
+
+| Advantages                | Limitations                            |
+| ------------------------- | -------------------------------------- |
+| Automation                | Programming errors                     |
+| Reduced intermediaries    | Difficulty modifying deployed code     |
+| Reduced operational costs | Security vulnerabilities               |
+| Transparency              | Legal uncertainties                    |
+| Faster execution          | Dependency on external data            |
+| Tamper resistance         | Limited handling of complex exceptions |
+
+## **6. Applications**
+
+| Application         | Example                             |
+| ------------------- | ----------------------------------- |
+| Banking             | Automated payments                  |
+| Insurance           | Automated claim processing          |
+| Supply chain        | Payment after delivery confirmation |
+| Real estate         | Digital ownership transfer          |
+| Trade finance       | Automated settlement                |
+| Identity management | Digital identity verification       |
+
+# **Topic 2: Ricardian Contracts**
+
+**Possible 10-mark question:** Explain Ricardian contracts, their properties, Bowtie model and differences from smart contracts.
+
+This topic follows your `Ricardian_Contracts.pptx`.
+
+## **1. Definition**
+
+A Ricardian contract is a digitally signed agreement that is human-readable, machine-readable and identified using a secure cryptographic hash.
+
+It establishes a bridge between legal agreements and computer-based transaction systems.
+
+## **2. History**
+
+| Parameter            | Description                                                  |
+| -------------------- | ------------------------------------------------------------ |
+| Introduced by        | Ian Grigg                                                    |
+| Period               | Late 1990s                                                   |
+| Original application | Ricardo bond trading and payment system                      |
+| Purpose              | Connect legal agreements with digital financial transactions |
+
+## **3. Why are Ricardian contracts required?**
+
+Traditional legal contracts are understandable to humans but difficult for computers to process automatically.
+
+Executable smart contracts are understandable to computers but may not express the complete legal meaning of an agreement.
+
+Ricardian contracts bridge this gap.
+
+## **4. Seven properties of Ricardian Contracts**
+
+**Remember all seven for a 10-mark answer.**
+
+| Property                       | Explanation                                                  |
+| ------------------------------ | ------------------------------------------------------------ |
+| 1. Offered by issuer           | An issuer offers the contract to holders.                    |
+| 2. Valuable right              | Represents a valuable right managed by the issuer.           |
+| 3. Human-readable              | Contains understandable legal prose.                         |
+| 4. Machine-readable            | Contains structured data that software can parse.            |
+| 5. Digitally signed            | Supports authentication and integrity verification.          |
+| 6. Keys and server information | Contains relevant cryptographic keys and server information. |
+| 7. Unique secure identifier    | Uses a cryptographic hash to identify the agreement.         |
+
+Ricardian_Contracts.pptx
+
+## **5. Ricardian Contract Tuple**
+
+A Ricardian contract can be represented as a tuple of three objects.
+
+\\[ \boxed{RC=(Prose,\ Parameters,\ Code)} \\]
+
+| Component  | Meaning                                                       |
+| ---------- | ------------------------------------------------------------- |
+| Prose      | Legal contract written in natural language.                   |
+| Parameters | Structured values connecting legal prose and executable code. |
+| Code       | Computer-understandable implementation of contractual logic.  |
+
+### **Example: Loan agreement**
+
+**Prose:** The borrower shall repay ₹1,00,000 over 12 months at 8% annual interest.
+
+**Parameters:**
+
+```
+principal = 100000
+currency = INR
+interest_rate = 0.08
+duration = 12 months
+```
+
+**Code:** Implements the relevant repayment calculation and payment rules.
+
+## **6. Ricardian Bowtie Model**
+
+**Very important diagram for examination.**
+
+Simplified Bowtie model based on your lecture PPT.
+
+### **Working of Bowtie Model**
+
+1. A legal contract is prepared.
+2. Machine-readable tags are included.
+3. The issuer digitally signs the contract.
+4. A cryptographic hash of the document is generated.
+5. The first transaction references the contract hash.
+6. Subsequent transactions reference the same hash.
+
+The hash connects the **World of Law** with the **World of Accountancy**.
+
+**Genesis transaction:** The first operational transaction referencing the Ricardian contract's hash. It is not the same as a blockchain's genesis block.
+
+Ricardian_Contracts.pptx
+
+## **7. Semantic Richness and Performance Richness**
+
+| Semantic richness                       | Performance richness                      |
+| --------------------------------------- | ----------------------------------------- |
+| Describes the meaning of an agreement.  | Describes what the computer can execute.  |
+| Focuses on rights and obligations.      | Focuses on executable actions.            |
+| Associated with denotational semantics. | Associated with operational semantics.    |
+| Example: Legal repayment obligation.    | Example: Automated repayment calculation. |
+
+An ideal smart legal contract combines both semantic and performance richness.
+
+**Denotational semantics:** What the contract means.
+
+**Operational semantics:** How the contract executes or behaves.
+
+## **8. Ricardian Contract vs Smart Contract**
+
+| Basis             | Ricardian Contract          | Smart Contract                    |
+| ----------------- | --------------------------- | --------------------------------- |
+| Primary purpose   | Represent legal agreements  | Execute programmed logic          |
+| Readability       | Human and machine-readable  | Primarily machine-readable        |
+| Main focus        | Legal meaning               | Automatic execution               |
+| Identification    | Cryptographic document hash | Deployed program identity         |
+| Digital signature | Defining property           | Used in transaction authorization |
+| Execution         | Not necessarily automatic   | Executes programmed rules         |
+| Legal terms       | Explicitly represented      | Not necessarily represented       |
+
+Both types of contracts can complement each other.
+
+Ricardian_Contracts.pptx
+
+# **Topic 3: Smart Contract Templates**
+
+**Possible 10-mark question:** Explain smart contract templates, their architecture, working, DSL and CLACK.
+
+This topic follows your `Smart_Contract_Templates.pptx`.
+
+## **1. Definition**
+
+A smart contract template is a reusable standardized framework for creating smart legal agreements by combining legal prose, structured parameters and executable business logic.
+
+Smart contract templates extend the concept of Ricardian contracts.
+
+They were proposed by **Christopher D. Clack and colleagues in 2016**, particularly for financial agreements.
+
+## **2. Components of Smart Contract Templates**
+
+| Component       | Explanation                                                 |
+| --------------- | ----------------------------------------------------------- |
+| Legal prose     | Standard legal terms and conditions.                        |
+| Parameters      | Variable values such as amount, duration and interest rate. |
+| Executable code | Implements selected contractual rules.                      |
+
+## **3. Working of Smart Contract Templates**
+
+**Standard Template**
+
+Reusable clauses and placeholders
+
+**Enter Parameters**
+
+Name, amount, rate and duration
+
+**Final Agreement**
+
+Legal terms and structured data
+
+**Review and Signature**
+
+**Execution**
+
+Linked code or workflow
+
+## **4. Example: Bank Loan Template**
+
+A bank creates a common loan template containing repayment obligations, default conditions, dispute resolution and borrower rights.
+
+**Interactive smart contract template**
+
+Change the parameters to generate different agreements using the same template.Borrower name
+
+Principal (₹)
+
+Annual interest (%)
+
+Duration (months)
+
+122436
+
+**Generated agreement**
+
+The borrower, Priya, agrees to repay a principal amount of ₹1,00,000 at an annual interest rate of 8% over a period of 12 months.
+
+Illustrative agreement only. The legal structure remains unchanged while parameters change.
+
+This reduces repetitive drafting and improves consistency.
+
+## **5. Contract Lifecycle**
+
+| Stage         | Function                                                                         |
+| ------------- | -------------------------------------------------------------------------------- |
+| Creation      | Design the reusable contract template.                                           |
+| Formatting    | Insert parameters and organize contractual terms.                                |
+| Review        | Verify terms and obtain required approvals.                                      |
+| Execution     | Perform the relevant contractual logic.                                          |
+| Serialization | Convert contract information into a format suitable for storage or transmission. |
+
+Smart_Contract_Templates.pptx
+
+## **6. Domain-Specific Language (DSL)**
+
+A Domain-Specific Language is a programming or specification language designed for a particular application domain.
+
+Examples of domains include insurance products, financial derivatives and trading strategies.
+
+### **DSL vs GPL**
+
+| DSL                                  | GPL                            |
+| ------------------------------------ | ------------------------------ |
+| Domain-Specific Language             | General-Purpose Language       |
+| Designed for a specific domain       | Designed for multiple domains  |
+| Specialized vocabulary               | Broad programming capabilities |
+| Focused functionality                | General functionality          |
+| Example: Financial contract language | Example: Java, Python          |
+
+## **7. CLACK**
+
+**Full form:** Common Language for Augmented Contract Knowledge.
+
+CLACK is a proposed language for representing and processing smart contract templates.
+
+### **Objectives of CLACK**
+
+- Represent legal prose.
+- Connect legal terms with executable logic.
+- Support cross-platform execution.
+- Support cryptographic functions.
+- Improve the representation of financial contracts.
+
+CLACK is a research proposal, not a widely deployed programming language.
+
+## **8. Solidity and Vyper**
+
+Solidity and Vyper are programming languages used to develop Ethereum smart contracts.
+
+| Template layer         | Implementation layer  |
+| ---------------------- | --------------------- |
+| Legal clauses          | Executable code       |
+| Contract parameters    | Business logic        |
+| Rights and obligations | Programmed operations |
+
+A template is not itself a deployed smart contract. Solidity or Vyper may be used to implement its executable rules.
+
+## **9. Graphical Contract Modeling**
+
+Your PPT also describes a proposed graphical approach that allows domain experts to model contracts without directly writing programming code.
+
+Choose contract type
+
+Define terms and parameters
+
+Connect conditions and outcomes
+
+Generate contract model
+
+## **10. Advantages and limitations**
+
+| Advantages              | Limitations                     |
+| ----------------------- | ------------------------------- |
+| Reusability             | Complex legal exceptions        |
+| Standardization         | Legal and code alignment        |
+| Reduced repetitive work | Security concerns               |
+| Easy customization      | Version management              |
+| Structured processing   | Legal enforceability challenges |
+| Consistency             | Deployment correctness          |
+
+Smart_Contract_Templates.pptx
+
+# **Module 3 – Important 2-mark questions**
+
+Tap a question to reveal its answer.
+
+1\.
+
+Who introduced smart contracts?
+
+2\.
+
+Define a smart contract.
+
+3\.
+
+What are the six properties of smart contracts?
+
+4\.
+
+What is determinism?
+
+5\.
+
+What is Code is Law?
+
+6\.
+
+Who introduced Ricardian contracts?
+
+7\.
+
+What was the first application of Ricardian contracts?
+
+8\.
+
+What is a Ricardian contract?
+
+9\.
+
+What are the three components of a Ricardian contract?
+
+10\.
+
+What is the Bowtie model?
+
+11\.
+
+What is a genesis transaction?
+
+12\.
+
+What is semantic richness?
+
+13\.
+
+What is performance richness?
+
+14\.
+
+What is denotational semantics?
+
+15\.
+
+What is operational semantics?
+
+16\.
+
+What is a smart contract template?
+
+17\.
+
+Who proposed smart contract templates?
+
+18\.
+
+What is DSL?
+
+19\.
+
+What is GPL?
+
+20\.
+
+What is the full form of CLACK?
+
+21\.
+
+What is serialization?
+
+22\.
+
+Name two Ethereum smart contract languages.
+
+# **Most important 10-mark questions**
+
+**Revision checklist**
+
+0/5 revised
+
+Explain smart contracts, their history, working and six properties.
+
+Explain Ricardian contracts and their seven defining properties.
+
+Explain the Ricardian Bowtie model with a diagram.
+
+Differentiate between Ricardian contracts and smart contracts.
+
+Explain smart contract templates, their working, DSL and CLACK.
+
+# **Last-minute revision**
+
+| Keyword                   | Remember                                         |
+| ------------------------- | ------------------------------------------------ |
+| Smart contracts           | Nick Szabo                                       |
+| Smart contract properties | Six                                              |
+| Ricardian contracts       | Ian Grigg                                        |
+| Ricardian properties      | Seven                                            |
+| Ricardian tuple           | Prose, parameters, code                          |
+| Bowtie model              | Law → Hash → Accountancy                         |
+| Denotational semantics    | Meaning                                          |
+| Operational semantics     | Execution                                        |
+| Templates                 | Reusable legal framework                         |
+| Christopher Clack         | Smart contract templates, 2016                   |
+| DSL                       | Domain-Specific Language                         |
+| CLACK                     | Common Language for Augmented Contract Knowledge |
+| Serialization             | Storage and transmission format                  |
+
+I used your lecture PPTs for Ricardian contracts and templates, and your textbook for smart contract history and definitions. The diagrams are simplified for examination writing.
+
+**Module 3 completed**
+
+Overall progress: 3/7 modules (42.86%)
+
+**Up next: Module 4 – Smart Contracts: Advanced**
+
+Oracles, types of oracles, deploying smart contracts and the DAO.
+
+After Module 4, your entire Unit V will be completed.
+
+NEXT – Start Module 4

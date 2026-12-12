@@ -1,0 +1,1716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 25: Introducing Web3 — Blockchain Study Guide</title>
+    <meta name="description" content="Introduction to Web3, Contract Deployment, Exploring Web3 with Geth, Deploying and Interacting with Contracts through Geth, JSON-RPC and HTTP POST Requests, Interacting with Contracts through a Web Frontend">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="shared.css">
+
+    <!-- MathJax for LaTeX rendering -->
+    <script>
+    MathJax = {
+        tex: {
+            inlineMath: [['\\(', '\\)']],
+            displayMath: [['\\[', '\\]']],
+            processEscapes: true
+        },
+        options: {
+            skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+        }
+    };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+<style>
+@page { size: A4; margin: 15mm; }
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+    font-family: 'Inter', Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--text-body, #2d3748);
+    margin: 0; padding: 0;
+    background-color: var(--bg-body, #f3f5f8);
+}
+
+.page-container {
+    max-width: 1100px;
+    margin: 25px auto 40px;
+    padding: 40px 55px;
+    background-color: var(--bg-page, #ffffff);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    border-radius: 12px;
+}
+
+.module-banner {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #0284c7 100%);
+    border-radius: 10px;
+    padding: 28px 32px;
+    margin-bottom: 28px;
+    color: #fff;
+    box-shadow: 0 4px 15px rgba(2, 132, 199, 0.2);
+}
+.module-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.18);
+    font-size: 12px; font-weight: 700;
+    padding: 4px 16px; border-radius: 20px;
+    text-transform: uppercase; letter-spacing: 1.5px;
+    border: 1px solid rgba(255,255,255,0.25);
+    margin-bottom: 10px;
+}
+.module-banner-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 26px; font-weight: 700; line-height: 1.3;
+    margin: 0; color: #fff !important; border: none !important; padding: 0 !important;
+}
+
+.nav-toggle { margin-bottom: 24px; }
+.nav-toggle-btn {
+    display: inline-block;
+    background: #0284c7;
+    color: #fff;
+    padding: 8px 18px;
+    border-radius: 6px;
+    font-size: 13px; font-weight: 600;
+    cursor: pointer;
+    border: none;
+    text-decoration: none;
+    transition: background 0.2s;
+}
+.nav-toggle-btn:hover { background: #0369a1; }
+
+.nav-panel {
+    display: none;
+    background: var(--bg-subtle, #f8fafc);
+    border: 1px solid var(--border-color, #e2e8f0);
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-top: 8px;
+    column-count: 2;
+    column-gap: 24px;
+}
+.nav-panel.open { display: block !important; }
+
+.nav-item {
+    display: block;
+    padding: 6px 10px;
+    font-size: 13px;
+    color: var(--link-color, #0284c7);
+    text-decoration: none;
+    border-radius: 4px;
+    break-inside: avoid;
+    transition: all 0.15s;
+}
+.nav-item:hover { background: rgba(2, 132, 199, 0.1); color: #0284c7; }
+.nav-item.current {
+    background: #0284c7;
+    color: #fff !important;
+    font-weight: 600;
+}
+
+h1 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 24px;
+    color: var(--heading-color, #0f172a);
+    border-bottom: 2px solid #0284c7;
+    padding-bottom: 8px;
+    margin-top: 36px; margin-bottom: 18px;
+    line-height: 1.3;
+}
+h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 20px;
+    color: var(--heading-h2, #0369a1);
+    border-left: 5px solid #0284c7;
+    padding-left: 12px;
+    margin-top: 30px; margin-bottom: 14px;
+    line-height: 1.35;
+}
+h3 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 17px;
+    color: var(--heading-h3, #075985);
+    margin-top: 22px; margin-bottom: 10px;
+    line-height: 1.4;
+}
+
+p { margin-top: 0; margin-bottom: 14px; overflow-wrap: break-word; }
+ul, ol { margin-top: 0; margin-bottom: 16px; padding-left: 28px; }
+li { margin-bottom: 6px; }
+hr { border: none; border-top: 1px solid var(--border-color, #e2e8f0); margin: 28px 0; }
+
+code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13.5px;
+    background: var(--code-bg, #f1f5f9);
+    padding: 2px 6px;
+    border-radius: 4px;
+    border: 1px solid var(--border-color, #e2e8f0);
+}
+
+pre {
+    background: #0f172a;
+    color: #f8fafc;
+    padding: 16px;
+    border-radius: 8px;
+    overflow-x: auto;
+    font-size: 13.5px;
+}
+pre code { background: transparent; border: none; color: inherit; padding: 0; }
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 14px;
+}
+th, td {
+    border: 1px solid var(--border-color, #cbd5e1);
+    padding: 10px 14px;
+    text-align: left;
+}
+th {
+    background: var(--table-th-bg, #f1f5f9);
+    font-weight: 700;
+    color: var(--text-heading, #0f172a);
+}
+
+.ref-pill {
+    display: inline-flex;
+    align-items: center;
+    background: rgba(2, 132, 199, 0.08);
+    color: #0284c7;
+    border: 1px solid rgba(2, 132, 199, 0.2);
+    border-radius: 16px;
+    padding: 3px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    margin: 4px 4px 4px 0;
+}
+
+.exam-header-banner {
+    background: linear-gradient(135deg, #1e3a8a, #0284c7);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 16px;
+    padding: 10px 16px;
+    border-radius: 8px;
+    margin: 28px 0 16px 0;
+}
+
+.memory-trick-banner {
+    background: linear-gradient(135deg, #065f46, #10b981);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 15px;
+    padding: 10px 16px;
+    border-radius: 8px;
+    margin: 24px 0 14px 0;
+}
+
+.math-display {
+    margin: 18px 0;
+    overflow-x: auto;
+    text-align: center;
+}
+
+.prev-next {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 40px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border-color, #e2e8f0);
+}
+
+.pn-btn {
+    display: inline-block;
+    background: #0284c7;
+    color: #fff;
+    padding: 10px 22px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    transition: background 0.2s, transform 0.15s;
+}
+.pn-btn:hover { background: #0369a1; transform: translateY(-1px); }
+
+.pn-reader {
+    color: #64748b;
+    font-size: 13.5px;
+    text-decoration: none;
+    font-weight: 500;
+}
+.pn-reader:hover { color: #0284c7; }
+
+/* Dark mode overrides */
+[data-theme="dark"] .page-container {
+    background-color: var(--bg-page, #0b1120);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+[data-theme="dark"] code {
+    background: #1e293b;
+    border-color: #334155;
+    color: #38bdf8;
+}
+[data-theme="dark"] th {
+    background: #1e293b;
+    color: #f8fafc;
+}
+[data-theme="dark"] .nav-panel {
+    background: #0f172a;
+    border-color: #1e293b;
+}
+
+@media (max-width: 768px) {
+    .page-container { padding: 24px 18px; margin: 15px auto; }
+    .module-banner { padding: 20px; }
+    .module-banner-title { font-size: 20px; }
+    .nav-panel { column-count: 1; }
+}
+
+.notes-toc { margin: 0 0 28px; padding: 14px 18px; border: 1px solid var(--border-color); border-radius: 8px; background: var(--bg-subtle); }
+.notes-toc summary { cursor: pointer; font-weight: 700; }
+.notes-toc ul { margin-bottom: 0; }
+.module-content h2[id] { scroll-margin-top: 85px; }
+.module-content h2 { margin-top: 34px; border-bottom: 1px solid var(--border-color); padding-bottom: 7px; }
+.table-scroll { overflow-x: auto; }
+.note-diagram { display: flex; flex-wrap: wrap; align-items: stretch; justify-content: center; gap: 10px; margin: 20px 0; padding: 18px; border: 1px solid var(--border-color); border-radius: 10px; background: var(--bg-subtle); }
+.diagram-node { flex: 0 1 auto; min-width: 0; max-width: 100%; text-align: center; overflow-wrap: anywhere; padding: 10px 14px; border: 1px solid var(--border-color); border-radius: 8px; background: var(--bg-page); box-shadow: inset 0 3px #0284c7; }
+.diagram-arrow { align-self: center; color: var(--link-color); font-size: 20px; font-weight: 700; }
+.diagram-branch { display: flex; align-items: stretch; justify-content: center; gap: 10px; }
+.diagram-grid, .diagram-flow:has(> :nth-child(7)) { display: grid; grid-template-columns: minmax(0, 1fr); width: min(100%, 650px); margin-inline: auto; }
+.diagram-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr)); width: auto; }
+.diagram-flow:has(> :nth-child(7)) .diagram-arrow { justify-self: center; line-height: 1; transform: rotate(90deg); }
+@media (max-width: 600px) {
+    .diagram-flow, .diagram-bidirectional { flex-direction: column; }
+    .diagram-arrow { transform: rotate(90deg); line-height: 1; }
+    .diagram-branch > * { flex: 1; }
+}
+</style>
+</head>
+<body>
+
+<!-- GLOBAL NAVIGATION HEADER -->
+<header class="global-navbar">
+    <div class="nav-container">
+        <a href="index.html" class="nav-brand">
+            <span class="nav-brand-icon">⚡</span>
+            <span class="nav-brand-text">OmniCourse<span class="nav-brand-accent">.Hub</span></span>
+        </a>
+        <div class="nav-links">
+            <a href="index.html" class="nav-link"><span class="icon">🏠</span> All Subjects</a>
+            <div class="nav-dropdown">
+    <button class="nav-dropdown-btn active"><span class="icon">⛓️</span> Blockchain (25) ▾</button>
+    <div class="nav-dropdown-menu">
+        <a href="blockchain.html" class="nav-dropdown-header">📋 Blockchain Syllabus Hub (All 25)</a>
+        <div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #0284c7; padding: 4px 14px; text-transform: uppercase;">Unit I (Mods 1–4)</div>
+        <a href="blockchain-module-1.html">Module 1: Growth, History of Blockchain & Bitcoin</a>
+        <a href="blockchain-module-2.html">Module 2: Distributed Systems & Blockchain</a>
+        <a href="blockchain-module-3.html">Module 3: Consensus Protocols</a>
+        <a href="blockchain-module-4.html">Module 4: Decentralization</a>
+        <div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #0284c7; padding: 4px 14px; text-transform: uppercase;">Unit II (Mods 5–8)</div>
+        <a href="blockchain-module-5.html">Module 5: Symmetric Cryptography</a>
+        <a href="blockchain-module-6.html">Module 6: Public Key Cryptography</a>
+        <a href="blockchain-module-7.html">Module 7: Digital Signatures + Cryptographic Constructs</a>
+        <a href="blockchain-module-8.html">Module 8: SHA & Cryptographic Hash Functions</a>
+        <div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #0284c7; padding: 4px 14px; text-transform: uppercase;">Unit III (Mods 9–13)</div>
+        <a href="blockchain-module-9.html">Module 9: Consensus Problem, Analysis & Design</a>
+        <a href="blockchain-module-10.html">Module 10: Classification & Traditional Consensus (Paxos, Raft, PBFT)</a>
+        <a href="blockchain-module-11.html">Module 11: Blockchain Consensus (PoW, PoS, DPoS) & Selection</a>
+        <a href="blockchain-module-12.html">Module 12: Bitcoin Architecture, Keys & Transactions</a>
+        <a href="blockchain-module-13.html">Module 13: Bitcoin Blockchain, Network, Mining & Forks</a>
+        <div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #0284c7; padding: 4px 14px; text-transform: uppercase;">Unit IV (Mods 14–18)</div>
+        <a href="blockchain-module-14.html">Module 14: The Bitcoin Network</a>
+        <a href="blockchain-module-15.html">Module 15: Bitcoin Wallets</a>
+        <a href="blockchain-module-16.html">Module 16: Bitcoin Payments</a>
+        <a href="blockchain-module-17.html">Module 17: Innovation in Bitcoin and Advanced Protocols</a>
+        <a href="blockchain-module-18.html">Module 18: Bitcoin Investment, Buying and Selling Bitcoin</a>
+        <div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #0284c7; padding: 4px 14px; text-transform: uppercase;">Unit V (Mods 19–22)</div>
+        <a href="blockchain-module-19.html">Module 19: Alternative Coins: Foundations</a>
+        <a href="blockchain-module-20.html">Module 20: Alternative Coins: Development</a>
+        <a href="blockchain-module-21.html">Module 21: Smart Contracts: Foundations</a>
+        <a href="blockchain-module-22.html">Module 22: Smart Contracts: Implementation</a>
+        <div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #0284c7; padding: 4px 14px; text-transform: uppercase;">Unit VI (Mods 23–25)</div>
+        <a href="blockchain-module-23.html">Module 23: Ethereum 101</a>
+        <a href="blockchain-module-24.html">Module 24: Further Ethereum</a>
+        <a href="blockchain-module-25.html">Module 25: Introducing Web3</a>
+        <a href="blockchain_guide.html" class="nav-dropdown-special">📖 Full 8-Module Reader</a>
+    </div>
+</div>
+            <div class="nav-dropdown">
+                <button class="nav-dropdown-btn"><span class="icon">🐍</span> Django Course (45) ▾</button>
+                <div class="nav-dropdown-menu">
+                    <a href="django.html" class="nav-dropdown-header">📋 Django Syllabus Hub</a>
+                    <a href="module-1.html">Module 1: Introduction to Web &amp; Django</a>
+                    <a href="module-2.html">Module 2: Project Architecture</a>
+                    <a href="django_guide.html" class="nav-dropdown-special">📖 Full 45-Module Reader</a>
+                </div>
+            </div>
+            <div class="nav-dropdown">
+                <button class="nav-dropdown-btn"><span class="icon">📐</span> Mathematics (29) ▾</button>
+                <div class="nav-dropdown-menu">
+                    <a href="maths.html" class="nav-dropdown-header">📋 Mathematics Syllabus Hub (All 29)</a>
+                    <div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #7c3aed; padding: 4px 14px; text-transform: uppercase; background: rgba(124, 58, 237, 0.08);">Unit I: Divisibility & Base Expansions</div>
+                    <a href="maths-module-1.html">Module 1: Divisibility and the Division Algorithm</a>
+                    <a href="maths-module-2.html">Module 2: Modular Arithmetic and Congruences</a>
+                    <a href="maths-module-3.html">Module 3: Integer Representations and Base Expansions</a>
+                    <a href="maths-module-4.html">Module 4: Octal, Hexadecimal & Fast Base Conversions</a>
+                    <a href="maths-module-5.html">Module 5: Algorithms for Integer Operations</a>
+                    <div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #7c3aed; padding: 4px 14px; text-transform: uppercase; background: rgba(124, 58, 237, 0.08);">Unit II: Primes, Divisibility Tests & GCD</div>
+                    <a href="maths-module-6.html">Module 6: Prime and Composite Numbers</a>
+                    <a href="maths-module-7.html">Module 7: Fundamental Theorem of Arithmetic</a>
+                    <a href="maths-module-8.html">Module 8: Trial Division and the Sieve of Eratosthenes</a>
+                    <a href="maths-module-9.html">Module 9: Prime Number Theorem and Prime Distribution</a>
+                    <a href="maths-module-10.html">Module 10: GCD, LCM and the Euclidean Algorithm</a>
+                    <a href="maths-module-11.html">Module 11: GCD as a Linear Combination (Bézout's Theorem)</a>
+                    <div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #7c3aed; padding: 4px 14px; text-transform: uppercase; background: rgba(124, 58, 237, 0.08);">Unit III: Congruences, CRT & Fermat/Euler</div>
+                    <a href="maths-module-12.html">Module 12: Linear Congruences and Modular Inverses</a>
+                    <a href="maths-module-13.html">Module 13: Chinese Remainder Theorem (CRT)</a>
+                    <a href="maths-module-14.html">Module 14: Computer Arithmetic with Large Integers</a>
+                    <a href="maths-module-15.html">Module 15: Fermat's Little Theorem (FLT)</a>
+                    <a href="maths-module-16.html">Module 16: Applications of Congruences</a>
+                    <a href="maths-module-17.html">Module 17: Mixed MCQ Mastery and Final Revision</a>
+                    <div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #7c3aed; padding: 4px 14px; text-transform: uppercase; background: rgba(124, 58, 237, 0.08);">Unit IV: Classical Cryptography & Ciphers</div>
+                    <a href="maths-module-18.html">Module 18: Introduction to Cryptography & Security Models</a>
+                    <a href="maths-module-19.html">Module 19: Classical Cryptography & Substitution Ciphers</a>
+                    <a href="maths-module-20.html">Module 20: Shift Cipher and Caesar Cipher</a>
+                    <a href="maths-module-21.html">Module 21: Affine Cipher & Modular Inverses</a>
+                    <a href="maths-module-22.html">Module 22: Vigenère Polyalphabetic Cipher & Tableau</a>
+                    <a href="maths-module-23.html">Module 23: Hill Cipher & Matrix Cryptography</a>
+                    <a href="maths-module-24.html">Module 24: Permutation & Transposition Ciphers</a>
+                    <a href="maths-module-25.html">Module 25: Mathematical Cryptosystems & Attack Models</a>
+                    <div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #7c3aed; padding: 4px 14px; text-transform: uppercase; background: rgba(124, 58, 237, 0.08);">Unit V: Public Key Cryptography & Modern Protocols</div>
+                    <a href="maths-module-26.html">Module 26: Foundations of Public Key Cryptography & Fast Modular Exponentiation</a>
+                    <a href="maths-module-27.html">Module 27: Diffie-Hellman Key Exchange & Discrete Logarithm Problem</a>
+                    <a href="maths-module-28.html">Module 28: The RSA Cryptosystem: Key Generation, Encryption & Decryption</a>
+                    <a href="maths-module-29.html">Module 29: The ElGamal Cryptosystem & Comprehensive Unit V Exam Mastery</a>
+                </div>
+            </div>
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" onclick="toggleTheme()">
+                <span class="theme-toggle-icon">🌙</span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<main class="page-container">
+    <header class="module-banner">
+        <div class="module-badge">Unit VI • Module 25 of 25</div>
+        <h1 class="module-banner-title">Module 7/7 – Introducing Web3</h1>
+    </header>
+    <div class="nav-toggle">
+        <button class="nav-toggle-btn" onclick="document.getElementById('bcNavPanel').classList.toggle('open')">
+            📚 All 25 Blockchain Modules ▾
+        </button>
+        <div class="nav-panel" id="bcNavPanel">
+<div class="nav-unit-header" style="font-weight: 800; font-size: 11.5px; text-transform: uppercase; color: #0284c7; margin: 12px 0 6px 4px; letter-spacing: 0.5px; break-inside: avoid;">Unit I: Blockchain Fundamentals</div>
+<a class="nav-item" href="blockchain-module-1.html">1. Growth, History of Blockchain & Bitcoin</a>
+<a class="nav-item" href="blockchain-module-2.html">2. Distributed Systems & Blockchain</a>
+<a class="nav-item" href="blockchain-module-3.html">3. Consensus Protocols</a>
+<a class="nav-item" href="blockchain-module-4.html">4. Decentralization</a>
+<div class="nav-unit-header" style="font-weight: 800; font-size: 11.5px; text-transform: uppercase; color: #0284c7; margin: 12px 0 6px 4px; letter-spacing: 0.5px; break-inside: avoid;">Unit II: Cryptographic Primitives</div>
+<a class="nav-item" href="blockchain-module-5.html">5. Symmetric Cryptography</a>
+<a class="nav-item" href="blockchain-module-6.html">6. Public Key Cryptography</a>
+<a class="nav-item" href="blockchain-module-7.html">7. Digital Signatures + Cryptographic Constructs</a>
+<a class="nav-item" href="blockchain-module-8.html">8. SHA & Cryptographic Hash Functions</a>
+<div class="nav-unit-header" style="font-weight: 800; font-size: 11.5px; text-transform: uppercase; color: #0284c7; margin: 12px 0 6px 4px; letter-spacing: 0.5px; break-inside: avoid;">Unit III: Consensus & Bitcoin Core</div>
+<a class="nav-item" href="blockchain-module-9.html">9. Consensus Problem, Analysis & Design</a>
+<a class="nav-item" href="blockchain-module-10.html">10. Classification & Traditional Consensus (Paxos, Raft, PBFT)</a>
+<a class="nav-item" href="blockchain-module-11.html">11. Blockchain Consensus (PoW, PoS, DPoS) & Selection</a>
+<a class="nav-item" href="blockchain-module-12.html">12. Bitcoin Architecture, Keys & Transactions</a>
+<a class="nav-item" href="blockchain-module-13.html">13. Bitcoin Blockchain, Network, Mining & Forks</a>
+<div class="nav-unit-header" style="font-weight: 800; font-size: 11.5px; text-transform: uppercase; color: #0284c7; margin: 12px 0 6px 4px; letter-spacing: 0.5px; break-inside: avoid;">Unit IV: Bitcoin Network, Wallets, Payments & Economics</div>
+<a class="nav-item" href="blockchain-module-14.html">14. The Bitcoin Network</a>
+<a class="nav-item" href="blockchain-module-15.html">15. Bitcoin Wallets</a>
+<a class="nav-item" href="blockchain-module-16.html">16. Bitcoin Payments</a>
+<a class="nav-item" href="blockchain-module-17.html">17. Innovation in Bitcoin and Advanced Protocols</a>
+<a class="nav-item" href="blockchain-module-18.html">18. Bitcoin Investment, Buying and Selling Bitcoin</a>
+<div class="nav-unit-header" style="font-weight: 800; font-size: 11.5px; text-transform: uppercase; color: #0284c7; margin: 12px 0 6px 4px; letter-spacing: 0.5px; break-inside: avoid;">Unit V: Alternative Coins &amp; Smart Contracts</div>
+<a class="nav-item" href="blockchain-module-19.html">19. Alternative Coins: Foundations</a>
+<a class="nav-item" href="blockchain-module-20.html">20. Alternative Coins: Development</a>
+<a class="nav-item" href="blockchain-module-21.html">21. Smart Contracts: Foundations</a>
+<a class="nav-item" href="blockchain-module-22.html">22. Smart Contracts: Implementation</a>
+<div class="nav-unit-header" style="font-weight: 800; font-size: 11.5px; text-transform: uppercase; color: #0284c7; margin: 12px 0 6px 4px; letter-spacing: 0.5px; break-inside: avoid;">Unit VI: Ethereum &amp; Web3</div>
+<a class="nav-item" href="blockchain-module-23.html">23. Ethereum 101</a>
+<a class="nav-item" href="blockchain-module-24.html">24. Further Ethereum</a>
+<span class="nav-item current" aria-current="page">25. Introducing Web3</span>
+        </div>
+    </div>
+
+    <details class="notes-toc">
+        <summary>On this page</summary>
+        <ul><li><a href="#section-1">Topic 1: Introduction to Web3</a></li><li><a href="#section-2">Topic 2: Contract Deployment</a></li><li><a href="#section-3">Topic 3: Exploring Web3 with Geth</a></li><li><a href="#section-4">Topic 4: Deploying and Interacting with Contracts through Geth</a></li><li><a href="#section-5">Topic 5: JSON-RPC and HTTP POST Requests</a></li><li><a href="#section-6">Topic 6: Interacting with Contracts through a Web Frontend</a></li><li><a href="#section-7">Module 7 – Important 2-mark Questions</a></li><li><a href="#section-8">Most Important 10-mark Questions</a></li><li><a href="#section-9">Last-minute Revision Sheet</a></li><li><a href="#section-10">Unit V and Unit VI – Completed</a></li></ul>
+    </details>
+    <article class="module-content">
+<p>Unit VI • CSE436 Blockchain</p>
+<p>Final module</p>
+<p>This is the final module of your Unit V and Unit VI examination preparation.</p>
+<h3><strong>Syllabus coverage</strong></h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Importance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Introduction to Web3 and architecture</td>
+<td>High</td>
+</tr>
+<tr>
+<td>Contract deployment</td>
+<td>Very high</td>
+</tr>
+<tr>
+<td>Exploring Web3 with Geth</td>
+<td>Very high</td>
+</tr>
+<tr>
+<td>Web3 commands and smart contract interaction</td>
+<td>Very high</td>
+</tr>
+</tbody>
+</table></div>
+<p>We will focus on theoretical answers as well as practical commands that you can write in a 10-mark examination question.</p>
+<h2 id="section-1"><strong>Topic 1: Introduction to Web3</strong></h2>
+<h3><strong>1. Definition (2 marks)</strong></h3>
+<p>Web3 is a JavaScript library that enables applications to communicate with Ethereum nodes using Remote Procedure Call (RPC) communication. It allows developers to interact with blockchain data, Ethereum accounts and deployed smart contracts.</p>
+<p>In this chapter, Web3 primarily refers to the <strong>Web3 JavaScript API</strong>, rather than the broader concept of the decentralized internet.</p>
+<h3><strong>2. Features of Web3</strong></h3>
+<ul>
+<li>Connects applications to Ethereum nodes.</li>
+<li>Retrieves blockchain and account information.</li>
+<li>Supports smart contract deployment.</li>
+<li>Enables smart contract function calls.</li>
+<li>Supports Ethereum transactions.</li>
+<li>Allows applications to monitor contract events.</li>
+<li>Supports decentralized application development.</li>
+</ul>
+<h3><strong>3. Web3 Architecture</strong></h3>
+<figure class="note-diagram diagram-flow">
+    <div class="diagram-node">Frontend</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">Web3.js</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">Provider</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">JSON-RPC</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">Geth</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">Smart contract</div>
+</figure>
+<h4><strong>Components of Web3 Architecture</strong></h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Frontend</td>
+<td>Provides the user interface.</td>
+</tr>
+<tr>
+<td>Web3.js</td>
+<td>Provides JavaScript methods for blockchain interaction.</td>
+</tr>
+<tr>
+<td>Provider</td>
+<td>Establishes communication with an Ethereum node.</td>
+</tr>
+<tr>
+<td>JSON-RPC</td>
+<td>Transfers requests and responses.</td>
+</tr>
+<tr>
+<td>Geth</td>
+<td>Processes requests and interacts with Ethereum.</td>
+</tr>
+<tr>
+<td>Smart contract</td>
+<td>Executes decentralized business logic.</td>
+</tr>
+</tbody>
+</table></div>
+<p><span class="ref-pill">Mastering_Blockchain_Third_Edition (1).pdf</span></p>
+<h3><strong>4. Web2 vs Web3</strong></h3>
+<p>This is a supplementary comparison to help understand the architecture.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Web2</th>
+<th>Web3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Centralized applications</td>
+<td>Decentralized applications</td>
+</tr>
+<tr>
+<td>Centralized servers</td>
+<td>Distributed blockchain networks</td>
+</tr>
+<tr>
+<td>Traditional databases</td>
+<td>Blockchain-based state</td>
+</tr>
+<tr>
+<td>Username and password</td>
+<td>Can use cryptographic wallets</td>
+</tr>
+<tr>
+<td>Server-side business logic</td>
+<td>Smart contract-based logic</td>
+</tr>
+<tr>
+<td>Centralized administration</td>
+<td>Can support decentralized governance</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section-2"><strong>Topic 2: Contract Deployment</strong></h2>
+<p><strong>Very important 10-mark question:</strong> Explain the procedure for deploying a smart contract using Remix IDE, Web3 and Geth.</p>
+<h3><strong>1. Definition</strong></h3>
+<p>Contract deployment is the process of publishing compiled smart contract bytecode to the Ethereum blockchain through a contract creation transaction.</p>
+<p>After successful deployment, the contract receives a unique Ethereum address through which users can interact with it.</p>
+<h3><strong>2. Requirements for Contract Deployment</strong></h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Requirement</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Solidity</td>
+<td>Writing smart contract code</td>
+</tr>
+<tr>
+<td>Remix IDE</td>
+<td>Writing and compiling contracts</td>
+</tr>
+<tr>
+<td>ABI</td>
+<td>Describing contract functions and events</td>
+</tr>
+<tr>
+<td>Bytecode</td>
+<td>Executable contract instructions</td>
+</tr>
+<tr>
+<td>Geth</td>
+<td>Ethereum node interaction</td>
+</tr>
+<tr>
+<td>Ethereum account</td>
+<td>Authorizing deployment</td>
+</tr>
+<tr>
+<td>Ether</td>
+<td>Paying transaction fees</td>
+</tr>
+<tr>
+<td>Web3</td>
+<td>Deploying and interacting with contracts</td>
+</tr>
+</tbody>
+</table></div>
+<p>Your teacher's PPT specifically emphasizes generating <strong>ABI and bytecode from Remix</strong> and using a Web3 deployment script in the Geth console. </p>
+<p><span class="ref-pill">web3.pptx</span></p>
+<h3><strong>3. Contract Deployment Lifecycle</strong></h3>
+<ol>
+<li>Write smart contract using Solidity.</li>
+<li>Compile the contract using Remix or solc.</li>
+<li>Generate ABI and bytecode.</li>
+<li>Start the Ethereum client.</li>
+<li>Select and authorize an Ethereum account.</li>
+<li>Create and submit a deployment transaction.</li>
+<li>Wait for transaction inclusion and confirmation.</li>
+<li>Obtain the deployed contract address.</li>
+<li>Interact with the deployed contract using Web3.</li>
+</ol>
+<h3><strong>4. Example: Value Checker Smart Contract</strong></h3>
+<p>Your textbook uses a contract named <code>valueChecker</code>, which compares an input value with a predefined price of 10.</p>
+<p>Here is a simplified version using newer Solidity syntax and an explicit return value for both conditions:</p>
+<pre><code>pragma solidity ^0.8.0;
+
+contract valueChecker {
+
+    uint price = 10;
+
+    event valueEvent(bool returnValue);
+
+    function Matcher(uint8 x)
+        public returns (bool)
+    {
+        if (x &gt;= price) {
+            emit valueEvent(true);
+            return true;
+        }
+
+        return false;
+    }
+}
+</code></pre>
+<h4><strong>Working</strong></h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Condition</th>
+<th>Output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5</td>
+<td>5 is less than 10</td>
+<td>false</td>
+</tr>
+<tr>
+<td>9</td>
+<td>9 is less than 10</td>
+<td>false</td>
+</tr>
+<tr>
+<td>10</td>
+<td>10 is equal to 10</td>
+<td>true</td>
+</tr>
+<tr>
+<td>15</td>
+<td>15 is greater than 10</td>
+<td>true</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Smart contract simulation</strong></p>
+<p>Input value (x)</p>
+<h3><strong>15</strong></h3>
+<p>0</p>
+<p>10</p>
+<p>25</p>
+<p>Condition: x ≥ 10</p>
+<h2><strong>true</strong></h2>
+<p>The condition is satisfied and valueEvent(true) is emitted during a successful transaction.</p>
+<p>This example demonstrates conditional execution and event generation in smart contracts.</p>
+<p><span class="ref-pill">Mastering_Blockchain_Third_Edition (1).pdf</span></p>
+<h3><strong>5. Application Binary Interface (ABI)</strong></h3>
+<p>ABI is a standardized interface describing how external applications encode calls to smart contract functions and decode their results and events.</p>
+<p>An ABI is generally represented in JSON format.</p>
+<h4><strong>Example ABI</strong></h4>
+<pre><code>[
+  {
+    &quot;type&quot;: &quot;function&quot;,
+    &quot;name&quot;: &quot;Matcher&quot;,
+    &quot;inputs&quot;: [
+      {
+        &quot;name&quot;: &quot;x&quot;,
+        &quot;type&quot;: &quot;uint8&quot;
+      }
+    ],
+    &quot;outputs&quot;: [
+      {
+        &quot;name&quot;: &quot;&quot;,
+        &quot;type&quot;: &quot;bool&quot;
+      }
+    ],
+    &quot;stateMutability&quot;: &quot;nonpayable&quot;
+  }
+]
+</code></pre>
+<p>This is the function portion of the ABI; the complete ABI also describes the event.</p>
+<h3><strong>6. Bytecode</strong></h3>
+<p>Bytecode is the machine-readable representation of compiled smart contract instructions that can be executed by the EVM.</p>
+<h4><strong>ABI vs Bytecode</strong></h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>ABI</th>
+<th>Bytecode</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Application Binary Interface</td>
+<td>Executable machine instructions</td>
+</tr>
+<tr>
+<td>JSON representation</td>
+<td>Hexadecimal representation</td>
+</tr>
+<tr>
+<td>Describes functions and events</td>
+<td>Implements contract logic</td>
+</tr>
+<tr>
+<td>Used by external applications</td>
+<td>Executed by EVM</td>
+</tr>
+<tr>
+<td>Enables contract interaction</td>
+<td>Required for deployment</td>
+</tr>
+</tbody>
+</table></div>
+<h3><strong>7. Generating ABI and Bytecode</strong></h3>
+<h4><strong>Using Remix IDE</strong></h4>
+<p>Open the Solidity compiler, compile the smart contract and copy the ABI and bytecode from the compilation details.</p>
+<h4><strong>Using Solidity Compiler</strong></h4>
+<p>Generate ABI:</p>
+<pre><code>solc --abi valuechecker.sol
+</code></pre>
+<p>Generate bytecode:</p>
+<pre><code>solc --bin valuechecker.sol
+</code></pre>
+<p><span class="ref-pill">Mastering_Blockchain_Third_Edition (1).pdf</span></p>
+<h3><strong>8. Web3 Deployment Script</strong></h3>
+<p>The following is a shortened version of the deployment script provided in your teacher's PPT and textbook, using the historical Web3 API.</p>
+<pre><code>var Contract = web3.eth.contract(abi);
+
+var valuechecker = Contract.new(
+    {
+        from: web3.eth.accounts[0],
+        data: bytecode,
+        gas: 4700000
+    },
+    function(error, contract) {
+        if (!error &amp;&amp; contract.address) {
+            console.log(contract.address);
+            console.log(contract.transactionHash);
+        }
+    }
+);
+</code></pre>
+<p>Here, <code>abi</code> and <code>bytecode</code> represent the actual values generated by the Solidity compiler.</p>
+<h4><strong>Explanation of Script</strong></h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Element</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>web3.eth.contract(abi)</code></td>
+<td>Creates a contract interface.</td>
+</tr>
+<tr>
+<td><code>Contract.new()</code></td>
+<td>Initiates contract deployment.</td>
+</tr>
+<tr>
+<td><code>from</code></td>
+<td>Specifies the sender's Ethereum account.</td>
+</tr>
+<tr>
+<td><code>data</code></td>
+<td>Contains compiled contract bytecode.</td>
+</tr>
+<tr>
+<td><code>gas</code></td>
+<td>Specifies the maximum gas available.</td>
+</tr>
+<tr>
+<td><code>contract.address</code></td>
+<td>Returns the deployed contract address.</td>
+</tr>
+<tr>
+<td><code>transactionHash</code></td>
+<td>Identifies the deployment transaction.</td>
+</tr>
+<tr>
+<td>Callback function</td>
+<td>Handles deployment results and errors.</td>
+</tr>
+</tbody>
+</table></div>
+<p><span class="ref-pill">Mastering_Blockchain_Third_Edition (1).pdf</span></p>
+<h3><strong>9. Internal Working of Contract Deployment</strong></h3>
+<figure class="note-diagram diagram-flow">
+    <div class="diagram-node">Compiled smart contract</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">Contract creation transaction</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">Transaction signed by sender</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">Broadcast to Ethereum network</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">Transaction included in block</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">EVM executes creation bytecode</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">Runtime bytecode stored on blockchain</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">Contract address generated</div>
+</figure>
+<p>A contract creation transaction does not specify an existing recipient contract address. Instead, it carries the initialization bytecode required to create the new contract.</p>
+<h3><strong>10. Contract Deployment Cost</strong></h3>
+<div class="math-display">\[\boxed{Fee=GasUsed\times EffectiveGasPrice}\]</div>
+<p><strong>Numerical example:</strong> A smart contract deployment consumes 450,000 gas at a gas price of 20 Gwei. Calculate the deployment cost.</p>
+<div class="math-display">\[Fee=450000\times20\]</div>
+<div class="math-display">\[=9000000\ Gwei\]</div>
+<p>Since:</p>
+<div class="math-display">\[1\ ETH=10^9\ Gwei\]</div>
+<div class="math-display">\[\boxed{Fee=0.009\ ETH}\]</div>
+<p><strong>Contract deployment cost calculator</strong></p>
+<p>Gas consumed</p>
+<p>Gas price (Gwei)</p>
+<p>Total deployment cost</p>
+<h2><strong>0.009 ETH</strong></h2>
+<p>9,000,000 Gwei</p>
+<h2 id="section-3"><strong>Topic 3: Exploring Web3 with Geth</strong></h2>
+<p><strong>Very important 10-mark question:</strong> Explain how Web3 can be explored using Geth, including configuration flags, APIs and commands.</p>
+<h3><strong>1. Definition of Geth</strong></h3>
+<p>Geth (Go Ethereum) is an Ethereum execution client written in the Go programming language that enables users to interact with the Ethereum blockchain through APIs and command-line interfaces.</p>
+<h3><strong>2. Starting Geth</strong></h3>
+<p>Your teacher's PPT and textbook provide the following historical command for starting a private Ethereum node with RPC enabled.</p>
+<pre><code>geth --datadir ~/etherprivate \
+     --networkid 786 \
+     --rpc \
+     --rpcapi &quot;web3,net,eth,debug&quot; \
+     --rpcport 8001 \
+     --rpccorsdomain http://localhost:7777
+</code></pre>
+<h4><strong>Explanation of Flags</strong></h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--datadir</code></td>
+<td>Specifies blockchain data directory.</td>
+</tr>
+<tr>
+<td><code>--networkid</code></td>
+<td>Specifies network identifier.</td>
+</tr>
+<tr>
+<td><code>--rpc</code></td>
+<td>Enables historical HTTP RPC interface.</td>
+</tr>
+<tr>
+<td><code>--rpcapi</code></td>
+<td>Specifies exposed API namespaces.</td>
+</tr>
+<tr>
+<td><code>--rpcport</code></td>
+<td>Specifies RPC server port.</td>
+</tr>
+<tr>
+<td><code>--rpccorsdomain</code></td>
+<td>Specifies permitted browser origins.</td>
+</tr>
+<tr>
+<td><code>--nodiscover</code></td>
+<td>Disables automatic peer discovery.</td>
+</tr>
+<tr>
+<td><code>--debug</code></td>
+<td>Historical debugging option.</td>
+</tr>
+</tbody>
+</table></div>
+<p>In this example:</p>
+<ul>
+<li>Network ID = 786</li>
+<li>RPC port = 8001</li>
+<li>Application origin port = 7777</li>
+<li>Default HTTP RPC port = 8545</li>
+</ul>
+<p><span class="ref-pill">Mastering_Blockchain_Third_Edition (1).pdf</span></p>
+<p><span class="ref-pill">Mastering_Blockchain_Third_Edition (1).pdf</span></p>
+<p><strong>Note:</strong> These are legacy Geth commands from your course material. Modern Geth uses flags such as <code>--http</code>, <code>--http.api</code> and <code>--http.port</code>. Learn the historical commands for your examination.</p>
+<h3><strong>3. Connecting to Geth Console</strong></h3>
+<p>The Geth console provides a JavaScript-based interface for interacting with an Ethereum node.</p>
+<pre><code>geth attach ~/etherprivate/geth.ipc
+</code></pre>
+<h4><strong>IPC</strong></h4>
+<p>IPC stands for <strong>Inter-Process Communication</strong>. It enables communication between processes running on the same computer.</p>
+<h3><strong>4. Important Geth API Namespaces</strong></h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Namespace</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>web3</code></td>
+<td>General Web3 utility functions.</td>
+</tr>
+<tr>
+<td><code>eth</code></td>
+<td>Ethereum accounts, transactions, blocks and contracts.</td>
+</tr>
+<tr>
+<td><code>net</code></td>
+<td>Network information and connectivity.</td>
+</tr>
+<tr>
+<td><code>debug</code></td>
+<td>Debugging and execution tracing.</td>
+</tr>
+<tr>
+<td><code>personal</code></td>
+<td>Historical account management.</td>
+</tr>
+<tr>
+<td><code>miner</code></td>
+<td>Historical PoW mining management.</td>
+</tr>
+<tr>
+<td><code>admin</code></td>
+<td>Node administration and peer management.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Remember all seven namespaces for the examination.</strong></p>
+<h3><strong>5. Important Geth Console Commands</strong></h3>
+<h4><strong>Account-related commands</strong></h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>eth.accounts</code></td>
+<td>Lists client-managed accounts.</td>
+</tr>
+<tr>
+<td><code>eth.accounts[0]</code></td>
+<td>Returns the first account.</td>
+</tr>
+<tr>
+<td><code>personal.listAccounts</code></td>
+<td>Lists accounts using the historical API.</td>
+</tr>
+<tr>
+<td><code>personal.newAccount()</code></td>
+<td>Creates an account using the historical API.</td>
+</tr>
+<tr>
+<td><code>personal.unlockAccount(address)</code></td>
+<td>Unlocks an account using the historical API.</td>
+</tr>
+<tr>
+<td><code>eth.getBalance(address)</code></td>
+<td>Returns balance in Wei.</td>
+</tr>
+</tbody>
+</table></div>
+<h4><strong>Blockchain-related commands</strong></h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>eth.blockNumber</code></td>
+<td>Returns latest block number.</td>
+</tr>
+<tr>
+<td><code>eth.getBlock(10)</code></td>
+<td>Retrieves block number 10.</td>
+</tr>
+<tr>
+<td><code>eth.getTransaction(hash)</code></td>
+<td>Retrieves transaction information.</td>
+</tr>
+<tr>
+<td><code>eth.getTransactionReceipt(hash)</code></td>
+<td>Retrieves transaction receipt.</td>
+</tr>
+<tr>
+<td><code>eth.getCode(address)</code></td>
+<td>Retrieves deployed contract bytecode.</td>
+</tr>
+<tr>
+<td><code>eth.syncing</code></td>
+<td>Returns synchronization status.</td>
+</tr>
+</tbody>
+</table></div>
+<h4><strong>Network-related commands</strong></h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>net.version</code></td>
+<td>Returns network identifier.</td>
+</tr>
+<tr>
+<td><code>net.peerCount</code></td>
+<td>Returns connected peer count.</td>
+</tr>
+<tr>
+<td><code>net.listening</code></td>
+<td>Checks network listening status.</td>
+</tr>
+<tr>
+<td><code>admin.peers</code></td>
+<td>Returns peer information.</td>
+</tr>
+</tbody>
+</table></div>
+<h4><strong>Historical mining commands</strong></h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>miner.start()</code></td>
+<td>Starts PoW mining.</td>
+</tr>
+<tr>
+<td><code>miner.stop()</code></td>
+<td>Stops PoW mining.</td>
+</tr>
+<tr>
+<td><code>eth.mining</code></td>
+<td>Checks mining status.</td>
+</tr>
+<tr>
+<td><code>eth.hashrate</code></td>
+<td>Returns historical mining hash rate.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Mining commands and the legacy <code>personal</code> namespace are included for syllabus preparation, not modern Ethereum mainnet operation.</p>
+<h3><strong>6. Account Balance Conversion</strong></h3>
+<p>The balance returned by Ethereum is generally represented in Wei.</p>
+<p>Historical Web3 command:</p>
+<pre><code>web3.fromWei(
+    eth.getBalance(eth.accounts[0]),
+    &quot;ether&quot;
+)
+</code></pre>
+<p>For example:</p>
+<div class="math-display">\[Balance=5000000000000000000\ Wei\]</div>
+<div class="math-display">\[Balance=\frac{5000000000000000000}{10^{18}}\]</div>
+<div class="math-display">\[\boxed{Balance=5\ ETH}\]</div>
+<h2 id="section-4"><strong>Topic 4: Deploying and Interacting with Contracts through Geth</strong></h2>
+<p><strong>Possible 10-mark question:</strong> Explain how a smart contract can be deployed, queried and executed using the Geth console.</p>
+<h3><strong>1. Complete Deployment Procedure</strong></h3>
+<p>The following procedure describes the historical private PoW network environment used in your textbook.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Operation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Start the Geth node.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Attach to the Geth console.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>List available Ethereum accounts.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Authorize the deployment account.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Start mining in the historical private network.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Execute the Web3 deployment script.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Wait for contract creation.</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Retrieve contract address and transaction hash.</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Call smart contract functions.</td>
+</tr>
+</tbody>
+</table></div>
+<p><span class="ref-pill">Mastering_Blockchain_Third_Edition (1).pdf</span></p>
+<h3><strong>2. Retrieving Contract Information</strong></h3>
+<p>After deployment, the following commands can be used in the historical Web3 console.</p>
+<pre><code>valuechecker.address
+</code></pre>
+<p>Returns the deployed contract address.</p>
+<pre><code>valuechecker.transactionHash
+</code></pre>
+<p>Returns the contract creation transaction hash.</p>
+<pre><code>valuechecker.abi
+</code></pre>
+<p>Returns the contract's ABI.</p>
+<pre><code>eth.getBalance(valuechecker.address)
+</code></pre>
+<p>Returns the Ether balance of the contract.</p>
+<pre><code>eth.getCode(valuechecker.address)
+</code></pre>
+<p>Returns the runtime bytecode of the contract.</p>
+<h3><strong>3. Calling Smart Contract Functions</strong></h3>
+<p>The textbook uses the <code>Matcher()</code> function from the value checker contract.</p>
+<pre><code>valuechecker.Matcher.call(12)
+</code></pre>
+<p>Output:</p>
+<pre><code>true
+</code></pre>
+<pre><code>valuechecker.Matcher.call(10)
+</code></pre>
+<p>Output:</p>
+<pre><code>true
+</code></pre>
+<pre><code>valuechecker.Matcher.call(9)
+</code></pre>
+<p>Output:</p>
+<pre><code>false
+</code></pre>
+<p><span class="ref-pill">Mastering_Blockchain_Third_Edition (1).pdf</span></p>
+<p><span class="ref-pill">Mastering_Blockchain_Third_Edition (1).pdf</span></p>
+<h3><strong>4. Call vs Transaction</strong></h3>
+<p>This comparison is particularly important for both theory and practical questions.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Basis</th>
+<th>Call</th>
+<th>Transaction</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Purpose</td>
+<td>Simulates contract execution</td>
+<td>Executes an on-chain operation</td>
+</tr>
+<tr>
+<td>State modification</td>
+<td>Not persisted</td>
+<td>Can modify blockchain state</td>
+</tr>
+<tr>
+<td>Transaction fee</td>
+<td>No on-chain fee</td>
+<td>Requires gas fee</td>
+</tr>
+<tr>
+<td>Block inclusion</td>
+<td>Not required</td>
+<td>Required</td>
+</tr>
+<tr>
+<td>Signature</td>
+<td>Generally not required</td>
+<td>Required for externally initiated transactions</td>
+</tr>
+<tr>
+<td>Return value</td>
+<td>Returns function result</td>
+<td>Initially returns transaction hash</td>
+</tr>
+<tr>
+<td>Example</td>
+<td>Reading a balance</td>
+<td>Transferring Ether</td>
+</tr>
+</tbody>
+</table></div>
+<h4><strong>Example of a Call</strong></h4>
+<pre><code>valuechecker.Matcher.call(12)
+</code></pre>
+<p>Returns <code>true</code> without creating an on-chain transaction.</p>
+<h4><strong>Example of a Transaction</strong></h4>
+<pre><code>valuechecker.Matcher.sendTransaction(
+    12,
+    {
+        from: eth.accounts[0],
+        gas: 100000
+    }
+)
+</code></pre>
+<p>Submits a transaction that can produce a persistent event log after successful inclusion.</p>
+<figure class="note-diagram diagram-grid">
+    <div class="diagram-node"><strong>Call</strong><br>
+Application<br>
+Local EVM simulation<br>
+Return result<br>
+No persistent state change</div>
+    <div class="diagram-node"><strong>Transaction</strong><br>
+Signed transaction<br>
+Block inclusion<br>
+EVM execution<br>
+Persistent changes possible</div>
+</figure>
+<h3><strong>5. Interacting with an Existing Contract</strong></h3>
+<p>If a contract has already been deployed, it does not need to be deployed again.</p>
+<p>The application requires:</p>
+<ul>
+<li>Contract ABI.</li>
+<li>Deployed contract address.</li>
+<li>Connection to the appropriate Ethereum network.</li>
+</ul>
+<p>Historical Web3 syntax:</p>
+<pre><code>var Contract = web3.eth.contract(abi);
+
+var instance = Contract.at(contractAddress);
+
+instance.Matcher.call(15);
+</code></pre>
+<p>Output:</p>
+<pre><code>true
+</code></pre>
+<h2 id="section-5"><strong>Topic 5: JSON-RPC and HTTP POST Requests</strong></h2>
+<h3><strong>1. Definition</strong></h3>
+<p>JSON-RPC is a lightweight remote procedure call protocol that uses JSON messages to exchange requests and responses between applications and Ethereum nodes.</p>
+<p>Geth exposes RPC methods that can be accessed through HTTP when the appropriate API is enabled.</p>
+<h3><strong>2. JSON-RPC Architecture</strong></h3>
+<figure class="note-diagram diagram-flow">
+    <div class="diagram-node">HTTP POST request</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">Geth</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">JSON-RPC response</div>
+</figure>
+<h3><strong>3. JSON-RPC Request Format</strong></h3>
+<pre><code>{
+    &quot;jsonrpc&quot;: &quot;2.0&quot;,
+    &quot;method&quot;: &quot;eth_blockNumber&quot;,
+    &quot;params&quot;: [],
+    &quot;id&quot;: 1
+}
+</code></pre>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>jsonrpc</code></td>
+<td>JSON-RPC version.</td>
+</tr>
+<tr>
+<td><code>method</code></td>
+<td>Method to execute.</td>
+</tr>
+<tr>
+<td><code>params</code></td>
+<td>Arguments passed to the method.</td>
+</tr>
+<tr>
+<td><code>id</code></td>
+<td>Identifies the request.</td>
+</tr>
+</tbody>
+</table></div>
+<h3><strong>4. HTTP POST Request Using curl</strong></h3>
+<p>The textbook demonstrates HTTP POST requests using <code>curl</code>.</p>
+<p>Here is an equivalent simplified example for retrieving Ethereum accounts:</p>
+<pre><code>curl --request POST \
+  --data '{
+    &quot;jsonrpc&quot;:&quot;2.0&quot;,
+    &quot;method&quot;:&quot;eth_accounts&quot;,
+    &quot;params&quot;:[],
+    &quot;id&quot;:4
+  }' \
+  http://localhost:8545 \
+  -H &quot;Content-Type: application/json&quot;
+</code></pre>
+<h4><strong>Example Response</strong></h4>
+<pre><code>{
+    &quot;jsonrpc&quot;: &quot;2.0&quot;,
+    &quot;id&quot;: 4,
+    &quot;result&quot;: [
+        &quot;0x1234567890123456789012345678901234567890&quot;
+    ]
+}
+</code></pre>
+<p>The address shown is illustrative.</p>
+<h4><strong>Advantages of JSON-RPC</strong></h4>
+<ul>
+<li>Platform-independent communication.</li>
+<li>Supports multiple programming languages.</li>
+<li>Lightweight JSON representation.</li>
+<li>Enables remote blockchain interaction.</li>
+<li>Can be used directly without Web3.js.</li>
+</ul>
+<p><span class="ref-pill">Mastering_Blockchain_Third_Edition (1).pdf</span></p>
+<h2 id="section-6"><strong>Topic 6: Interacting with Contracts through a Web Frontend</strong></h2>
+<p>Your Web3 PPT also covers frontend-based smart contract interaction.</p>
+<h3><strong>1. Introduction</strong></h3>
+<p>A web frontend provides a graphical user interface through which users can interact with Ethereum smart contracts without directly using the Geth console.</p>
+<h3><strong>2. Required Components</strong></h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>index.html</code></td>
+<td>Provides user interface.</td>
+</tr>
+<tr>
+<td><code>app.js</code></td>
+<td>Contains application logic.</td>
+</tr>
+<tr>
+<td><code>web3.js</code></td>
+<td>Communicates with Ethereum.</td>
+</tr>
+<tr>
+<td>Web3 provider</td>
+<td>Connects application to node.</td>
+</tr>
+<tr>
+<td>ABI</td>
+<td>Describes contract interface.</td>
+</tr>
+<tr>
+<td>Contract address</td>
+<td>Identifies deployed contract.</td>
+</tr>
+<tr>
+<td>Geth</td>
+<td>Provides blockchain access.</td>
+</tr>
+</tbody>
+</table></div>
+<h3><strong>3. Working Architecture</strong></h3>
+<figure class="note-diagram diagram-flow">
+    <div class="diagram-node">User enters value in HTML form</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">JavaScript reads input</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">Web3 encodes contract function call</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">Provider sends JSON-RPC request</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">Geth executes contract call using EVM</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">Result returned to JavaScript</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">Frontend displays result</div>
+</figure>
+<h3><strong>4. Creating a Web3 Object</strong></h3>
+<p>Historical syntax from your textbook:</p>
+<pre><code>var Web3 = require(&quot;web3&quot;);
+
+var web3 = new Web3(
+    new Web3.providers.HttpProvider(
+        &quot;http://localhost:8545&quot;
+    )
+);
+</code></pre>
+<p>The provider acts as an entry point to the Ethereum blockchain.</p>
+<h3><strong>5. Connecting to a Deployed Contract</strong></h3>
+<pre><code>var Contract = web3.eth.contract(abi);
+
+var simplecontract =
+    Contract.at(contractAddress);
+</code></pre>
+<h3><strong>6. Calling Contract Functions</strong></h3>
+<pre><code>function callMatchertrue() {
+    var result =
+        simplecontract.Matcher.call(12);
+
+    console.log(result);
+}
+</code></pre>
+<p>Output:</p>
+<pre><code>true
+</code></pre>
+<h3><strong>7. Connecting HTML with JavaScript</strong></h3>
+<pre><code>&lt;input type=&quot;number&quot; id=&quot;txtValue&quot;&gt;
+
+&lt;button onclick=&quot;myFunction()&quot;&gt;
+    Check Value
+&lt;/button&gt;
+
+&lt;p id=&quot;decision&quot;&gt;&lt;/p&gt;
+</code></pre>
+<p>JavaScript function:</p>
+<pre><code>function myFunction() {
+    var x = document
+        .getElementById(&quot;txtValue&quot;).value;
+
+    var result =
+        simplecontract.Matcher.call(x);
+
+    document.getElementById(
+        &quot;decision&quot;
+    ).innerHTML = result;
+}
+</code></pre>
+<h4><strong>Frontend Demonstration</strong></h4>
+<p><strong>ValueChecker DApp</strong></p>
+<p>Local simulation</p>
+<p>Smart contract threshold</p>
+<h2><strong>10</strong></h2>
+<p>Enter a value (0–255)</p>
+<p>Call Matcher()</p>
+<p>This is a simulation of the textbook example, not a live blockchain deployment.</p>
+<p><span class="ref-pill">Mastering_Blockchain_Third_Edition (1).pdf</span></p>
+<p><span class="ref-pill">web3.pptx</span></p>
+<h3><strong>8. Development Framework – Truffle</strong></h3>
+<p>Truffle is a historical Ethereum development framework used to develop, compile, test and deploy smart contracts.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>truffle init</code></td>
+<td>Initializes a project.</td>
+</tr>
+<tr>
+<td><code>truffle compile</code></td>
+<td>Compiles smart contracts.</td>
+</tr>
+<tr>
+<td><code>truffle migrate</code></td>
+<td>Deploys contracts.</td>
+</tr>
+<tr>
+<td><code>truffle test</code></td>
+<td>Executes tests.</td>
+</tr>
+<tr>
+<td><code>truffle console</code></td>
+<td>Opens interactive console.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Truffle is mentioned in your PPT. It is now a discontinued development framework, but its basic functions remain relevant to your course material.</p>
+<h2 id="section-7"><strong>Module 7 – Important 2-mark Questions</strong></h2>
+<p>Tap any question to reveal the answer.</p>
+<ol>
+<li>
+<p>What is Web3?</p>
+</li>
+<li>
+<p>What is contract deployment?</p>
+</li>
+<li>
+<p>What is ABI?</p>
+</li>
+<li>
+<p>What is bytecode?</p>
+</li>
+<li>
+<p>What is Geth?</p>
+</li>
+<li>
+<p>What is IPC?</p>
+</li>
+<li>
+<p>What is RPC?</p>
+</li>
+<li>
+<p>What is JSON-RPC?</p>
+</li>
+<li>
+<p>What is the default Geth HTTP RPC port?</p>
+</li>
+<li>
+<p>What is a Web3 provider?</p>
+</li>
+<li>
+<p>What is the purpose of --datadir?</p>
+</li>
+<li>
+<p>What is the purpose of --networkid?</p>
+</li>
+<li>
+<p>What is the purpose of --rpcapi?</p>
+</li>
+<li>
+<p>How do you attach to the Geth console?</p>
+</li>
+<li>
+<p>How do you generate ABI using solc?</p>
+</li>
+<li>
+<p>How do you generate bytecode using solc?</p>
+</li>
+<li>
+<p>What does eth.accounts[0] return?</p>
+</li>
+<li>
+<p>What does eth.blockNumber return?</p>
+</li>
+<li>
+<p>What does eth.getBalance() return?</p>
+</li>
+<li>
+<p>What does contract.address return?</p>
+</li>
+<li>
+<p>What does contract.transactionHash return?</p>
+</li>
+<li>
+<p>Does a contract call modify blockchain state permanently?</p>
+</li>
+<li>
+<p>What is curl?</p>
+</li>
+<li>
+<p>What is Truffle?</p>
+</li>
+<li>
+<p>What is required to interact with an existing contract?</p>
+</li>
+</ol>
+<h2 id="section-8"><strong>Most Important 10-mark Questions</strong></h2>
+<p><strong>Revision checklist</strong></p>
+<p>0/7 revised</p>
+<ul>
+<li>Explain Web3 architecture and its components.</li>
+<li>Explain smart contract deployment using Remix, Web3 and Geth with an example.</li>
+<li>Explain ABI and bytecode, including the Web3 deployment script.</li>
+<li>Explain exploring Web3 with Geth, configuration flags and API namespaces.</li>
+<li>Explain contract interaction using Geth and differentiate between call and transaction.</li>
+<li>Explain JSON-RPC communication using HTTP POST requests.</li>
+<li>Explain smart contract interaction through an HTML and JavaScript frontend.</li>
+</ul>
+<h2 id="section-9"><strong>Last-minute Revision Sheet</strong></h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Remember</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Web3</td>
+<td>JavaScript API</td>
+</tr>
+<tr>
+<td>Geth</td>
+<td>Go Ethereum</td>
+</tr>
+<tr>
+<td>ABI</td>
+<td>Application Binary Interface</td>
+</tr>
+<tr>
+<td>IPC</td>
+<td>Inter-Process Communication</td>
+</tr>
+<tr>
+<td>RPC</td>
+<td>Remote Procedure Call</td>
+</tr>
+<tr>
+<td>Default HTTP RPC port</td>
+<td>8545</td>
+</tr>
+<tr>
+<td>JSON-RPC version</td>
+<td>2.0</td>
+</tr>
+<tr>
+<td>Solidity compiler</td>
+<td>solc</td>
+</tr>
+<tr>
+<td>Historical deployment method</td>
+<td><code>Contract.new()</code></td>
+</tr>
+<tr>
+<td>Existing contract method</td>
+<td><code>Contract.at()</code></td>
+</tr>
+<tr>
+<td>Read or simulate execution</td>
+<td><code>.call()</code></td>
+</tr>
+<tr>
+<td>Submit transaction</td>
+<td><code>.sendTransaction()</code></td>
+</tr>
+<tr>
+<td>Contract identifier</td>
+<td>Contract address</td>
+</tr>
+<tr>
+<td>Transaction identifier</td>
+<td>Transaction hash</td>
+</tr>
+<tr>
+<td>Deployment fee</td>
+<td>Gas used × Effective gas price</td>
+</tr>
+<tr>
+<td>Ether conversion</td>
+<td>1 ETH = 10¹⁸ Wei</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Source coverage:</strong> I used your Web3 PPT as the primary source, supplemented by Chapter 15 of <em>Mastering Blockchain</em>. The Solidity example was modernized, while historical Web3 and Geth commands were retained for examination purposes. The numerical examples and diagrams are simplified teaching aids. The duplicate Web3 topic in the official syllabus was covered once. The commands have not been executed against a live Ethereum node.</p>
+<h2 id="section-10"><strong>Unit V and Unit VI – Completed</strong></h2>
+<h2><strong>Syllabus completed</strong></h2>
+<p>CSE436 Blockchain – Units V and VI</p>
+<h2><strong>100%</strong></h2>
+<p>7 of 7 modules completed</p>
+<p><strong>Unit V</strong></p>
+<p>Module 1 – Alternative Coins: Foundations</p>
+<p>Module 2 – Alternative Coins: Development</p>
+<p>Module 3 – Smart Contracts: Foundations</p>
+<p>Module 4 – Smart Contracts: Implementation</p>
+<p><strong>Unit VI</strong></p>
+<p>Module 5 – Ethereum 101</p>
+<p>Module 6 – Further Ethereum</p>
+<p>Module 7 – Introducing Web3</p>
+<h3><strong>What you should do before your examination</strong></h3>
+<p>Now that all seven modules are completed, focus on revision rather than learning new concepts.</p>
+<dl>
+    <dt><strong>25 most important 10-mark questions</strong></dt><dd>Complete examination-ready answers</dd>
+    <dt><strong>2-mark question bank</strong></dt><dd>Short definitions and important facts</dd>
+    <dt><strong>Numericals and formula sheet</strong></dt><dd>Difficulty, retargeting, gas, rewards and more</dd>
+    <dt><strong>Complete last-minute revision</strong></dt><dd>All seven modules in concise notes</dd>
+    <dt><strong>Mock examination paper</strong></dt><dd>Test your preparation with solutions</dd>
+</dl>
+<p>I recommend starting with the <strong>25 most important 10-mark questions</strong>, followed by numericals and the 2-mark question bank.</p>
+    </article>
+    <nav class="prev-next" aria-label="Module navigation">
+        <a class="pn-btn" href="blockchain-module-24.html">&larr; Module 24</a>
+        <a class="pn-reader" href="blockchain.html#unit-6">Blockchain Hub</a>
+    </nav>
+</main>
+<script src="shared.js"></script>
+</body>
+</html>

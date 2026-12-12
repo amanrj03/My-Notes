@@ -1,0 +1,2012 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 23: Ethereum 101 — Blockchain Study Guide</title>
+    <meta name="description" content="Ethereum – An Overview, The Ethereum Network, Components of the Ethereum Ecosystem, Ethereum Virtual Machine (EVM), Ethereum Smart Contracts, Ethereum Development Environment">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="shared.css">
+
+    <!-- MathJax for LaTeX rendering -->
+    <script>
+    MathJax = {
+        tex: {
+            inlineMath: [['\\(', '\\)']],
+            displayMath: [['\\[', '\\]']],
+            processEscapes: true
+        },
+        options: {
+            skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+        }
+    };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+<style>
+@page { size: A4; margin: 15mm; }
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+    font-family: 'Inter', Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--text-body, #2d3748);
+    margin: 0; padding: 0;
+    background-color: var(--bg-body, #f3f5f8);
+}
+
+.page-container {
+    max-width: 1100px;
+    margin: 25px auto 40px;
+    padding: 40px 55px;
+    background-color: var(--bg-page, #ffffff);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    border-radius: 12px;
+}
+
+.module-banner {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #0284c7 100%);
+    border-radius: 10px;
+    padding: 28px 32px;
+    margin-bottom: 28px;
+    color: #fff;
+    box-shadow: 0 4px 15px rgba(2, 132, 199, 0.2);
+}
+.module-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.18);
+    font-size: 12px; font-weight: 700;
+    padding: 4px 16px; border-radius: 20px;
+    text-transform: uppercase; letter-spacing: 1.5px;
+    border: 1px solid rgba(255,255,255,0.25);
+    margin-bottom: 10px;
+}
+.module-banner-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 26px; font-weight: 700; line-height: 1.3;
+    margin: 0; color: #fff !important; border: none !important; padding: 0 !important;
+}
+
+.nav-toggle { margin-bottom: 24px; }
+.nav-toggle-btn {
+    display: inline-block;
+    background: #0284c7;
+    color: #fff;
+    padding: 8px 18px;
+    border-radius: 6px;
+    font-size: 13px; font-weight: 600;
+    cursor: pointer;
+    border: none;
+    text-decoration: none;
+    transition: background 0.2s;
+}
+.nav-toggle-btn:hover { background: #0369a1; }
+
+.nav-panel {
+    display: none;
+    background: var(--bg-subtle, #f8fafc);
+    border: 1px solid var(--border-color, #e2e8f0);
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-top: 8px;
+    column-count: 2;
+    column-gap: 24px;
+}
+.nav-panel.open { display: block !important; }
+
+.nav-item {
+    display: block;
+    padding: 6px 10px;
+    font-size: 13px;
+    color: var(--link-color, #0284c7);
+    text-decoration: none;
+    border-radius: 4px;
+    break-inside: avoid;
+    transition: all 0.15s;
+}
+.nav-item:hover { background: rgba(2, 132, 199, 0.1); color: #0284c7; }
+.nav-item.current {
+    background: #0284c7;
+    color: #fff !important;
+    font-weight: 600;
+}
+
+h1 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 24px;
+    color: var(--heading-color, #0f172a);
+    border-bottom: 2px solid #0284c7;
+    padding-bottom: 8px;
+    margin-top: 36px; margin-bottom: 18px;
+    line-height: 1.3;
+}
+h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 20px;
+    color: var(--heading-h2, #0369a1);
+    border-left: 5px solid #0284c7;
+    padding-left: 12px;
+    margin-top: 30px; margin-bottom: 14px;
+    line-height: 1.35;
+}
+h3 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 17px;
+    color: var(--heading-h3, #075985);
+    margin-top: 22px; margin-bottom: 10px;
+    line-height: 1.4;
+}
+
+p { margin-top: 0; margin-bottom: 14px; overflow-wrap: break-word; }
+ul, ol { margin-top: 0; margin-bottom: 16px; padding-left: 28px; }
+li { margin-bottom: 6px; }
+hr { border: none; border-top: 1px solid var(--border-color, #e2e8f0); margin: 28px 0; }
+
+code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13.5px;
+    background: var(--code-bg, #f1f5f9);
+    padding: 2px 6px;
+    border-radius: 4px;
+    border: 1px solid var(--border-color, #e2e8f0);
+}
+
+pre {
+    background: #0f172a;
+    color: #f8fafc;
+    padding: 16px;
+    border-radius: 8px;
+    overflow-x: auto;
+    font-size: 13.5px;
+}
+pre code { background: transparent; border: none; color: inherit; padding: 0; }
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 14px;
+}
+th, td {
+    border: 1px solid var(--border-color, #cbd5e1);
+    padding: 10px 14px;
+    text-align: left;
+}
+th {
+    background: var(--table-th-bg, #f1f5f9);
+    font-weight: 700;
+    color: var(--text-heading, #0f172a);
+}
+
+.ref-pill {
+    display: inline-flex;
+    align-items: center;
+    background: rgba(2, 132, 199, 0.08);
+    color: #0284c7;
+    border: 1px solid rgba(2, 132, 199, 0.2);
+    border-radius: 16px;
+    padding: 3px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    margin: 4px 4px 4px 0;
+}
+
+.exam-header-banner {
+    background: linear-gradient(135deg, #1e3a8a, #0284c7);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 16px;
+    padding: 10px 16px;
+    border-radius: 8px;
+    margin: 28px 0 16px 0;
+}
+
+.memory-trick-banner {
+    background: linear-gradient(135deg, #065f46, #10b981);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 15px;
+    padding: 10px 16px;
+    border-radius: 8px;
+    margin: 24px 0 14px 0;
+}
+
+.math-display {
+    margin: 18px 0;
+    overflow-x: auto;
+    text-align: center;
+}
+
+.prev-next {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 40px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border-color, #e2e8f0);
+}
+
+.pn-btn {
+    display: inline-block;
+    background: #0284c7;
+    color: #fff;
+    padding: 10px 22px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    transition: background 0.2s, transform 0.15s;
+}
+.pn-btn:hover { background: #0369a1; transform: translateY(-1px); }
+
+.pn-reader {
+    color: #64748b;
+    font-size: 13.5px;
+    text-decoration: none;
+    font-weight: 500;
+}
+.pn-reader:hover { color: #0284c7; }
+
+/* Dark mode overrides */
+[data-theme="dark"] .page-container {
+    background-color: var(--bg-page, #0b1120);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+[data-theme="dark"] code {
+    background: #1e293b;
+    border-color: #334155;
+    color: #38bdf8;
+}
+[data-theme="dark"] th {
+    background: #1e293b;
+    color: #f8fafc;
+}
+[data-theme="dark"] .nav-panel {
+    background: #0f172a;
+    border-color: #1e293b;
+}
+
+@media (max-width: 768px) {
+    .page-container { padding: 24px 18px; margin: 15px auto; }
+    .module-banner { padding: 20px; }
+    .module-banner-title { font-size: 20px; }
+    .nav-panel { column-count: 1; }
+}
+
+.notes-toc { margin: 0 0 28px; padding: 14px 18px; border: 1px solid var(--border-color); border-radius: 8px; background: var(--bg-subtle); }
+.notes-toc summary { cursor: pointer; font-weight: 700; }
+.notes-toc ul { margin-bottom: 0; }
+.module-content h2[id] { scroll-margin-top: 85px; }
+.module-content h2 { margin-top: 34px; border-bottom: 1px solid var(--border-color); padding-bottom: 7px; }
+.table-scroll { overflow-x: auto; }
+.note-diagram { display: flex; flex-wrap: wrap; align-items: stretch; justify-content: center; gap: 10px; margin: 20px 0; padding: 18px; border: 1px solid var(--border-color); border-radius: 10px; background: var(--bg-subtle); }
+.diagram-node { flex: 0 1 auto; min-width: 0; max-width: 100%; text-align: center; overflow-wrap: anywhere; padding: 10px 14px; border: 1px solid var(--border-color); border-radius: 8px; background: var(--bg-page); box-shadow: inset 0 3px #0284c7; }
+.diagram-arrow { align-self: center; color: var(--link-color); font-size: 20px; font-weight: 700; }
+.diagram-branch { display: flex; align-items: stretch; justify-content: center; gap: 10px; }
+.diagram-grid, .diagram-flow:has(> :nth-child(7)) { display: grid; grid-template-columns: minmax(0, 1fr); width: min(100%, 650px); margin-inline: auto; }
+.diagram-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr)); width: auto; }
+.diagram-flow:has(> :nth-child(7)) .diagram-arrow { justify-self: center; line-height: 1; transform: rotate(90deg); }
+@media (max-width: 600px) {
+    .diagram-flow, .diagram-bidirectional { flex-direction: column; }
+    .diagram-arrow { transform: rotate(90deg); line-height: 1; }
+    .diagram-branch > * { flex: 1; }
+}
+</style>
+</head>
+<body>
+
+<!-- GLOBAL NAVIGATION HEADER -->
+<header class="global-navbar">
+    <div class="nav-container">
+        <a href="index.html" class="nav-brand">
+            <span class="nav-brand-icon">⚡</span>
+            <span class="nav-brand-text">OmniCourse<span class="nav-brand-accent">.Hub</span></span>
+        </a>
+        <div class="nav-links">
+            <a href="index.html" class="nav-link"><span class="icon">🏠</span> All Subjects</a>
+            <div class="nav-dropdown">
+    <button class="nav-dropdown-btn active"><span class="icon">⛓️</span> Blockchain (25) ▾</button>
+    <div class="nav-dropdown-menu">
+        <a href="blockchain.html" class="nav-dropdown-header">📋 Blockchain Syllabus Hub (All 25)</a>
+        <div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #0284c7; padding: 4px 14px; text-transform: uppercase;">Unit I (Mods 1–4)</div>
+        <a href="blockchain-module-1.html">Module 1: Growth, History of Blockchain & Bitcoin</a>
+        <a href="blockchain-module-2.html">Module 2: Distributed Systems & Blockchain</a>
+        <a href="blockchain-module-3.html">Module 3: Consensus Protocols</a>
+        <a href="blockchain-module-4.html">Module 4: Decentralization</a>
+        <div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #0284c7; padding: 4px 14px; text-transform: uppercase;">Unit II (Mods 5–8)</div>
+        <a href="blockchain-module-5.html">Module 5: Symmetric Cryptography</a>
+        <a href="blockchain-module-6.html">Module 6: Public Key Cryptography</a>
+        <a href="blockchain-module-7.html">Module 7: Digital Signatures + Cryptographic Constructs</a>
+        <a href="blockchain-module-8.html">Module 8: SHA & Cryptographic Hash Functions</a>
+        <div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #0284c7; padding: 4px 14px; text-transform: uppercase;">Unit III (Mods 9–13)</div>
+        <a href="blockchain-module-9.html">Module 9: Consensus Problem, Analysis & Design</a>
+        <a href="blockchain-module-10.html">Module 10: Classification & Traditional Consensus (Paxos, Raft, PBFT)</a>
+        <a href="blockchain-module-11.html">Module 11: Blockchain Consensus (PoW, PoS, DPoS) & Selection</a>
+        <a href="blockchain-module-12.html">Module 12: Bitcoin Architecture, Keys & Transactions</a>
+        <a href="blockchain-module-13.html">Module 13: Bitcoin Blockchain, Network, Mining & Forks</a>
+        <div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #0284c7; padding: 4px 14px; text-transform: uppercase;">Unit IV (Mods 14–18)</div>
+        <a href="blockchain-module-14.html">Module 14: The Bitcoin Network</a>
+        <a href="blockchain-module-15.html">Module 15: Bitcoin Wallets</a>
+        <a href="blockchain-module-16.html">Module 16: Bitcoin Payments</a>
+        <a href="blockchain-module-17.html">Module 17: Innovation in Bitcoin and Advanced Protocols</a>
+        <a href="blockchain-module-18.html">Module 18: Bitcoin Investment, Buying and Selling Bitcoin</a>
+        <div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #0284c7; padding: 4px 14px; text-transform: uppercase;">Unit V (Mods 19–22)</div>
+        <a href="blockchain-module-19.html">Module 19: Alternative Coins: Foundations</a>
+        <a href="blockchain-module-20.html">Module 20: Alternative Coins: Development</a>
+        <a href="blockchain-module-21.html">Module 21: Smart Contracts: Foundations</a>
+        <a href="blockchain-module-22.html">Module 22: Smart Contracts: Implementation</a>
+        <div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #0284c7; padding: 4px 14px; text-transform: uppercase;">Unit VI (Mods 23–25)</div>
+        <a href="blockchain-module-23.html">Module 23: Ethereum 101</a>
+        <a href="blockchain-module-24.html">Module 24: Further Ethereum</a>
+        <a href="blockchain-module-25.html">Module 25: Introducing Web3</a>
+        <a href="blockchain_guide.html" class="nav-dropdown-special">📖 Full 8-Module Reader</a>
+    </div>
+</div>
+            <div class="nav-dropdown">
+                <button class="nav-dropdown-btn"><span class="icon">🐍</span> Django Course (45) ▾</button>
+                <div class="nav-dropdown-menu">
+                    <a href="django.html" class="nav-dropdown-header">📋 Django Syllabus Hub</a>
+                    <a href="module-1.html">Module 1: Introduction to Web &amp; Django</a>
+                    <a href="module-2.html">Module 2: Project Architecture</a>
+                    <a href="django_guide.html" class="nav-dropdown-special">📖 Full 45-Module Reader</a>
+                </div>
+            </div>
+            <div class="nav-dropdown">
+                <button class="nav-dropdown-btn"><span class="icon">📐</span> Mathematics (29) ▾</button>
+                <div class="nav-dropdown-menu">
+                    <a href="maths.html" class="nav-dropdown-header">📋 Mathematics Syllabus Hub (All 29)</a>
+                    <div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #7c3aed; padding: 4px 14px; text-transform: uppercase; background: rgba(124, 58, 237, 0.08);">Unit I: Divisibility & Base Expansions</div>
+                    <a href="maths-module-1.html">Module 1: Divisibility and the Division Algorithm</a>
+                    <a href="maths-module-2.html">Module 2: Modular Arithmetic and Congruences</a>
+                    <a href="maths-module-3.html">Module 3: Integer Representations and Base Expansions</a>
+                    <a href="maths-module-4.html">Module 4: Octal, Hexadecimal & Fast Base Conversions</a>
+                    <a href="maths-module-5.html">Module 5: Algorithms for Integer Operations</a>
+                    <div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #7c3aed; padding: 4px 14px; text-transform: uppercase; background: rgba(124, 58, 237, 0.08);">Unit II: Primes, Divisibility Tests & GCD</div>
+                    <a href="maths-module-6.html">Module 6: Prime and Composite Numbers</a>
+                    <a href="maths-module-7.html">Module 7: Fundamental Theorem of Arithmetic</a>
+                    <a href="maths-module-8.html">Module 8: Trial Division and the Sieve of Eratosthenes</a>
+                    <a href="maths-module-9.html">Module 9: Prime Number Theorem and Prime Distribution</a>
+                    <a href="maths-module-10.html">Module 10: GCD, LCM and the Euclidean Algorithm</a>
+                    <a href="maths-module-11.html">Module 11: GCD as a Linear Combination (Bézout's Theorem)</a>
+                    <div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #7c3aed; padding: 4px 14px; text-transform: uppercase; background: rgba(124, 58, 237, 0.08);">Unit III: Congruences, CRT & Fermat/Euler</div>
+                    <a href="maths-module-12.html">Module 12: Linear Congruences and Modular Inverses</a>
+                    <a href="maths-module-13.html">Module 13: Chinese Remainder Theorem (CRT)</a>
+                    <a href="maths-module-14.html">Module 14: Computer Arithmetic with Large Integers</a>
+                    <a href="maths-module-15.html">Module 15: Fermat's Little Theorem (FLT)</a>
+                    <a href="maths-module-16.html">Module 16: Applications of Congruences</a>
+                    <a href="maths-module-17.html">Module 17: Mixed MCQ Mastery and Final Revision</a>
+                    <div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #7c3aed; padding: 4px 14px; text-transform: uppercase; background: rgba(124, 58, 237, 0.08);">Unit IV: Classical Cryptography & Ciphers</div>
+                    <a href="maths-module-18.html">Module 18: Introduction to Cryptography & Security Models</a>
+                    <a href="maths-module-19.html">Module 19: Classical Cryptography & Substitution Ciphers</a>
+                    <a href="maths-module-20.html">Module 20: Shift Cipher and Caesar Cipher</a>
+                    <a href="maths-module-21.html">Module 21: Affine Cipher & Modular Inverses</a>
+                    <a href="maths-module-22.html">Module 22: Vigenère Polyalphabetic Cipher & Tableau</a>
+                    <a href="maths-module-23.html">Module 23: Hill Cipher & Matrix Cryptography</a>
+                    <a href="maths-module-24.html">Module 24: Permutation & Transposition Ciphers</a>
+                    <a href="maths-module-25.html">Module 25: Mathematical Cryptosystems & Attack Models</a>
+                    <div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #7c3aed; padding: 4px 14px; text-transform: uppercase; background: rgba(124, 58, 237, 0.08);">Unit V: Public Key Cryptography & Modern Protocols</div>
+                    <a href="maths-module-26.html">Module 26: Foundations of Public Key Cryptography & Fast Modular Exponentiation</a>
+                    <a href="maths-module-27.html">Module 27: Diffie-Hellman Key Exchange & Discrete Logarithm Problem</a>
+                    <a href="maths-module-28.html">Module 28: The RSA Cryptosystem: Key Generation, Encryption & Decryption</a>
+                    <a href="maths-module-29.html">Module 29: The ElGamal Cryptosystem & Comprehensive Unit V Exam Mastery</a>
+                </div>
+            </div>
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" onclick="toggleTheme()">
+                <span class="theme-toggle-icon">🌙</span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<main class="page-container">
+    <header class="module-banner">
+        <div class="module-badge">Unit VI • Module 23 of 25</div>
+        <h1 class="module-banner-title">Module 5/7 – Ethereum 101</h1>
+    </header>
+    <div class="nav-toggle">
+        <button class="nav-toggle-btn" onclick="document.getElementById('bcNavPanel').classList.toggle('open')">
+            📚 All 25 Blockchain Modules ▾
+        </button>
+        <div class="nav-panel" id="bcNavPanel">
+<div class="nav-unit-header" style="font-weight: 800; font-size: 11.5px; text-transform: uppercase; color: #0284c7; margin: 12px 0 6px 4px; letter-spacing: 0.5px; break-inside: avoid;">Unit I: Blockchain Fundamentals</div>
+<a class="nav-item" href="blockchain-module-1.html">1. Growth, History of Blockchain & Bitcoin</a>
+<a class="nav-item" href="blockchain-module-2.html">2. Distributed Systems & Blockchain</a>
+<a class="nav-item" href="blockchain-module-3.html">3. Consensus Protocols</a>
+<a class="nav-item" href="blockchain-module-4.html">4. Decentralization</a>
+<div class="nav-unit-header" style="font-weight: 800; font-size: 11.5px; text-transform: uppercase; color: #0284c7; margin: 12px 0 6px 4px; letter-spacing: 0.5px; break-inside: avoid;">Unit II: Cryptographic Primitives</div>
+<a class="nav-item" href="blockchain-module-5.html">5. Symmetric Cryptography</a>
+<a class="nav-item" href="blockchain-module-6.html">6. Public Key Cryptography</a>
+<a class="nav-item" href="blockchain-module-7.html">7. Digital Signatures + Cryptographic Constructs</a>
+<a class="nav-item" href="blockchain-module-8.html">8. SHA & Cryptographic Hash Functions</a>
+<div class="nav-unit-header" style="font-weight: 800; font-size: 11.5px; text-transform: uppercase; color: #0284c7; margin: 12px 0 6px 4px; letter-spacing: 0.5px; break-inside: avoid;">Unit III: Consensus & Bitcoin Core</div>
+<a class="nav-item" href="blockchain-module-9.html">9. Consensus Problem, Analysis & Design</a>
+<a class="nav-item" href="blockchain-module-10.html">10. Classification & Traditional Consensus (Paxos, Raft, PBFT)</a>
+<a class="nav-item" href="blockchain-module-11.html">11. Blockchain Consensus (PoW, PoS, DPoS) & Selection</a>
+<a class="nav-item" href="blockchain-module-12.html">12. Bitcoin Architecture, Keys & Transactions</a>
+<a class="nav-item" href="blockchain-module-13.html">13. Bitcoin Blockchain, Network, Mining & Forks</a>
+<div class="nav-unit-header" style="font-weight: 800; font-size: 11.5px; text-transform: uppercase; color: #0284c7; margin: 12px 0 6px 4px; letter-spacing: 0.5px; break-inside: avoid;">Unit IV: Bitcoin Network, Wallets, Payments & Economics</div>
+<a class="nav-item" href="blockchain-module-14.html">14. The Bitcoin Network</a>
+<a class="nav-item" href="blockchain-module-15.html">15. Bitcoin Wallets</a>
+<a class="nav-item" href="blockchain-module-16.html">16. Bitcoin Payments</a>
+<a class="nav-item" href="blockchain-module-17.html">17. Innovation in Bitcoin and Advanced Protocols</a>
+<a class="nav-item" href="blockchain-module-18.html">18. Bitcoin Investment, Buying and Selling Bitcoin</a>
+<div class="nav-unit-header" style="font-weight: 800; font-size: 11.5px; text-transform: uppercase; color: #0284c7; margin: 12px 0 6px 4px; letter-spacing: 0.5px; break-inside: avoid;">Unit V: Alternative Coins &amp; Smart Contracts</div>
+<a class="nav-item" href="blockchain-module-19.html">19. Alternative Coins: Foundations</a>
+<a class="nav-item" href="blockchain-module-20.html">20. Alternative Coins: Development</a>
+<a class="nav-item" href="blockchain-module-21.html">21. Smart Contracts: Foundations</a>
+<a class="nav-item" href="blockchain-module-22.html">22. Smart Contracts: Implementation</a>
+<div class="nav-unit-header" style="font-weight: 800; font-size: 11.5px; text-transform: uppercase; color: #0284c7; margin: 12px 0 6px 4px; letter-spacing: 0.5px; break-inside: avoid;">Unit VI: Ethereum &amp; Web3</div>
+<span class="nav-item current" aria-current="page">23. Ethereum 101</span>
+<a class="nav-item" href="blockchain-module-24.html">24. Further Ethereum</a>
+<a class="nav-item" href="blockchain-module-25.html">25. Introducing Web3</a>
+        </div>
+    </div>
+
+    <details class="notes-toc">
+        <summary>On this page</summary>
+        <ul><li><a href="#section-1">Topic 1: Ethereum – An Overview</a></li><li><a href="#section-2">Topic 2: The Ethereum Network</a></li><li><a href="#section-3">Topic 3: Components of the Ethereum Ecosystem</a></li><li><a href="#section-4">Topic 4: Ethereum Virtual Machine (EVM)</a></li><li><a href="#section-5">Topic 5: Ethereum Smart Contracts</a></li><li><a href="#section-6">Topic 6: Ethereum Development Environment</a></li><li><a href="#section-7">Module 5 – Important 2-mark Questions</a></li><li><a href="#section-8">Most Important 10-mark Questions</a></li><li><a href="#section-9">Last-minute Formula Sheet</a></li></ul>
+    </details>
+    <article class="module-content">
+<p>Unit VI • CSE436 Blockchain</p>
+<p>Module 5 of 7</p>
+<p>We are now starting <strong>Unit VI</strong>. This module covers six syllabus topics:</p>
+<ol>
+<li>Ethereum – An Overview</li>
+<li>The Ethereum Network</li>
+<li>Components of the Ethereum Ecosystem</li>
+<li>Ethereum Virtual Machine (EVM)</li>
+<li>Ethereum Smart Contracts</li>
+<li>Ethereum Development Environment</li>
+</ol>
+<p>Each topic will be explained in an exam-ready format suitable for 10-mark questions.</p>
+<h2 id="section-1"><strong>Topic 1: Ethereum – An Overview</strong></h2>
+<p><strong>Possible 10-mark question:</strong> Explain Ethereum, its architecture, features, working and advantages over Bitcoin.</p>
+<h3><strong>1. Definition</strong></h3>
+<p>Ethereum is an open-source, decentralized blockchain platform that supports the execution of smart contracts and the development of decentralized applications (DApps).</p>
+<p>Ethereum can be considered a <strong>distributed world computer</strong>, where participating nodes maintain and verify a shared system state.</p>
+<h3><strong>2. History</strong></h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Year</th>
+<th>Development</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2013</td>
+<td>Vitalik Buterin proposed Ethereum in a white paper.</td>
+</tr>
+<tr>
+<td>2014</td>
+<td>Gavin Wood described its technical specifications in the Yellow Paper.</td>
+</tr>
+<tr>
+<td>2015</td>
+<td>Ethereum officially launched.</td>
+</tr>
+<tr>
+<td>2016</td>
+<td>The DAO incident resulted in the ETH and ETC chain split.</td>
+</tr>
+<tr>
+<td>2022</td>
+<td>Ethereum transitioned from Proof of Work to Proof of Stake through The Merge.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>White paper:</strong> Describes the vision, objectives and concepts of Ethereum.</p>
+<p><strong>Yellow paper:</strong> Provides a formal mathematical and technical specification of Ethereum.</p>
+<h3><strong>3. Main features</strong></h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Decentralization</td>
+<td>Operates through a distributed network of nodes.</td>
+</tr>
+<tr>
+<td>Smart contracts</td>
+<td>Supports programmable business logic.</td>
+</tr>
+<tr>
+<td>EVM</td>
+<td>Provides an execution environment for smart contracts.</td>
+</tr>
+<tr>
+<td>Ether (ETH)</td>
+<td>Native cryptocurrency of Ethereum.</td>
+</tr>
+<tr>
+<td>Gas</td>
+<td>Measures computational resources consumed.</td>
+</tr>
+<tr>
+<td>DApps</td>
+<td>Supports decentralized application development.</td>
+</tr>
+<tr>
+<td>Turing completeness</td>
+<td>Supports general-purpose computation, bounded by available gas.</td>
+</tr>
+<tr>
+<td>Consensus</td>
+<td>Enables agreement on blockchain state.</td>
+</tr>
+</tbody>
+</table></div>
+<h3><strong>4. Ethereum Architecture</strong></h3>
+<figure class="note-diagram diagram-flow">
+    <div class="diagram-node"><strong>Users and DApps</strong><br>
+Web applications and wallets</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node"><strong>Transactions</strong><br>
+Digitally signed requests</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node"><strong>Smart Contracts</strong><br>
+Programmable business logic</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node"><strong>Ethereum Virtual Machine</strong><br>
+Bytecode execution</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node"><strong>Ethereum Blockchain</strong><br>
+Distributed state and consensus</div>
+</figure>
+<h3><strong>5. Ethereum as a State Transition System</strong></h3>
+<p>Ethereum maintains a global state known as the <strong>world state</strong>.</p>
+<p>When a valid transaction is executed, Ethereum transitions from an existing state to a new state.</p>
+<div class="math-display">\[\boxed{\sigma_{t+1}=\Upsilon(\sigma_t,T)}\]</div>
+<p>Where:</p>
+<ul>
+<li><span class="math-inline">(\sigma_t)</span> = Current world state</li>
+<li><span class="math-inline">(T)</span> = Transaction</li>
+<li><span class="math-inline">(\Upsilon)</span> = State transition function</li>
+<li><span class="math-inline">(\sigma_{t+1})</span> = New world state</li>
+</ul>
+<h4><strong>Example</strong></h4>
+<p>Suppose Alice transfers 3 ETH to Bob, ignoring transaction fees for simplicity.</p>
+<figure class="note-diagram diagram-grid">
+    <div class="diagram-node">Initial state<br>
+<strong>Alice: 10 ETH</strong><br>
+<strong>Bob: 5 ETH</strong></div>
+    <div class="diagram-node">Final state<br>
+<strong>Alice: 7 ETH</strong><br>
+<strong>Bob: 8 ETH</strong></div>
+</figure>
+<figure class="note-diagram"><div class="diagram-node">Alice</div><span class="diagram-arrow" aria-hidden="true">→</span><div class="diagram-node">3 ETH</div><span class="diagram-arrow" aria-hidden="true">→</span><div class="diagram-node">Bob</div></figure>
+<h3><strong>6. Bitcoin vs Ethereum</strong></h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Basis</th>
+<th>Bitcoin</th>
+<th>Ethereum</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Introduced</td>
+<td>2009</td>
+<td>2015</td>
+</tr>
+<tr>
+<td>Primary purpose</td>
+<td>Digital currency</td>
+<td>Programmable blockchain</td>
+</tr>
+<tr>
+<td>Currency</td>
+<td>BTC</td>
+<td>ETH</td>
+</tr>
+<tr>
+<td>State model</td>
+<td>UTXO</td>
+<td>Account-based</td>
+</tr>
+<tr>
+<td>Consensus today</td>
+<td>Proof of Work</td>
+<td>Proof of Stake</td>
+</tr>
+<tr>
+<td>Programming</td>
+<td>Bitcoin Script</td>
+<td>Solidity, Vyper</td>
+</tr>
+<tr>
+<td>Smart contracts</td>
+<td>Limited functionality</td>
+<td>General-purpose</td>
+</tr>
+<tr>
+<td>Execution environment</td>
+<td>Script interpreter</td>
+<td>EVM</td>
+</tr>
+<tr>
+<td>Applications</td>
+<td>Payments and value transfer</td>
+<td>DApps, DeFi, NFTs, DAOs</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section-2"><strong>Topic 2: The Ethereum Network</strong></h2>
+<p><strong>Possible 10-mark question:</strong> Explain the Ethereum network and differentiate between mainnet, testnet and private networks.</p>
+<h3><strong>1. Definition</strong></h3>
+<p>The Ethereum network is a peer-to-peer network of interconnected nodes that communicate, validate transactions, execute smart contracts and maintain the blockchain.</p>
+<h3><strong>2. Types of Ethereum Networks</strong></h3>
+<h4><strong>A. Mainnet</strong></h4>
+<p>Mainnet is the primary public Ethereum blockchain where actual transactions and smart contracts are executed.</p>
+<ul>
+<li>Uses real ETH.</li>
+<li>Publicly accessible.</li>
+<li>Used for production applications.</li>
+<li>Transactions have real economic consequences.</li>
+<li>Chain ID: 1.</li>
+</ul>
+<h4><strong>B. Testnet</strong></h4>
+<p>A testnet is an independent blockchain network used to test smart contracts and applications before production deployment.</p>
+<ul>
+<li>Uses test ETH.</li>
+<li>Reduces financial risk during development.</li>
+<li>Allows developers to identify errors.</li>
+<li>Provides an environment similar to mainnet.</li>
+</ul>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Historical textbook examples</th>
+<th>Chain ID</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ropsten</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Rinkeby</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Kovan</td>
+<td>42</td>
+</tr>
+<tr>
+<td>Goerli</td>
+<td>5</td>
+</tr>
+</tbody>
+</table></div>
+<p>These are historical testnets. Sepolia is a newer example suitable for application testing. Do not assume the older networks are still operational.</p>
+<h4><strong>C. Private Network</strong></h4>
+<p>A private network is an independent Ethereum blockchain configured for a particular organization, developer or group of participants.</p>
+<ul>
+<li>Custom genesis block.</li>
+<li>Custom network configuration.</li>
+<li>Controlled participation.</li>
+<li>Suitable for enterprise applications and development.</li>
+<li>Independent of public Ethereum mainnet.</li>
+</ul>
+<h3><strong>3. Mainnet vs Testnet vs Private Network</strong></h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Basis</th>
+<th>Mainnet</th>
+<th>Testnet</th>
+<th>Private network</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Purpose</td>
+<td>Production</td>
+<td>Testing</td>
+<td>Custom applications</td>
+</tr>
+<tr>
+<td>Currency</td>
+<td>Real ETH</td>
+<td>Test ETH</td>
+<td>Custom/test ETH</td>
+</tr>
+<tr>
+<td>Access</td>
+<td>Public</td>
+<td>Usually public</td>
+<td>Configurable</td>
+</tr>
+<tr>
+<td>Financial risk</td>
+<td>Real</td>
+<td>Generally low</td>
+<td>Depends on implementation</td>
+</tr>
+<tr>
+<td>Configuration</td>
+<td>Public protocol</td>
+<td>Test protocol</td>
+<td>Custom</td>
+</tr>
+<tr>
+<td>Example</td>
+<td>Ethereum mainnet</td>
+<td>Sepolia</td>
+<td>Enterprise blockchain</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section-3"><strong>Topic 3: Components of the Ethereum Ecosystem</strong></h2>
+<p>This is one of the most important topics in Unit VI. It can generate multiple independent 10-mark questions.</p>
+<h3><strong>1. Main components</strong></h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Keys and addresses</td>
+<td>Account identification and authentication</td>
+</tr>
+<tr>
+<td>Accounts</td>
+<td>Maintain balances and contract state</td>
+</tr>
+<tr>
+<td>Transactions</td>
+<td>Initiate blockchain operations</td>
+</tr>
+<tr>
+<td>Messages</td>
+<td>Communication between accounts during execution</td>
+</tr>
+<tr>
+<td>Ether</td>
+<td>Native cryptocurrency</td>
+</tr>
+<tr>
+<td>Gas</td>
+<td>Measures computational work</td>
+</tr>
+<tr>
+<td>World state</td>
+<td>Represents the current state of accounts</td>
+</tr>
+<tr>
+<td>EVM</td>
+<td>Executes smart contract instructions</td>
+</tr>
+</tbody>
+</table></div>
+<h3><strong>2. Keys and Addresses</strong></h3>
+<p>Ethereum uses elliptic curve cryptography with the <strong>secp256k1</strong> curve.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Private key</td>
+<td>Secret 256-bit value used to authorize transactions.</td>
+</tr>
+<tr>
+<td>Public key</td>
+<td>Derived from the private key using elliptic curve multiplication.</td>
+</tr>
+<tr>
+<td>Ethereum address</td>
+<td>160-bit (20-byte) account identifier.</td>
+</tr>
+<tr>
+<td>Digital signature</td>
+<td>Verifies transaction authorization and integrity.</td>
+</tr>
+</tbody>
+</table></div>
+<h4><strong>Ethereum Address Generation</strong></h4>
+<figure class="note-diagram diagram-flow">
+    <div class="diagram-node"><strong>Private Key</strong><br>
+256 bits</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node"><strong>Elliptic Curve Multiplication</strong><br>
+secp256k1</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node"><strong>Public Key</strong><br>
+512 bits, excluding format prefix</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node"><strong>Keccak-256 Hash</strong><br>
+256-bit output</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node"><strong>Extract Last 20 Bytes</strong><br>
+160 bits</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node"><strong>Ethereum Address</strong><br>
+0x followed by 40 hexadecimal digits</div>
+</figure>
+<p>Mathematically:</p>
+<div class="math-display">\[Q=dG\]</div>
+<p>Where <span class="math-inline">(d)</span> is the private key, <span class="math-inline">(G)</span> is the generator point and <span class="math-inline">(Q)</span> is the public key.</p>
+<div class="math-display">\[Address=\operatorname{Last20Bytes}(\operatorname{Keccak256}(Q))\]</div>
+<h3><strong>3. Ethereum Accounts</strong></h3>
+<p>Ethereum traditionally defines two types of accounts.</p>
+<p><strong>Externally Owned Account (EOA)</strong></p>
+<p>Controlled using a private key.</p>
+<p>Example: User's MetaMask account.</p>
+<p><strong>Contract Account (CA)</strong></p>
+<p>Controlled through smart contract code.</p>
+<p>Example: Deployed insurance contract.</p>
+<h4><strong>EOA vs Contract Account</strong></h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Basis</th>
+<th>EOA</th>
+<th>Contract Account</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Controlled by</td>
+<td>Private key</td>
+<td>Contract code</td>
+</tr>
+<tr>
+<td>Creation</td>
+<td>Key generation</td>
+<td>Contract creation</td>
+</tr>
+<tr>
+<td>Initiates signed transactions</td>
+<td>Yes</td>
+<td>No, not independently</td>
+</tr>
+<tr>
+<td>Sends internal messages</td>
+<td>Not directly</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Holds ETH</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Executes contract code</td>
+<td>Traditionally no</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Has an address</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table></div>
+<p>This is the traditional account model used in your course.</p>
+<h3><strong>4. Ethereum Account State</strong></h3>
+<p><strong>Very important:</strong> Every Ethereum account state contains four fundamental fields.</p>
+<div class="math-display">\[\boxed{Account=(Nonce,\ Balance,\ StorageRoot,\ CodeHash)}\]</div>
+<h4><strong>Ethereum Account State</strong></h4>
+<figure class="note-diagram diagram-grid">
+    <div class="diagram-node"><strong>Nonce</strong><br>
+Transaction or creation counter</div>
+    <div class="diagram-node"><strong>Balance</strong><br>
+Amount of ETH in Wei</div>
+    <div class="diagram-node"><strong>Storage Root</strong><br>
+Root hash of account storage trie</div>
+    <div class="diagram-node"><strong>Code Hash</strong><br>
+Hash of associated contract code</div>
+</figure>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nonce</td>
+<td>Number of transactions sent by an EOA or a contract creation counter for a CA.</td>
+</tr>
+<tr>
+<td>Balance</td>
+<td>Amount of Ether held, expressed in Wei.</td>
+</tr>
+<tr>
+<td>Storage root</td>
+<td>Root hash of the Merkle Patricia Trie containing account storage.</td>
+</tr>
+<tr>
+<td>Code hash</td>
+<td>Keccak-256 hash of the associated contract code.</td>
+</tr>
+</tbody>
+</table></div>
+<p><span class="ref-pill">EThereum.pptx</span></p>
+<h3><strong>5. Transactions and Messages</strong></h3>
+<h4><strong>Transaction</strong></h4>
+<p>A transaction is a digitally signed instruction initiated by an externally owned account to perform an operation on Ethereum.</p>
+<h4><strong>Message</strong></h4>
+<p>A message is a packet of data and value passed between accounts during Ethereum execution.</p>
+<h4><strong>Types of Transactions</strong></h4>
+<p><strong>Ethereum Transactions</strong></p>
+<p><strong>Contract Creation</strong></p>
+<p>Deploys a new smart contract.</p>
+<p>Produces a contract address on successful execution.</p>
+<p><strong>Message Call</strong></p>
+<p>Transfers value or invokes an existing contract.</p>
+<p>May change the blockchain state.</p>
+<h4><strong>Transaction Structure</strong></h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nonce</td>
+<td>Sender's transaction sequence number</td>
+</tr>
+<tr>
+<td>Gas price</td>
+<td>Price per unit of gas in the legacy transaction format</td>
+</tr>
+<tr>
+<td>Gas limit</td>
+<td>Maximum gas allowed</td>
+</tr>
+<tr>
+<td>To</td>
+<td>Recipient address</td>
+</tr>
+<tr>
+<td>Value</td>
+<td>Amount of Wei transferred</td>
+</tr>
+<tr>
+<td>Data</td>
+<td>Input data or contract creation code</td>
+</tr>
+<tr>
+<td>V, R, S</td>
+<td>Digital signature components</td>
+</tr>
+</tbody>
+</table></div>
+<p>For modern EIP-1559 transactions, fee parameters include maximum fee and maximum priority fee.</p>
+<h4><strong>Transaction vs Message vs Local Call</strong></h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Basis</th>
+<th>Transaction</th>
+<th>Internal message</th>
+<th>Local call (<code>eth_call</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Initiated by</td>
+<td>EOA</td>
+<td>Executing contract</td>
+<td>User/application</td>
+</tr>
+<tr>
+<td>Digitally signed transaction</td>
+<td>Yes</td>
+<td>No separate signature</td>
+<td>Not required</td>
+</tr>
+<tr>
+<td>Broadcast</td>
+<td>Yes</td>
+<td>No separate broadcast</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Gas</td>
+<td>Charged</td>
+<td>Uses execution gas</td>
+<td>No on-chain fee</td>
+</tr>
+<tr>
+<td>State change</td>
+<td>Possible</td>
+<td>Possible</td>
+<td>Not persisted</td>
+</tr>
+<tr>
+<td>Stored independently</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+</tbody>
+</table></div>
+<p><span class="ref-pill">EThereum.pptx</span></p>
+<p><span class="ref-pill">EThereum.pptx</span></p>
+<h3><strong>6. Transaction Validation and Execution</strong></h3>
+<p>Before execution, Ethereum performs checks including:</p>
+<ol>
+<li>Transaction format and encoding must be valid.</li>
+<li>Digital signature must be valid.</li>
+<li>Transaction nonce must match the sender's expected nonce.</li>
+<li>Gas limit must satisfy minimum requirements.</li>
+<li>Sender must have sufficient balance.</li>
+</ol>
+<p><strong>RLP:</strong> Recursive Length Prefix, an encoding method used to serialize structured Ethereum data.</p>
+<h4><strong>Transaction Substate</strong></h4>
+<p>A transaction substate maintains temporary execution-related information.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Self-destruct set</td>
+<td>Historically tracked accounts scheduled for deletion.</td>
+</tr>
+<tr>
+<td>Log series</td>
+<td>Stores event-related log entries.</td>
+</tr>
+<tr>
+<td>Refund balance</td>
+<td>Tracks eligible gas refunds.</td>
+</tr>
+<tr>
+<td>Touched accounts</td>
+<td>Tracks accounts involved in state-changing operations.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The behavior of <code>SELFDESTRUCT</code> has been restricted in modern Ethereum.</p>
+<p><span class="ref-pill">EThereum.pptx</span></p>
+<h3><strong>7. World State</strong></h3>
+<p>The world state is a mapping between Ethereum addresses and their corresponding account states.</p>
+<p>Ethereum uses a <strong>Merkle Patricia Trie (MPT)</strong> to organize and cryptographically verify state information.</p>
+<p>Simplified representation of the world state trie.</p>
+<figure class="note-diagram diagram-flow">
+    <div class="diagram-node">World state</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">Merkle Patricia Trie (MPT)</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">Ethereum addresses → account states</div>
+</figure>
+<h3><strong>8. Transaction Receipts</strong></h3>
+<p>A transaction receipt records the outcome of transaction execution.</p>
+<p>Important fields include:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Status</td>
+<td>Indicates success or failure in modern receipts.</td>
+</tr>
+<tr>
+<td>Cumulative gas used</td>
+<td>Total gas consumed in the block up to that transaction.</td>
+</tr>
+<tr>
+<td>Logs</td>
+<td>Events generated during execution.</td>
+</tr>
+<tr>
+<td>Bloom filter</td>
+<td>Helps efficiently search transaction logs.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Older Ethereum receipts contained a post-transaction state root instead of the status field. Your PPT describes that historical structure. </p>
+<p><span class="ref-pill">EThereum.pptx</span></p>
+<h3><strong>9. Ether and its Denominations</strong></h3>
+<p>Ether (ETH) is the native cryptocurrency of Ethereum, used for transaction fees, value transfer and staking.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Unit</th>
+<th>Value in Wei</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wei</td>
+<td><span class="math-inline">(10^0)</span></td>
+</tr>
+<tr>
+<td>Kwei</td>
+<td><span class="math-inline">(10^3)</span></td>
+</tr>
+<tr>
+<td>Mwei</td>
+<td><span class="math-inline">(10^6)</span></td>
+</tr>
+<tr>
+<td>Gwei</td>
+<td><span class="math-inline">(10^9)</span></td>
+</tr>
+<tr>
+<td>Szabo</td>
+<td><span class="math-inline">(10^{12})</span></td>
+</tr>
+<tr>
+<td>Finney</td>
+<td><span class="math-inline">(10^{15})</span></td>
+</tr>
+<tr>
+<td>Ether</td>
+<td><span class="math-inline">(10^{18})</span></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Important formulas:</strong></p>
+<div class="math-display">\[1\ ETH=10^{18}\ Wei\]</div>
+<div class="math-display">\[1\ ETH=10^9\ Gwei\]</div>
+<h3><strong>10. Gas in Ethereum</strong></h3>
+<p>Gas is a unit used to measure the computational effort required to execute operations on Ethereum.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gas used</td>
+<td>Actual computational resources consumed.</td>
+</tr>
+<tr>
+<td>Gas limit</td>
+<td>Maximum gas allowed for execution.</td>
+</tr>
+<tr>
+<td>Gas price</td>
+<td>Price per unit of gas.</td>
+</tr>
+<tr>
+<td>Transaction fee</td>
+<td>Total cost of executing a transaction.</td>
+</tr>
+</tbody>
+</table></div>
+<div class="math-display">\[\boxed{Fee=GasUsed\times EffectiveGasPrice}\]</div>
+<h4><strong>Numerical Example</strong></h4>
+<p>Given:</p>
+<ul>
+<li>Gas used = 21,000</li>
+<li>Effective gas price = 20 Gwei</li>
+</ul>
+<div class="math-display">\[Fee=21000\times20\]</div>
+<div class="math-display">\[=420000\ Gwei\]</div>
+<div class="math-display">\[=\frac{420000}{10^9}\ ETH\]</div>
+<div class="math-display">\[\boxed{Fee=0.00042\ ETH}\]</div>
+<p><strong>Ethereum Gas Fee Calculator</strong></p>
+<p>Gas used</p>
+<p>Effective gas price (Gwei)</p>
+<p>Total transaction fee</p>
+<h2><strong>0.00042 ETH</strong></h2>
+<p>420,000 Gwei</p>
+<h4><strong>Why is Gas required?</strong></h4>
+<p>Gas prevents unlimited computation, discourages spam, allocates computational resources and compensates network participants through applicable fee mechanisms.</p>
+<h2 id="section-4"><strong>Topic 4: Ethereum Virtual Machine (EVM)</strong></h2>
+<p><strong>Very important 10-mark question:</strong> Explain the architecture, characteristics, execution environment, machine state and working of EVM.</p>
+<h3><strong>1. Definition</strong></h3>
+<p>The Ethereum Virtual Machine is a decentralized, stack-based virtual machine that executes smart contract bytecode and transforms the Ethereum blockchain from one valid state to another.</p>
+<h3><strong>2. Characteristics of EVM</strong></h3>
+<p>These are important numerical facts from your teacher's PPT.</p>
+<figure class="note-diagram diagram-grid">
+    <div class="diagram-node">Word size<br>
+<strong>256 bits</strong></div>
+    <div class="diagram-node">Maximum stack depth<br>
+<strong>1,024</strong><br>
+Elements</div>
+</figure>
+<ul>
+<li>Stack-based architecture.</li>
+<li>Uses Last In, First Out (LIFO).</li>
+<li>Turing-complete computation model, bounded by gas.</li>
+<li>Deterministic execution.</li>
+<li>Sandboxed and isolated environment.</li>
+<li>No direct access to external networks or file systems.</li>
+<li>Executes bytecode instructions called opcodes.</li>
+</ul>
+<p><span class="ref-pill">EThereum.pptx</span></p>
+<h3><strong>3. Architecture of EVM</strong></h3>
+<figure class="note-diagram diagram-flow">
+    <div class="diagram-node">Bytecode instructions</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">Ethereum Virtual Machine</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">Stack • Memory • Storage</div>
+</figure>
+<h3><strong>4. Memory, Storage and Stack</strong></h3>
+<p>This comparison is particularly important for examinations.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Basis</th>
+<th>Stack</th>
+<th>Memory</th>
+<th>Storage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Purpose</td>
+<td>Computation</td>
+<td>Temporary data</td>
+<td>Permanent contract data</td>
+</tr>
+<tr>
+<td>Structure</td>
+<td>LIFO</td>
+<td>Byte array</td>
+<td>Key-value store</td>
+</tr>
+<tr>
+<td>Size</td>
+<td>1,024 elements</td>
+<td>Limited practically by gas</td>
+<td>Large, gas-constrained</td>
+</tr>
+<tr>
+<td>Word size</td>
+<td>256 bits</td>
+<td>Byte-addressable</td>
+<td>256-bit keys and values</td>
+</tr>
+<tr>
+<td>Persistence</td>
+<td>Temporary</td>
+<td>Temporary</td>
+<td>Persistent</td>
+</tr>
+<tr>
+<td>Cost</td>
+<td>Generally low</td>
+<td>Depends on expansion</td>
+<td>Generally expensive</td>
+</tr>
+<tr>
+<td>Analogy</td>
+<td>CPU working area</td>
+<td>RAM</td>
+<td>Hard disk</td>
+</tr>
+</tbody>
+</table></div>
+<h4><strong>Stack Example</strong></h4>
+<p>Suppose the EVM executes:</p>
+<pre><code>PUSH1 5
+PUSH1 3
+ADD
+</code></pre>
+<p><strong>EVM Stack Simulation</strong></p>
+<p>Step 0/3</p>
+<p>PUSH1 5</p>
+<p>PUSH1 3</p>
+<p>ADD</p>
+<p>Top of stack</p>
+<p>Empty</p>
+<p>Ready to execute.</p>
+<p>Reset<br>Execute next instruction</p>
+<p>Final result:</p>
+<div class="math-display">\[\boxed{5+3=8}\]</div>
+<h3><strong>5. EVM Execution Environment</strong></h3>
+<p>The execution environment provides the information required by the EVM to execute contract code.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>System state</td>
+<td>Current blockchain state</td>
+</tr>
+<tr>
+<td>Available gas</td>
+<td>Remaining execution resources</td>
+</tr>
+<tr>
+<td>Contract address</td>
+<td>Account whose code is executing</td>
+</tr>
+<tr>
+<td>Transaction origin</td>
+<td>Original transaction initiator</td>
+</tr>
+<tr>
+<td>Sender address</td>
+<td>Immediate caller</td>
+</tr>
+<tr>
+<td>Gas price</td>
+<td>Transaction gas price information</td>
+</tr>
+<tr>
+<td>Input data</td>
+<td>Arguments provided to the contract</td>
+</tr>
+<tr>
+<td>Value</td>
+<td>Amount of Wei transferred</td>
+</tr>
+<tr>
+<td>Bytecode</td>
+<td>Instructions to execute</td>
+</tr>
+<tr>
+<td>Block header</td>
+<td>Current block information</td>
+</tr>
+<tr>
+<td>Call depth</td>
+<td>Current depth of nested execution</td>
+</tr>
+<tr>
+<td>State modification permission</td>
+<td>Determines whether state changes are allowed</td>
+</tr>
+</tbody>
+</table></div>
+<p><span class="ref-pill">EThereum.pptx</span></p>
+<h3><strong>6. EVM Machine State</strong></h3>
+<p>The machine state is the internal execution state of the EVM, updated after each execution cycle.</p>
+<p>It is represented as a tuple:</p>
+<div class="math-display">\[\boxed{\mu=(g,pc,m,i,s)}\]</div>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="math-inline">(g)</span></td>
+<td>Remaining gas</td>
+</tr>
+<tr>
+<td><span class="math-inline">(pc)</span></td>
+<td>Program counter</td>
+</tr>
+<tr>
+<td><span class="math-inline">(m)</span></td>
+<td>Memory contents</td>
+</tr>
+<tr>
+<td><span class="math-inline">(i)</span></td>
+<td>Number of active memory words</td>
+</tr>
+<tr>
+<td><span class="math-inline">(s)</span></td>
+<td>Stack contents</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Program counter:</strong> Identifies the position of the next instruction to execute.</p>
+<h4><strong>World State vs Machine State</strong></h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>World state</th>
+<th>Machine state</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Global blockchain state</td>
+<td>Internal EVM execution state</td>
+</tr>
+<tr>
+<td>Represents account information</td>
+<td>Represents computation information</td>
+</tr>
+<tr>
+<td>Persistent across transactions</td>
+<td>Temporary during execution</td>
+</tr>
+<tr>
+<td>Contains balances and account storage</td>
+<td>Contains stack, memory, gas and PC</td>
+</tr>
+</tbody>
+</table></div>
+<h3><strong>7. Iterator Function</strong></h3>
+<p>The iterator function determines the next machine state during each EVM execution cycle.</p>
+<figure class="note-diagram diagram-flow">
+    <div class="diagram-node">Fetch next opcode</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">Check gas and execution conditions</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">Execute instruction</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">Update stack and memory</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">Deduct required gas</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">Update program counter</div>
+</figure>
+<p>Repeat until execution terminates.</p>
+<h3><strong>8. EVM Halting Conditions</strong></h3>
+<h4><strong>Normal termination</strong></h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Opcode</th>
+<th>Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>STOP</code></td>
+<td>Stops execution normally.</td>
+</tr>
+<tr>
+<td><code>RETURN</code></td>
+<td>Returns output data.</td>
+</tr>
+<tr>
+<td><code>SELFDESTRUCT</code></td>
+<td>Terminates the current execution with protocol-defined effects.</td>
+</tr>
+</tbody>
+</table></div>
+<h4><strong>Exceptional termination</strong></h4>
+<ul>
+<li>Insufficient gas.</li>
+<li>Invalid instruction.</li>
+<li>Stack underflow.</li>
+<li>Stack overflow beyond 1,024 elements.</li>
+<li>Invalid jump destination.</li>
+</ul>
+<p>The EVM also supports <code>REVERT</code>, which terminates execution and rolls back the relevant state changes.</p>
+<p><span class="ref-pill">EThereum.pptx</span></p>
+<p><span class="ref-pill">EThereum.pptx</span></p>
+<h2 id="section-5"><strong>Topic 5: Ethereum Smart Contracts</strong></h2>
+<p><strong>Possible 10-mark question:</strong> Explain Ethereum smart contracts and the different native or precompiled contracts.</p>
+<h3><strong>1. Definition</strong></h3>
+<p>An Ethereum smart contract is a program deployed at an Ethereum address whose bytecode is executed by the EVM when invoked.</p>
+<h3><strong>2. Working</strong></h3>
+<figure class="note-diagram diagram-flow">
+    <div class="diagram-node">Write Solidity source code</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">Compile into bytecode</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">Deploy contract on Ethereum</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">Obtain contract address</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">Invoke contract function</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">EVM executes instructions</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">Update state or return result</div>
+</figure>
+<h3><strong>3. Types of Ethereum Contracts</strong></h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>User-defined smart contracts</th>
+<th>Native contracts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Written by developers</td>
+<td>Built into Ethereum clients</td>
+</tr>
+<tr>
+<td>Usually written in Solidity or Vyper</td>
+<td>Implemented in client software</td>
+</tr>
+<tr>
+<td>Deployed through contract creation</td>
+<td>Available at predefined addresses</td>
+</tr>
+<tr>
+<td>Execute custom business logic</td>
+<td>Perform specialized operations</td>
+</tr>
+<tr>
+<td>Example: Voting contract</td>
+<td>Example: SHA-256 function</td>
+</tr>
+</tbody>
+</table></div>
+<h3><strong>4. Native or Precompiled Contracts</strong></h3>
+<p>Native contracts are predefined functions implemented directly in Ethereum clients to efficiently perform specialized computational operations.</p>
+<p>Your teacher's PPT covers <strong>nine native contracts from the Ethereum Istanbul release</strong>.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Address</th>
+<th>Native contract</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0x01</code></td>
+<td>ECRECOVER</td>
+<td>Recovers signing identity from an ECDSA signature</td>
+</tr>
+<tr>
+<td><code>0x02</code></td>
+<td>SHA-256</td>
+<td>Produces a 256-bit hash</td>
+</tr>
+<tr>
+<td><code>0x03</code></td>
+<td>RIPEMD-160</td>
+<td>Produces a 160-bit hash</td>
+</tr>
+<tr>
+<td><code>0x04</code></td>
+<td>Identity</td>
+<td>Returns input data unchanged</td>
+</tr>
+<tr>
+<td><code>0x05</code></td>
+<td>Modular exponentiation</td>
+<td>Performs large integer modular exponentiation</td>
+</tr>
+<tr>
+<td><code>0x06</code></td>
+<td>Elliptic curve addition</td>
+<td>Adds elliptic curve points</td>
+</tr>
+<tr>
+<td><code>0x07</code></td>
+<td>Elliptic curve multiplication</td>
+<td>Performs scalar multiplication</td>
+</tr>
+<tr>
+<td><code>0x08</code></td>
+<td>Elliptic curve pairing</td>
+<td>Supports cryptographic pairing and zk-SNARK verification</td>
+</tr>
+<tr>
+<td><code>0x09</code></td>
+<td>BLAKE2 compression</td>
+<td>Performs BLAKE2b compression operations</td>
+</tr>
+</tbody>
+</table></div>
+<p>Modern Ethereum has additional precompiles, but these nine are the ones specified in your lecture material.</p>
+<p><span class="ref-pill">EThereum.pptx</span></p>
+<h3><strong>5. Important Native Contract Formulas</strong></h3>
+<h4><strong>A. ECDSA Recovery</strong></h4>
+<div class="math-display">\[ECDSARECOVER(H,V,R,S)\]</div>
+<p>Where:</p>
+<ul>
+<li><span class="math-inline">(H)</span> = Message hash</li>
+<li><span class="math-inline">(V)</span> = Recovery identifier</li>
+<li><span class="math-inline">(R,S)</span> = Signature components</li>
+</ul>
+<p>It recovers the signing identity. The Ethereum <code>ECRECOVER</code> precompile returns the corresponding address.</p>
+<p><strong>Gas cost: 3,000 gas.</strong></p>
+<h4><strong>B. Identity Function</strong></h4>
+<p>The identity function returns its input unchanged.</p>
+<div class="math-display">\[ID(x)=x\]</div>
+<p>Gas cost:</p>
+<div class="math-display">\[\boxed{Gas=15+3\left\lceil\frac{D}{32}\right\rceil}\]</div>
+<p>Where <span class="math-inline">(D)</span> is the input size in bytes.</p>
+<p><strong>Numerical example:</strong> Calculate the gas cost for 100 bytes of input data.</p>
+<div class="math-display">\[Gas=15+3\left\lceil\frac{100}{32}\right\rceil\]</div>
+<div class="math-display">\[=15+3(4)\]</div>
+<div class="math-display">\[\boxed{Gas=27}\]</div>
+<h4><strong>C. Modular Exponentiation</strong></h4>
+<div class="math-display">\[Result=a^b\bmod n\]</div>
+<p>Example:</p>
+<div class="math-display">\[5^3\bmod13=125\bmod13\]</div>
+<div class="math-display">\[\boxed{Result=8}\]</div>
+<p>This native function supports operations used in RSA and other cryptographic systems.</p>
+<h2 id="section-6"><strong>Topic 6: Ethereum Development Environment</strong></h2>
+<p><strong>Possible 10-mark question:</strong> Explain the Ethereum development environment, its components and the process of deploying a smart contract using Remix and MetaMask.</p>
+<h3><strong>1. Definition</strong></h3>
+<p>The Ethereum development environment is a collection of programming languages, compilers, blockchain clients, wallets and testing tools used to develop, test and deploy decentralized applications and smart contracts.</p>
+<h3><strong>2. Components</strong></h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Example</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Programming language</td>
+<td>Solidity</td>
+<td>Writing smart contracts</td>
+</tr>
+<tr>
+<td>IDE</td>
+<td>Remix</td>
+<td>Development and debugging</td>
+</tr>
+<tr>
+<td>Compiler</td>
+<td>solc</td>
+<td>Generating bytecode and ABI</td>
+</tr>
+<tr>
+<td>Wallet</td>
+<td>MetaMask</td>
+<td>Account and transaction management</td>
+</tr>
+<tr>
+<td>Ethereum client</td>
+<td>Geth</td>
+<td>Connecting to Ethereum</td>
+</tr>
+<tr>
+<td>Local simulator</td>
+<td>Ganache</td>
+<td>Local blockchain testing</td>
+</tr>
+<tr>
+<td>Development framework</td>
+<td>Truffle</td>
+<td>Development and testing</td>
+</tr>
+<tr>
+<td>Test network</td>
+<td>Sepolia</td>
+<td>Public testing</td>
+</tr>
+<tr>
+<td>Production network</td>
+<td>Mainnet</td>
+<td>Final deployment</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ganache and Truffle are historical tools covered by your textbook.</p>
+<h3><strong>3. Development Lifecycle</strong></h3>
+<figure class="note-diagram diagram-flow">
+    <div class="diagram-node"><strong>Local Development</strong><br>
+Write, compile and test contracts</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node"><strong>Private Network / Simulator</strong><br>
+Test contract functionality</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node"><strong>Public Testnet</strong><br>
+Test under network conditions</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node"><strong>Mainnet</strong><br>
+Production deployment</div>
+</figure>
+<p><span class="ref-pill">Mastering_Blockchain_Third_Edition (1).pdf</span></p>
+<h3><strong>4. Components of a Private Ethereum Network</strong></h3>
+<p>Three important components from your textbook:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Network ID</td>
+<td>Identifies the peer-to-peer network.</td>
+</tr>
+<tr>
+<td>Genesis file</td>
+<td>JSON configuration defining the initial blockchain state.</td>
+</tr>
+<tr>
+<td>Data directory</td>
+<td>Stores blockchain data, configuration and local account files.</td>
+</tr>
+</tbody>
+</table></div>
+<h4><strong>Genesis Block</strong></h4>
+<p>The genesis block is the first block of a blockchain, generally numbered zero.</p>
+<h4><strong>Genesis File</strong></h4>
+<p>A genesis file defines the configuration used to initialize a blockchain.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>chainId</code></td>
+<td>Identifies the chain for transaction signing.</td>
+</tr>
+<tr>
+<td><code>gasLimit</code></td>
+<td>Defines initial block gas limit.</td>
+</tr>
+<tr>
+<td><code>difficulty</code></td>
+<td>Defines initial difficulty in historical PoW networks.</td>
+</tr>
+<tr>
+<td><code>alloc</code></td>
+<td>Specifies initial account balances.</td>
+</tr>
+<tr>
+<td><code>timestamp</code></td>
+<td>Genesis block timestamp.</td>
+</tr>
+<tr>
+<td><code>parentHash</code></td>
+<td>Zero hash because there is no preceding block.</td>
+</tr>
+<tr>
+<td><code>config</code></td>
+<td>Protocol configuration parameters.</td>
+</tr>
+</tbody>
+</table></div>
+<p><span class="ref-pill">Mastering_Blockchain_Third_Edition (1).pdf</span></p>
+<h3><strong>5. Remix IDE</strong></h3>
+<p>Remix is a browser-based integrated development environment for Ethereum smart contract development.</p>
+<p>Its main functions include writing Solidity code, compiling contracts, testing, debugging, deployment and interacting with deployed contracts.</p>
+<h3><strong>6. MetaMask</strong></h3>
+<p>MetaMask is a cryptocurrency wallet that allows users to manage Ethereum accounts, connect to decentralized applications and authorize blockchain transactions.</p>
+<p>Its functions include account management, transaction signing, network selection and contract interaction.</p>
+<h3><strong>7. Deploying a Smart Contract using Remix and MetaMask</strong></h3>
+<ol>
+<li>Open Remix IDE.</li>
+<li>Create a Solidity source file.</li>
+<li>Write the smart contract code.</li>
+<li>Compile the contract to generate bytecode and ABI.</li>
+<li>Connect MetaMask to the desired Ethereum network.</li>
+<li>Select the wallet-connected deployment environment in Remix.</li>
+<li>Click Deploy and authorize the transaction using MetaMask.</li>
+<li>Wait for transaction confirmation.</li>
+<li>Obtain the deployed contract address.</li>
+<li>Interact with contract functions.</li>
+</ol>
+<h3><strong>8. ABI vs Bytecode</strong></h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>ABI</th>
+<th>Bytecode</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Application Binary Interface</td>
+<td>Executable machine instructions</td>
+</tr>
+<tr>
+<td>Usually represented as JSON</td>
+<td>Represented as hexadecimal bytes</td>
+</tr>
+<tr>
+<td>Describes contract functions and events</td>
+<td>Implements contract logic</td>
+</tr>
+<tr>
+<td>Used by applications to interact with contracts</td>
+<td>Executed by EVM</td>
+</tr>
+</tbody>
+</table></div>
+<p>We will cover actual Web3-based contract deployment and interaction in Module 7.</p>
+<h2 id="section-7"><strong>Module 5 – Important 2-mark Questions</strong></h2>
+<p>Tap a question to reveal its answer.</p>
+<ol>
+<li>
+<p>Who proposed Ethereum?</p>
+</li>
+<li>
+<p>Who authored the Ethereum Yellow Paper?</p>
+</li>
+<li>
+<p>What is Ethereum?</p>
+</li>
+<li>
+<p>What is mainnet?</p>
+</li>
+<li>
+<p>What is a testnet?</p>
+</li>
+<li>
+<p>What are the two traditional Ethereum account types?</p>
+</li>
+<li>
+<p>What is the size of an Ethereum address?</p>
+</li>
+<li>
+<p>Which elliptic curve does Ethereum use?</p>
+</li>
+<li>
+<p>Which hash function is used for Ethereum address generation?</p>
+</li>
+<li>
+<p>Name the four fields of an Ethereum account.</p>
+</li>
+<li>
+<p>What is nonce?</p>
+</li>
+<li>
+<p>What is RLP?</p>
+</li>
+<li>
+<p>What is MPT?</p>
+</li>
+<li>
+<p>What is world state?</p>
+</li>
+<li>
+<p>What is gas?</p>
+</li>
+<li>
+<p>What is the transaction fee formula?</p>
+</li>
+<li>
+<p>How many Wei are in one Ether?</p>
+</li>
+<li>
+<p>How many Gwei are in one Ether?</p>
+</li>
+<li>
+<p>What is EVM?</p>
+</li>
+<li>
+<p>What is the EVM word size?</p>
+</li>
+<li>
+<p>What is the maximum EVM stack depth?</p>
+</li>
+<li>
+<p>Which data structure does the EVM stack follow?</p>
+</li>
+<li>
+<p>What is the program counter?</p>
+</li>
+<li>
+<p>What are the five machine state components?</p>
+</li>
+<li>
+<p>What is a native contract?</p>
+</li>
+<li>
+<p>How many precompiled contracts existed in Istanbul?</p>
+</li>
+<li>
+<p>What is the address of SHA-256 precompile?</p>
+</li>
+<li>
+<p>What is the address of the identity precompile?</p>
+</li>
+<li>
+<p>What is the address of ECRECOVER?</p>
+</li>
+<li>
+<p>What is the full form of ABI?</p>
+</li>
+<li>
+<p>What is Remix?</p>
+</li>
+<li>
+<p>What is MetaMask?</p>
+</li>
+<li>
+<p>What is Geth?</p>
+</li>
+<li>
+<p>What is a genesis block?</p>
+</li>
+</ol>
+<h2 id="section-8"><strong>Most Important 10-mark Questions</strong></h2>
+<p><strong>Revision checklist</strong></p>
+<p>0/9 revised</p>
+<ul>
+<li>Explain Ethereum architecture, features and differences from Bitcoin.</li>
+<li>Explain mainnet, testnet and private Ethereum networks.</li>
+<li>Explain Ethereum accounts, keys, addresses and account state.</li>
+<li>Explain Ethereum transactions, messages and transaction validation.</li>
+<li>Explain gas and Ether denominations with numerical examples.</li>
+<li>Explain EVM architecture, stack, memory and storage.</li>
+<li>Explain EVM execution environment, machine state and iterator function.</li>
+<li>Explain the nine native or precompiled Ethereum contracts.</li>
+<li>Explain the Ethereum development environment and deployment using Remix and MetaMask.</li>
+</ul>
+<h2 id="section-9"><strong>Last-minute Formula Sheet</strong></h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Formula / Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Public key</td>
+<td><span class="math-inline">(Q=dG)</span></td>
+</tr>
+<tr>
+<td>Ethereum address</td>
+<td>Last 20 bytes of Keccak-256</td>
+</tr>
+<tr>
+<td>Address size</td>
+<td>160 bits</td>
+</tr>
+<tr>
+<td>State transition</td>
+<td><span class="math-inline">(\sigma'=\Upsilon(\sigma,T))</span></td>
+</tr>
+<tr>
+<td>Account state</td>
+<td>Nonce, balance, storage root, code hash</td>
+</tr>
+<tr>
+<td>Ether to Wei</td>
+<td><span class="math-inline">(1 ETH=10^{18} Wei)</span></td>
+</tr>
+<tr>
+<td>Ether to Gwei</td>
+<td><span class="math-inline">(1 ETH=10^9 Gwei)</span></td>
+</tr>
+<tr>
+<td>Transaction fee</td>
+<td>Gas used × Effective gas price</td>
+</tr>
+<tr>
+<td>EVM word size</td>
+<td>256 bits</td>
+</tr>
+<tr>
+<td>Stack depth</td>
+<td>1,024</td>
+</tr>
+<tr>
+<td>Machine state</td>
+<td><span class="math-inline">(\mu=(g,pc,m,i,s))</span></td>
+</tr>
+<tr>
+<td>Identity precompile gas</td>
+<td><span class="math-inline">(15+3\lceil D/32\rceil)</span></td>
+</tr>
+<tr>
+<td>ECRECOVER gas</td>
+<td>3,000</td>
+</tr>
+<tr>
+<td>Modular exponentiation</td>
+<td><span class="math-inline">(a^b\bmod n)</span></td>
+</tr>
+<tr>
+<td>Native contracts (Istanbul)</td>
+<td>9</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Source coverage:</strong> I used your Ethereum PPT as the primary material and Chapters 11 and 13 of <em>Mastering Blockchain</em> as supplementary material. The diagrams and numerical examples are simplified for examination preparation. Historical PoW terminology, older testnets and native contract counts have been distinguished from modern Ethereum behavior.</p>
+<p><strong>Module 5 completed</strong></p>
+<h2><strong>71.43%</strong></h2>
+<p>5 of 7 modules completed</p>
+<p> Unit V completed</p>
+<p> Ethereum 101 completed</p>
+<p> Further Ethereum pending</p>
+<p> Introducing Web3 pending</p>
+<p><strong>Up next: Module 6 – Further Ethereum</strong></p>
+<p>Blocks and block headers, genesis block, block validation, wallets, client software, nodes, miners, Ethash, APIs, DApps, Whisper, Swarm and programming languages.</p>
+<p><a class="pn-btn" href="blockchain-module-24.html">NEXT – Start Module 6</a></p>
+    </article>
+    <nav class="prev-next" aria-label="Module navigation">
+        <a class="pn-btn" href="blockchain-module-22.html">&larr; Module 22</a>
+        <a class="pn-reader" href="blockchain.html#unit-6">Blockchain Hub</a>
+        <a class="pn-btn" href="blockchain-module-24.html">Module 24 &rarr;</a>
+    </nav>
+</main>
+<script src="shared.js"></script>
+</body>
+</html>

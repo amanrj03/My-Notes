@@ -1,0 +1,786 @@
+# **Module 4/7 – Smart Contracts: Implementation**
+
+Unit V • CSE436 Blockchain
+
+Module 4 of 7
+
+In this module, we will cover the three remaining topics of Unit V:
+
+- Blockchain Oracles
+- Deploying Smart Contracts
+- The DAO (Decentralized Autonomous Organization)
+
+Each topic will be prepared independently for 10-mark questions, followed by short revision questions.
+
+# **Topic 1: Blockchain Oracles**
+
+**Possible 10-mark question:** Define blockchain oracles. Explain their working, types and the blockchain oracle problem.
+
+## **1. Definition**
+
+A blockchain oracle is a mechanism that connects blockchain smart contracts with external data sources, services and systems.
+
+It acts as a bridge between the **on-chain environment and the off-chain world**.
+
+## **2. Why are Oracles required?**
+
+Smart contracts cannot directly retrieve arbitrary external information from websites, APIs or physical sensors during deterministic blockchain execution.
+
+However, many smart contracts require information such as weather conditions, stock prices, flight delays, exchange rates and sensor readings.
+
+Oracles make this information available to smart contracts.
+
+## **3. Architecture and working**
+
+**Working steps:**
+
+1. Smart contract requires external information.
+2. Oracle retrieves information from an external source.
+3. Oracle verifies or aggregates the information.
+4. Information is submitted to the blockchain.
+5. Smart contract evaluates the programmed conditions.
+6. Corresponding action is executed.
+
+### **Example: Flight delay insurance**
+
+Suppose an insurance smart contract provides ₹5,000 compensation if a flight is delayed by at least three hours.
+
+Interactive Oracle Example
+
+**Flight delay reported by oracle**
+
+## **4 hours**
+
+0h
+
+3h
+
+6h
+
+Smart contract condition: delay ≥ 3 hours
+
+**Condition satisfied**
+
+Compensation approved
+
+# **₹5,000**
+
+The oracle provides the flight information, while the smart contract makes the payment decision.
+
+## **4. Types of Blockchain Oracles**
+
+Oracles are broadly classified into **inbound and outbound oracles**.
+
+Textbook-oriented classification. Some oracle categories can overlap.
+
+### **A. Inbound Oracles**
+
+Inbound oracles transfer information from external sources into blockchain smart contracts.
+
+**External world → Oracle → Blockchain**
+
+| Type                     | Explanation                                             | Example                |
+| ------------------------ | ------------------------------------------------------- | ---------------------- |
+| Software oracle          | Retrieves data from websites, APIs and databases.       | Weather API            |
+| Hardware oracle          | Retrieves data from physical devices and sensors.       | Vehicle speed sensor   |
+| Computation oracle       | Performs complex computations off-chain.                | Truebit                |
+| Aggregation-based oracle | Combines information from multiple sources.             | MakerDAO price feeds   |
+| Crowd wisdom oracle      | Collects information from multiple human participants.  | Event result reporting |
+| Decentralized oracle     | Distributes reporting among multiple participants.      | Augur                  |
+| Smart oracle             | Provides oracle services and can execute contract code. | Codius proposal        |
+
+### **B. Outbound Oracles**
+
+Outbound oracles transfer blockchain information to external applications or devices.
+
+They are also called **reverse oracles**.
+
+**Blockchain → Oracle → External world**
+
+Example: After a trade is settled on a blockchain, an outbound oracle sends the settlement information to an enterprise accounting system.
+
+
+
+Blockchain_Oracles.pptx
+
+Blockchain_Oracles.pptx
+
+
+
+## **5. Aggregation-based Oracle: Numerical Example**
+
+Suppose five external sources provide the following hypothetical Ethereum prices:
+
+Feed A
+
+$3,000
+
+Feed B
+
+$3,010
+
+Feed C
+
+$2,990
+
+Feed D
+
+$3,005
+
+Feed E
+
+$3,500
+
+Feed E is an unusually high value (outlier).
+
+Arrange the values in ascending order:
+
+\\[ 2990,\ 3000,\ 3005,\ 3010,\ 3500 \\]
+
+Median position:
+
+\\[ \frac{n+1}{2}=\frac{5+1}{2}=3 \\]
+
+\\[ \boxed{\text{Median price}=\\$3005} \\]
+
+The median reduces the influence of the unusually high value.
+
+This is the numerical example used in your teacher's PPT.&#x20;
+
+Blockchain_Oracles.pptx
+
+
+
+## **6. Blockchain Oracle Problem**
+
+The blockchain oracle problem is the conflict of trust between external data providers and a blockchain designed to minimize trusted intermediaries.
+
+Even if a blockchain executes a smart contract correctly, the result may be incorrect because the oracle provided inaccurate information.
+
+### **Causes**
+
+| Problem               | Explanation                                      |
+| --------------------- | ------------------------------------------------ |
+| Incorrect data source | External website provides incorrect information. |
+| Malicious oracle      | Oracle intentionally modifies information.       |
+| Oracle failure        | Oracle becomes unavailable.                      |
+| Centralization        | Dependence on a single trusted provider.         |
+| Delayed data          | Smart contract receives outdated information.    |
+
+### **Solutions**
+
+- Use decentralized oracles.
+- Retrieve data from multiple independent sources.
+- Use aggregation and consensus mechanisms.
+- Use cryptographic authenticity proofs.
+- Use reputable data providers.
+- Use hardware and software attestation.
+
+**Important:** Authenticity does not guarantee factual accuracy. A digitally signed incorrect weather report is still incorrect.
+
+Blockchain_Oracles.pptx
+
+# **Topic 2: Oracle Authenticity Proofs**
+
+**Possible 10-mark question:** Explain software and network-assisted proofs and hardware device-assisted proofs used in blockchain oracles.
+
+Authenticity proofs provide evidence regarding the origin of external information or the environment in which oracle software executes.
+
+## **1. Classification**
+
+**Oracle Authenticity Proofs**
+
+**Software and network-assisted**
+
+TLSNotary
+
+TLS-N
+
+**Hardware device-assisted**
+
+Android proof
+
+Ledger proof
+
+Trusted hardware
+
+## **2. Software and Network-Assisted Proofs**
+
+These techniques use software, network protocols and cryptographic evidence to verify external communication and data origin.
+
+### **A. TLSNotary**
+
+TLSNotary is a technique for providing verifiable evidence of communication between a client and a web server.
+
+**Three important participants:**
+
+| Participant | Function                                     |
+| ----------- | -------------------------------------------- |
+| Server      | Provides external information.               |
+| Auditee     | Retrieves information from the server.       |
+| Auditor     | Assists in verifying communication evidence. |
+
+The historical implementation discussed in your PPT used TLS 1.0/1.1, Provable as the auditee and a secure AWS instance as auditor.
+
+### **B. TLS-N**
+
+TLS-N is a proposed extension of TLS that provides non-repudiation and verifiable evidence of TLS session content.
+
+**Characteristics:**
+
+- Designed around TLS 1.3.
+- Non-interactive proofs.
+- Privacy-preserving verification.
+- Non-repudiation of communication.
+
+**Non-repudiation:** A security property that prevents a party from plausibly denying a provable communication or action.
+
+### **TLSNotary vs TLS-N**
+
+| TLSNotary                          | TLS-N                        |
+| ---------------------------------- | ---------------------------- |
+| Auditor-assisted proof             | Non-interactive proof        |
+| Verifies web communication         | Verifies TLS session content |
+| Historical design used TLS 1.0/1.1 | Designed around TLS 1.3      |
+
+Blockchain_Oracles.pptx
+
+## **3. Hardware Device-Assisted Proofs**
+
+These techniques use the security features of hardware devices and processors to provide evidence of trustworthy execution.
+
+### **A. Android Proof**
+
+Android proof uses device and application attestation to verify the integrity of the Android environment.
+
+Historical example: Google SafetyNet.
+
+### **B. Ledger Proof**
+
+Ledger proof uses secure hardware wallet capabilities and application attestation to provide evidence of secure execution.
+
+Important examples include Ledger Nano S and Ledger Blue.
+
+**BOLOS:** Blockchain Open Ledger Operating System.
+
+Application: Generation or attestation of random values for smart contracts.
+
+### **C. Trusted Hardware Proof**
+
+Trusted hardware proofs use protected execution environments to isolate sensitive code and data.
+
+Important example: Intel SGX.
+
+**SGX:** Software Guard Extensions.
+
+**TEE:** Trusted Execution Environment.
+
+**Enclave:** A protected area of a processor's execution environment where sensitive code and data can be isolated.
+
+### **Town Crier**
+
+Town Crier is an oracle research design that uses Intel SGX and TLS-secured communication to provide verifiable external information to smart contracts.
+
+
+
+Blockchain_Oracles.pptx
+
+Blockchain_Oracles.pptx
+
+
+
+## **4. Blockchain Oracle Services**
+
+These are also known as **Oracle-as-a-Service platforms**.
+
+| Service    | Purpose                               |
+| ---------- | ------------------------------------- |
+| Chainlink  | External data and price feeds         |
+| Provable   | External data and authenticity proofs |
+| Witnet     | Decentralized data retrieval          |
+| Town Crier | SGX-assisted oracle design            |
+| Realitio   | Question-and-answer resolution        |
+| Truebit    | Off-chain computation                 |
+| iExec      | Decentralized computing               |
+
+These examples follow your lecture material; some represent historical implementations or research projects.
+
+Blockchain_Oracles.pptx
+
+# **Topic 3: Deploying Smart Contracts**
+
+**Possible 10-mark question:** Explain the process of developing and deploying smart contracts on blockchain platforms.
+
+## **1. Definition**
+
+Smart contract deployment is the process of publishing executable smart contract code onto a blockchain network so that users and applications can interact with it.
+
+Blockchain provides decentralized consensus, security and tamper resistance to deployed contracts.
+
+## **2. Smart Contract Deployment Lifecycle**
+
+1\. Define business requirements
+
+2\. Write smart contract source code
+
+3\. Compile source code
+
+4\. Test and verify contract
+
+5\. Select blockchain network
+
+6\. Submit deployment transaction
+
+7\. Network validates transaction
+
+8\. Contract address is generated
+
+9\. Interact with deployed contract
+
+| Step              | Explanation                                                    |
+| ----------------- | -------------------------------------------------------------- |
+| Development       | Write business logic using a supported programming language.   |
+| Compilation       | Convert source code into executable bytecode.                  |
+| Testing           | Verify functionality and identify bugs.                        |
+| Network selection | Select a private network, testnet or mainnet.                  |
+| Deployment        | Submit a contract creation transaction.                        |
+| Validation        | Blockchain nodes validate and execute the transaction.         |
+| Contract address  | A successfully deployed Ethereum contract receives an address. |
+| Interaction       | Users invoke contract functions using transactions or calls.   |
+
+Your textbook broadly divides the development process into writing, testing and deployment.&#x20;
+
+Mastering_Blockchain_Third_Edition (1).pdf
+
+
+
+## **3. Smart Contracts on Bitcoin**
+
+Bitcoin supports limited smart contract functionality through Bitcoin Script and transaction timelocks.
+
+### **Important Timelock Mechanisms**
+
+| Mechanism                    | Explanation                                                                       |
+| ---------------------------- | --------------------------------------------------------------------------------- |
+| `nLockTime`                  | Restricts when a transaction can become eligible for inclusion in the blockchain. |
+| `CHECKLOCKTIMEVERIFY` (CLTV) | Enforces an absolute timelock through Bitcoin Script.                             |
+| `CHECKSEQUENCEVERIFY` (CSV)  | Enforces a relative timelock based on the age of a transaction output.            |
+
+### **Example**
+
+Alice wants to create a Bitcoin payment that Bob can spend only after three months.
+
+A suitable timelock can enforce the time-related condition.
+
+This represents a basic smart contract because the transaction is governed by a predefined rule.
+
+## **4. Smart Contracts on Ethereum**
+
+Ethereum natively supports general-purpose smart contracts through the Ethereum Virtual Machine (EVM).
+
+Smart contracts can be written using Solidity or Vyper.
+
+### **Example: Simple Storage Contract**
+
+```
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.0;
+
+contract SimpleStorage {
+    uint public value;
+
+    function set(uint x) public {
+        value = x;
+    }
+
+    function get() public view returns (uint) {
+        return value;
+    }
+}
+```
+
+| Component  | Purpose                                            |
+| ---------- | -------------------------------------------------- |
+| `pragma`   | Specifies compiler version compatibility.          |
+| `contract` | Defines the smart contract.                        |
+| `value`    | Stores data on the blockchain.                     |
+| `set()`    | Updates stored data.                               |
+| `get()`    | Retrieves stored data.                             |
+| `view`     | Indicates that the function does not modify state. |
+
+This is a simplified illustrative example for understanding deployment.
+
+## **5. Deployment Tools**
+
+| Tool              | Purpose                                              |
+| ----------------- | ---------------------------------------------------- |
+| Remix IDE         | Writing, compiling, testing and deploying contracts. |
+| MetaMask          | Managing accounts and authorizing transactions.      |
+| Solidity Compiler | Converts Solidity source code into bytecode.         |
+| Geth              | Ethereum execution client.                           |
+| EVM               | Executes Ethereum smart contract bytecode.           |
+
+We will study these tools in greater detail in Unit VI.
+
+## **6. Blockchain Platforms and Languages**
+
+The following are examples discussed in your textbook.
+
+| Platform           | Programming language                    |
+| ------------------ | --------------------------------------- |
+| Bitcoin            | Bitcoin Script                          |
+| Ethereum           | Solidity, Vyper                         |
+| Hyperledger Fabric | Go, Java, JavaScript                    |
+| Lisk               | JavaScript (historical platform design) |
+| EOSIO              | C++                                     |
+
+Mastering_Blockchain_Third_Edition (1).pdf
+
+## **7. Security Requirements**
+
+Smart contracts must be carefully tested before deployment because vulnerabilities can result in significant financial losses.
+
+Important requirements include:
+
+- Deterministic execution.
+- Secure programming.
+- Functional testing.
+- Code validation and verification.
+- Protection against unauthorized access.
+- Identification of security vulnerabilities.
+
+One of the most significant historical examples of a smart contract vulnerability is **The DAO attack**.
+
+# **Topic 4: The DAO**
+
+**Very important 10-mark question:** Explain the DAO, the DAO attack, reentrancy vulnerability and the Ethereum hard fork.
+
+## **1. Definition**
+
+**DAO stands for Decentralized Autonomous Organization.**
+
+A DAO is an organization governed through blockchain-based rules and smart contracts, allowing participants to collectively make decisions without relying entirely on a centralized authority.
+
+## **2. Characteristics of DAO**
+
+| Characteristic         | Explanation                                         |
+| ---------------------- | --------------------------------------------------- |
+| Decentralization       | Decision-making is distributed among participants.  |
+| Autonomy               | Programmed operations can execute automatically.    |
+| Transparency           | Blockchain transactions can be publicly verified.   |
+| Governance             | Participants can vote on proposals.                 |
+| Smart contracts        | Define and enforce programmed organizational rules. |
+| Reduced intermediaries | Reduces dependence on centralized management.       |
+
+## **3. Working of DAO**
+
+Participants contribute funds
+
+DAO issues governance tokens
+
+Members submit proposals
+
+Token holders vote
+
+Proposal satisfies approval rules
+
+Smart contract executes approved action
+
+This is a simplified governance model; actual DAO rules may differ.
+
+## **4. History of The DAO**
+
+The DAO was a specific decentralized investment organization launched on Ethereum in 2016.
+
+**April**
+
+2016
+
+**The DAO launched**
+
+Created as a decentralized investment platform using Ethereum smart contracts.
+
+**June**
+
+2016
+
+**The DAO attack**
+
+A reentrancy vulnerability was exploited in its smart contract.
+
+**July**
+
+2016
+
+**Ethereum hard fork**
+
+The Ethereum community split over the decision to recover the affected funds.
+
+Financial impact of The DAO attack
+
+# **3.6 million**
+
+Ether diverted
+
+# **$50 million**
+
+Approximate value at the time
+
+These are the historical figures given in your textbook.&#x20;
+
+Mastering_Blockchain_Third_Edition (1).pdf
+
+
+
+## **5. Reentrancy Vulnerability**
+
+Reentrancy is a smart contract vulnerability in which an external contract can re-enter a function before the original execution has completed updating its internal state.
+
+### **Root cause**
+
+The vulnerable contract transferred funds before correctly updating its internal balance.
+
+Consequently, repeated withdrawals were possible against an outdated balance.
+
+Vulnerable design
+
+Check balance
+
+Transfer funds
+
+Update balance
+
+State updated too late
+
+Safer design
+
+Check balance
+
+Update balance
+
+Transfer funds
+
+State updated first
+
+### **Prevention**
+
+A common defensive programming pattern is **Checks-Effects-Interactions (CEI)**.
+
+| Stage        | Purpose                              |
+| ------------ | ------------------------------------ |
+| Checks       | Validate input and conditions.       |
+| Effects      | Update internal contract state.      |
+| Interactions | Perform external calls or transfers. |
+
+Other defensive measures include reentrancy guards, security audits and comprehensive testing.
+
+These prevention techniques supplement the textbook's explanation of the vulnerability.
+
+## **6. Ethereum Hard Fork**
+
+After The DAO incident, the Ethereum community disagreed on how to handle the affected funds.
+
+One group supported a hard fork to recover the funds, while another supported preserving the original blockchain history.
+
+## **7. Ethereum vs Ethereum Classic**
+
+| Basis                 | Ethereum (ETH)                            | Ethereum Classic (ETC)           |
+| --------------------- | ----------------------------------------- | -------------------------------- |
+| DAO recovery fork     | Accepted                                  | Rejected                         |
+| Original DAO history  | Introduced recovery-related state changes | Continued without those changes  |
+| Main argument in 2016 | Protect affected participants             | Preserve blockchain immutability |
+| Currency              | ETH                                       | ETC                              |
+
+## **8. Lessons from The DAO Attack**
+
+- Smart contracts may contain programming vulnerabilities.
+- Blockchain security does not guarantee smart contract security.
+- Code must be thoroughly tested before deployment.
+- Reentrancy vulnerabilities must be prevented.
+- Immutability makes correcting deployed contract errors difficult.
+- Decentralized governance can involve difficult community decisions.
+- The principle of Code is Law has practical limitations.
+
+Mastering_Blockchain_Third_Edition (1).pdf
+
+# **Module 4 – Important 2-mark Questions**
+
+Tap any question to reveal its answer.
+
+1\.
+
+What is a blockchain oracle?
+
+2\.
+
+What is an inbound oracle?
+
+3\.
+
+What is an outbound oracle?
+
+4\.
+
+What is a reverse oracle?
+
+5\.
+
+What is a software oracle?
+
+6\.
+
+What is a hardware oracle?
+
+7\.
+
+What is a computation oracle?
+
+8\.
+
+What is the blockchain oracle problem?
+
+9\.
+
+What is TLSNotary?
+
+10\.
+
+What are the three participants in TLSNotary?
+
+11\.
+
+What is TLS-N?
+
+12\.
+
+What is BOLOS?
+
+13\.
+
+What is SGX?
+
+14\.
+
+What is TEE?
+
+15\.
+
+What is Town Crier?
+
+16\.
+
+Name four blockchain oracle services.
+
+17\.
+
+What is smart contract deployment?
+
+18\.
+
+What is CLTV?
+
+19\.
+
+What is CSV?
+
+20\.
+
+What is the full form of DAO?
+
+21\.
+
+When did The DAO attack occur?
+
+22\.
+
+Which vulnerability caused The DAO attack?
+
+23\.
+
+How much Ether was diverted in The DAO attack?
+
+24\.
+
+What is CEI?
+
+25\.
+
+Which cryptocurrencies resulted from the Ethereum community split?
+
+# **Most Important 10-mark Questions**
+
+**Revision checklist**
+
+0/6 revised
+
+Explain blockchain oracles, their architecture, working and types.
+
+Explain the blockchain oracle problem and its solutions.
+
+Explain software and network-assisted proofs: TLSNotary and TLS-N.
+
+Explain hardware-assisted proofs, including Android, Ledger and Town Crier.
+
+Explain the development and deployment of smart contracts.
+
+Explain The DAO attack, reentrancy vulnerability and Ethereum hard fork.
+
+# **Last-minute Revision**
+
+| Keyword        | Remember                              |
+| -------------- | ------------------------------------- |
+| Oracle         | Bridge between on-chain and off-chain |
+| Inbound        | External → Blockchain                 |
+| Outbound       | Blockchain → External                 |
+| Oracle problem | Trust in external information         |
+| TLSNotary      | Server, auditee, auditor              |
+| TLS-N          | Non-repudiation                       |
+| Android proof  | Device attestation                    |
+| Ledger proof   | BOLOS                                 |
+| Town Crier     | Intel SGX + TLS                       |
+| Deployment     | Write, compile, test, deploy          |
+| CLTV           | Absolute timelock                     |
+| CSV            | Relative timelock                     |
+| DAO            | Decentralized Autonomous Organization |
+| DAO attack     | June 2016                             |
+| Vulnerability  | Reentrancy                            |
+| Loss           | 3.6 million ETH                       |
+| Hard fork      | ETH and ETC                           |
+
+**Source coverage:** I followed your Blockchain Oracles PPT and Chapter 10, pages 299–309, of *Mastering Blockchain*. The deployment example and defensive CEI pattern are supplementary explanations. Historical oracle technologies are presented according to your lecture notes rather than as current implementation recommendations.
+
+# **Unit V – Completed**
+
+Alternative Coins – Foundations
+
+Completed
+
+Alternative Coins – Development
+
+Completed
+
+Smart Contracts – Foundations
+
+Completed
+
+Smart Contracts – Implementation
+
+Completed
+
+**Unit V coverage**
+
+# **100%**
+
+**Overall syllabus progress**
+
+# **57.14%**
+
+&#x20;Unit V completed
+
+&#x20;Unit VI pending
+
+**Up next: Module 5 – Ethereum 101**
+
+Ethereum overview, Ethereum network, ecosystem components, accounts, transactions, gas, EVM, smart contracts and Ethereum development environment.
+
+NEXT – Start Unit VI

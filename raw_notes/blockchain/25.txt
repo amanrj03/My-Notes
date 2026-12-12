@@ -1,0 +1,1038 @@
+# **Module 7/7 – Introducing Web3**
+
+Unit VI • CSE436 Blockchain
+
+Final module
+
+This is the final module of your Unit V and Unit VI examination preparation.
+
+## **Syllabus coverage**
+
+| Topic                                        | Importance |
+| -------------------------------------------- | ---------- |
+| Introduction to Web3 and architecture        | High       |
+| Contract deployment                          | Very high  |
+| Exploring Web3 with Geth                     | Very high  |
+| Web3 commands and smart contract interaction | Very high  |
+
+We will focus on theoretical answers as well as practical commands that you can write in a 10-mark examination question.
+
+# **Topic 1: Introduction to Web3**
+
+## **1. Definition (2 marks)**
+
+Web3 is a JavaScript library that enables applications to communicate with Ethereum nodes using Remote Procedure Call (RPC) communication. It allows developers to interact with blockchain data, Ethereum accounts and deployed smart contracts.
+
+In this chapter, Web3 primarily refers to the **Web3 JavaScript API**, rather than the broader concept of the decentralized internet.
+
+## **2. Features of Web3**
+
+- Connects applications to Ethereum nodes.
+- Retrieves blockchain and account information.
+- Supports smart contract deployment.
+- Enables smart contract function calls.
+- Supports Ethereum transactions.
+- Allows applications to monitor contract events.
+- Supports decentralized application development.
+
+## **3. Web3 Architecture**
+
+### **Components of Web3 Architecture**
+
+| Component      | Function                                                |
+| -------------- | ------------------------------------------------------- |
+| Frontend       | Provides the user interface.                            |
+| Web3.js        | Provides JavaScript methods for blockchain interaction. |
+| Provider       | Establishes communication with an Ethereum node.        |
+| JSON-RPC       | Transfers requests and responses.                       |
+| Geth           | Processes requests and interacts with Ethereum.         |
+| Smart contract | Executes decentralized business logic.                  |
+
+Mastering_Blockchain_Third_Edition (1).pdf
+
+## **4. Web2 vs Web3**
+
+This is a supplementary comparison to help understand the architecture.
+
+| Web2                       | Web3                                 |
+| -------------------------- | ------------------------------------ |
+| Centralized applications   | Decentralized applications           |
+| Centralized servers        | Distributed blockchain networks      |
+| Traditional databases      | Blockchain-based state               |
+| Username and password      | Can use cryptographic wallets        |
+| Server-side business logic | Smart contract-based logic           |
+| Centralized administration | Can support decentralized governance |
+
+# **Topic 2: Contract Deployment**
+
+**Very important 10-mark question:** Explain the procedure for deploying a smart contract using Remix IDE, Web3 and Geth.
+
+## **1. Definition**
+
+Contract deployment is the process of publishing compiled smart contract bytecode to the Ethereum blockchain through a contract creation transaction.
+
+After successful deployment, the contract receives a unique Ethereum address through which users can interact with it.
+
+## **2. Requirements for Contract Deployment**
+
+| Requirement      | Purpose                                  |
+| ---------------- | ---------------------------------------- |
+| Solidity         | Writing smart contract code              |
+| Remix IDE        | Writing and compiling contracts          |
+| ABI              | Describing contract functions and events |
+| Bytecode         | Executable contract instructions         |
+| Geth             | Ethereum node interaction                |
+| Ethereum account | Authorizing deployment                   |
+| Ether            | Paying transaction fees                  |
+| Web3             | Deploying and interacting with contracts |
+
+Your teacher's PPT specifically emphasizes generating **ABI and bytecode from Remix** and using a Web3 deployment script in the Geth console.&#x20;
+
+web3.pptx
+
+
+
+## **3. Contract Deployment Lifecycle**
+
+1. Write smart contract using Solidity.
+2. Compile the contract using Remix or solc.
+3. Generate ABI and bytecode.
+4. Start the Ethereum client.
+5. Select and authorize an Ethereum account.
+6. Create and submit a deployment transaction.
+7. Wait for transaction inclusion and confirmation.
+8. Obtain the deployed contract address.
+9. Interact with the deployed contract using Web3.
+
+## **4. Example: Value Checker Smart Contract**
+
+Your textbook uses a contract named `valueChecker`, which compares an input value with a predefined price of 10.
+
+Here is a simplified version using newer Solidity syntax and an explicit return value for both conditions:
+
+```
+pragma solidity ^0.8.0;
+
+contract valueChecker {
+
+    uint price = 10;
+
+    event valueEvent(bool returnValue);
+
+    function Matcher(uint8 x)
+        public returns (bool)
+    {
+        if (x >= price) {
+            emit valueEvent(true);
+            return true;
+        }
+
+        return false;
+    }
+}
+```
+
+### **Working**
+
+| Input | Condition             | Output |
+| ----- | --------------------- | ------ |
+| 5     | 5 is less than 10     | false  |
+| 9     | 9 is less than 10     | false  |
+| 10    | 10 is equal to 10     | true   |
+| 15    | 15 is greater than 10 | true   |
+
+**Smart contract simulation**
+
+Input value (x)
+
+## **15**
+
+0
+
+10
+
+25
+
+Condition: x ≥ 10
+
+# **true**
+
+The condition is satisfied and valueEvent(true) is emitted during a successful transaction.
+
+This example demonstrates conditional execution and event generation in smart contracts.
+
+Mastering_Blockchain_Third_Edition (1).pdf
+
+## **5. Application Binary Interface (ABI)**
+
+ABI is a standardized interface describing how external applications encode calls to smart contract functions and decode their results and events.
+
+An ABI is generally represented in JSON format.
+
+### **Example ABI**
+
+```
+[
+  {
+    "type": "function",
+    "name": "Matcher",
+    "inputs": [
+      {
+        "name": "x",
+        "type": "uint8"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "bool"
+      }
+    ],
+    "stateMutability": "nonpayable"
+  }
+]
+```
+
+This is the function portion of the ABI; the complete ABI also describes the event.
+
+## **6. Bytecode**
+
+Bytecode is the machine-readable representation of compiled smart contract instructions that can be executed by the EVM.
+
+### **ABI vs Bytecode**
+
+| ABI                            | Bytecode                        |
+| ------------------------------ | ------------------------------- |
+| Application Binary Interface   | Executable machine instructions |
+| JSON representation            | Hexadecimal representation      |
+| Describes functions and events | Implements contract logic       |
+| Used by external applications  | Executed by EVM                 |
+| Enables contract interaction   | Required for deployment         |
+
+## **7. Generating ABI and Bytecode**
+
+### **Using Remix IDE**
+
+Open the Solidity compiler, compile the smart contract and copy the ABI and bytecode from the compilation details.
+
+### **Using Solidity Compiler**
+
+Generate ABI:
+
+```
+solc --abi valuechecker.sol
+```
+
+Generate bytecode:
+
+```
+solc --bin valuechecker.sol
+```
+
+Mastering_Blockchain_Third_Edition (1).pdf
+
+## **8. Web3 Deployment Script**
+
+The following is a shortened version of the deployment script provided in your teacher's PPT and textbook, using the historical Web3 API.
+
+```
+var Contract = web3.eth.contract(abi);
+
+var valuechecker = Contract.new(
+    {
+        from: web3.eth.accounts[0],
+        data: bytecode,
+        gas: 4700000
+    },
+    function(error, contract) {
+        if (!error && contract.address) {
+            console.log(contract.address);
+            console.log(contract.transactionHash);
+        }
+    }
+);
+```
+
+Here, `abi` and `bytecode` represent the actual values generated by the Solidity compiler.
+
+### **Explanation of Script**
+
+| Element                  | Purpose                                  |
+| ------------------------ | ---------------------------------------- |
+| `web3.eth.contract(abi)` | Creates a contract interface.            |
+| `Contract.new()`         | Initiates contract deployment.           |
+| `from`                   | Specifies the sender's Ethereum account. |
+| `data`                   | Contains compiled contract bytecode.     |
+| `gas`                    | Specifies the maximum gas available.     |
+| `contract.address`       | Returns the deployed contract address.   |
+| `transactionHash`        | Identifies the deployment transaction.   |
+| Callback function        | Handles deployment results and errors.   |
+
+Mastering_Blockchain_Third_Edition (1).pdf
+
+## **9. Internal Working of Contract Deployment**
+
+Compiled smart contract
+
+Contract creation transaction
+
+Transaction signed by sender
+
+Broadcast to Ethereum network
+
+Transaction included in block
+
+EVM executes creation bytecode
+
+Runtime bytecode stored on blockchain
+
+Contract address generated
+
+A contract creation transaction does not specify an existing recipient contract address. Instead, it carries the initialization bytecode required to create the new contract.
+
+## **10. Contract Deployment Cost**
+
+\\[ \boxed{Fee=GasUsed\times EffectiveGasPrice} \\]
+
+**Numerical example:** A smart contract deployment consumes 450,000 gas at a gas price of 20 Gwei. Calculate the deployment cost.
+
+\\[ Fee=450000\times20 \\]
+
+\\[ =9000000\ Gwei \\]
+
+Since:
+
+\\[ 1\ ETH=10^9\ Gwei \\]
+
+\\[ \boxed{Fee=0.009\ ETH} \\]
+
+**Contract deployment cost calculator**
+
+Gas consumed
+
+Gas price (Gwei)
+
+Total deployment cost
+
+# **0.009 ETH**
+
+9,000,000 Gwei
+
+# **Topic 3: Exploring Web3 with Geth**
+
+**Very important 10-mark question:** Explain how Web3 can be explored using Geth, including configuration flags, APIs and commands.
+
+## **1. Definition of Geth**
+
+Geth (Go Ethereum) is an Ethereum execution client written in the Go programming language that enables users to interact with the Ethereum blockchain through APIs and command-line interfaces.
+
+## **2. Starting Geth**
+
+Your teacher's PPT and textbook provide the following historical command for starting a private Ethereum node with RPC enabled.
+
+```
+geth --datadir ~/etherprivate \
+     --networkid 786 \
+     --rpc \
+     --rpcapi "web3,net,eth,debug" \
+     --rpcport 8001 \
+     --rpccorsdomain http://localhost:7777
+```
+
+### **Explanation of Flags**
+
+| Flag              | Purpose                                |
+| ----------------- | -------------------------------------- |
+| `--datadir`       | Specifies blockchain data directory.   |
+| `--networkid`     | Specifies network identifier.          |
+| `--rpc`           | Enables historical HTTP RPC interface. |
+| `--rpcapi`        | Specifies exposed API namespaces.      |
+| `--rpcport`       | Specifies RPC server port.             |
+| `--rpccorsdomain` | Specifies permitted browser origins.   |
+| `--nodiscover`    | Disables automatic peer discovery.     |
+| `--debug`         | Historical debugging option.           |
+
+In this example:
+
+- Network ID = 786
+- RPC port = 8001
+- Application origin port = 7777
+- Default HTTP RPC port = 8545
+
+
+
+Mastering_Blockchain_Third_Edition (1).pdf
+
+Mastering_Blockchain_Third_Edition (1).pdf
+
+
+
+**Note:** These are legacy Geth commands from your course material. Modern Geth uses flags such as `--http`, `--http.api` and `--http.port`. Learn the historical commands for your examination.
+
+## **3. Connecting to Geth Console**
+
+The Geth console provides a JavaScript-based interface for interacting with an Ethereum node.
+
+```
+geth attach ~/etherprivate/geth.ipc
+```
+
+### **IPC**
+
+IPC stands for **Inter-Process Communication**. It enables communication between processes running on the same computer.
+
+## **4. Important Geth API Namespaces**
+
+| Namespace  | Purpose                                                |
+| ---------- | ------------------------------------------------------ |
+| `web3`     | General Web3 utility functions.                        |
+| `eth`      | Ethereum accounts, transactions, blocks and contracts. |
+| `net`      | Network information and connectivity.                  |
+| `debug`    | Debugging and execution tracing.                       |
+| `personal` | Historical account management.                         |
+| `miner`    | Historical PoW mining management.                      |
+| `admin`    | Node administration and peer management.               |
+
+**Remember all seven namespaces for the examination.**
+
+## **5. Important Geth Console Commands**
+
+### **Account-related commands**
+
+| Command                           | Purpose                                      |
+| --------------------------------- | -------------------------------------------- |
+| `eth.accounts`                    | Lists client-managed accounts.               |
+| `eth.accounts[0]`                 | Returns the first account.                   |
+| `personal.listAccounts`           | Lists accounts using the historical API.     |
+| `personal.newAccount()`           | Creates an account using the historical API. |
+| `personal.unlockAccount(address)` | Unlocks an account using the historical API. |
+| `eth.getBalance(address)`         | Returns balance in Wei.                      |
+
+### **Blockchain-related commands**
+
+| Command                           | Purpose                               |
+| --------------------------------- | ------------------------------------- |
+| `eth.blockNumber`                 | Returns latest block number.          |
+| `eth.getBlock(10)`                | Retrieves block number 10.            |
+| `eth.getTransaction(hash)`        | Retrieves transaction information.    |
+| `eth.getTransactionReceipt(hash)` | Retrieves transaction receipt.        |
+| `eth.getCode(address)`            | Retrieves deployed contract bytecode. |
+| `eth.syncing`                     | Returns synchronization status.       |
+
+### **Network-related commands**
+
+| Command         | Purpose                          |
+| --------------- | -------------------------------- |
+| `net.version`   | Returns network identifier.      |
+| `net.peerCount` | Returns connected peer count.    |
+| `net.listening` | Checks network listening status. |
+| `admin.peers`   | Returns peer information.        |
+
+### **Historical mining commands**
+
+| Command         | Purpose                              |
+| --------------- | ------------------------------------ |
+| `miner.start()` | Starts PoW mining.                   |
+| `miner.stop()`  | Stops PoW mining.                    |
+| `eth.mining`    | Checks mining status.                |
+| `eth.hashrate`  | Returns historical mining hash rate. |
+
+Mining commands and the legacy `personal` namespace are included for syllabus preparation, not modern Ethereum mainnet operation.
+
+## **6. Account Balance Conversion**
+
+The balance returned by Ethereum is generally represented in Wei.
+
+Historical Web3 command:
+
+```
+web3.fromWei(
+    eth.getBalance(eth.accounts[0]),
+    "ether"
+)
+```
+
+For example:
+
+\\[ Balance=5000000000000000000\ Wei \\]
+
+\\[ Balance=\frac{5000000000000000000}{10^{18}} \\]
+
+\\[ \boxed{Balance=5\ ETH} \\]
+
+# **Topic 4: Deploying and Interacting with Contracts through Geth**
+
+**Possible 10-mark question:** Explain how a smart contract can be deployed, queried and executed using the Geth console.
+
+## **1. Complete Deployment Procedure**
+
+The following procedure describes the historical private PoW network environment used in your textbook.
+
+| Step | Operation                                       |
+| ---- | ----------------------------------------------- |
+| 1    | Start the Geth node.                            |
+| 2    | Attach to the Geth console.                     |
+| 3    | List available Ethereum accounts.               |
+| 4    | Authorize the deployment account.               |
+| 5    | Start mining in the historical private network. |
+| 6    | Execute the Web3 deployment script.             |
+| 7    | Wait for contract creation.                     |
+| 8    | Retrieve contract address and transaction hash. |
+| 9    | Call smart contract functions.                  |
+
+Mastering_Blockchain_Third_Edition (1).pdf
+
+## **2. Retrieving Contract Information**
+
+After deployment, the following commands can be used in the historical Web3 console.
+
+```
+valuechecker.address
+```
+
+Returns the deployed contract address.
+
+```
+valuechecker.transactionHash
+```
+
+Returns the contract creation transaction hash.
+
+```
+valuechecker.abi
+```
+
+Returns the contract's ABI.
+
+```
+eth.getBalance(valuechecker.address)
+```
+
+Returns the Ether balance of the contract.
+
+```
+eth.getCode(valuechecker.address)
+```
+
+Returns the runtime bytecode of the contract.
+
+## **3. Calling Smart Contract Functions**
+
+The textbook uses the `Matcher()` function from the value checker contract.
+
+```
+valuechecker.Matcher.call(12)
+```
+
+Output:
+
+```
+true
+```
+
+```
+valuechecker.Matcher.call(10)
+```
+
+Output:
+
+```
+true
+```
+
+```
+valuechecker.Matcher.call(9)
+```
+
+Output:
+
+```
+false
+```
+
+
+
+Mastering_Blockchain_Third_Edition (1).pdf
+
+Mastering_Blockchain_Third_Edition (1).pdf
+
+
+
+## **4. Call vs Transaction**
+
+This comparison is particularly important for both theory and practical questions.
+
+| Basis              | Call                         | Transaction                                    |
+| ------------------ | ---------------------------- | ---------------------------------------------- |
+| Purpose            | Simulates contract execution | Executes an on-chain operation                 |
+| State modification | Not persisted                | Can modify blockchain state                    |
+| Transaction fee    | No on-chain fee              | Requires gas fee                               |
+| Block inclusion    | Not required                 | Required                                       |
+| Signature          | Generally not required       | Required for externally initiated transactions |
+| Return value       | Returns function result      | Initially returns transaction hash             |
+| Example            | Reading a balance            | Transferring Ether                             |
+
+### **Example of a Call**
+
+```
+valuechecker.Matcher.call(12)
+```
+
+Returns `true` without creating an on-chain transaction.
+
+### **Example of a Transaction**
+
+```
+valuechecker.Matcher.sendTransaction(
+    12,
+    {
+        from: eth.accounts[0],
+        gas: 100000
+    }
+)
+```
+
+Submits a transaction that can produce a persistent event log after successful inclusion.
+
+**Call**
+
+Application
+
+Local EVM simulation
+
+Return result
+
+No persistent state change
+
+**Transaction**
+
+Signed transaction
+
+Block inclusion
+
+EVM execution
+
+Persistent changes possible
+
+## **5. Interacting with an Existing Contract**
+
+If a contract has already been deployed, it does not need to be deployed again.
+
+The application requires:
+
+- Contract ABI.
+- Deployed contract address.
+- Connection to the appropriate Ethereum network.
+
+Historical Web3 syntax:
+
+```
+var Contract = web3.eth.contract(abi);
+
+var instance = Contract.at(contractAddress);
+
+instance.Matcher.call(15);
+```
+
+Output:
+
+```
+true
+```
+
+# **Topic 5: JSON-RPC and HTTP POST Requests**
+
+## **1. Definition**
+
+JSON-RPC is a lightweight remote procedure call protocol that uses JSON messages to exchange requests and responses between applications and Ethereum nodes.
+
+Geth exposes RPC methods that can be accessed through HTTP when the appropriate API is enabled.
+
+## **2. JSON-RPC Architecture**
+
+## **3. JSON-RPC Request Format**
+
+```
+{
+    "jsonrpc": "2.0",
+    "method": "eth_blockNumber",
+    "params": [],
+    "id": 1
+}
+```
+
+| Field     | Description                     |
+| --------- | ------------------------------- |
+| `jsonrpc` | JSON-RPC version.               |
+| `method`  | Method to execute.              |
+| `params`  | Arguments passed to the method. |
+| `id`      | Identifies the request.         |
+
+## **4. HTTP POST Request Using curl**
+
+The textbook demonstrates HTTP POST requests using `curl`.
+
+Here is an equivalent simplified example for retrieving Ethereum accounts:
+
+```
+curl --request POST \
+  --data '{
+    "jsonrpc":"2.0",
+    "method":"eth_accounts",
+    "params":[],
+    "id":4
+  }' \
+  http://localhost:8545 \
+  -H "Content-Type: application/json"
+```
+
+### **Example Response**
+
+```
+{
+    "jsonrpc": "2.0",
+    "id": 4,
+    "result": [
+        "0x1234567890123456789012345678901234567890"
+    ]
+}
+```
+
+The address shown is illustrative.
+
+### **Advantages of JSON-RPC**
+
+- Platform-independent communication.
+- Supports multiple programming languages.
+- Lightweight JSON representation.
+- Enables remote blockchain interaction.
+- Can be used directly without Web3.js.
+
+Mastering_Blockchain_Third_Edition (1).pdf
+
+# **Topic 6: Interacting with Contracts through a Web Frontend**
+
+Your Web3 PPT also covers frontend-based smart contract interaction.
+
+## **1. Introduction**
+
+A web frontend provides a graphical user interface through which users can interact with Ethereum smart contracts without directly using the Geth console.
+
+## **2. Required Components**
+
+| Component        | Purpose                       |
+| ---------------- | ----------------------------- |
+| `index.html`     | Provides user interface.      |
+| `app.js`         | Contains application logic.   |
+| `web3.js`        | Communicates with Ethereum.   |
+| Web3 provider    | Connects application to node. |
+| ABI              | Describes contract interface. |
+| Contract address | Identifies deployed contract. |
+| Geth             | Provides blockchain access.   |
+
+## **3. Working Architecture**
+
+User enters value in HTML form
+
+JavaScript reads input
+
+Web3 encodes contract function call
+
+Provider sends JSON-RPC request
+
+Geth executes contract call using EVM
+
+Result returned to JavaScript
+
+Frontend displays result
+
+## **4. Creating a Web3 Object**
+
+Historical syntax from your textbook:
+
+```
+var Web3 = require("web3");
+
+var web3 = new Web3(
+    new Web3.providers.HttpProvider(
+        "http://localhost:8545"
+    )
+);
+```
+
+The provider acts as an entry point to the Ethereum blockchain.
+
+## **5. Connecting to a Deployed Contract**
+
+```
+var Contract = web3.eth.contract(abi);
+
+var simplecontract =
+    Contract.at(contractAddress);
+```
+
+## **6. Calling Contract Functions**
+
+```
+function callMatchertrue() {
+    var result =
+        simplecontract.Matcher.call(12);
+
+    console.log(result);
+}
+```
+
+Output:
+
+```
+true
+```
+
+## **7. Connecting HTML with JavaScript**
+
+```
+<input type="number" id="txtValue">
+
+<button onclick="myFunction()">
+    Check Value
+</button>
+
+<p id="decision"></p>
+```
+
+JavaScript function:
+
+```
+function myFunction() {
+    var x = document
+        .getElementById("txtValue").value;
+
+    var result =
+        simplecontract.Matcher.call(x);
+
+    document.getElementById(
+        "decision"
+    ).innerHTML = result;
+}
+```
+
+### **Frontend Demonstration**
+
+**ValueChecker DApp**
+
+Local simulation
+
+Smart contract threshold
+
+# **10**
+
+Enter a value (0–255)
+
+Call Matcher()
+
+This is a simulation of the textbook example, not a live blockchain deployment.
+
+
+
+Mastering_Blockchain_Third_Edition (1).pdf
+
+web3.pptx
+
+
+
+## **8. Development Framework – Truffle**
+
+Truffle is a historical Ethereum development framework used to develop, compile, test and deploy smart contracts.
+
+| Command           | Purpose                    |
+| ----------------- | -------------------------- |
+| `truffle init`    | Initializes a project.     |
+| `truffle compile` | Compiles smart contracts.  |
+| `truffle migrate` | Deploys contracts.         |
+| `truffle test`    | Executes tests.            |
+| `truffle console` | Opens interactive console. |
+
+Truffle is mentioned in your PPT. It is now a discontinued development framework, but its basic functions remain relevant to your course material.
+
+# **Module 7 – Important 2-mark Questions**
+
+Tap any question to reveal the answer.
+
+1\.
+
+What is Web3?
+
+2\.
+
+What is contract deployment?
+
+3\.
+
+What is ABI?
+
+4\.
+
+What is bytecode?
+
+5\.
+
+What is Geth?
+
+6\.
+
+What is IPC?
+
+7\.
+
+What is RPC?
+
+8\.
+
+What is JSON-RPC?
+
+9\.
+
+What is the default Geth HTTP RPC port?
+
+10\.
+
+What is a Web3 provider?
+
+11\.
+
+What is the purpose of --datadir?
+
+12\.
+
+What is the purpose of --networkid?
+
+13\.
+
+What is the purpose of --rpcapi?
+
+14\.
+
+How do you attach to the Geth console?
+
+15\.
+
+How do you generate ABI using solc?
+
+16\.
+
+How do you generate bytecode using solc?
+
+17\.
+
+What does eth.accounts[0] return?
+
+18\.
+
+What does eth.blockNumber return?
+
+19\.
+
+What does eth.getBalance() return?
+
+20\.
+
+What does contract.address return?
+
+21\.
+
+What does contract.transactionHash return?
+
+22\.
+
+Does a contract call modify blockchain state permanently?
+
+23\.
+
+What is curl?
+
+24\.
+
+What is Truffle?
+
+25\.
+
+What is required to interact with an existing contract?
+
+# **Most Important 10-mark Questions**
+
+**Revision checklist**
+
+0/7 revised
+
+Explain Web3 architecture and its components.
+
+Explain smart contract deployment using Remix, Web3 and Geth with an example.
+
+Explain ABI and bytecode, including the Web3 deployment script.
+
+Explain exploring Web3 with Geth, configuration flags and API namespaces.
+
+Explain contract interaction using Geth and differentiate between call and transaction.
+
+Explain JSON-RPC communication using HTTP POST requests.
+
+Explain smart contract interaction through an HTML and JavaScript frontend.
+
+# **Last-minute Revision Sheet**
+
+| Concept                      | Remember                       |
+| ---------------------------- | ------------------------------ |
+| Web3                         | JavaScript API                 |
+| Geth                         | Go Ethereum                    |
+| ABI                          | Application Binary Interface   |
+| IPC                          | Inter-Process Communication    |
+| RPC                          | Remote Procedure Call          |
+| Default HTTP RPC port        | 8545                           |
+| JSON-RPC version             | 2.0                            |
+| Solidity compiler            | solc                           |
+| Historical deployment method | `Contract.new()`               |
+| Existing contract method     | `Contract.at()`                |
+| Read or simulate execution   | `.call()`                      |
+| Submit transaction           | `.sendTransaction()`           |
+| Contract identifier          | Contract address               |
+| Transaction identifier       | Transaction hash               |
+| Deployment fee               | Gas used × Effective gas price |
+| Ether conversion             | 1 ETH = 10¹⁸ Wei               |
+
+**Source coverage:** I used your Web3 PPT as the primary source, supplemented by Chapter 15 of *Mastering Blockchain*. The Solidity example was modernized, while historical Web3 and Geth commands were retained for examination purposes. The numerical examples and diagrams are simplified teaching aids. The duplicate Web3 topic in the official syllabus was covered once. The commands have not been executed against a live Ethereum node.
+
+# **Unit V and Unit VI – Completed**
+
+# **Syllabus completed**
+
+CSE436 Blockchain – Units V and VI
+
+# **100%**
+
+7 of 7 modules completed
+
+**Unit V**
+
+Module 1 – Alternative Coins: Foundations
+
+Module 2 – Alternative Coins: Development
+
+Module 3 – Smart Contracts: Foundations
+
+Module 4 – Smart Contracts: Implementation
+
+**Unit VI**
+
+Module 5 – Ethereum 101
+
+Module 6 – Further Ethereum
+
+Module 7 – Introducing Web3
+
+## **What you should do before your examination**
+
+Now that all seven modules are completed, focus on revision rather than learning new concepts.
+
+25 most important 10-mark questionsComplete examination-ready answers2-mark question bankShort definitions and important factsNumericals and formula sheetDifficulty, retargeting, gas, rewards and moreComplete last-minute revisionAll seven modules in concise notesMock examination paperTest your preparation with solutions
+
+I recommend starting with the **25 most important 10-mark questions**, followed by numericals and the 2-mark question bank.

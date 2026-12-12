@@ -1,0 +1,1952 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 24: Further Ethereum — Blockchain Study Guide</title>
+    <meta name="description" content="Blocks and Blockchain, Wallets and Client Software, Nodes and Miners, Ethash Algorithm, APIs, Tools and DApps, Supporting Protocols – Whisper and Swarm, Ethereum Programming Languages">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="shared.css">
+
+    <!-- MathJax for LaTeX rendering -->
+    <script>
+    MathJax = {
+        tex: {
+            inlineMath: [['\\(', '\\)']],
+            displayMath: [['\\[', '\\]']],
+            processEscapes: true
+        },
+        options: {
+            skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+        }
+    };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+<style>
+@page { size: A4; margin: 15mm; }
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+    font-family: 'Inter', Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--text-body, #2d3748);
+    margin: 0; padding: 0;
+    background-color: var(--bg-body, #f3f5f8);
+}
+
+.page-container {
+    max-width: 1100px;
+    margin: 25px auto 40px;
+    padding: 40px 55px;
+    background-color: var(--bg-page, #ffffff);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    border-radius: 12px;
+}
+
+.module-banner {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #0284c7 100%);
+    border-radius: 10px;
+    padding: 28px 32px;
+    margin-bottom: 28px;
+    color: #fff;
+    box-shadow: 0 4px 15px rgba(2, 132, 199, 0.2);
+}
+.module-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.18);
+    font-size: 12px; font-weight: 700;
+    padding: 4px 16px; border-radius: 20px;
+    text-transform: uppercase; letter-spacing: 1.5px;
+    border: 1px solid rgba(255,255,255,0.25);
+    margin-bottom: 10px;
+}
+.module-banner-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 26px; font-weight: 700; line-height: 1.3;
+    margin: 0; color: #fff !important; border: none !important; padding: 0 !important;
+}
+
+.nav-toggle { margin-bottom: 24px; }
+.nav-toggle-btn {
+    display: inline-block;
+    background: #0284c7;
+    color: #fff;
+    padding: 8px 18px;
+    border-radius: 6px;
+    font-size: 13px; font-weight: 600;
+    cursor: pointer;
+    border: none;
+    text-decoration: none;
+    transition: background 0.2s;
+}
+.nav-toggle-btn:hover { background: #0369a1; }
+
+.nav-panel {
+    display: none;
+    background: var(--bg-subtle, #f8fafc);
+    border: 1px solid var(--border-color, #e2e8f0);
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-top: 8px;
+    column-count: 2;
+    column-gap: 24px;
+}
+.nav-panel.open { display: block !important; }
+
+.nav-item {
+    display: block;
+    padding: 6px 10px;
+    font-size: 13px;
+    color: var(--link-color, #0284c7);
+    text-decoration: none;
+    border-radius: 4px;
+    break-inside: avoid;
+    transition: all 0.15s;
+}
+.nav-item:hover { background: rgba(2, 132, 199, 0.1); color: #0284c7; }
+.nav-item.current {
+    background: #0284c7;
+    color: #fff !important;
+    font-weight: 600;
+}
+
+h1 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 24px;
+    color: var(--heading-color, #0f172a);
+    border-bottom: 2px solid #0284c7;
+    padding-bottom: 8px;
+    margin-top: 36px; margin-bottom: 18px;
+    line-height: 1.3;
+}
+h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 20px;
+    color: var(--heading-h2, #0369a1);
+    border-left: 5px solid #0284c7;
+    padding-left: 12px;
+    margin-top: 30px; margin-bottom: 14px;
+    line-height: 1.35;
+}
+h3 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 17px;
+    color: var(--heading-h3, #075985);
+    margin-top: 22px; margin-bottom: 10px;
+    line-height: 1.4;
+}
+
+p { margin-top: 0; margin-bottom: 14px; overflow-wrap: break-word; }
+ul, ol { margin-top: 0; margin-bottom: 16px; padding-left: 28px; }
+li { margin-bottom: 6px; }
+hr { border: none; border-top: 1px solid var(--border-color, #e2e8f0); margin: 28px 0; }
+
+code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13.5px;
+    background: var(--code-bg, #f1f5f9);
+    padding: 2px 6px;
+    border-radius: 4px;
+    border: 1px solid var(--border-color, #e2e8f0);
+}
+
+pre {
+    background: #0f172a;
+    color: #f8fafc;
+    padding: 16px;
+    border-radius: 8px;
+    overflow-x: auto;
+    font-size: 13.5px;
+}
+pre code { background: transparent; border: none; color: inherit; padding: 0; }
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 14px;
+}
+th, td {
+    border: 1px solid var(--border-color, #cbd5e1);
+    padding: 10px 14px;
+    text-align: left;
+}
+th {
+    background: var(--table-th-bg, #f1f5f9);
+    font-weight: 700;
+    color: var(--text-heading, #0f172a);
+}
+
+.ref-pill {
+    display: inline-flex;
+    align-items: center;
+    background: rgba(2, 132, 199, 0.08);
+    color: #0284c7;
+    border: 1px solid rgba(2, 132, 199, 0.2);
+    border-radius: 16px;
+    padding: 3px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    margin: 4px 4px 4px 0;
+}
+
+.exam-header-banner {
+    background: linear-gradient(135deg, #1e3a8a, #0284c7);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 16px;
+    padding: 10px 16px;
+    border-radius: 8px;
+    margin: 28px 0 16px 0;
+}
+
+.memory-trick-banner {
+    background: linear-gradient(135deg, #065f46, #10b981);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 15px;
+    padding: 10px 16px;
+    border-radius: 8px;
+    margin: 24px 0 14px 0;
+}
+
+.math-display {
+    margin: 18px 0;
+    overflow-x: auto;
+    text-align: center;
+}
+
+.prev-next {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 40px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border-color, #e2e8f0);
+}
+
+.pn-btn {
+    display: inline-block;
+    background: #0284c7;
+    color: #fff;
+    padding: 10px 22px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    transition: background 0.2s, transform 0.15s;
+}
+.pn-btn:hover { background: #0369a1; transform: translateY(-1px); }
+
+.pn-reader {
+    color: #64748b;
+    font-size: 13.5px;
+    text-decoration: none;
+    font-weight: 500;
+}
+.pn-reader:hover { color: #0284c7; }
+
+/* Dark mode overrides */
+[data-theme="dark"] .page-container {
+    background-color: var(--bg-page, #0b1120);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+[data-theme="dark"] code {
+    background: #1e293b;
+    border-color: #334155;
+    color: #38bdf8;
+}
+[data-theme="dark"] th {
+    background: #1e293b;
+    color: #f8fafc;
+}
+[data-theme="dark"] .nav-panel {
+    background: #0f172a;
+    border-color: #1e293b;
+}
+
+@media (max-width: 768px) {
+    .page-container { padding: 24px 18px; margin: 15px auto; }
+    .module-banner { padding: 20px; }
+    .module-banner-title { font-size: 20px; }
+    .nav-panel { column-count: 1; }
+}
+
+.notes-toc { margin: 0 0 28px; padding: 14px 18px; border: 1px solid var(--border-color); border-radius: 8px; background: var(--bg-subtle); }
+.notes-toc summary { cursor: pointer; font-weight: 700; }
+.notes-toc ul { margin-bottom: 0; }
+.module-content h2[id] { scroll-margin-top: 85px; }
+.module-content h2 { margin-top: 34px; border-bottom: 1px solid var(--border-color); padding-bottom: 7px; }
+.table-scroll { overflow-x: auto; }
+.note-diagram { display: flex; flex-wrap: wrap; align-items: stretch; justify-content: center; gap: 10px; margin: 20px 0; padding: 18px; border: 1px solid var(--border-color); border-radius: 10px; background: var(--bg-subtle); }
+.diagram-node { flex: 0 1 auto; min-width: 0; max-width: 100%; text-align: center; overflow-wrap: anywhere; padding: 10px 14px; border: 1px solid var(--border-color); border-radius: 8px; background: var(--bg-page); box-shadow: inset 0 3px #0284c7; }
+.diagram-arrow { align-self: center; color: var(--link-color); font-size: 20px; font-weight: 700; }
+.diagram-branch { display: flex; align-items: stretch; justify-content: center; gap: 10px; }
+.diagram-grid, .diagram-flow:has(> :nth-child(7)) { display: grid; grid-template-columns: minmax(0, 1fr); width: min(100%, 650px); margin-inline: auto; }
+.diagram-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr)); width: auto; }
+.diagram-flow:has(> :nth-child(7)) .diagram-arrow { justify-self: center; line-height: 1; transform: rotate(90deg); }
+@media (max-width: 600px) {
+    .diagram-flow, .diagram-bidirectional { flex-direction: column; }
+    .diagram-arrow { transform: rotate(90deg); line-height: 1; }
+    .diagram-branch > * { flex: 1; }
+}
+
+.reward-chart { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.reward-scale { margin-left: 130px; display: flex; justify-content: space-between; font-size: 12px; }
+.reward-row { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 10px; align-items: center; }
+.reward-bar { display: block; width: var(--reward-width); min-width: 48px; border-radius: 4px; padding: 4px 6px; background: #0369a1; color: #fff; font-size: 12px; white-space: nowrap; }
+@media (max-width: 500px) {
+    .reward-scale { margin-left: 0; }
+    .reward-row { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+}
+</style>
+</head>
+<body>
+
+<!-- GLOBAL NAVIGATION HEADER -->
+<header class="global-navbar">
+    <div class="nav-container">
+        <a href="index.html" class="nav-brand">
+            <span class="nav-brand-icon">⚡</span>
+            <span class="nav-brand-text">OmniCourse<span class="nav-brand-accent">.Hub</span></span>
+        </a>
+        <div class="nav-links">
+            <a href="index.html" class="nav-link"><span class="icon">🏠</span> All Subjects</a>
+            <div class="nav-dropdown">
+    <button class="nav-dropdown-btn active"><span class="icon">⛓️</span> Blockchain (25) ▾</button>
+    <div class="nav-dropdown-menu">
+        <a href="blockchain.html" class="nav-dropdown-header">📋 Blockchain Syllabus Hub (All 25)</a>
+        <div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #0284c7; padding: 4px 14px; text-transform: uppercase;">Unit I (Mods 1–4)</div>
+        <a href="blockchain-module-1.html">Module 1: Growth, History of Blockchain & Bitcoin</a>
+        <a href="blockchain-module-2.html">Module 2: Distributed Systems & Blockchain</a>
+        <a href="blockchain-module-3.html">Module 3: Consensus Protocols</a>
+        <a href="blockchain-module-4.html">Module 4: Decentralization</a>
+        <div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #0284c7; padding: 4px 14px; text-transform: uppercase;">Unit II (Mods 5–8)</div>
+        <a href="blockchain-module-5.html">Module 5: Symmetric Cryptography</a>
+        <a href="blockchain-module-6.html">Module 6: Public Key Cryptography</a>
+        <a href="blockchain-module-7.html">Module 7: Digital Signatures + Cryptographic Constructs</a>
+        <a href="blockchain-module-8.html">Module 8: SHA & Cryptographic Hash Functions</a>
+        <div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #0284c7; padding: 4px 14px; text-transform: uppercase;">Unit III (Mods 9–13)</div>
+        <a href="blockchain-module-9.html">Module 9: Consensus Problem, Analysis & Design</a>
+        <a href="blockchain-module-10.html">Module 10: Classification & Traditional Consensus (Paxos, Raft, PBFT)</a>
+        <a href="blockchain-module-11.html">Module 11: Blockchain Consensus (PoW, PoS, DPoS) & Selection</a>
+        <a href="blockchain-module-12.html">Module 12: Bitcoin Architecture, Keys & Transactions</a>
+        <a href="blockchain-module-13.html">Module 13: Bitcoin Blockchain, Network, Mining & Forks</a>
+        <div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #0284c7; padding: 4px 14px; text-transform: uppercase;">Unit IV (Mods 14–18)</div>
+        <a href="blockchain-module-14.html">Module 14: The Bitcoin Network</a>
+        <a href="blockchain-module-15.html">Module 15: Bitcoin Wallets</a>
+        <a href="blockchain-module-16.html">Module 16: Bitcoin Payments</a>
+        <a href="blockchain-module-17.html">Module 17: Innovation in Bitcoin and Advanced Protocols</a>
+        <a href="blockchain-module-18.html">Module 18: Bitcoin Investment, Buying and Selling Bitcoin</a>
+        <div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #0284c7; padding: 4px 14px; text-transform: uppercase;">Unit V (Mods 19–22)</div>
+        <a href="blockchain-module-19.html">Module 19: Alternative Coins: Foundations</a>
+        <a href="blockchain-module-20.html">Module 20: Alternative Coins: Development</a>
+        <a href="blockchain-module-21.html">Module 21: Smart Contracts: Foundations</a>
+        <a href="blockchain-module-22.html">Module 22: Smart Contracts: Implementation</a>
+        <div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #0284c7; padding: 4px 14px; text-transform: uppercase;">Unit VI (Mods 23–25)</div>
+        <a href="blockchain-module-23.html">Module 23: Ethereum 101</a>
+        <a href="blockchain-module-24.html">Module 24: Further Ethereum</a>
+        <a href="blockchain-module-25.html">Module 25: Introducing Web3</a>
+        <a href="blockchain_guide.html" class="nav-dropdown-special">📖 Full 8-Module Reader</a>
+    </div>
+</div>
+            <div class="nav-dropdown">
+                <button class="nav-dropdown-btn"><span class="icon">🐍</span> Django Course (45) ▾</button>
+                <div class="nav-dropdown-menu">
+                    <a href="django.html" class="nav-dropdown-header">📋 Django Syllabus Hub</a>
+                    <a href="module-1.html">Module 1: Introduction to Web &amp; Django</a>
+                    <a href="module-2.html">Module 2: Project Architecture</a>
+                    <a href="django_guide.html" class="nav-dropdown-special">📖 Full 45-Module Reader</a>
+                </div>
+            </div>
+            <div class="nav-dropdown">
+                <button class="nav-dropdown-btn"><span class="icon">📐</span> Mathematics (29) ▾</button>
+                <div class="nav-dropdown-menu">
+                    <a href="maths.html" class="nav-dropdown-header">📋 Mathematics Syllabus Hub (All 29)</a>
+                    <div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #7c3aed; padding: 4px 14px; text-transform: uppercase; background: rgba(124, 58, 237, 0.08);">Unit I: Divisibility & Base Expansions</div>
+                    <a href="maths-module-1.html">Module 1: Divisibility and the Division Algorithm</a>
+                    <a href="maths-module-2.html">Module 2: Modular Arithmetic and Congruences</a>
+                    <a href="maths-module-3.html">Module 3: Integer Representations and Base Expansions</a>
+                    <a href="maths-module-4.html">Module 4: Octal, Hexadecimal & Fast Base Conversions</a>
+                    <a href="maths-module-5.html">Module 5: Algorithms for Integer Operations</a>
+                    <div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #7c3aed; padding: 4px 14px; text-transform: uppercase; background: rgba(124, 58, 237, 0.08);">Unit II: Primes, Divisibility Tests & GCD</div>
+                    <a href="maths-module-6.html">Module 6: Prime and Composite Numbers</a>
+                    <a href="maths-module-7.html">Module 7: Fundamental Theorem of Arithmetic</a>
+                    <a href="maths-module-8.html">Module 8: Trial Division and the Sieve of Eratosthenes</a>
+                    <a href="maths-module-9.html">Module 9: Prime Number Theorem and Prime Distribution</a>
+                    <a href="maths-module-10.html">Module 10: GCD, LCM and the Euclidean Algorithm</a>
+                    <a href="maths-module-11.html">Module 11: GCD as a Linear Combination (Bézout's Theorem)</a>
+                    <div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #7c3aed; padding: 4px 14px; text-transform: uppercase; background: rgba(124, 58, 237, 0.08);">Unit III: Congruences, CRT & Fermat/Euler</div>
+                    <a href="maths-module-12.html">Module 12: Linear Congruences and Modular Inverses</a>
+                    <a href="maths-module-13.html">Module 13: Chinese Remainder Theorem (CRT)</a>
+                    <a href="maths-module-14.html">Module 14: Computer Arithmetic with Large Integers</a>
+                    <a href="maths-module-15.html">Module 15: Fermat's Little Theorem (FLT)</a>
+                    <a href="maths-module-16.html">Module 16: Applications of Congruences</a>
+                    <a href="maths-module-17.html">Module 17: Mixed MCQ Mastery and Final Revision</a>
+                    <div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #7c3aed; padding: 4px 14px; text-transform: uppercase; background: rgba(124, 58, 237, 0.08);">Unit IV: Classical Cryptography & Ciphers</div>
+                    <a href="maths-module-18.html">Module 18: Introduction to Cryptography & Security Models</a>
+                    <a href="maths-module-19.html">Module 19: Classical Cryptography & Substitution Ciphers</a>
+                    <a href="maths-module-20.html">Module 20: Shift Cipher and Caesar Cipher</a>
+                    <a href="maths-module-21.html">Module 21: Affine Cipher & Modular Inverses</a>
+                    <a href="maths-module-22.html">Module 22: Vigenère Polyalphabetic Cipher & Tableau</a>
+                    <a href="maths-module-23.html">Module 23: Hill Cipher & Matrix Cryptography</a>
+                    <a href="maths-module-24.html">Module 24: Permutation & Transposition Ciphers</a>
+                    <a href="maths-module-25.html">Module 25: Mathematical Cryptosystems & Attack Models</a>
+                    <div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #7c3aed; padding: 4px 14px; text-transform: uppercase; background: rgba(124, 58, 237, 0.08);">Unit V: Public Key Cryptography & Modern Protocols</div>
+                    <a href="maths-module-26.html">Module 26: Foundations of Public Key Cryptography & Fast Modular Exponentiation</a>
+                    <a href="maths-module-27.html">Module 27: Diffie-Hellman Key Exchange & Discrete Logarithm Problem</a>
+                    <a href="maths-module-28.html">Module 28: The RSA Cryptosystem: Key Generation, Encryption & Decryption</a>
+                    <a href="maths-module-29.html">Module 29: The ElGamal Cryptosystem & Comprehensive Unit V Exam Mastery</a>
+                </div>
+            </div>
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" onclick="toggleTheme()">
+                <span class="theme-toggle-icon">🌙</span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<main class="page-container">
+    <header class="module-banner">
+        <div class="module-badge">Unit VI • Module 24 of 25</div>
+        <h1 class="module-banner-title">Module 6/7 – Further Ethereum</h1>
+    </header>
+    <div class="nav-toggle">
+        <button class="nav-toggle-btn" onclick="document.getElementById('bcNavPanel').classList.toggle('open')">
+            📚 All 25 Blockchain Modules ▾
+        </button>
+        <div class="nav-panel" id="bcNavPanel">
+<div class="nav-unit-header" style="font-weight: 800; font-size: 11.5px; text-transform: uppercase; color: #0284c7; margin: 12px 0 6px 4px; letter-spacing: 0.5px; break-inside: avoid;">Unit I: Blockchain Fundamentals</div>
+<a class="nav-item" href="blockchain-module-1.html">1. Growth, History of Blockchain & Bitcoin</a>
+<a class="nav-item" href="blockchain-module-2.html">2. Distributed Systems & Blockchain</a>
+<a class="nav-item" href="blockchain-module-3.html">3. Consensus Protocols</a>
+<a class="nav-item" href="blockchain-module-4.html">4. Decentralization</a>
+<div class="nav-unit-header" style="font-weight: 800; font-size: 11.5px; text-transform: uppercase; color: #0284c7; margin: 12px 0 6px 4px; letter-spacing: 0.5px; break-inside: avoid;">Unit II: Cryptographic Primitives</div>
+<a class="nav-item" href="blockchain-module-5.html">5. Symmetric Cryptography</a>
+<a class="nav-item" href="blockchain-module-6.html">6. Public Key Cryptography</a>
+<a class="nav-item" href="blockchain-module-7.html">7. Digital Signatures + Cryptographic Constructs</a>
+<a class="nav-item" href="blockchain-module-8.html">8. SHA & Cryptographic Hash Functions</a>
+<div class="nav-unit-header" style="font-weight: 800; font-size: 11.5px; text-transform: uppercase; color: #0284c7; margin: 12px 0 6px 4px; letter-spacing: 0.5px; break-inside: avoid;">Unit III: Consensus & Bitcoin Core</div>
+<a class="nav-item" href="blockchain-module-9.html">9. Consensus Problem, Analysis & Design</a>
+<a class="nav-item" href="blockchain-module-10.html">10. Classification & Traditional Consensus (Paxos, Raft, PBFT)</a>
+<a class="nav-item" href="blockchain-module-11.html">11. Blockchain Consensus (PoW, PoS, DPoS) & Selection</a>
+<a class="nav-item" href="blockchain-module-12.html">12. Bitcoin Architecture, Keys & Transactions</a>
+<a class="nav-item" href="blockchain-module-13.html">13. Bitcoin Blockchain, Network, Mining & Forks</a>
+<div class="nav-unit-header" style="font-weight: 800; font-size: 11.5px; text-transform: uppercase; color: #0284c7; margin: 12px 0 6px 4px; letter-spacing: 0.5px; break-inside: avoid;">Unit IV: Bitcoin Network, Wallets, Payments & Economics</div>
+<a class="nav-item" href="blockchain-module-14.html">14. The Bitcoin Network</a>
+<a class="nav-item" href="blockchain-module-15.html">15. Bitcoin Wallets</a>
+<a class="nav-item" href="blockchain-module-16.html">16. Bitcoin Payments</a>
+<a class="nav-item" href="blockchain-module-17.html">17. Innovation in Bitcoin and Advanced Protocols</a>
+<a class="nav-item" href="blockchain-module-18.html">18. Bitcoin Investment, Buying and Selling Bitcoin</a>
+<div class="nav-unit-header" style="font-weight: 800; font-size: 11.5px; text-transform: uppercase; color: #0284c7; margin: 12px 0 6px 4px; letter-spacing: 0.5px; break-inside: avoid;">Unit V: Alternative Coins &amp; Smart Contracts</div>
+<a class="nav-item" href="blockchain-module-19.html">19. Alternative Coins: Foundations</a>
+<a class="nav-item" href="blockchain-module-20.html">20. Alternative Coins: Development</a>
+<a class="nav-item" href="blockchain-module-21.html">21. Smart Contracts: Foundations</a>
+<a class="nav-item" href="blockchain-module-22.html">22. Smart Contracts: Implementation</a>
+<div class="nav-unit-header" style="font-weight: 800; font-size: 11.5px; text-transform: uppercase; color: #0284c7; margin: 12px 0 6px 4px; letter-spacing: 0.5px; break-inside: avoid;">Unit VI: Ethereum &amp; Web3</div>
+<a class="nav-item" href="blockchain-module-23.html">23. Ethereum 101</a>
+<span class="nav-item current" aria-current="page">24. Further Ethereum</span>
+<a class="nav-item" href="blockchain-module-25.html">25. Introducing Web3</a>
+        </div>
+    </div>
+
+    <details class="notes-toc">
+        <summary>On this page</summary>
+        <ul><li><a href="#section-1">Topic 1: Blocks and Blockchain</a></li><li><a href="#section-2">Topic 2: Wallets and Client Software</a></li><li><a href="#section-3">Topic 3: Nodes and Miners</a></li><li><a href="#section-4">Topic 4: Ethash Algorithm</a></li><li><a href="#section-5">Topic 5: APIs, Tools and DApps</a></li><li><a href="#section-6">Topic 6: Supporting Protocols – Whisper and Swarm</a></li><li><a href="#section-7">Topic 7: Ethereum Programming Languages</a></li><li><a href="#section-8">Module 6 – Important 2-mark Questions</a></li><li><a href="#section-9">Most Important 10-mark Questions</a></li><li><a href="#section-10">Last-minute Revision Sheet</a></li></ul>
+    </details>
+    <article class="module-content">
+<p>Unit VI • CSE436 Blockchain</p>
+<p>Module 6 of 7</p>
+<p><strong>Syllabus coverage:</strong></p>
+<ol>
+<li>Blocks and Blockchain</li>
+<li>Wallets and Client Software</li>
+<li>Nodes and Miners</li>
+<li>APIs, Tools and DApps</li>
+<li>Supporting Protocols – Whisper and Swarm</li>
+<li>Programming Languages</li>
+</ol>
+<p>We will focus on examination-ready definitions, working mechanisms, diagrams, comparisons and numerical formulas.</p>
+<p><strong>Important:</strong> Your textbook covers Ethereum's historical Proof of Work architecture. Learn that architecture for the examination, but remember that Ethereum mainnet transitioned to Proof of Stake in September 2022.</p>
+<h2 id="section-1"><strong>Topic 1: Blocks and Blockchain</strong></h2>
+<p><strong>Possible 10-mark question:</strong> Explain the structure of an Ethereum block, its header fields and block validation mechanism.</p>
+<h3><strong>1. Definition</strong></h3>
+<p>An Ethereum block is a data structure containing a collection of transactions, blockchain state information and other metadata required for validation.</p>
+<p>Each block is cryptographically connected to its previous block, forming a blockchain.</p>
+<h3><strong>2. Structure of an Ethereum Block</strong></h3>
+<p>According to your textbook, a traditional Ethereum block consists of three main components:</p>
+<p>Traditional Ethereum PoW block structure.</p>
+<figure class="note-diagram diagram-grid">
+    <div class="diagram-node">Block header</div>
+    <div class="diagram-node">Transaction list</div>
+    <div class="diagram-node">Uncle headers</div>
+</figure>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Block header</td>
+<td>Contains block metadata and cryptographic roots.</td>
+</tr>
+<tr>
+<td>Transaction list</td>
+<td>Contains all transactions included in the block.</td>
+</tr>
+<tr>
+<td>Uncle headers</td>
+<td>Contains eligible stale block headers under historical PoW.</td>
+</tr>
+</tbody>
+</table></div>
+<p><span class="ref-pill">Mastering_Blockchain_Third_Edition (1).pdf</span></p>
+<h3><strong>3. Ethereum Block Header</strong></h3>
+<p><strong>Very important: Learn all 15 traditional block header fields.</strong></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Parent hash</td>
+<td>Keccak-256 hash of the previous block header.</td>
+</tr>
+<tr>
+<td>Ommers hash</td>
+<td>Hash of the list of uncle block headers.</td>
+</tr>
+<tr>
+<td>Beneficiary</td>
+<td>160-bit address receiving applicable block rewards or fees.</td>
+</tr>
+<tr>
+<td>State root</td>
+<td>Root hash of the world state trie.</td>
+</tr>
+<tr>
+<td>Transactions root</td>
+<td>Root hash of the transaction trie.</td>
+</tr>
+<tr>
+<td>Receipts root</td>
+<td>Root hash of the transaction receipt trie.</td>
+</tr>
+<tr>
+<td>Logs bloom</td>
+<td>Bloom filter used for searching event logs.</td>
+</tr>
+<tr>
+<td>Difficulty</td>
+<td>Mining difficulty under PoW.</td>
+</tr>
+<tr>
+<td>Number</td>
+<td>Block number.</td>
+</tr>
+<tr>
+<td>Gas limit</td>
+<td>Maximum permitted gas consumption in the block.</td>
+</tr>
+<tr>
+<td>Gas used</td>
+<td>Total gas consumed by included transactions.</td>
+</tr>
+<tr>
+<td>Timestamp</td>
+<td>Block creation time in Unix time.</td>
+</tr>
+<tr>
+<td>Extra data</td>
+<td>Optional data of up to 32 bytes.</td>
+</tr>
+<tr>
+<td>MixHash</td>
+<td>Value used in historical PoW verification.</td>
+</tr>
+<tr>
+<td>Nonce</td>
+<td>64-bit value used in historical PoW verification.</td>
+</tr>
+</tbody>
+</table></div>
+<p><span class="ref-pill">EThereum.pptx</span></p>
+<h4><strong>Three Important Merkle Patricia Tries</strong></h4>
+<figure class="note-diagram diagram-grid">
+    <div class="diagram-node"><strong>State Trie</strong><br>
+Account states</div>
+    <div class="diagram-node"><strong>Transaction Trie</strong><br>
+Block transactions</div>
+    <div class="diagram-node"><strong>Receipt Trie</strong><br>
+Transaction outcomes</div>
+</figure>
+<p>Their root hashes are stored in the block header and used during block verification.</p>
+<h3><strong>4. Genesis Block</strong></h3>
+<p>The genesis block is the first block of a blockchain.</p>
+<ul>
+<li>Block number is zero.</li>
+<li>Has no previous block.</li>
+<li>Parent hash is zero.</li>
+<li>Defines the initial blockchain state.</li>
+<li>Establishes the starting network configuration.</li>
+</ul>
+<h3><strong>5. Uncle Blocks (Ommers)</strong></h3>
+<p>An uncle block is an eligible, valid but stale block that is not part of the canonical blockchain.</p>
+<p>Under historical Ethereum PoW, uncle blocks could be referenced by later blocks and their miners could receive partial rewards.</p>
+<h4><strong>Important rules</strong></h4>
+<ul>
+<li>Maximum two uncle blocks per block.</li>
+<li>Maximum eligible depth of six blocks.</li>
+<li>Uncle blocks must satisfy validation requirements.</li>
+<li>Rewards encouraged participation and reduced the disadvantage of network delays.</li>
+</ul>
+<p>Ethereum mainnet no longer produces PoW uncle blocks after The Merge.</p>
+<h3><strong>6. Block Validation Mechanism</strong></h3>
+<p>Before accepting a block, an Ethereum node checks:</p>
+<ol>
+<li>Whether the parent block exists and is valid.</li>
+<li>Whether the timestamp is valid.</li>
+<li>Whether transactions are valid.</li>
+<li>Whether uncle blocks satisfy eligibility rules under PoW.</li>
+<li>Whether difficulty, nonce and Proof of Work are valid under PoW.</li>
+<li>Whether gas consumption is within the block gas limit.</li>
+<li>Whether the calculated trie roots match the block header.</li>
+</ol>
+<h4><strong>How a node processes a received block</strong></h4>
+<figure class="note-diagram diagram-flow">
+    <div class="diagram-node">Receive new block</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">Separate header and body</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">Construct transaction trie</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">Execute transactions using EVM</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">Construct receipt and state tries</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">Compare all three calculated root hashes</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span><div class="diagram-branch">
+    <div class="diagram-node">Roots match<br>
+Accept valid block</div>
+    <div class="diagram-node">Roots differ<br>
+Reject block</div></div>
+</figure>
+<p><span class="ref-pill">EThereum.pptx</span></p>
+<p><span class="ref-pill">EThereum.pptx</span></p>
+<h3><strong>7. Block Finalization</strong></h3>
+<p>In the historical PoW architecture described in your PPT, block finalization involves four steps.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ommers validation</td>
+<td>Validate eligible uncle blocks.</td>
+</tr>
+<tr>
+<td>Transaction validation</td>
+<td>Verify transactions and cumulative gas consumption.</td>
+</tr>
+<tr>
+<td>Reward application</td>
+<td>Apply miner and applicable uncle rewards.</td>
+</tr>
+<tr>
+<td>State and nonce validation</td>
+<td>Verify the final state and PoW nonce.</td>
+</tr>
+</tbody>
+</table></div>
+<h4><strong>Historical Ethereum Mining Rewards</strong></h4>
+<figure class="note-diagram reward-chart" aria-label="Historical Ethereum mining rewards">
+    <div class="reward-scale" aria-hidden="true"><span>0 ETH</span><span>2 ETH</span><span>4 ETH</span><span>6 ETH</span></div>
+    <div class="reward-row"><strong>Original</strong><span class="reward-bar" style="--reward-width: 83.33%;">5 ETH</span></div>
+    <div class="reward-row"><strong>Byzantium</strong><span class="reward-bar" style="--reward-width: 50%;">3 ETH</span></div>
+    <div class="reward-row"><strong>Constantinople</strong><span class="reward-bar" style="--reward-width: 33.33%;">2 ETH</span></div>
+</figure>
+<p>The miner also received an inclusion reward of 1/32 of the base block reward per eligible uncle included.</p>
+<p><strong>Numerical example:</strong> If the base block reward is 2 ETH and two uncle headers are included:</p>
+<div class="math-display">\[Reward=2+2\left(\frac{2}{32}\right)\]</div>
+<div class="math-display">\[\boxed{Reward=2.125\ ETH}\]</div>
+<p>Transaction fees are excluded from this example.</p>
+<h3><strong>8. Block Difficulty Mechanism</strong></h3>
+<p>Difficulty determines how difficult it is to produce a valid PoW block.</p>
+<p>In the historical adjustment algorithm described in your lecture PPT:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Time difference between blocks</th>
+<th>Difficulty adjustment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–9 seconds</td>
+<td>Increases</td>
+</tr>
+<tr>
+<td>10–19 seconds</td>
+<td>Remains unchanged</td>
+</tr>
+<tr>
+<td>20 seconds or more</td>
+<td>Decreases</td>
+</tr>
+</tbody>
+</table></div>
+<p>This describes the timestamp adjustment component of the historical Homestead-style algorithm.</p>
+<p>Ignoring the difficulty bomb and minimum difficulty:</p>
+<div class="math-display">\[D_{new}=D_p+ \left\lfloor\frac{D_p}{2048}\right\rfloor \max\left(1-\left\lfloor\frac{\Delta t}{10}\right\rfloor,-99\right)\]</div>
+<p>Where <span class="math-inline">(D_p)</span> is parent difficulty and <span class="math-inline">(\Delta t)</span> is the time difference in seconds.</p>
+<h4><strong>Numerical Example</strong></h4>
+<p>Given parent difficulty = 2,048,000 and time difference = 25 seconds:</p>
+<div class="math-display">\[\frac{2048000}{2048}=1000\]</div>
+<div class="math-display">\[1-\left\lfloor\frac{25}{10}\right\rfloor=-1\]</div>
+<div class="math-display">\[D_{new}=2048000-1000\]</div>
+<div class="math-display">\[\boxed{D_{new}=2047000}\]</div>
+<h4><strong>Difficulty Bomb (Ice Age)</strong></h4>
+<p>The difficulty bomb was a mechanism introduced to exponentially increase Ethereum mining difficulty over time.</p>
+<p>Its purpose was to discourage continued PoW mining and encourage the transition to Proof of Stake.</p>
+<p><span class="ref-pill">EThereum.pptx</span></p>
+<h2 id="section-2"><strong>Topic 2: Wallets and Client Software</strong></h2>
+<p><strong>Possible 10-mark question:</strong> Explain Ethereum wallets, different Ethereum clients and the Ethereum keystore mechanism.</p>
+<h3><strong>1. Ethereum Wallet</strong></h3>
+<p>An Ethereum wallet is a software or hardware application used to manage cryptographic keys, access Ethereum accounts, sign transactions and interact with decentralized applications.</p>
+<p>A wallet stores or manages keys rather than physically storing Ether. Account balances are maintained on the blockchain.</p>
+<h4><strong>Types of Wallets</strong></h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Wallet type</th>
+<th>Description</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Software wallet</td>
+<td>Runs as a software application</td>
+<td>MetaMask</td>
+</tr>
+<tr>
+<td>Hardware wallet</td>
+<td>Stores private keys using specialized hardware</td>
+<td>Ledger</td>
+</tr>
+<tr>
+<td>Hot wallet</td>
+<td>Connected to the internet</td>
+<td>Browser wallet</td>
+</tr>
+<tr>
+<td>Cold wallet</td>
+<td>Keeps private keys offline</td>
+<td>Offline hardware wallet</td>
+</tr>
+</tbody>
+</table></div>
+<h3><strong>2. Ethereum Client Software</strong></h3>
+<p>An Ethereum client is a software implementation of the Ethereum protocol that enables a computer to participate in the Ethereum network.</p>
+<h4><strong>Important Ethereum Clients</strong></h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Client</th>
+<th>Programming language</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Geth</td>
+<td>Go</td>
+<td>Ethereum client used to run nodes and interact with the blockchain.</td>
+</tr>
+<tr>
+<td>Eth</td>
+<td>C++</td>
+<td>Historical Ethereum client implementation.</td>
+</tr>
+<tr>
+<td>Parity</td>
+<td>Rust</td>
+<td>Historical Ethereum client developed by Parity Technologies.</td>
+</tr>
+<tr>
+<td>Trinity</td>
+<td>Python</td>
+<td>Historical Python-based Ethereum client.</td>
+</tr>
+<tr>
+<td>Light client</td>
+<td>Varies</td>
+<td>Verifies blockchain information without downloading all blockchain data.</td>
+</tr>
+</tbody>
+</table></div>
+<p>These are the clients listed in your teacher's PPT. Some are now discontinued or superseded.</p>
+<p><span class="ref-pill">EThereum.pptx</span></p>
+<h3><strong>3. Geth (Go Ethereum)</strong></h3>
+<p>Geth is an implementation of the Ethereum execution protocol written in the Go programming language.</p>
+<h4><strong>Functions of Geth</strong></h4>
+<ul>
+<li>Connect to the Ethereum network.</li>
+<li>Synchronize blockchain information.</li>
+<li>Validate transactions.</li>
+<li>Execute smart contracts.</li>
+<li>Provide JSON-RPC APIs.</li>
+<li>Manage local accounts.</li>
+<li>Support private network development.</li>
+</ul>
+<h3><strong>4. Ethereum Keystore</strong></h3>
+<p>An Ethereum keystore is a password-protected file containing an encrypted private key and the information required to decrypt it.</p>
+<p>Keystore files are generally stored in the <code>keystore</code> directory and commonly have filenames beginning with <code>UTC</code>.</p>
+<h4><strong>Components of a Keystore File</strong></h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Address</td>
+<td>Ethereum account address</td>
+</tr>
+<tr>
+<td>Cipher</td>
+<td>Encryption algorithm</td>
+</tr>
+<tr>
+<td>Ciphertext</td>
+<td>Encrypted private key</td>
+</tr>
+<tr>
+<td>IV</td>
+<td>Initialization vector</td>
+</tr>
+<tr>
+<td>KDF</td>
+<td>Key Derivation Function</td>
+</tr>
+<tr>
+<td>Salt</td>
+<td>Random value used in key derivation</td>
+</tr>
+<tr>
+<td>MAC</td>
+<td>Message Authentication Code</td>
+</tr>
+<tr>
+<td>Version</td>
+<td>Keystore format version</td>
+</tr>
+</tbody>
+</table></div>
+<h4><strong>Keystore Decryption Mechanism</strong></h4>
+<figure class="note-diagram diagram-flow">
+    <div class="diagram-node">User Password</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node"><strong>Key Derivation Function</strong><br>
+Password + Salt + KDF parameters</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">Derived Key</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">Calculate and verify MAC</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span><div class="diagram-branch">
+    <div class="diagram-node">MAC matches<br>
+AES-128-CTR decryption<br>
+Private key recovered</div>
+    <div class="diagram-node">MAC differs<br>
+Verification failed</div></div>
+</figure>
+<h4><strong>Important Algorithms</strong></h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Algorithm</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Scrypt</td>
+<td>Derives a key from the password.</td>
+</tr>
+<tr>
+<td>AES-128-CTR</td>
+<td>Encrypts and decrypts the private key.</td>
+</tr>
+<tr>
+<td>Keccak-256</td>
+<td>Used in keystore MAC calculation.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Your PPT describes the hashing step using SHA3-256 terminology; Ethereum's standard keystore uses Keccak-256.</p>
+<p><span class="ref-pill">EThereum.pptx</span></p>
+<h2 id="section-3"><strong>Topic 3: Nodes and Miners</strong></h2>
+<p><strong>Possible 10-mark question:</strong> Explain Ethereum nodes, miners, consensus mechanisms and the Ethash algorithm.</p>
+<h3><strong>1. Ethereum Node</strong></h3>
+<p>An Ethereum node is a computer running Ethereum client software that participates in the blockchain network.</p>
+<h4><strong>Types of Nodes</strong></h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Node type</th>
+<th>Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Full node</td>
+<td>Independently validates blockchain transactions and blocks.</td>
+</tr>
+<tr>
+<td>Light node</td>
+<td>Retrieves and verifies limited blockchain information.</td>
+</tr>
+<tr>
+<td>Archive node</td>
+<td>Maintains historical blockchain states for detailed queries.</td>
+</tr>
+<tr>
+<td>Mining node</td>
+<td>Historically performed PoW computations to produce blocks.</td>
+</tr>
+</tbody>
+</table></div>
+<h3><strong>2. Ethereum Miners</strong></h3>
+<p>Under historical Proof of Work, miners were participants who performed computational work to generate valid blocks and receive rewards.</p>
+<h4><strong>Functions of Miners</strong></h4>
+<ul>
+<li>Collect pending transactions.</li>
+<li>Construct candidate blocks.</li>
+<li>Execute transactions.</li>
+<li>Calculate block hashes using Ethash.</li>
+<li>Find a valid nonce.</li>
+<li>Broadcast valid blocks.</li>
+<li>Receive applicable mining rewards.</li>
+</ul>
+<h4><strong>Node vs Miner</strong></h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Node</th>
+<th>Miner</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Participates in the network</td>
+<td>Performs mining computations</td>
+</tr>
+<tr>
+<td>Validates blockchain information</td>
+<td>Produces candidate blocks</td>
+</tr>
+<tr>
+<td>Mining hardware not required</td>
+<td>Historically required computational hardware</td>
+</tr>
+<tr>
+<td>Does not necessarily receive rewards</td>
+<td>Receives rewards for successful mining</td>
+</tr>
+<tr>
+<td>Maintains network integrity</td>
+<td>Contributes to PoW consensus</td>
+</tr>
+</tbody>
+</table></div>
+<h3><strong>3. Ethereum Consensus Mechanism</strong></h3>
+<p>A consensus mechanism enables distributed blockchain participants to agree on a valid blockchain history.</p>
+<p>Historically, Ethereum used:</p>
+<ul>
+<li>Proof of Work.</li>
+<li>Ethash mining algorithm.</li>
+<li>Chain selection based on accumulated difficulty.</li>
+<li>Uncle block inclusion and rewards.</li>
+</ul>
+<p>Modern Ethereum uses Proof of Stake, where validators replace miners.</p>
+<h3><strong>4. Forks in Ethereum</strong></h3>
+<p>A fork occurs when a blockchain diverges into different chains or adopts different protocol rules.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Fork type</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hard fork</td>
+<td>Protocol change that is incompatible with older rules.</td>
+</tr>
+<tr>
+<td>Soft fork</td>
+<td>Backward-compatible restriction of protocol rules.</td>
+</tr>
+<tr>
+<td>Temporary fork</td>
+<td>Occurs when competing valid blocks are produced.</td>
+</tr>
+<tr>
+<td>Unintentional fork</td>
+<td>Occurs due to software bugs or inconsistent implementations.</td>
+</tr>
+</tbody>
+</table></div>
+<h4><strong>Important Historical Ethereum Upgrades</strong></h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Upgrade</th>
+<th>Block number</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Homestead</td>
+<td>1,150,000</td>
+</tr>
+<tr>
+<td>Byzantium</td>
+<td>4,370,000</td>
+</tr>
+</tbody>
+</table></div>
+<p><span class="ref-pill">EThereum.pptx</span></p>
+<h2 id="section-4"><strong>Topic 4: Ethash Algorithm</strong></h2>
+<p><strong>Very important 10-mark question:</strong> Explain the Ethash Proof of Work algorithm, DAG, working, advantages and limitations.</p>
+<h3><strong>1. Definition</strong></h3>
+<p>Ethash is a memory-hard Proof of Work algorithm historically used by Ethereum to generate and validate blocks.</p>
+<p>It evolved from the <strong>Dagger-Hashimoto algorithm</strong>.</p>
+<p>Its main objective was to discourage mining centralization by making mining dependent on substantial memory resources.</p>
+<h3><strong>2. Important Characteristics</strong></h3>
+<figure class="note-diagram diagram-grid">
+    <div class="diagram-node">Epoch length<br>
+<strong>30,000</strong><br>
+Blocks</div>
+    <div class="diagram-node">DAG mixing rounds<br>
+<strong>64</strong><br>
+Iterations</div>
+</figure>
+<p>Ethash is memory-hard, supports efficient verification, uses a large dataset called DAG and repeatedly searches for a valid nonce.</p>
+<h3><strong>3. DAG (Directed Acyclic Graph)</strong></h3>
+<p>In Ethash, DAG refers to a large pseudo-randomly generated dataset used during mining computations.</p>
+<h4><strong>Characteristics of DAG</strong></h4>
+<ul>
+<li>Generated for each epoch.</li>
+<li>One epoch consists of 30,000 blocks.</li>
+<li>Dataset size increases over time.</li>
+<li>Requires significant memory.</li>
+<li>Provides resistance against specialized mining hardware.</li>
+<li>Used to perform repeated memory accesses during hashing.</li>
+</ul>
+<h3><strong>4. Working of Ethash</strong></h3>
+<figure class="note-diagram diagram-flow">
+    <div class="diagram-node">Candidate block header + Nonce</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">Generate initial hash and mix</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">Select data from DAG</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">Mix retrieved data with current mix</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">Repeat DAG mixing 64 times</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">Generate final hash</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node"><strong>Is hash below difficulty target?</strong></div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span><div class="diagram-branch">
+    <div class="diagram-node">Yes<br>
+Valid nonce found<br>
+Broadcast block</div>
+    <div class="diagram-node">No<br>
+Change nonce<br>
+Repeat process</div></div>
+</figure>
+<p>The final hash must satisfy:</p>
+<div class="math-display">\[\boxed{Hash\&lt;Target}\]</div>
+<p>Difficulty and target are inversely related:</p>
+<div class="math-display">\[Target\approx\frac{2^{256}}{Difficulty}\]</div>
+<p>Higher difficulty means a smaller target and therefore a lower probability of finding a valid hash.</p>
+<p><span class="ref-pill">Mastering_Blockchain_Third_Edition (1).pdf</span></p>
+<h3><strong>5. Epoch Numerical Example</strong></h3>
+<p>Find the Ethash epoch number for block 150,500.</p>
+<p>Formula:</p>
+<div class="math-display">\[Epoch=\left\lfloor\frac{BlockNumber}{30000}\right\rfloor\]</div>
+<p>Substituting:</p>
+<div class="math-display">\[Epoch=\left\lfloor\frac{150500}{30000}\right\rfloor\]</div>
+<div class="math-display">\[\boxed{Epoch=5}\]</div>
+<p><strong>Ethash Epoch Calculator</strong></p>
+<p>Block number</p>
+<p>Epoch number</p>
+<h2><strong>5</strong></h2>
+<p>Epoch starting block: 150,000</p>
+<h3><strong>6. Ethash vs Bitcoin SHA-256</strong></h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Basis</th>
+<th>Ethash</th>
+<th>SHA-256 mining</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Blockchain</td>
+<td>Historical Ethereum</td>
+<td>Bitcoin</td>
+</tr>
+<tr>
+<td>Algorithm type</td>
+<td>Memory-hard PoW</td>
+<td>Hash-based PoW</td>
+</tr>
+<tr>
+<td>Memory requirement</td>
+<td>High</td>
+<td>Comparatively low</td>
+</tr>
+<tr>
+<td>DAG required</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td>ASIC resistance</td>
+<td>Designed to discourage ASICs</td>
+<td>ASIC mining widely used</td>
+</tr>
+<tr>
+<td>Difficulty adjustment</td>
+<td>Every block historically</td>
+<td>Every 2,016 blocks</td>
+</tr>
+</tbody>
+</table></div>
+<h3><strong>7. Advantages and Limitations</strong></h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Advantages</th>
+<th>Limitations</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Memory-hard design</td>
+<td>High memory requirements</td>
+</tr>
+<tr>
+<td>Efficient verification</td>
+<td>High electricity consumption</td>
+</tr>
+<tr>
+<td>Discourages ASIC dominance</td>
+<td>ASICs were eventually developed</td>
+</tr>
+<tr>
+<td>Supports decentralized mining</td>
+<td>Mining pool centralization</td>
+</tr>
+<tr>
+<td>Adjustable difficulty</td>
+<td>Environmental impact</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>ASIC:</strong> Application-Specific Integrated Circuit.</p>
+<p>Ethash was designed to resist ASIC mining, but it was not completely ASIC-proof.</p>
+<p><span class="ref-pill">EThereum.pptx</span></p>
+<h2 id="section-5"><strong>Topic 5: APIs, Tools and DApps</strong></h2>
+<p><strong>Possible 10-mark question:</strong> Explain decentralized applications, Ethereum development tools and the Geth JSON-RPC API.</p>
+<h3><strong>1. Decentralized Applications (DApps)</strong></h3>
+<p>A decentralized application is an application whose core business logic operates using smart contracts on a decentralized blockchain network.</p>
+<h4><strong>Architecture of a DApp</strong></h4>
+<figure class="note-diagram diagram-flow">
+    <div class="diagram-node"><strong>User Interface</strong><br>
+HTML, CSS, JavaScript, React</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node"><strong>Web3 Library</strong><br>
+Application-to-blockchain communication</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node"><strong>Wallet</strong><br>
+Account management and transaction signing</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node"><strong>Ethereum Client</strong><br>
+Geth / JSON-RPC interface</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node"><strong>Smart Contract</strong><br>
+Decentralized business logic</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node"><strong>Ethereum Blockchain</strong><br>
+Distributed state and execution</div>
+</figure>
+<h4><strong>Traditional Application vs DApp</strong></h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Traditional application</th>
+<th>DApp</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Centralized backend</td>
+<td>Smart contract-based core logic</td>
+</tr>
+<tr>
+<td>Central database</td>
+<td>Distributed blockchain state</td>
+</tr>
+<tr>
+<td>Centralized administration</td>
+<td>Can support decentralized governance</td>
+</tr>
+<tr>
+<td>Server executes business logic</td>
+<td>EVM executes smart contract logic</td>
+</tr>
+<tr>
+<td>Depends on central infrastructure</td>
+<td>Can reduce central points of failure</td>
+</tr>
+</tbody>
+</table></div>
+<h4><strong>Example: Decentralized Voting</strong></h4>
+<p>A voting DApp allows users to connect their wallets, submit votes through smart contracts and verify recorded results on the blockchain.</p>
+<h3><strong>2. Ethereum Development Tools</strong></h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Geth</td>
+<td>Ethereum client</td>
+</tr>
+<tr>
+<td>Remix</td>
+<td>Smart contract development IDE</td>
+</tr>
+<tr>
+<td>MetaMask</td>
+<td>Wallet and transaction signing</td>
+</tr>
+<tr>
+<td>Truffle</td>
+<td>Historical smart contract development framework</td>
+</tr>
+<tr>
+<td>Ganache</td>
+<td>Historical local blockchain simulator</td>
+</tr>
+<tr>
+<td>Web3.js</td>
+<td>JavaScript library for Ethereum interaction</td>
+</tr>
+<tr>
+<td>solc</td>
+<td>Solidity compiler</td>
+</tr>
+</tbody>
+</table></div>
+<h3><strong>3. JSON-RPC API</strong></h3>
+<p>JSON-RPC is a remote procedure call protocol that uses JSON-formatted messages to allow external applications to communicate with Ethereum nodes.</p>
+<p><strong>RPC:</strong> Remote Procedure Call.</p>
+<p>The conventional HTTP JSON-RPC port for Geth is <strong>8545</strong>, when the HTTP RPC service is enabled.</p>
+<h4><strong>Architecture</strong></h4>
+<figure class="note-diagram diagram-flow">
+    <div class="diagram-node">Frontend Application</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">Web3.js</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node"><strong>JSON-RPC API</strong><br>
+HTTP • Port 8545</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">Geth Client</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">Ethereum Blockchain</div>
+</figure>
+<p>Applications can also communicate directly with JSON-RPC without using Web3.js.</p>
+<p><span class="ref-pill">EThereum.pptx</span></p>
+<h3><strong>4. JSON-RPC Request Structure</strong></h3>
+<p>Example request to obtain the latest block number:</p>
+<pre><code>{
+  &quot;jsonrpc&quot;: &quot;2.0&quot;,
+  &quot;method&quot;: &quot;eth_blockNumber&quot;,
+  &quot;params&quot;: [],
+  &quot;id&quot;: 1
+}
+</code></pre>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>jsonrpc</td>
+<td>Protocol version</td>
+</tr>
+<tr>
+<td>method</td>
+<td>Function to execute</td>
+</tr>
+<tr>
+<td>params</td>
+<td>Function arguments</td>
+</tr>
+<tr>
+<td>id</td>
+<td>Request identifier</td>
+</tr>
+</tbody>
+</table></div>
+<p>Example response:</p>
+<pre><code>{
+  &quot;jsonrpc&quot;: &quot;2.0&quot;,
+  &quot;id&quot;: 1,
+  &quot;result&quot;: &quot;0x10&quot;
+}
+</code></pre>
+<p>The result is hexadecimal.</p>
+<div class="math-display">\[(10)_{16}=(16)_{10}\]</div>
+<p>Therefore, the returned block number is 16.</p>
+<h3><strong>5. Important JSON-RPC Methods</strong></h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>eth_blockNumber</code></td>
+<td>Returns latest block number.</td>
+</tr>
+<tr>
+<td><code>eth_getBalance</code></td>
+<td>Returns account balance.</td>
+</tr>
+<tr>
+<td><code>eth_accounts</code></td>
+<td>Returns available client-managed accounts.</td>
+</tr>
+<tr>
+<td><code>eth_getBlockByNumber</code></td>
+<td>Retrieves block information.</td>
+</tr>
+<tr>
+<td><code>eth_sendTransaction</code></td>
+<td>Submits a transaction through a suitable client.</td>
+</tr>
+<tr>
+<td><code>eth_getTransactionReceipt</code></td>
+<td>Retrieves transaction receipt.</td>
+</tr>
+<tr>
+<td><code>eth_call</code></td>
+<td>Simulates contract execution without persisting state changes.</td>
+</tr>
+<tr>
+<td><code>eth_gasPrice</code></td>
+<td>Returns a suggested gas price.</td>
+</tr>
+<tr>
+<td><code>net_version</code></td>
+<td>Returns network identifier.</td>
+</tr>
+<tr>
+<td><code>web3_clientVersion</code></td>
+<td>Returns client version.</td>
+</tr>
+</tbody>
+</table></div>
+<p>These method examples supplement the API architecture described in your lecture notes.</p>
+<h2 id="section-6"><strong>Topic 6: Supporting Protocols – Whisper and Swarm</strong></h2>
+<p><strong>Very important 10-mark question:</strong> Explain Whisper and Swarm protocols and their role in the Ethereum decentralized ecosystem.</p>
+<h3><strong>1. Why Supporting Protocols are Required</strong></h3>
+<p>Ethereum provides decentralized computation through the EVM. However, a completely decentralized ecosystem also requires decentralized communication and decentralized storage.</p>
+<p>The textbook describes three complementary layers.</p>
+<p><strong>Remember:</strong></p>
+<ul>
+<li>Ethereum = Computation</li>
+<li>Whisper = Communication</li>
+<li>Swarm = Storage</li>
+</ul>
+<h3><strong>2. Whisper Protocol</strong></h3>
+<p>Whisper is a historical decentralized peer-to-peer messaging protocol designed to enable secure communication between Ethereum nodes and decentralized applications.</p>
+<h4><strong>Features</strong></h4>
+<ul>
+<li>Decentralized messaging.</li>
+<li>Encrypted communication.</li>
+<li>Uses the DEVp2p networking protocol.</li>
+<li>Designed for small data transfers.</li>
+<li>Does not require blockchain consensus for each message.</li>
+<li>Supports temporary or ephemeral messages.</li>
+<li>Uses Time to Live (TTL).</li>
+<li>Designed for censorship-resistant communication.</li>
+</ul>
+<h4><strong>Working of Whisper</strong></h4>
+<figure class="note-diagram diagram-flow">
+    <div class="diagram-node">Sender creates message</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">Message is encrypted</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">Message propagates through P2P network</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">Intended recipient processes message</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">Message expires according to TTL</div>
+</figure>
+<h4><strong>TTL (Time to Live)</strong></h4>
+<p>TTL defines how long a message remains valid within the messaging network.</p>
+<p>For example, if a message has a TTL of 60 seconds, it expires after its specified lifetime.</p>
+<h4><strong>Dark Communication</strong></h4>
+<p>Dark communication refers to communication designed to conceal information about message contents and communicating participants.</p>
+<p>Whisper aimed to provide such privacy, although this does not guarantee absolute anonymity.</p>
+<h3><strong>3. Swarm Protocol</strong></h3>
+<p>Swarm is a decentralized, distributed peer-to-peer storage platform designed to provide storage services for decentralized applications.</p>
+<h4><strong>Features</strong></h4>
+<ul>
+<li>Distributed file storage.</li>
+<li>Peer-to-peer architecture.</li>
+<li>Content-based addressing.</li>
+<li>Fault tolerance.</li>
+<li>Designed to resist censorship and DDoS attacks.</li>
+<li>Reduces dependence on centralized storage servers.</li>
+<li>Historically associated with the <code>bzz</code> protocol.</li>
+</ul>
+<h4><strong>Content Addressing</strong></h4>
+<p>Instead of identifying a file only through its location, Swarm identifies content using cryptographic hashes.</p>
+<div class="math-display">\[ContentAddress=Hash(FileContent)\]</div>
+<p>If file content changes, its content hash generally changes.</p>
+<h4><strong>Working of Swarm</strong></h4>
+<p>A file is divided into chunks, addressed cryptographically and distributed across storage nodes. Applications retrieve the content using its reference.</p>
+<h3><strong>4. Whisper vs Swarm</strong></h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Basis</th>
+<th>Whisper</th>
+<th>Swarm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Primary purpose</td>
+<td>Communication</td>
+<td>Storage</td>
+</tr>
+<tr>
+<td>Data type</td>
+<td>Messages</td>
+<td>Files and data chunks</td>
+</tr>
+<tr>
+<td>Persistence</td>
+<td>Temporary</td>
+<td>Persistent storage when maintained</td>
+</tr>
+<tr>
+<td>Architecture</td>
+<td>Peer-to-peer</td>
+<td>Peer-to-peer</td>
+</tr>
+<tr>
+<td>Historical protocol</td>
+<td><code>shh</code></td>
+<td><code>bzz</code></td>
+</tr>
+<tr>
+<td>Main application</td>
+<td>DApp communication</td>
+<td>DApp content storage</td>
+</tr>
+<tr>
+<td>Important concept</td>
+<td>TTL</td>
+<td>Content addressing</td>
+</tr>
+</tbody>
+</table></div>
+<p>Whisper is covered here as a historical Ethereum supporting protocol, not as a recommended current Geth feature.</p>
+<p><span class="ref-pill">Mastering_Blockchain_Third_Edition (1).pdf</span></p>
+<p><span class="ref-pill">Mastering_Blockchain_Third_Edition (1).pdf</span></p>
+<h2 id="section-7"><strong>Topic 7: Ethereum Programming Languages</strong></h2>
+<p><strong>Possible 10-mark question:</strong> Explain different Ethereum programming languages, runtime bytecode and opcodes.</p>
+<h3><strong>1. Introduction</strong></h3>
+<p>Ethereum smart contracts are written using supported programming languages and compiled into bytecode that can be executed by the Ethereum Virtual Machine.</p>
+<h3><strong>2. Important Programming Languages</strong></h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Language</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Solidity</td>
+<td>High-level, contract-oriented language with JavaScript-like syntax.</td>
+</tr>
+<tr>
+<td>Vyper</td>
+<td>Python-like language focused on security, simplicity and auditability.</td>
+</tr>
+<tr>
+<td>Serpent</td>
+<td>Historical Python-like smart contract language.</td>
+</tr>
+<tr>
+<td>LLL</td>
+<td>Low-level Lisp-like Language providing lower-level EVM control.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Serpent and LLL are historical languages included in your syllabus material.</p>
+<p><span class="ref-pill">EThereum.pptx</span></p>
+<h3><strong>3. Solidity</strong></h3>
+<p>Solidity is a high-level programming language designed for writing smart contracts that execute on the EVM.</p>
+<h4><strong>Example</strong></h4>
+<pre><code>pragma solidity ^0.8.0;
+
+contract Test {
+    uint public number = 10;
+
+    function update(uint x) public {
+        number = x;
+    }
+}
+</code></pre>
+<p>The Solidity compiler converts this source code into EVM bytecode.</p>
+<h3><strong>4. Compilation Process</strong></h3>
+<figure class="note-diagram diagram-flow">
+    <div class="diagram-node">Solidity Source Code</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">Solidity Compiler (solc)</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span><div class="diagram-branch">
+    <div class="diagram-node"><strong>Bytecode</strong><br>
+Executable instructions</div>
+    <div class="diagram-node"><strong>ABI</strong><br>
+Interaction interface</div></div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">Contract Deployment</div><span class="diagram-arrow" aria-hidden="true"><span>→</span></span>
+    <div class="diagram-node">EVM Execution</div>
+</figure>
+<h3><strong>5. Runtime Bytecode</strong></h3>
+<p>Runtime bytecode is the executable code stored at a deployed smart contract's address and executed by the EVM when the contract is invoked.</p>
+<h4><strong>Creation Bytecode vs Runtime Bytecode</strong></h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Creation bytecode</th>
+<th>Runtime bytecode</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Executes during deployment</td>
+<td>Executes after deployment</td>
+</tr>
+<tr>
+<td>Includes initialization logic</td>
+<td>Contains operational contract logic</td>
+</tr>
+<tr>
+<td>Produces deployed contract code</td>
+<td>Stored at the contract address</td>
+</tr>
+<tr>
+<td>Generally executed once per deployment</td>
+<td>Can execute repeatedly</td>
+</tr>
+</tbody>
+</table></div>
+<h3><strong>6. Opcodes</strong></h3>
+<p>An opcode (operation code) is a machine-level instruction that tells the EVM which operation to perform.</p>
+<h4><strong>Important EVM Opcodes</strong></h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Opcode</th>
+<th>Hexadecimal</th>
+<th>Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>STOP</td>
+<td><code>0x00</code></td>
+<td>Stops execution</td>
+</tr>
+<tr>
+<td>ADD</td>
+<td><code>0x01</code></td>
+<td>Addition</td>
+</tr>
+<tr>
+<td>MUL</td>
+<td><code>0x02</code></td>
+<td>Multiplication</td>
+</tr>
+<tr>
+<td>SUB</td>
+<td><code>0x03</code></td>
+<td>Subtraction</td>
+</tr>
+<tr>
+<td>DIV</td>
+<td><code>0x04</code></td>
+<td>Division</td>
+</tr>
+<tr>
+<td>POP</td>
+<td><code>0x50</code></td>
+<td>Removes stack element</td>
+</tr>
+<tr>
+<td>MLOAD</td>
+<td><code>0x51</code></td>
+<td>Reads memory</td>
+</tr>
+<tr>
+<td>MSTORE</td>
+<td><code>0x52</code></td>
+<td>Writes memory</td>
+</tr>
+<tr>
+<td>SLOAD</td>
+<td><code>0x54</code></td>
+<td>Reads persistent storage</td>
+</tr>
+<tr>
+<td>SSTORE</td>
+<td><code>0x55</code></td>
+<td>Writes persistent storage</td>
+</tr>
+<tr>
+<td>JUMP</td>
+<td><code>0x56</code></td>
+<td>Unconditional jump</td>
+</tr>
+<tr>
+<td>PUSH1</td>
+<td><code>0x60</code></td>
+<td>Pushes one-byte immediate value</td>
+</tr>
+<tr>
+<td>CALL</td>
+<td><code>0xF1</code></td>
+<td>Performs message call</td>
+</tr>
+<tr>
+<td>RETURN</td>
+<td><code>0xF3</code></td>
+<td>Returns execution output</td>
+</tr>
+<tr>
+<td>REVERT</td>
+<td><code>0xFD</code></td>
+<td>Reverts execution changes</td>
+</tr>
+</tbody>
+</table></div>
+<h4><strong>Bytecode Numerical Example</strong></h4>
+<p>Consider the following bytecode:</p>
+<pre><code>6005600301
+</code></pre>
+<p>Divide it into instructions:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Bytecode</th>
+<th>Instruction</th>
+<th>Operation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>60 05</code></td>
+<td>PUSH1 5</td>
+<td>Push 5</td>
+</tr>
+<tr>
+<td><code>60 03</code></td>
+<td>PUSH1 3</td>
+<td>Push 3</td>
+</tr>
+<tr>
+<td><code>01</code></td>
+<td>ADD</td>
+<td>Add both values</td>
+</tr>
+</tbody>
+</table></div>
+<div class="math-display">\[\boxed{Final\ stack\ value=8}\]</div>
+<h2 id="section-8"><strong>Module 6 – Important 2-mark Questions</strong></h2>
+<p>Tap any question to reveal its answer.</p>
+<ol>
+<li>
+<p>What are the three components of a traditional Ethereum block?</p>
+</li>
+<li>
+<p>What is a genesis block?</p>
+</li>
+<li>
+<p>What is an uncle block?</p>
+</li>
+<li>
+<p>Maximum number of uncles per Ethereum PoW block?</p>
+</li>
+<li>
+<p>Maximum eligible depth of an uncle block?</p>
+</li>
+<li>
+<p>Name the three Ethereum tries.</p>
+</li>
+<li>
+<p>What is a state root?</p>
+</li>
+<li>
+<p>What is block finalization?</p>
+</li>
+<li>
+<p>What is the difficulty bomb?</p>
+</li>
+<li>
+<p>What was the Constantinople block reward?</p>
+</li>
+<li>
+<p>What is Geth?</p>
+</li>
+<li>
+<p>Which language was Parity written in?</p>
+</li>
+<li>
+<p>Which language was Trinity written in?</p>
+</li>
+<li>
+<p>What is an Ethereum keystore?</p>
+</li>
+<li>
+<p>What encryption algorithm is used in Ethereum keystore?</p>
+</li>
+<li>
+<p>What is Ethash?</p>
+</li>
+<li>
+<p>What was the predecessor of Ethash?</p>
+</li>
+<li>
+<p>What is DAG?</p>
+</li>
+<li>
+<p>How many blocks are in an Ethash epoch?</p>
+</li>
+<li>
+<p>How many DAG mixing rounds are used in Ethash?</p>
+</li>
+<li>
+<p>What is ASIC?</p>
+</li>
+<li>
+<p>What is DApp?</p>
+</li>
+<li>
+<p>What is RPC?</p>
+</li>
+<li>
+<p>What is the conventional Geth HTTP RPC port?</p>
+</li>
+<li>
+<p>What is Whisper?</p>
+</li>
+<li>
+<p>What is Swarm?</p>
+</li>
+<li>
+<p>What is TTL?</p>
+</li>
+<li>
+<p>What is the historical Whisper protocol identifier?</p>
+</li>
+<li>
+<p>What is the historical Swarm protocol identifier?</p>
+</li>
+<li>
+<p>What are the three layers of the decentralized Ethereum ecosystem?</p>
+</li>
+<li>
+<p>What is LLL?</p>
+</li>
+<li>
+<p>What is Serpent?</p>
+</li>
+<li>
+<p>What is solc?</p>
+</li>
+<li>
+<p>What is runtime bytecode?</p>
+</li>
+<li>
+<p>What is an opcode?</p>
+</li>
+</ol>
+<h2 id="section-9"><strong>Most Important 10-mark Questions</strong></h2>
+<p><strong>Revision checklist</strong></p>
+<p>0/9 revised</p>
+<ul>
+<li>Explain Ethereum block structure and its 15 header fields.</li>
+<li>Explain block validation and block finalization mechanisms.</li>
+<li>Explain the Ethereum difficulty adjustment mechanism and difficulty bomb.</li>
+<li>Explain Ethereum wallets, clients and keystore decryption.</li>
+<li>Explain Ethereum nodes, miners and forks.</li>
+<li>Explain Ethash algorithm with DAG and working diagram.</li>
+<li>Explain DApps, development tools and Geth JSON-RPC API.</li>
+<li>Explain Whisper and Swarm protocols with architecture and comparison.</li>
+<li>Explain Ethereum programming languages, runtime bytecode and opcodes.</li>
+</ul>
+<h2 id="section-10"><strong>Last-minute Revision Sheet</strong></h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Remember</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Traditional block components</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Traditional header fields</td>
+<td>15</td>
+</tr>
+<tr>
+<td>Genesis block number</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Maximum uncles</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Uncle eligibility depth</td>
+<td>6</td>
+</tr>
+<tr>
+<td>Ethereum tries</td>
+<td>State, transaction, receipt</td>
+</tr>
+<tr>
+<td>Historical block reward</td>
+<td>5 → 3 → 2 ETH</td>
+</tr>
+<tr>
+<td>Uncle inclusion reward</td>
+<td>1/32 of base reward</td>
+</tr>
+<tr>
+<td>Difficulty bomb</td>
+<td>Ice Age</td>
+</tr>
+<tr>
+<td>Geth</td>
+<td>Go</td>
+</tr>
+<tr>
+<td>Eth</td>
+<td>C++</td>
+</tr>
+<tr>
+<td>Parity</td>
+<td>Rust</td>
+</tr>
+<tr>
+<td>Trinity</td>
+<td>Python</td>
+</tr>
+<tr>
+<td>Keystore encryption</td>
+<td>AES-128-CTR</td>
+</tr>
+<tr>
+<td>Ethash predecessor</td>
+<td>Dagger-Hashimoto</td>
+</tr>
+<tr>
+<td>Epoch length</td>
+<td>30,000 blocks</td>
+</tr>
+<tr>
+<td>Ethash mixing</td>
+<td>64 rounds</td>
+</tr>
+<tr>
+<td>JSON-RPC port</td>
+<td>8545</td>
+</tr>
+<tr>
+<td>Whisper</td>
+<td>Communication</td>
+</tr>
+<tr>
+<td>Swarm</td>
+<td>Storage</td>
+</tr>
+<tr>
+<td>EVM</td>
+<td>Computation</td>
+</tr>
+<tr>
+<td>TTL</td>
+<td>Time to Live</td>
+</tr>
+<tr>
+<td>Solidity compiler</td>
+<td>solc</td>
+</tr>
+<tr>
+<td>Runtime bytecode</td>
+<td>Executable contract code</td>
+</tr>
+<tr>
+<td>Opcode</td>
+<td>Machine instruction</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Source coverage:</strong> I followed your Ethereum PPT and Chapter 12 (pages 341–386) of <em>Mastering Blockchain</em>. The numerical examples, opcode table and simplified diagrams are supplementary teaching examples. Historical mining rewards, clients, difficulty adjustment and Whisper terminology are retained for your examination, with distinctions from modern Ethereum where necessary.</p>
+<p><strong>Module 6 completed</strong></p>
+<h2><strong>85.71%</strong></h2>
+<p>6 of 7 modules completed</p>
+<figure class="note-diagram diagram-grid">
+    <div class="diagram-node">Alternative Coins – Foundations<br>
+Completed</div>
+    <div class="diagram-node">Alternative Coins – Development<br>
+Completed</div>
+    <div class="diagram-node">Smart Contracts – Foundations<br>
+Completed</div>
+    <div class="diagram-node">Smart Contracts – Implementation<br>
+Completed</div>
+    <div class="diagram-node">Ethereum 101<br>
+Completed</div>
+    <div class="diagram-node">Further Ethereum<br>
+Completed</div>
+    <div class="diagram-node">Introducing Web3<br>
+Pending</div>
+</figure>
+<p><strong>Up next: Module 7 – Introducing Web3</strong></p>
+<ul>
+<li>Web3 architecture</li>
+<li>Contract deployment</li>
+<li>Exploring Web3 with Geth</li>
+<li>Web3 commands and contract interaction</li>
+</ul>
+<p>After Module 7, both Unit V and Unit VI will be completed.</p>
+<p><a class="pn-btn" href="blockchain-module-25.html">NEXT – Start Final Module</a></p>
+    </article>
+    <nav class="prev-next" aria-label="Module navigation">
+        <a class="pn-btn" href="blockchain-module-23.html">&larr; Module 23</a>
+        <a class="pn-reader" href="blockchain.html#unit-6">Blockchain Hub</a>
+        <a class="pn-btn" href="blockchain-module-25.html">Module 25 &rarr;</a>
+    </nav>
+</main>
+<script src="shared.js"></script>
+</body>
+</html>
