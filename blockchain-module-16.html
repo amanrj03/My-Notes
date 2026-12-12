@@ -3,11 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Module 16: Bitcoin Payments — Blockchain Study Guide</title>
-    <meta name="description" content="Blockchain &amp; Cryptography study guide — Unit IV — Module 16 of 25 — Bitcoin Payments: Point-of-Sale (POS) Bitcoin payments, QR codes, BIP21 payment URIs, merchant payment processors, and the BIP70 Payment Protocol (PaymentRequest, Payment, PaymentACK) with X.509 certificate authentication to prevent Man-in-the-Middle attacks.">
+    <title>Unit IV · Bitcoin Payments and Innovation — Blockchain Study Guide</title>
+    <meta name="description" content="Unit IV Blockchain study notes on Bitcoin Payments and Innovation. Includes the new and previous editions.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="shared.css">
+    <link rel="stylesheet" href="blockchain-visuals.css">
+    <link rel="stylesheet" href="blockchain-unit4.css">
+    <script>if (new URLSearchParams(location.search).get("notes") === "old") document.documentElement.dataset.notesEdition = "old";</script>
 
     <!-- MathJax for LaTeX rendering -->
     <script>
@@ -312,9 +315,9 @@ th {
         <div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #0284c7; padding: 4px 14px; text-transform: uppercase;">Unit IV (Mods 14–18)</div>
         <a href="blockchain-module-14.html">Module 14: The Bitcoin Network</a>
         <a href="blockchain-module-15.html">Module 15: Bitcoin Wallets</a>
-        <a href="blockchain-module-16.html">Module 16: Bitcoin Payments</a>
-        <a href="blockchain-module-17.html">Module 17: Innovation in Bitcoin and Advanced Protocols</a>
-        <a href="blockchain-module-18.html">Module 18: Bitcoin Investment, Buying and Selling Bitcoin</a>
+        <a href="blockchain-module-16.html">Module 16: Bitcoin Payments and Innovation</a>
+        <a href="blockchain-module-17.html">Module 17: Advanced Protocols and Bitcoin Trading</a>
+        <a href="blockchain-module-18.html">Module 18: Old Notes: Bitcoin Investment, Buying and Selling Bitcoin</a>
         <div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #0284c7; padding: 4px 14px; text-transform: uppercase;">Unit V (Mods 19–22)</div>
         <a href="blockchain-module-19.html">Module 19: Alternative Coins: Foundations</a>
         <a href="blockchain-module-20.html">Module 20: Alternative Coins: Development</a>
@@ -386,8 +389,8 @@ th {
 <div class="page-container">
 
     <div class="module-banner">
-        <div class="module-badge">Unit IV — Module 16 of 25 — Bitcoin Payments</div>
-        <h1 class="module-banner-title">Bitcoin Payments</h1>
+        <div class="module-badge"><span class="unit4-new">Unit IV · Module 3 of 4</span><span class="unit4-old">Unit IV — Module 16 of 25 — Bitcoin Payments</span></div>
+        <h1 class="module-banner-title"><span class="unit4-new">Bitcoin Payments and Innovation</span><span class="unit4-old">Bitcoin Payments</span></h1>
     </div>
 
     <div class="nav-toggle">
@@ -415,8 +418,8 @@ th {
 <a class="nav-item" href="blockchain-module-14.html">14. The Bitcoin Network</a>
 <a class="nav-item" href="blockchain-module-15.html">15. Bitcoin Wallets</a>
 <span class="nav-item current">16. Bitcoin Payments</span>
-<a class="nav-item" href="blockchain-module-17.html">17. Innovation in Bitcoin and Advanced Protocols</a>
-<a class="nav-item" href="blockchain-module-18.html">18. Bitcoin Investment, Buying and Selling Bitcoin</a>
+<a class="nav-item" href="blockchain-module-17.html">17. Advanced Protocols and Bitcoin Trading</a>
+<a class="nav-item" href="blockchain-module-18.html">18. Old Notes: Bitcoin Investment, Buying and Selling Bitcoin</a>
 <div class="nav-unit-header" style="font-weight: 800; font-size: 11.5px; text-transform: uppercase; color: #0284c7; margin: 12px 0 6px 4px; letter-spacing: 0.5px; break-inside: avoid;">Unit V: Alternative Coins &amp; Smart Contracts</div>
 <a class="nav-item" href="blockchain-module-19.html">19. Alternative Coins: Foundations</a>
 <a class="nav-item" href="blockchain-module-20.html">20. Alternative Coins: Development</a>
@@ -429,7 +432,1039 @@ th {
         </div>
     </div>
 
-    <div class="module-content">
+    <nav class="unit4-editions" aria-label="Notes edition">
+        <a href="blockchain-module-16.html" class="unit4-edition-new">New Notes</a>
+        <a href="blockchain-module-16.html?notes=old" class="unit4-edition-old">Old Notes</a>
+    </nav>
+<p class="unit4-old unit4-archive-link">Previous edition: <a href="blockchain-module-17.html?notes=old">Innovation in Bitcoin and Advanced Protocols</a></p>
+    <article class="module-content unit4-new">
+<details class="unit4-toc"><summary>On this page</summary><ul><li><a href="#unit4-section-1"><strong>Topic 1: Bitcoin Payments</strong></a></li><li><a href="#unit4-section-2"><strong>Topic 2: Bitcoin POS Terminals and Payment Processors</strong></a></li><li><a href="#unit4-section-3"><strong>Topic 3: Bitcoin URI – BIP21</strong></a></li><li><a href="#unit4-section-4"><strong>Topic 4: Bitcoin Secure Payment Protocol – BIP70</strong></a></li><li><a href="#unit4-section-5"><strong>Topic 5: Innovation in Bitcoin</strong></a></li><li><a href="#unit4-section-6"><strong>Topic 6: Bitcoin Improvement Proposals (BIPs)</strong></a></li><li><a href="#unit4-section-7"><strong>Topic 7: Lightning Network</strong></a></li><li><a href="#unit4-section-8"><strong>Important 2-Mark Questions</strong></a></li><li><a href="#unit4-section-9"><strong>Most Important 10-Mark Questions</strong></a></li><li><a href="#unit4-section-10"><strong>Last-Minute Revision Sheet</strong></a></li></ul></details>
+<p>CSE436 Blockchain</p>
+<p>Module 3 of 4</p>
+<p>In this module, we will study Bitcoin payment mechanisms, payment processors, POS terminals, Bitcoin Improvement Proposals (BIPs) and the Lightning Network.</p>
+<p><strong>Focus for 10 marks:</strong> Bitcoin payment protocol, classification of BIPs and working of the Lightning Network.</p>
+<h2 id="unit4-section-1"><strong>Topic 1: Bitcoin Payments</strong></h2>
+<h3><strong>1. Definition (2 marks)</strong></h3>
+<p>Bitcoin payment is a method of transferring Bitcoin from a sender to a receiver through a decentralized peer-to-peer network using digitally signed transactions.</p>
+<p>Bitcoin payments can be accepted by online merchants, e-commerce websites and physical stores without requiring a traditional banking intermediary.</p>
+<h3><strong>2. Components of Bitcoin Payments</strong></h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sender</td>
+<td>Initiates the payment.</td>
+</tr>
+<tr>
+<td>Receiver</td>
+<td>Receives the payment.</td>
+</tr>
+<tr>
+<td>Bitcoin wallet</td>
+<td>Creates and signs transactions.</td>
+</tr>
+<tr>
+<td>Bitcoin address</td>
+<td>Identifies the payment destination.</td>
+</tr>
+<tr>
+<td>Private key</td>
+<td>Authorizes the transaction.</td>
+</tr>
+<tr>
+<td>Bitcoin network</td>
+<td>Validates and propagates transactions.</td>
+</tr>
+<tr>
+<td>Blockchain</td>
+<td>Records confirmed transactions.</td>
+</tr>
+<tr>
+<td>Payment processor</td>
+<td>Facilitates merchant payments.</td>
+</tr>
+</tbody>
+</table></div>
+<h3><strong>3. Working of Bitcoin Payments</strong></h3>
+<ol class="reference-figure reference-flow unit4-flow">
+    <li class="reference-step">Receiver provides Bitcoin address</li>
+    <li class="reference-step">Sender enters payment amount</li>
+    <li class="reference-step">Wallet creates transaction</li>
+    <li class="reference-step">Transaction signed using private key</li>
+    <li class="reference-step">Broadcast to Bitcoin network</li>
+    <li class="reference-step">Nodes validate transaction</li>
+    <li class="reference-step">Miner includes transaction in block</li>
+    <li class="reference-step">Receiver obtains confirmation</li>
+</ol>
+<h4><strong>Example</strong></h4>
+<p>Suppose Aman purchases a product from a merchant for 0.005 BTC.</p>
+<p>The merchant provides a Bitcoin address. Aman enters the amount in his wallet, signs the transaction and broadcasts it to the Bitcoin network. After validation and inclusion in a block, the payment receives its first confirmation.</p>
+<h3><strong>4. Bitcoin Transaction Fee Numerical</strong></h3>
+<p>The transaction fee is calculated as:</p>
+<div class="math-display">\[Fee=\sum Inputs-\sum Outputs\]</div>
+<p>Suppose:</p>
+<ul>
+<li>Input: 0.010 BTC</li>
+<li>Merchant payment: 0.005 BTC</li>
+<li>Change returned: 0.0048 BTC</li>
+</ul>
+<div class="math-display">\[Fee=0.010-(0.005+0.0048)\]</div>
+<div class="math-display">\[\boxed{Fee=0.0002\ BTC}\]</div>
+<figure class="reference-figure" id="u4-transaction-fee" tabindex="0">
+<svg viewBox="0 0 800 360" role="img" aria-labelledby="u4-transaction-fee-title">
+<title id="u4-transaction-fee-title">Input divided into merchant payment, change, and miner fee</title>
+<polyline class="reference-line  " points="250,182 365,182 365,68 485,68"/>
+<polyline class="reference-line  " points="474.0,62.0 485,68 474.0,74.0"/>
+<polyline class="reference-line  " points="250,182 365,182 365,182 485,182"/>
+<polyline class="reference-line  " points="474.0,176.0 485,182 474.0,188.0"/>
+<polyline class="reference-line  " points="250,182 365,182 365,296 485,296"/>
+<polyline class="reference-line  " points="474.0,290.0 485,296 474.0,302.0"/>
+<rect class="reference-box tone-blue" x="26" y="130" width="224" height="105" rx="11"/>
+<text class="reference-heading " x="138.0" y="177.0" text-anchor="middle">Input</text>
+<text class="reference-label " x="138.0" y="202.0" text-anchor="middle">0.010 BTC</text>
+<rect class="reference-box tone-green" x="485" y="22" width="280" height="92" rx="11"/>
+<text class="reference-heading " x="625.0" y="62.5" text-anchor="middle">Merchant</text>
+<text class="reference-label " x="625.0" y="87.5" text-anchor="middle">0.005 BTC</text>
+<rect class="reference-box tone-blue" x="485" y="136" width="280" height="92" rx="11"/>
+<text class="reference-heading " x="625.0" y="176.5" text-anchor="middle">Change</text>
+<text class="reference-label " x="625.0" y="201.5" text-anchor="middle">0.0048 BTC</text>
+<rect class="reference-box tone-amber" x="485" y="250" width="280" height="92" rx="11"/>
+<text class="reference-heading " x="625.0" y="290.5" text-anchor="middle">Miner fee</text>
+<text class="reference-label " x="625.0" y="315.5" text-anchor="middle">0.0002 BTC</text>
+</svg>
+</figure>
+<p>The miner fee is the difference between inputs and outputs, not a separate transaction output.</p>
+<h3><strong>5. Advantages and Disadvantages</strong></h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Advantages</th>
+<th>Disadvantages</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Decentralized payments</td>
+<td>Price volatility</td>
+</tr>
+<tr>
+<td>Global accessibility</td>
+<td>Confirmation delays</td>
+</tr>
+<tr>
+<td>Cryptographic security</td>
+<td>Limited transaction throughput</td>
+</tr>
+<tr>
+<td>Transparent transaction records</td>
+<td>Irreversible confirmed payments</td>
+</tr>
+<tr>
+<td>No mandatory banking intermediary</td>
+<td>Private key management risks</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="unit4-section-2"><strong>Topic 2: Bitcoin POS Terminals and Payment Processors</strong></h2>
+<h3><strong>1. Bitcoin POS Terminal</strong></h3>
+<p>POS stands for <strong>Point of Sale</strong>.</p>
+<p>A Bitcoin POS terminal is a device or software system that allows physical stores to accept Bitcoin payments from customers.</p>
+<p>Your textbook mentions XBT Terminal and 34 Bytes POS Terminal as historical examples. </p>
+<p><span class="ref-pill">Mastering_Blockchain_Third_Edition (1).pdf</span></p>
+<h3><strong>2. Working of Bitcoin POS</strong></h3>
+<p><strong>Step 1: Enter product price</strong></p>
+<p>Merchant enters the price in fiat currency.</p>
+<p><strong>Step 2: Generate QR code</strong></p>
+<p>Terminal generates payment information with the Bitcoin address and amount.</p>
+<p><strong>Step 3: Scan and pay</strong></p>
+<p>Customer scans the QR code using a Bitcoin wallet.</p>
+<p><strong>Step 4: Transaction processing</strong></p>
+<p>Payment is broadcast and detected by the merchant's system.</p>
+<p><strong>Step 5: Generate receipt</strong></p>
+<p>Merchant acknowledges payment according to its confirmation policy.</p>
+<h3><strong>3. Bitcoin Payment Processors</strong></h3>
+<p>A Bitcoin payment processor is a service that enables merchants to integrate Bitcoin payments into their websites or applications.</p>
+<h4><strong>Functions</strong></h4>
+<ul>
+<li>Generates payment requests.</li>
+<li>Converts product prices into Bitcoin amounts.</li>
+<li>Monitors incoming payments.</li>
+<li>Tracks transaction confirmations.</li>
+<li>Provides payment notifications.</li>
+<li>May provide fiat currency settlement.</li>
+</ul>
+<p><strong>Example:</strong> BitPay, as mentioned in your textbook.</p>
+<h3><strong>4. POS Terminal vs Payment Processor</strong></h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Basis</th>
+<th>POS Terminal</th>
+<th>Payment Processor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Primary use</td>
+<td>Physical stores</td>
+<td>Online and physical businesses</td>
+</tr>
+<tr>
+<td>Interface</td>
+<td>Terminal or POS application</td>
+<td>Website or payment integration</td>
+</tr>
+<tr>
+<td>Payment method</td>
+<td>Usually QR code</td>
+<td>Payment link, QR code or checkout</td>
+</tr>
+<tr>
+<td>Purpose</td>
+<td>Accept customer payments</td>
+<td>Manage merchant payment processing</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="unit4-section-3"><strong>Topic 3: Bitcoin URI – BIP21</strong></h2>
+<h3><strong>1. Definition</strong></h3>
+<p>A Bitcoin URI (Uniform Resource Identifier) is a standardized string that contains Bitcoin payment information, such as the receiver's address and payment amount.</p>
+<p>It is defined in <strong>BIP21</strong>.</p>
+<h3><strong>2. Syntax</strong></h3>
+<pre><code>bitcoin:&lt;address&gt;?amount=&lt;amount&gt;&amp;label=&lt;label&gt;
+</code></pre>
+<h3><strong>3. Example</strong></h3>
+<pre><code>bitcoin:1ExampleAddress?amount=0.005&amp;label=Shop
+</code></pre>
+<p>The address above is an illustrative placeholder, not a valid payment address.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bitcoin:</code></td>
+<td>Bitcoin URI scheme</td>
+</tr>
+<tr>
+<td><code>address</code></td>
+<td>Receiver's Bitcoin address</td>
+</tr>
+<tr>
+<td><code>amount</code></td>
+<td>Amount in BTC</td>
+</tr>
+<tr>
+<td><code>label</code></td>
+<td>Receiver or payment label</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td>Optional payment description</td>
+</tr>
+</tbody>
+</table></div>
+<h3><strong>4. Working</strong></h3>
+<p>A Bitcoin URI can be embedded in a QR code or clickable link. When the customer scans the QR code, the wallet reads the receiver's address and amount automatically.</p>
+<h4><strong>Advantages</strong></h4>
+<ul>
+<li>Reduces manual address entry.</li>
+<li>Minimizes typing errors.</li>
+<li>Standardizes payment requests.</li>
+<li>Supports QR code payments.</li>
+<li>Improves user convenience.</li>
+</ul>
+<p><span class="ref-pill">Mastering_Blockchain_Third_Edition (1).pdf</span></p>
+<h2 id="unit4-section-4"><strong>Topic 4: Bitcoin Secure Payment Protocol – BIP70</strong></h2>
+<p><strong>Very important 10-mark question:</strong> Explain BIP70 and its working with a sequence diagram.</p>
+<h3><strong>1. Definition</strong></h3>
+<p>BIP70 is a Bitcoin Improvement Proposal that defines a secure communication protocol between merchants and customers for Bitcoin payments.</p>
+<p>It uses X.509 digital certificates for merchant authentication and operates over HTTP or HTTPS.</p>
+<h3><strong>2. Objectives</strong></h3>
+<ul>
+<li>Secure merchant-customer communication.</li>
+<li>Merchant authentication.</li>
+<li>Protection against payment address manipulation.</li>
+<li>Defense against man-in-the-middle attacks.</li>
+<li>Provision of payment acknowledgment.</li>
+<li>Standardization of Bitcoin payments.</li>
+</ul>
+<h3><strong>3. Three Important BIP70 Messages</strong></h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Message</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PaymentRequest</code></td>
+<td>Merchant sends payment information to the customer.</td>
+</tr>
+<tr>
+<td><code>Payment</code></td>
+<td>Customer sends payment transaction information to the merchant.</td>
+</tr>
+<tr>
+<td><code>PaymentACK</code></td>
+<td>Merchant acknowledges receipt of the payment message.</td>
+</tr>
+</tbody>
+</table></div>
+<h3><strong>4. Working of BIP70</strong></h3>
+<figure class="reference-figure" id="u4-bip70" tabindex="0">
+<svg viewBox="0 0 800 570" role="img" aria-labelledby="u4-bip70-title">
+<title id="u4-bip70-title">BIP70 secure payment messages</title>
+<polyline class="reference-line  dashed" points="145,87 145,518"/>
+<polyline class="reference-line  dashed" points="655,87 655,518"/>
+<rect class="reference-box tone-blue" x="20" y="15" width="250" height="72" rx="11"/>
+<text class="reference-heading " x="145.0" y="58.0" text-anchor="middle">Customer</text>
+<rect class="reference-box tone-green" x="530" y="15" width="250" height="72" rx="11"/>
+<text class="reference-heading " x="655.0" y="58.0" text-anchor="middle">Merchant</text>
+<polyline class="reference-line tone-blue " points="655,145 145,145"/>
+<polyline class="reference-line tone-blue " points="156.0,151.0 145,145 156.0,139.0"/>
+<text class="reference-heading " x="400" y="128" text-anchor="middle">PaymentRequest</text>
+<text class="reference-label " x="400" y="174" text-anchor="middle">Amount, destination, certificate</text>
+<rect class="reference-box " x="15" y="221" width="260" height="72" rx="11"/>
+<text class="reference-heading " x="145.0" y="251.5" text-anchor="middle">Verify request</text>
+<text class="reference-label " x="145.0" y="276.5" text-anchor="middle">Sign transaction</text>
+<polyline class="reference-line tone-blue " points="145,353 655,353"/>
+<polyline class="reference-line tone-blue " points="644.0,347.0 655,353 644.0,359.0"/>
+<text class="reference-heading " x="400" y="336" text-anchor="middle">Payment</text>
+<text class="reference-label " x="400" y="382" text-anchor="middle">Signed transaction information</text>
+<polyline class="reference-line tone-green " points="655,457 145,457"/>
+<polyline class="reference-line tone-green " points="156.0,463.0 145,457 156.0,451.0"/>
+<text class="reference-heading " x="400" y="440" text-anchor="middle">PaymentACK</text>
+<text class="reference-label " x="400" y="486" text-anchor="middle">Payment acknowledgment</text>
+<p></svg><figcaption>Draw this three-message sequence diagram in the examination.</figcaption></p>
+</figure>
+<h4><strong>Step-by-step explanation</strong></h4>
+<ol>
+<li>The merchant generates a payment request containing payment details.</li>
+<li>The customer receives and verifies the request, including the merchant's certificate when authenticated.</li>
+<li>The customer's wallet creates and signs the transaction.</li>
+<li>The customer sends the <code>Payment</code> message to the merchant.</li>
+<li>The merchant processes the payment and returns <code>PaymentACK</code>.</li>
+</ol>
+<p>A PaymentACK acknowledges the payment message; it does not necessarily mean the transaction has received blockchain confirmations.</p>
+<h3><strong>5. Man-in-the-Middle (MITM) Attack</strong></h3>
+<p>A man-in-the-middle attack occurs when an attacker secretly intercepts communication between two parties and potentially modifies the exchanged information.</p>
+<figure class="reference-figure" id="u4-mitm" tabindex="0">
+<svg viewBox="0 0 800 295" role="img" aria-labelledby="u4-mitm-title">
+<title id="u4-mitm-title">A man-in-the-middle can intercept or modify communication</title>
+<polyline class="reference-line tone-red " points="230,101 570,101"/>
+<polyline class="reference-line tone-red dashed" points="400,145 400,205"/>
+<rect class="reference-box tone-blue" x="15" y="57" width="215" height="88" rx="11"/>
+<text class="reference-heading " x="122.5" y="108.0" text-anchor="middle">Customer</text>
+<rect class="reference-box tone-red" x="292" y="57" width="216" height="88" rx="11"/>
+<text class="reference-heading " x="400.0" y="108.0" text-anchor="middle">Attacker</text>
+<rect class="reference-box tone-green" x="570" y="57" width="215" height="88" rx="11"/>
+<text class="reference-heading " x="677.5" y="108.0" text-anchor="middle">Merchant</text>
+<rect class="reference-box tone-red" x="185" y="205" width="430" height="68" rx="11"/>
+<text class="reference-heading " x="400.0" y="246.0" text-anchor="middle">Intercepts or modifies data</text>
+</svg>
+</figure>
+<p>For example, an attacker may attempt to replace the merchant's Bitcoin address with another address.</p>
+<p>BIP70 uses authenticated payment requests to help prevent such manipulation.</p>
+<h3><strong>6. Related Payment BIPs</strong></h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>BIP</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BIP21</td>
+<td>Bitcoin URI scheme</td>
+</tr>
+<tr>
+<td>BIP70</td>
+<td>Secure payment protocol</td>
+</tr>
+<tr>
+<td>BIP71</td>
+<td>Payment protocol MIME types</td>
+</tr>
+<tr>
+<td>BIP72</td>
+<td>URI extensions for payment protocol</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Historical note:</strong> BIP70 is a legacy payment protocol. Study it because it is explicitly covered in your teacher's PPT and textbook, not because it is the universal modern payment standard.</p>
+<p><span class="ref-pill">Mastering_Blockchain_Third_Edition (1).pdf</span></p>
+<p><span class="ref-pill">Bitcoin client and payment (1).pptx</span></p>
+<h2 id="unit4-section-5"><strong>Topic 5: Innovation in Bitcoin</strong></h2>
+<h3><strong>1. Introduction</strong></h3>
+<p>Innovation in Bitcoin refers to the development of new protocols, techniques and improvements to overcome the limitations of the original Bitcoin system.</p>
+<p>According to your PPT, performance is a major issue in Bitcoin.</p>
+<h3><strong>2. Why Innovation Is Required</strong></h3>
+<ul>
+<li>Limited transaction processing speed.</li>
+<li>Scalability problems.</li>
+<li>Security weaknesses.</li>
+<li>Transaction malleability.</li>
+<li>Payment standardization requirements.</li>
+<li>Network efficiency improvements.</li>
+</ul>
+<p>Bitcoin throughput (course estimate)</p>
+<p class="unit4-stat"><strong>3–7 TPS</strong></p>
+<p>Transactions per second</p>
+<p>Target block interval</p>
+<p class="unit4-stat"><strong>10 min</strong></p>
+<p>Average block generation time</p>
+<h3><strong>3. Objectives of Bitcoin Innovation</strong></h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Objective</th>
+<th>Improvement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Performance</td>
+<td>Faster transaction processing</td>
+</tr>
+<tr>
+<td>Scalability</td>
+<td>Support more transactions</td>
+</tr>
+<tr>
+<td>Security</td>
+<td>Reduce vulnerabilities</td>
+</tr>
+<tr>
+<td>Standardization</td>
+<td>Common payment and wallet standards</td>
+</tr>
+<tr>
+<td>Efficiency</td>
+<td>Better utilization of network resources</td>
+</tr>
+</tbody>
+</table></div>
+<h3><strong>4. Methods of Bitcoin Innovation</strong></h3>
+<p>Bitcoin improvements may be introduced through:</p>
+<ul>
+<li>Bitcoin Improvement Proposals (BIPs).</li>
+<li>Soft forks.</li>
+<li>Hard forks.</li>
+<li>Off-chain payment mechanisms.</li>
+<li>Advanced protocols.</li>
+</ul>
+<h4><strong>Soft Fork vs Hard Fork</strong></h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Basis</th>
+<th>Soft Fork</th>
+<th>Hard Fork</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Compatibility</td>
+<td>Backward-compatible rule restriction</td>
+<td>Non-backward-compatible rule change</td>
+</tr>
+<tr>
+<td>Older nodes</td>
+<td>Can continue accepting compliant blocks</td>
+<td>May reject blocks following new rules</td>
+</tr>
+<tr>
+<td>Permanent chain split</td>
+<td>Not necessarily</td>
+<td>Possible</td>
+</tr>
+<tr>
+<td>Example</td>
+<td>SegWit</td>
+<td>Bitcoin Cash</td>
+</tr>
+</tbody>
+</table></div>
+<p><span class="ref-pill">Mastering_Blockchain_Third_Edition (1).pdf</span></p>
+<h2 id="unit4-section-6"><strong>Topic 6: Bitcoin Improvement Proposals (BIPs)</strong></h2>
+<p><strong>Most important 10-mark question:</strong> Define Bitcoin Improvement Proposals and explain their different types with examples.</p>
+<h3><strong>1. Definition</strong></h3>
+<p>A Bitcoin Improvement Proposal is a formal document used to propose technical improvements, process changes or informational guidance for the Bitcoin ecosystem.</p>
+<p>BIPs provide a standardized mechanism for discussing and documenting Bitcoin improvements.</p>
+<h3><strong>2. Types of BIPs</strong></h3>
+<figure class="reference-figure" id="u4-bip-types" tabindex="0">
+<svg viewBox="0 0 800 256" role="img" aria-labelledby="u4-bip-types-title">
+<title id="u4-bip-types-title">Standards-track, process, and informational Bitcoin Improvement Proposals</title>
+<polyline class="reference-line  " points="400,101 400,125.5 140,125.5 140,150"/>
+<polyline class="reference-line  " points="400,101 400,125.5 400,125.5 400,150"/>
+<polyline class="reference-line  " points="400,101 400,125.5 660,125.5 660,150"/>
+<rect class="reference-box tone-blue" x="220.0" y="20" width="360" height="81" rx="11"/>
+<text class="reference-heading " x="400.0" y="55.0" text-anchor="middle">Bitcoin Improvement</text>
+<text class="reference-label " x="400.0" y="80.0" text-anchor="middle">Proposals</text>
+<rect class="reference-box tone-blue" x="22.0" y="150" width="236" height="81" rx="11"/>
+<text class="reference-heading " x="140.0" y="185.0" text-anchor="middle">Standard</text>
+<text class="reference-label " x="140.0" y="210.0" text-anchor="middle">Technical</text>
+<rect class="reference-box tone-green" x="282.0" y="150" width="236" height="81" rx="11"/>
+<text class="reference-heading " x="400.0" y="185.0" text-anchor="middle">Process</text>
+<text class="reference-label " x="400.0" y="210.0" text-anchor="middle">Procedures</text>
+<rect class="reference-box tone-amber" x="542.0" y="150" width="236" height="81" rx="11"/>
+<text class="reference-heading " x="660.0" y="185.0" text-anchor="middle">Informational</text>
+<text class="reference-label " x="660.0" y="210.0" text-anchor="middle">Guidance</text>
+</svg>
+</figure>
+<h3><strong>A. Standard BIP (Standards Track)</strong></h3>
+<p>A Standard BIP proposes technical changes or standards that affect Bitcoin's implementation or interoperability.</p>
+<h4><strong>Features</strong></h4>
+<ul>
+<li>Changes network protocols.</li>
+<li>Introduces transaction formats.</li>
+<li>Proposes consensus rule changes.</li>
+<li>Standardizes wallet functionality.</li>
+<li>Improves Bitcoin technology.</li>
+</ul>
+<h4><strong>Examples</strong></h4>
+<ul>
+<li>BIP32 – Hierarchical deterministic wallets.</li>
+<li>BIP37 – Bloom filtering.</li>
+<li>BIP141 – Segregated Witness.</li>
+</ul>
+<h3><strong>B. Process BIP</strong></h3>
+<p>A Process BIP proposes changes to procedures and decision-making processes outside the core Bitcoin protocol.</p>
+<h4><strong>Features</strong></h4>
+<ul>
+<li>Defines development procedures.</li>
+<li>Improves community coordination.</li>
+<li>Describes proposal management.</li>
+<li>Standardizes decision-making processes.</li>
+</ul>
+<p><strong>Example:</strong> BIP2, which historically documented the BIP process.</p>
+<h3><strong>C. Informational BIP</strong></h3>
+<p>An Informational BIP provides information, recommendations or explanations concerning Bitcoin design and functionality.</p>
+<h4><strong>Features</strong></h4>
+<ul>
+<li>Documents technical information.</li>
+<li>Provides recommendations.</li>
+<li>Explains design decisions.</li>
+<li>Does not necessarily propose protocol changes.</li>
+<li>Helps developers understand the Bitcoin ecosystem.</li>
+</ul>
+<p><strong>Example:</strong> BIP50, which documents the March 2013 blockchain chain split.</p>
+<h3><strong>3. Comparison of BIP Types</strong></h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Basis</th>
+<th>Standard BIP</th>
+<th>Process BIP</th>
+<th>Informational BIP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Purpose</td>
+<td>Technical improvement</td>
+<td>Process improvement</td>
+<td>Knowledge sharing</td>
+</tr>
+<tr>
+<td>Focus</td>
+<td>Technology</td>
+<td>Procedures</td>
+<td>Documentation</td>
+</tr>
+<tr>
+<td>Protocol changes</td>
+<td>May propose</td>
+<td>Generally no</td>
+<td>Not required</td>
+</tr>
+<tr>
+<td>Example</td>
+<td>BIP141</td>
+<td>BIP2</td>
+<td>BIP50</td>
+</tr>
+<tr>
+<td>Main objective</td>
+<td>Improve Bitcoin technology</td>
+<td>Improve development processes</td>
+<td>Explain and inform</td>
+</tr>
+</tbody>
+</table></div>
+<p><span class="ref-pill">Bitcoin client and payment (1).pptx</span></p>
+<p><span class="ref-pill">Mastering_Blockchain_Third_Edition (1).pdf</span></p>
+<h3><strong>4. General BIP Development Process</strong></h3>
+<ol class="reference-figure reference-flow unit4-flow">
+    <li class="reference-step">Identify a problem</li>
+    <li class="reference-step">Prepare improvement proposal</li>
+    <li class="reference-step">Community discussion</li>
+    <li class="reference-step">Technical review</li>
+    <li class="reference-step">Revision and evaluation</li>
+    <li class="reference-step">Implementation and adoption, if accepted</li>
+</ol>
+<p>A published BIP does not automatically become an implemented Bitcoin feature. Adoption depends on the nature of the proposal and relevant community participation.</p>
+<h3><strong>5. Important BIP Numbers for Examination</strong></h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>BIP</th>
+<th>Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BIP21</td>
+<td>Bitcoin URI</td>
+</tr>
+<tr>
+<td>BIP32</td>
+<td>HD wallets</td>
+</tr>
+<tr>
+<td>BIP37</td>
+<td>Bloom filters</td>
+</tr>
+<tr>
+<td>BIP39</td>
+<td>Mnemonic phrases</td>
+</tr>
+<tr>
+<td>BIP44</td>
+<td>Multi-account wallet hierarchy</td>
+</tr>
+<tr>
+<td>BIP70</td>
+<td>Secure payment protocol</td>
+</tr>
+<tr>
+<td>BIP71</td>
+<td>Payment MIME types</td>
+</tr>
+<tr>
+<td>BIP72</td>
+<td>Payment URI extensions</td>
+</tr>
+<tr>
+<td>BIP141</td>
+<td>Segregated Witness</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="unit4-section-7"><strong>Topic 7: Lightning Network</strong></h2>
+<p><strong>Very important 10-mark question:</strong> Explain the Lightning Network, its architecture, working, advantages and limitations.</p>
+<h3><strong>1. Definition</strong></h3>
+<p>The Lightning Network is a second-layer payment network built on top of Bitcoin that enables fast and scalable off-chain transactions using payment channels.</p>
+<p>It reduces the need to record every individual payment on the Bitcoin blockchain.</p>
+<p>Your textbook discusses its introduction in early 2016. </p>
+<p><span class="ref-pill">Mastering_Blockchain_Third_Edition (1).pdf</span></p>
+<h3><strong>2. Why Lightning Network Is Required</strong></h3>
+<p>Traditional Bitcoin payments face several limitations:</p>
+<ul>
+<li>Limited transaction throughput.</li>
+<li>Average block interval of approximately 10 minutes.</li>
+<li>Network congestion.</li>
+<li>Transaction fees.</li>
+<li>Difficulty supporting frequent micropayments.</li>
+</ul>
+<p>The Lightning Network addresses these issues by moving repeated payments off-chain.</p>
+<h3><strong>3. Lightning Network Architecture</strong></h3>
+<figure class="reference-figure" id="u4-lightning-architecture" tabindex="0">
+<svg viewBox="0 0 800 488" role="img" aria-labelledby="u4-lightning-architecture-title">
+<title id="u4-lightning-architecture-title">Lightning payment channels settle on Bitcoin</title>
+<rect class="reference-box tone-blue" x="20" y="15" width="760" height="300" rx="15" stroke-dasharray="10 6"/><text class="reference-heading " x="400" y="58" text-anchor="middle">Layer 2 – Lightning Network</text>
+<polyline class="reference-line  " points="400,315 400,378"/>
+<text class="reference-label " x="525" y="349" text-anchor="middle">Open / settle channels</text>
+<rect class="reference-box tone-amber" x="20" y="378" width="760" height="88" rx="11"/>
+<text class="reference-heading " x="400.0" y="416.5" text-anchor="middle">Layer 1 – Bitcoin Blockchain</text>
+<text class="reference-label " x="400.0" y="441.5" text-anchor="middle">On-chain security and settlement</text>
+<polyline class="reference-line tone-blue " points="135,148 400,148"/>
+<polyline class="reference-line tone-blue " points="400,148 665,148"/>
+<polyline class="reference-line tone-blue " points="135,148 260,253"/>
+<polyline class="reference-line tone-blue " points="260,253 400,148"/>
+<polyline class="reference-line tone-blue " points="400,148 540,253"/>
+<polyline class="reference-line tone-blue " points="540,253 665,148"/>
+<polyline class="reference-line tone-blue " points="260,253 540,253"/>
+<circle class="reference-box tone-blue" cx="135" cy="148" r="32"/>
+<text class="reference-heading " x="135" y="155" text-anchor="middle">A</text>
+<circle class="reference-box tone-blue" cx="400" cy="148" r="32"/>
+<text class="reference-heading " x="400" y="155" text-anchor="middle">B</text>
+<circle class="reference-box tone-blue" cx="665" cy="148" r="32"/>
+<text class="reference-heading " x="665" y="155" text-anchor="middle">C</text>
+<circle class="reference-box tone-blue" cx="260" cy="253" r="32"/>
+<text class="reference-heading " x="260" y="260" text-anchor="middle">D</text>
+<circle class="reference-box tone-blue" cx="540" cy="253" r="32"/>
+<text class="reference-heading " x="540" y="260" text-anchor="middle">E</text>
+</svg>
+</figure>
+<h3><strong>4. Main Components</strong></h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Payment channel</td>
+<td>Allows repeated off-chain payments.</td>
+</tr>
+<tr>
+<td>Funding transaction</td>
+<td>Opens and funds a channel on-chain.</td>
+</tr>
+<tr>
+<td>Commitment transaction</td>
+<td>Represents the current channel balance.</td>
+</tr>
+<tr>
+<td>Lightning node</td>
+<td>Participates in payment channels and routing.</td>
+</tr>
+<tr>
+<td>HTLC</td>
+<td>Enables conditional payments across channels.</td>
+</tr>
+<tr>
+<td>Closing transaction</td>
+<td>Settles channel balances on-chain.</td>
+</tr>
+</tbody>
+</table></div>
+<p>HTLC stands for <strong>Hashed Timelock Contract</strong>. It uses a hash-based condition and a time limit to support conditional payments.</p>
+<h3><strong>5. Working of Lightning Network</strong></h3>
+<h4><strong>Step 1: Open a payment channel</strong></h4>
+<p>Two users establish a payment channel by committing funds through an on-chain Bitcoin transaction.</p>
+<h4><strong>Step 2: Perform off-chain transactions</strong></h4>
+<p>Users exchange signed updates representing their latest channel balances.</p>
+<p>Each payment does not require a separate blockchain transaction.</p>
+<h4><strong>Step 3: Update balances</strong></h4>
+<p>Whenever a payment occurs, the balance distribution between the participants changes.</p>
+<h4><strong>Step 4: Route payments</strong></h4>
+<p>Users can send payments through connected payment channels without necessarily opening a direct channel with every receiver.</p>
+<h4><strong>Step 5: Close the payment channel</strong></h4>
+<p>When the channel is closed, the final balances are settled on the Bitcoin blockchain.</p>
+<h3><strong>6. Lightning Network Numerical Example</strong></h3>
+<p>Suppose Aman and Bob open a payment channel with 1 BTC each.</p>
+<p>Total channel capacity:</p>
+<div class="math-display">\[1+1=2\ BTC\]</div>
+<p>Aman sends 0.3 BTC to Bob.</p>
+<div class="math-display">\[Aman=1-0.3=0.7\ BTC\]</div>
+<div class="math-display">\[Bob=1+0.3=1.3\ BTC\]</div>
+<p>Bob then sends 0.2 BTC back to Aman.</p>
+<div class="math-display">\[Aman=0.7+0.2=0.9\ BTC\]</div>
+<div class="math-display">\[Bob=1.3-0.2=1.1\ BTC\]</div>
+<p>Final settlement, ignoring fees:</p>
+<div class="math-display">\[\boxed{Aman=0.9,\ Bob=1.1\ BTC}\]</div>
+<section class="reference-figure unit4-widget" data-widget="lightning" aria-label="Interactive Lightning payment channel">
+<strong>Interactive Lightning payment channel</strong>
+<p>Total capacity: 2 BTC · Fees ignored</p>
+<div class="unit4-stats"><div>Aman<output data-aman>1.00 BTC</output></div><div>Bob<output data-bob>1.00 BTC</output></div></div>
+<div class="unit4-split" aria-hidden="true" style="--share:50%"></div>
+<div class="unit4-actions"><button type="button" data-payment="30">Aman sends 0.3 BTC to Bob</button><button type="button" data-payment="-20">Bob sends 0.2 BTC to Aman</button></div>
+<div class="unit4-stats"><div>Off-chain payments<output data-count>0</output></div><div>On-chain transactions after cooperative settlement<output>2</output></div></div>
+<button type="button" data-reset>Reset channel</button>
+<p>In this simplified example, only channel opening and cooperative closing require on-chain transactions.</p>
+</section>
+<h3><strong>7. Multi-Hop Payment Routing</strong></h3>
+<p>Suppose Aman wants to send Bitcoin to Charlie but does not have a direct payment channel with him.</p>
+<p>Aman can route the payment through Bob.</p>
+<figure class="reference-figure" id="u4-multi-hop" tabindex="0">
+<svg viewBox="0 0 800 252" role="img" aria-labelledby="u4-multi-hop-title">
+<title id="u4-multi-hop-title">Aman routes a payment to Charlie through Bob</title>
+<polyline class="reference-line tone-green " points="175,116 345,116"/>
+<polyline class="reference-line tone-green " points="334.0,110.0 345,116 334.0,122.0"/>
+<polyline class="reference-line tone-green " points="455,116 625,116"/>
+<polyline class="reference-line tone-green " points="614.0,110.0 625,116 614.0,122.0"/>
+<circle class="reference-box tone-blue" cx="120" cy="116" r="55"/>
+<text class="reference-heading " x="120" y="123" text-anchor="middle">Aman</text>
+<circle class="reference-box tone-blue" cx="400" cy="116" r="55"/>
+<text class="reference-heading " x="400" y="123" text-anchor="middle">Bob</text>
+<circle class="reference-box tone-blue" cx="680" cy="116" r="55"/>
+<text class="reference-heading " x="680" y="123" text-anchor="middle">Charlie</text>
+<text class="reference-label " x="260" y="75" text-anchor="middle">Channel 1</text>
+<text class="reference-label " x="540" y="75" text-anchor="middle">Channel 2</text>
+<text class="reference-label " x="400" y="222" text-anchor="middle">Aman → Bob → Charlie</text>
+</svg>
+</figure>
+<p>HTLCs can help ensure that the linked payments either complete successfully or fail without an intermediary simply keeping the routed payment.</p>
+<h3><strong>8. Advantages</strong></h3>
+<ul>
+<li>Fast off-chain payments.</li>
+<li>Lower fees for many payments.</li>
+<li>Improved scalability.</li>
+<li>Supports micropayments.</li>
+<li>Reduces blockchain congestion.</li>
+<li>Enables repeated transactions through payment channels.</li>
+</ul>
+<h3><strong>9. Disadvantages</strong></h3>
+<ul>
+<li>Requires channel liquidity.</li>
+<li>Channel opening and closing require on-chain transactions.</li>
+<li>Payment routing can fail.</li>
+<li>More complex than ordinary Bitcoin payments.</li>
+<li>Requires monitoring or suitable monitoring services to handle outdated channel states.</li>
+</ul>
+<h3><strong>10. Bitcoin Blockchain vs Lightning Network</strong></h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Basis</th>
+<th>Bitcoin Blockchain</th>
+<th>Lightning Network</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Layer</td>
+<td>Layer 1</td>
+<td>Layer 2</td>
+</tr>
+<tr>
+<td>Transaction type</td>
+<td>On-chain</td>
+<td>Primarily off-chain</td>
+</tr>
+<tr>
+<td>Speed</td>
+<td>Depends on confirmation</td>
+<td>Often near-instant</td>
+</tr>
+<tr>
+<td>Fees</td>
+<td>On-chain transaction fees</td>
+<td>Usually smaller routing fees</td>
+</tr>
+<tr>
+<td>Scalability</td>
+<td>Limited by block capacity</td>
+<td>Higher through payment channels</td>
+</tr>
+<tr>
+<td>Settlement</td>
+<td>Directly on blockchain</td>
+<td>Final settlement on blockchain</td>
+</tr>
+<tr>
+<td>Micropayments</td>
+<td>Less efficient</td>
+<td>More suitable</td>
+</tr>
+<tr>
+<td>Liquidity</td>
+<td>Spendable UTXOs</td>
+<td>Funded payment channels</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="unit4-section-8"><strong>Important 2-Mark Questions</strong></h2>
+<ol>
+<li>
+<p>What is a Bitcoin payment?</p>
+</li>
+<li>
+<p>What is POS?</p>
+</li>
+<li>
+<p>What is a Bitcoin POS terminal?</p>
+</li>
+<li>
+<p>Give two examples of Bitcoin POS terminals.</p>
+</li>
+<li>
+<p>What is a Bitcoin payment processor?</p>
+</li>
+<li>
+<p>Give an example of a Bitcoin payment processor.</p>
+</li>
+<li>
+<p>What is URI?</p>
+</li>
+<li>
+<p>Which BIP defines Bitcoin URI?</p>
+</li>
+<li>
+<p>What is BIP70?</p>
+</li>
+<li>
+<p>Which certificates are used in BIP70?</p>
+</li>
+<li>
+<p>Name the three messages of BIP70.</p>
+</li>
+<li>
+<p>What is BIP71?</p>
+</li>
+<li>
+<p>What is BIP72?</p>
+</li>
+<li>
+<p>What is a MITM attack?</p>
+</li>
+<li>
+<p>What is BIP?</p>
+</li>
+<li>
+<p>Name the three types of BIPs.</p>
+</li>
+<li>
+<p>What is a Standard BIP?</p>
+</li>
+<li>
+<p>What is a Process BIP?</p>
+</li>
+<li>
+<p>What is an Informational BIP?</p>
+</li>
+<li>
+<p>What is Bitcoin's approximate throughput according to the PPT?</p>
+</li>
+<li>
+<p>What is the Lightning Network?</p>
+</li>
+<li>
+<p>What is a payment channel?</p>
+</li>
+<li>
+<p>What is HTLC?</p>
+</li>
+<li>
+<p>What is an off-chain transaction?</p>
+</li>
+<li>
+<p>What is a funding transaction?</p>
+</li>
+<li>
+<p>What is a soft fork?</p>
+</li>
+<li>
+<p>What is a hard fork?</p>
+</li>
+</ol>
+<h2 id="unit4-section-9"><strong>Most Important 10-Mark Questions</strong></h2>
+<section class="reference-figure unit4-checklist" data-widget="revision" aria-label="Revision checklist">
+<strong>Revision checklist</strong>
+<output data-revised>0/7 revised</output>
+<label><input type="checkbox"> <span>Explain Bitcoin payments with their working, components, advantages and disadvantages.</span></label>
+<label><input type="checkbox"> <span>Explain Bitcoin POS terminals and payment processors with suitable examples.</span></label>
+<label><input type="checkbox"> <span>Explain the BIP70 secure payment protocol with a sequence diagram and related BIPs.</span></label>
+<label><input type="checkbox"> <span>Define Bitcoin Improvement Proposals and explain their three types with examples.</span></label>
+<label><input type="checkbox"> <span>Explain innovation in Bitcoin, its requirements and methods of improvement.</span></label>
+<label><input type="checkbox"> <span>Explain the Lightning Network with architecture, working, advantages and disadvantages.</span></label>
+<label><input type="checkbox"> <span>Compare traditional on-chain Bitcoin payments with Lightning Network payments.</span></label>
+</section>
+<h2 id="unit4-section-10"><strong>Last-Minute Revision Sheet</strong></h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Remember</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>POS</td>
+<td>Point of Sale</td>
+</tr>
+<tr>
+<td>Payment processor</td>
+<td>BitPay</td>
+</tr>
+<tr>
+<td>Bitcoin URI</td>
+<td>BIP21</td>
+</tr>
+<tr>
+<td>Secure payment protocol</td>
+<td>BIP70</td>
+</tr>
+<tr>
+<td>Certificates</td>
+<td>X.509</td>
+</tr>
+<tr>
+<td>BIP70 messages</td>
+<td>PaymentRequest, Payment, PaymentACK</td>
+</tr>
+<tr>
+<td>BIP71</td>
+<td>MIME types</td>
+</tr>
+<tr>
+<td>BIP72</td>
+<td>URI extensions</td>
+</tr>
+<tr>
+<td>BIP</td>
+<td>Bitcoin Improvement Proposal</td>
+</tr>
+<tr>
+<td>BIP types</td>
+<td>Standard, Process, Informational</td>
+</tr>
+<tr>
+<td>Bitcoin throughput</td>
+<td>Approximately 3–7 TPS</td>
+</tr>
+<tr>
+<td>Lightning Network</td>
+<td>Layer 2</td>
+</tr>
+<tr>
+<td>Lightning payments</td>
+<td>Off-chain</td>
+</tr>
+<tr>
+<td>Lightning mechanism</td>
+<td>Payment channels</td>
+</tr>
+<tr>
+<td>HTLC</td>
+<td>Hashed Timelock Contract</td>
+</tr>
+<tr>
+<td>Transaction fee</td>
+<td>Inputs − Outputs</td>
+</tr>
+<tr>
+<td>SegWit</td>
+<td>Soft fork</td>
+</tr>
+<tr>
+<td>Bitcoin Cash</td>
+<td>Hard fork</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Source coverage:</strong> I followed your teacher's <em>Bitcoin client and payment (1).pptx</em> and <em>Mastering Blockchain</em>, Chapter 7, pages 241–243. The detailed Lightning channel lifecycle, HTLC explanation, numerical examples, individual BIP examples and simplified diagrams are supplementary explanations for preparing complete 10-mark answers. BIP70 is presented according to the historical course material. Bitcoin Clients and APIs remain excluded.</p>
+<p><strong>Module 3 completed</strong></p>
+<p class="unit4-stat"><strong>75%</strong></p>
+<p>3 of 4 modules completed</p>
+<p>Module 1 – The Bitcoin Network</p>
+<p>Completed</p>
+<p>Module 2 – Bitcoin Wallets</p>
+<p>Completed</p>
+<p>Module 3 – Bitcoin Payments and Innovation</p>
+<p>Completed</p>
+<p>Module 4 – Advanced Protocols and Bitcoin Trading</p>
+<p>Pending</p>
+<p><strong>Up next: Module 4 – Advanced Protocols and Bitcoin Trading</strong></p>
+<p>SegWit, transaction malleability, block weight numericals, Bitcoin Cash, Bitcoin Unlimited, Bitcoin Gold, cryptocurrency exchanges, order books, market orders and limit orders.</p>
+<p><a class="pn-btn" href="blockchain-module-17.html">NEXT – Start Final Module</a></p>
+    </article>
+    <div class="module-content unit4-old" id="old-unit4-notes">
 <p>Module 3</p>
 <p>Beginner-friendly, theory focused</p>
 <p>In Module 1, we studied how the Bitcoin network works. In Module 2, we studied wallets, private keys and Bitcoin addresses.</p>
@@ -2172,14 +3207,15 @@ th {
         
     </div>
 
-    <div class="prev-next">
+    <nav class="prev-next" aria-label="Module navigation">
         <a class="pn-btn" href="blockchain-module-15.html">&larr; Module 15</a>
-        <a class="pn-reader" href="blockchain.html">📋 Blockchain Hub</a>
+        <a class="pn-reader" href="blockchain.html#unit-4">Blockchain Hub</a>
         <a class="pn-btn" href="blockchain-module-17.html">Module 17 &rarr;</a>
-    </div>
+    </nav>
 
 </div>
 
 <script src="shared.js"></script>
+<script src="blockchain-unit4.js"></script>
 </body>
 </html>

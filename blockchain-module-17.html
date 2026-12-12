@@ -3,11 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Module 17: Innovation in Bitcoin and Advanced Protocols — Blockchain Study Guide</title>
-    <meta name="description" content="Blockchain &amp; Cryptography study guide — Unit IV — Module 17 of 25 — Innovation in Bitcoin and Advanced Protocols: Bitcoin Improvement Proposals (BIP standards, informational, process), soft forks vs hard forks, scalability, transaction malleability, Segregated Witness (SegWit BIP141, 4M weight units, bc1 Bech32), Bitcoin Cash (BCH 8MB), Bitcoin Unlimited, Bitcoin Gold (Equihash), and the Lightning Network Layer-2 3-stage payment lifecycle.">
+    <title>Unit IV · Advanced Protocols and Bitcoin Trading — Blockchain Study Guide</title>
+    <meta name="description" content="Unit IV Blockchain study notes on Advanced Protocols and Bitcoin Trading. Includes the new and previous editions.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="shared.css">
+    <link rel="stylesheet" href="blockchain-visuals.css">
+    <link rel="stylesheet" href="blockchain-unit4.css">
+    <script>if (new URLSearchParams(location.search).get("notes") === "old") document.documentElement.dataset.notesEdition = "old";</script>
 
     <!-- MathJax for LaTeX rendering -->
     <script>
@@ -312,9 +315,9 @@ th {
         <div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #0284c7; padding: 4px 14px; text-transform: uppercase;">Unit IV (Mods 14–18)</div>
         <a href="blockchain-module-14.html">Module 14: The Bitcoin Network</a>
         <a href="blockchain-module-15.html">Module 15: Bitcoin Wallets</a>
-        <a href="blockchain-module-16.html">Module 16: Bitcoin Payments</a>
-        <a href="blockchain-module-17.html">Module 17: Innovation in Bitcoin and Advanced Protocols</a>
-        <a href="blockchain-module-18.html">Module 18: Bitcoin Investment, Buying and Selling Bitcoin</a>
+        <a href="blockchain-module-16.html">Module 16: Bitcoin Payments and Innovation</a>
+        <a href="blockchain-module-17.html">Module 17: Advanced Protocols and Bitcoin Trading</a>
+        <a href="blockchain-module-18.html">Module 18: Old Notes: Bitcoin Investment, Buying and Selling Bitcoin</a>
         <div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #0284c7; padding: 4px 14px; text-transform: uppercase;">Unit V (Mods 19–22)</div>
         <a href="blockchain-module-19.html">Module 19: Alternative Coins: Foundations</a>
         <a href="blockchain-module-20.html">Module 20: Alternative Coins: Development</a>
@@ -386,8 +389,8 @@ th {
 <div class="page-container">
 
     <div class="module-banner">
-        <div class="module-badge">Unit IV — Module 17 of 25 — Innovation in Bitcoin and Advanced Protocols</div>
-        <h1 class="module-banner-title">Innovation in Bitcoin and Advanced Protocols</h1>
+        <div class="module-badge"><span class="unit4-new">Unit IV · Module 4 of 4</span><span class="unit4-old">Unit IV — Module 17 of 25 — Innovation in Bitcoin and Advanced Protocols</span></div>
+        <h1 class="module-banner-title"><span class="unit4-new">Advanced Protocols and Bitcoin Trading</span><span class="unit4-old">Innovation in Bitcoin and Advanced Protocols</span></h1>
     </div>
 
     <div class="nav-toggle">
@@ -414,9 +417,9 @@ th {
 <div class="nav-unit-header" style="font-weight: 800; font-size: 11.5px; text-transform: uppercase; color: #0284c7; margin: 12px 0 6px 4px; letter-spacing: 0.5px; break-inside: avoid;">Unit IV: Bitcoin Network, Wallets, Payments & Economics</div>
 <a class="nav-item" href="blockchain-module-14.html">14. The Bitcoin Network</a>
 <a class="nav-item" href="blockchain-module-15.html">15. Bitcoin Wallets</a>
-<a class="nav-item" href="blockchain-module-16.html">16. Bitcoin Payments</a>
+<a class="nav-item" href="blockchain-module-16.html">16. Bitcoin Payments and Innovation</a>
 <span class="nav-item current">17. Innovation in Bitcoin and Advanced Protocols</span>
-<a class="nav-item" href="blockchain-module-18.html">18. Bitcoin Investment, Buying and Selling Bitcoin</a>
+<a class="nav-item" href="blockchain-module-18.html">18. Old Notes: Bitcoin Investment, Buying and Selling Bitcoin</a>
 <div class="nav-unit-header" style="font-weight: 800; font-size: 11.5px; text-transform: uppercase; color: #0284c7; margin: 12px 0 6px 4px; letter-spacing: 0.5px; break-inside: avoid;">Unit V: Alternative Coins &amp; Smart Contracts</div>
 <a class="nav-item" href="blockchain-module-19.html">19. Alternative Coins: Foundations</a>
 <a class="nav-item" href="blockchain-module-20.html">20. Alternative Coins: Development</a>
@@ -429,7 +432,1229 @@ th {
         </div>
     </div>
 
-    <div class="module-content">
+    <nav class="unit4-editions" aria-label="Notes edition">
+        <a href="blockchain-module-17.html" class="unit4-edition-new">New Notes</a>
+        <a href="blockchain-module-17.html?notes=old" class="unit4-edition-old">Old Notes</a>
+    </nav>
+<p class="unit4-old unit4-archive-link">Previous edition: <a href="blockchain-module-18.html">Bitcoin Investment, Buying and Selling Bitcoin (Module 18)</a></p>
+    <article class="module-content unit4-new">
+<details class="unit4-toc"><summary>On this page</summary><ul><li><a href="#unit4-section-1"><strong>Topic 1: Advanced Bitcoin Protocols</strong></a></li><li><a href="#unit4-section-2"><strong>Topic 2: Transaction Malleability</strong></a></li><li><a href="#unit4-section-3"><strong>Topic 3: Segregated Witness (SegWit)</strong></a></li><li><a href="#unit4-section-4"><strong>Topic 4: SegWit Block Weight and Numericals</strong></a></li><li><a href="#unit4-section-5"><strong>Topic 5: Four Types of SegWit Transactions</strong></a></li><li><a href="#unit4-section-6"><strong>Topic 6: Bitcoin Cash (BCH)</strong></a></li><li><a href="#unit4-section-7"><strong>Topic 7: Bitcoin Unlimited (BU)</strong></a></li><li><a href="#unit4-section-8"><strong>Topic 8: Bitcoin Gold (BTG)</strong></a></li><li><a href="#unit4-section-9"><strong>Most Important Comparison: Advanced Bitcoin Protocols</strong></a></li><li><a href="#unit4-section-10"><strong>Topic 9: Bitcoin Investment and Buying and Selling Bitcoin</strong></a></li><li><a href="#unit4-section-11"><strong>Topic 10: Bitcoin Order Book</strong></a></li><li><a href="#unit4-section-12"><strong>Topic 11: Market Order and Limit Order</strong></a></li><li><a href="#unit4-section-13"><strong>Important 2-Mark Questions</strong></a></li><li><a href="#unit4-section-14"><strong>Most Important 10-Mark Questions</strong></a></li><li><a href="#unit4-section-15"><strong>Last-Minute Formula Sheet</strong></a></li><li><a href="#unit4-section-16"><strong>Unit IV – Successfully Completed</strong></a></li></ul></details>
+<p>CSE436 Blockchain</p>
+<p>Final module</p>
+<p>This is the final module of your updated Unit IV syllabus. We will cover transaction malleability, Segregated Witness (SegWit), Bitcoin Cash, Bitcoin Unlimited, Bitcoin Gold, Bitcoin investment and buying and selling Bitcoin.</p>
+<p><strong>Most important topics for 10 marks:</strong> SegWit, transaction malleability and comparison of advanced Bitcoin protocols.</p>
+<h2 id="unit4-section-1"><strong>Topic 1: Advanced Bitcoin Protocols</strong></h2>
+<h3><strong>1. Definition (2 marks)</strong></h3>
+<p>Advanced Bitcoin protocols are improvements or modifications introduced to overcome the scalability, performance, security and decentralization limitations of the original Bitcoin protocol.</p>
+<h3><strong>2. Why Advanced Protocols Are Required</strong></h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Low throughput</td>
+<td>Bitcoin processes approximately 3–7 transactions per second.</td>
+</tr>
+<tr>
+<td>Limited block capacity</td>
+<td>Restricts the number of transactions in a block.</td>
+</tr>
+<tr>
+<td>Transaction malleability</td>
+<td>Transaction identifiers may be modified before confirmation in certain circumstances.</td>
+</tr>
+<tr>
+<td>Mining centralization</td>
+<td>Concentration of mining power among large miners.</td>
+</tr>
+<tr>
+<td>Network congestion</td>
+<td>Causes delays and potentially higher transaction fees.</td>
+</tr>
+</tbody>
+</table></div>
+<h3><strong>3. Major Advanced Protocols</strong></h3>
+<figure class="reference-figure" id="u4-advanced-protocols" tabindex="0">
+<svg viewBox="0 0 800 436" role="img" aria-labelledby="u4-advanced-protocols-title">
+<title id="u4-advanced-protocols-title">Four advanced Bitcoin protocols</title>
+<polyline class="reference-line  " points="400,92 400,278"/>
+<polyline class="reference-line  " points="200,134 200,175"/>
+<polyline class="reference-line  " points="600,134 600,175"/>
+<polyline class="reference-line  " points="200,134 600,134"/>
+<polyline class="reference-line  " points="200,278 200,316"/>
+<polyline class="reference-line  " points="600,278 600,316"/>
+<polyline class="reference-line  " points="200,278 600,278"/>
+<rect class="reference-box tone-blue" x="210" y="16" width="380" height="76" rx="11"/>
+<text class="reference-heading " x="400.0" y="61.0" text-anchor="middle">Advanced Protocols</text>
+<rect class="reference-box tone-blue" x="25" y="175" width="350" height="95" rx="11"/>
+<text class="reference-heading " x="200.0" y="217.0" text-anchor="middle">SegWit</text>
+<text class="reference-label " x="200.0" y="242.0" text-anchor="middle">Security &amp; capacity</text>
+<rect class="reference-box tone-blue" x="425" y="175" width="350" height="95" rx="11"/>
+<text class="reference-heading " x="600.0" y="217.0" text-anchor="middle">Bitcoin Cash</text>
+<text class="reference-label " x="600.0" y="242.0" text-anchor="middle">Larger blocks</text>
+<rect class="reference-box tone-blue" x="25" y="316" width="350" height="95" rx="11"/>
+<text class="reference-heading " x="200.0" y="358.0" text-anchor="middle">Bitcoin Unlimited</text>
+<text class="reference-label " x="200.0" y="383.0" text-anchor="middle">Flexible block size</text>
+<rect class="reference-box tone-blue" x="425" y="316" width="350" height="95" rx="11"/>
+<text class="reference-heading " x="600.0" y="358.0" text-anchor="middle">Bitcoin Gold</text>
+<text class="reference-label " x="600.0" y="383.0" text-anchor="middle">Mining decentralization</text>
+</svg>
+</figure>
+<h2 id="unit4-section-2"><strong>Topic 2: Transaction Malleability</strong></h2>
+<p><strong>Important for both 2-mark and 10-mark questions.</strong></p>
+<h3><strong>1. Definition</strong></h3>
+<p>Transaction malleability is a property of Bitcoin transactions in which certain transaction data can be modified before confirmation, resulting in a different transaction ID (TXID) without changing the intended payment.</p>
+<h3><strong>2. Why Does It Occur?</strong></h3>
+<p>In legacy Bitcoin transactions, signature information is included in the data used to calculate the transaction ID.</p>
+<div class="math-display">\[TXID=SHA256(SHA256(Transaction))\]</div>
+<p>If the signature representation is modified in a way that remains valid, the transaction hash may change.</p>
+<h3><strong>3. Working of Transaction Malleability</strong></h3>
+<figure class="reference-figure" id="u4-malleability" tabindex="0">
+<svg viewBox="0 0 800 395" role="img" aria-labelledby="u4-malleability-title">
+<title id="u4-malleability-title">Two valid signature representations can yield different transaction IDs for the same payment</title>
+<text class="reference-heading tone-red" x="400" y="338" text-anchor="middle">TXID 1 ≠ TXID 2</text>
+<text class="reference-label " x="400" y="373" text-anchor="middle">Payment remains unchanged</text>
+<text class="reference-heading " x="200" y="38" text-anchor="middle">Original transaction</text>
+<rect class="reference-box tone-blue" x="25" y="61" width="350" height="62" rx="11"/>
+<text class="reference-heading " x="200.0" y="99.0" text-anchor="middle">Same payment data</text>
+<rect class="reference-box tone-green" x="25" y="133" width="350" height="62" rx="11"/>
+<text class="reference-heading " x="200.0" y="171.0" text-anchor="middle">Signature A</text>
+<polyline class="reference-line  " points="200,195 200,246"/>
+<polyline class="reference-line  " points="206.0,235.0 200,246 194.0,235.0"/>
+<text class="reference-label " x="250" y="224" text-anchor="middle">Hash</text>
+<rect class="reference-box tone-green" x="25" y="246" width="350" height="62" rx="11"/>
+<text class="reference-heading " x="200.0" y="284.0" text-anchor="middle">TXID 1</text>
+<text class="reference-heading " x="600" y="38" text-anchor="middle">Modified transaction</text>
+<rect class="reference-box tone-blue" x="425" y="61" width="350" height="62" rx="11"/>
+<text class="reference-heading " x="600.0" y="99.0" text-anchor="middle">Same payment data</text>
+<rect class="reference-box tone-amber" x="425" y="133" width="350" height="62" rx="11"/>
+<text class="reference-heading " x="600.0" y="171.0" text-anchor="middle">Modified signature A′</text>
+<polyline class="reference-line  " points="600,195 600,246"/>
+<polyline class="reference-line  " points="606.0,235.0 600,246 594.0,235.0"/>
+<text class="reference-label " x="650" y="224" text-anchor="middle">Hash</text>
+<rect class="reference-box tone-amber" x="425" y="246" width="350" height="62" rx="11"/>
+<text class="reference-heading " x="600.0" y="284.0" text-anchor="middle">TXID 2</text>
+</svg>
+</figure>
+<h3><strong>4. Problems Caused by Transaction Malleability</strong></h3>
+<ul>
+<li>Incorrect transaction tracking.</li>
+<li>Problems with dependent unconfirmed transactions.</li>
+<li>Payment processing difficulties.</li>
+<li>Denial-of-service risks.</li>
+<li>Difficulties implementing off-chain payment channels.</li>
+</ul>
+<h3><strong>5. Solution</strong></h3>
+<p>Segregated Witness solves witness-related transaction malleability by separating signature information from the data used to calculate the traditional transaction ID.</p>
+<p><span class="ref-pill">Mastering_Blockchain_Third_Edition (1).pdf</span></p>
+<h2 id="unit4-section-3"><strong>Topic 3: Segregated Witness (SegWit)</strong></h2>
+<p><strong>Most important 10-mark topic of Module 4.</strong></p>
+<h3><strong>1. Definition</strong></h3>
+<p>Segregated Witness is a soft fork-based upgrade of the Bitcoin protocol that separates witness data, including digital signatures, from the traditional transaction structure to improve security, scalability and transaction capacity.</p>
+<h3><strong>2. Important Facts</strong></h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Full form</td>
+<td>Segregated Witness</td>
+</tr>
+<tr>
+<td>Abbreviation</td>
+<td>SegWit</td>
+</tr>
+<tr>
+<td>Fork type</td>
+<td>Soft fork</td>
+</tr>
+<tr>
+<td>Activation date</td>
+<td>24 August 2017</td>
+</tr>
+<tr>
+<td>Activation block</td>
+<td>481824</td>
+</tr>
+<tr>
+<td>Related proposals</td>
+<td>BIP141, BIP143, BIP144, BIP145</td>
+</tr>
+<tr>
+<td>Maximum block weight</td>
+<td>4,000,000 weight units</td>
+</tr>
+<tr>
+<td>Native address encoding</td>
+<td>Bech32 for version 0 witness addresses</td>
+</tr>
+</tbody>
+</table></div>
+<h3><strong>3. Architecture of SegWit</strong></h3>
+<figure class="reference-figure" id="u4-segwit-structure" tabindex="0">
+<svg viewBox="0 0 800 425" role="img" aria-labelledby="u4-segwit-structure-title">
+<title id="u4-segwit-structure-title">Legacy transaction ID covers signatures, while SegWit keeps witness data outside its traditional transaction ID</title>
+<text class="reference-heading " x="400" y="37" text-anchor="middle">Legacy transaction</text>
+<text class="reference-heading " x="400" y="247" text-anchor="middle">SegWit transaction</text>
+<polyline class="reference-line  " points="25,147 25,166 775,166 775,147"/>
+<text class="reference-label " x="400" y="194" text-anchor="middle">All legacy transaction data used for TXID</text>
+<polyline class="reference-line  " points="400,205 400,224"/>
+<polyline class="reference-line  " points="406.0,213.0 400,224 394.0,213.0"/>
+<polyline class="reference-line tone-green " points="25,355 25,373 625,373 625,355"/>
+<text class="reference-label tone-green" x="325" y="403" text-anchor="middle">Data used for TXID</text>
+<text class="reference-label tone-amber" x="705" y="385" text-anchor="middle">Separate witness</text>
+<rect class="reference-box tone-blue" x="25" y="61" width="145" height="75"/><text class="reference-label " x="97.5" y="105" text-anchor="middle">Version</text>
+<rect class="reference-box tone-blue" x="170" y="61" width="150" height="75"/><text class="reference-label " x="245.0" y="105" text-anchor="middle">Inputs</text>
+<rect class="reference-box tone-amber" x="320" y="61" width="180" height="75"/><text class="reference-label " x="410.0" y="105" text-anchor="middle">Signatures</text>
+<rect class="reference-box tone-blue" x="500" y="61" width="150" height="75"/><text class="reference-label " x="575.0" y="105" text-anchor="middle">Outputs</text>
+<rect class="reference-box tone-blue" x="650" y="61" width="125" height="75"/><text class="reference-label " x="712.5" y="105" text-anchor="middle">Time</text>
+<rect class="reference-box tone-blue" x="25" y="268" width="150" height="75"/><text class="reference-label " x="100.0" y="312" text-anchor="middle">Version</text>
+<rect class="reference-box tone-blue" x="175" y="268" width="155" height="75"/><text class="reference-label " x="252.5" y="312" text-anchor="middle">Inputs</text>
+<rect class="reference-box tone-blue" x="330" y="268" width="165" height="75"/><text class="reference-label " x="412.5" y="312" text-anchor="middle">Outputs</text>
+<rect class="reference-box tone-blue" x="495" y="268" width="130" height="75"/><text class="reference-label " x="560.0" y="312" text-anchor="middle">Time</text>
+<rect class="reference-box tone-amber" x="645" y="268" width="130" height="75"/><text class="reference-label " x="710.0" y="312" text-anchor="middle">Witness</text>
+<p></svg><figcaption>Simplified conceptual structure, not the exact serialized byte order.</figcaption></p>
+</figure>
+<h3><strong>4. Working of SegWit</strong></h3>
+<ol>
+<li>A user creates a Bitcoin transaction.</li>
+<li>Signature and other witness information are stored in a separate witness structure.</li>
+<li>The traditional transaction ID is calculated without witness data.</li>
+<li>SegWit-aware nodes verify both transaction data and witness information.</li>
+<li>Witness bytes receive a lower weight than non-witness bytes.</li>
+<li>More transactions can potentially fit within the block weight limit.</li>
+</ol>
+<p><strong>Important:</strong> SegWit does not eliminate digital signatures. It separates them from the traditional TXID calculation.</p>
+<h3><strong>5. TXID vs WTXID</strong></h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Identifier</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TXID</td>
+<td>Transaction identifier calculated without witness serialization.</td>
+</tr>
+<tr>
+<td>WTXID</td>
+<td>Witness transaction identifier calculated including witness serialization.</td>
+</tr>
+</tbody>
+</table></div>
+<p>This distinction explains why witness modifications do not change the traditional TXID.</p>
+<h3><strong>6. Six Major Improvements of SegWit</strong></h3>
+<p>Your teacher's PPT specifically emphasizes these improvements. </p>
+<p><span class="ref-pill">Bitcoin client and payment (1).pptx</span></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Improvement</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Transaction malleability fix</td>
+<td>Separates signature data from TXID calculation.</td>
+</tr>
+<tr>
+<td>Bandwidth efficiency</td>
+<td>Clients that do not require witness data can avoid downloading it.</td>
+</tr>
+<tr>
+<td>Faster signature verification</td>
+<td>BIP143 introduces an improved signature hashing algorithm.</td>
+</tr>
+<tr>
+<td>Script versioning</td>
+<td>Allows easier future upgrades to Bitcoin Script.</td>
+</tr>
+<tr>
+<td>Increased block capacity</td>
+<td>Introduces a block weight limit instead of only a byte-size limit.</td>
+</tr>
+<tr>
+<td>Improved address format</td>
+<td>Bech32 addresses provide better readability and error detection.</td>
+</tr>
+</tbody>
+</table></div>
+<h4><strong>Signature Verification Complexity</strong></h4>
+<p>The improved hashing mechanism described in BIP143 reduces repeated hashing work for transactions with many inputs.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Legacy hashing</th>
+<th>Improved hashing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>O(n²)</td>
+<td>O(n)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Here, <span class="math-inline">\(n\)</span> represents the number of transaction inputs.</p>
+<h3><strong>7. BIPs Related to SegWit</strong></h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>BIP</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BIP141</td>
+<td>SegWit consensus rules</td>
+</tr>
+<tr>
+<td>BIP143</td>
+<td>Improved signature verification hashing</td>
+</tr>
+<tr>
+<td>BIP144</td>
+<td>Peer-to-peer witness serialization and communication</td>
+</tr>
+<tr>
+<td>BIP145</td>
+<td>SegWit support in block template generation</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="unit4-section-4"><strong>Topic 4: SegWit Block Weight and Numericals</strong></h2>
+<p><strong>Most important numerical topic from this module.</strong></p>
+<h3><strong>1. Block Weight Formula</strong></h3>
+<p>According to your textbook:</p>
+<div class="math-display">\[\boxed{Weight=3B+T}\]</div>
+<p>Where:</p>
+<ul>
+<li><span class="math-inline">\(B\)</span> = transaction size without witness data.</li>
+<li><span class="math-inline">\(T\)</span> = total transaction size including witness data.</li>
+</ul>
+<p>Since:</p>
+<div class="math-display">\[T=B+W\]</div>
+<p>Where <span class="math-inline">\(W\)</span> is the additional witness serialization size.</p>
+<p>Therefore:</p>
+<div class="math-display">\[\boxed{Weight=4B+W}\]</div>
+<p>Maximum block weight:</p>
+<div class="math-display">\[\boxed{4,000,000\ WU}\]</div>
+<p>WU stands for Weight Units.</p>
+<p><span class="ref-pill">Mastering_Blockchain_Third_Edition (1).pdf</span></p>
+<h3><strong>2. Virtual Transaction Size</strong></h3>
+<p>Virtual size is a useful supplementary calculation based on transaction weight.</p>
+<div class="math-display">\[\boxed{vSize=\left\lceil\frac{Weight}{4}\right\rceil}\]</div>
+<p>The unit is virtual bytes (vB).</p>
+<h3><strong>Numerical 1: Calculate Transaction Weight</strong></h3>
+<p><strong>Question:</strong> A SegWit transaction has a base size of 200 bytes and a total size of 350 bytes. Calculate its weight.</p>
+<p><strong>Solution:</strong></p>
+<div class="math-display">\[Weight=3B+T\]</div>
+<div class="math-display">\[=3(200)+350\]</div>
+<div class="math-display">\[=600+350\]</div>
+<div class="math-display">\[\boxed{950\ WU}\]</div>
+<p>Virtual size:</p>
+<div class="math-display">\[vSize=\left\lceil\frac{950}{4}\right\rceil\]</div>
+<div class="math-display">\[\boxed{238\ vB}\]</div>
+<h3><strong>Numerical 2: Calculate Maximum Transactions</strong></h3>
+<p><strong>Question:</strong> Each transaction has a weight of 1,000 WU. How many such transactions can theoretically fit within the maximum Bitcoin block weight?</p>
+<div class="math-display">\[N=\frac{Maximum\ block\ weight}{Transaction\ weight}\]</div>
+<div class="math-display">\[N=\frac{4,000,000}{1000}\]</div>
+<div class="math-display">\[\boxed{4000\ transactions}\]</div>
+<p>This theoretical calculation ignores block overhead and the coinbase transaction.</p>
+<h3><strong>Numerical 3: Legacy vs SegWit Transaction</strong></h3>
+<p>Consider two transactions, each having a total size of 400 bytes.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Legacy</th>
+<th>SegWit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Base size</td>
+<td>400 bytes</td>
+<td>200 bytes</td>
+</tr>
+<tr>
+<td>Additional witness size</td>
+<td>0 bytes</td>
+<td>200 bytes</td>
+</tr>
+<tr>
+<td>Total size</td>
+<td>400 bytes</td>
+<td>400 bytes</td>
+</tr>
+<tr>
+<td>Weight</td>
+<td>1,600 WU</td>
+<td>1,000 WU</td>
+</tr>
+<tr>
+<td>Virtual size</td>
+<td>400 vB</td>
+<td>250 vB</td>
+</tr>
+</tbody>
+</table></div>
+<p>Percentage reduction in weight:</p>
+<div class="math-display">\[=\frac{1600-1000}{1600}\times100\]</div>
+<div class="math-display">\[\boxed{37.5\%}\]</div>
+<figure class="reference-figure reference-bars"><figcaption>Transaction weight comparison</figcaption><div class="reference-bar-row"><span>Legacy</span><span class="reference-track" aria-hidden="true"><span class="tone-slate" style="--bar-size:100%"></span></span><strong>1,600 WU</strong></div><div class="reference-bar-row"><span>SegWit</span><span class="reference-track" aria-hidden="true"><span class="tone-green" style="--bar-size:62.5%"></span></span><strong>1,000 WU</strong></div><figcaption>37.5% lower weight in this illustrative example.</figcaption></figure>
+<h3><strong>Interactive SegWit Numerical Calculator</strong></h3>
+<section class="reference-figure unit4-widget" data-widget="segwit" aria-label="Interactive SegWit numerical calculator">
+<label>Base transaction size <output data-base-label>200 bytes</output><input type="range" min="60" max="1000" value="200" data-base></label>
+<label>Additional witness size <output data-witness-label>150 bytes</output><input type="range" min="0" max="1000" value="150" data-witness></label>
+<div class="unit4-stats"><div>Total size<output data-total>350 bytes</output></div><div>Transaction weight<output data-weight>950 WU</output></div><div>Virtual size<output data-virtual>238 vB</output></div><div>Theoretical block capacity<output data-capacity>4,210</output></div></div>
+<p class="unit4-output" data-formula>Weight = 4(200) + 150 = 950</p>
+<div class="unit4-split unit4-weight" aria-hidden="true" style="--share:84.21%"></div>
+<p><span class="tone-blue">■</span> Base weight <span class="tone-amber">■</span> Witness weight</p>
+<button type="button" data-reset>Reset example</button>
+</section>
+<h2 id="unit4-section-5"><strong>Topic 5: Four Types of SegWit Transactions</strong></h2>
+<p><strong>Very important 10-mark question:</strong> Explain the four transaction types introduced by SegWit.</p>
+<h3><strong>1. P2WPKH</strong></h3>
+<p><strong>Pay to Witness Public Key Hash</strong></p>
+<p>It is similar to the traditional P2PKH transaction, but the signature and public key are moved to the witness field.</p>
+<h4><strong>Traditional P2PKH locking script</strong></h4>
+<pre><code>OP_DUP OP_HASH160 &lt;pubKeyHash&gt;
+OP_EQUALVERIFY OP_CHECKSIG
+</code></pre>
+<h4><strong>P2WPKH locking script</strong></h4>
+<pre><code>OP_0 &lt;pubKeyHash&gt;
+</code></pre>
+<h4><strong>Features</strong></h4>
+<ul>
+<li>Uses a 20-byte public key hash.</li>
+<li>Native ScriptSig is empty.</li>
+<li>Signature and public key are stored in the witness.</li>
+<li>Reduces transaction weight.</li>
+</ul>
+<h3><strong>2. P2SH-P2WPKH</strong></h3>
+<p><strong>Pay to Script Hash – Pay to Witness Public Key Hash</strong></p>
+<p>This transaction type nests a P2WPKH witness program inside a traditional P2SH structure.</p>
+<h4><strong>Purpose</strong></h4>
+<ul>
+<li>Supports compatibility with older wallet software.</li>
+<li>Provides SegWit benefits.</li>
+<li>Uses a traditional P2SH-style payment destination.</li>
+</ul>
+<h3><strong>3. P2WSH</strong></h3>
+<p><strong>Pay to Witness Script Hash</strong></p>
+<p>It is similar to traditional P2SH, but the signature and witness script are stored in the witness field.</p>
+<h4><strong>Locking script</strong></h4>
+<pre><code>OP_0 &lt;scriptHash&gt;
+</code></pre>
+<h4><strong>Features</strong></h4>
+<ul>
+<li>Uses a 32-byte SHA-256 script hash.</li>
+<li>Native ScriptSig is empty.</li>
+<li>Supports complex scripts and multisignature arrangements.</li>
+<li>Reduces the weight of witness information.</li>
+</ul>
+<h3><strong>4. P2SH-P2WSH</strong></h3>
+<p><strong>Pay to Script Hash – Pay to Witness Script Hash</strong></p>
+<p>It nests a P2WSH witness program inside a traditional P2SH structure to support compatibility with legacy payment infrastructure.</p>
+<h3><strong>5. Comparison</strong></h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Hash size of witness program</th>
+<th>Structure</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P2WPKH</td>
+<td>20 bytes</td>
+<td>Native SegWit</td>
+</tr>
+<tr>
+<td>P2SH-P2WPKH</td>
+<td>20 bytes</td>
+<td>Nested SegWit</td>
+</tr>
+<tr>
+<td>P2WSH</td>
+<td>32 bytes</td>
+<td>Native SegWit</td>
+</tr>
+<tr>
+<td>P2SH-P2WSH</td>
+<td>32 bytes</td>
+<td>Nested SegWit</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="reference-figure" id="u4-segwit-types" tabindex="0">
+<svg viewBox="0 0 800 345" role="img" aria-labelledby="u4-segwit-types-title">
+<title id="u4-segwit-types-title">Native and P2SH-wrapped public key hash and script hash witness programs</title>
+<rect class="reference-box tone-blue" x="25" y="20" width="360" height="142" rx="13"/><text class="reference-heading " x="205" y="53" text-anchor="middle">P2WPKH</text>
+<rect class="reference-box tone-green" x="53" y="95" width="304" height="49" rx="11"/>
+<text class="reference-heading " x="205.0" y="126.5" text-anchor="middle">Public key hash</text>
+<rect class="reference-box tone-amber" x="415" y="20" width="360" height="142" rx="13"/><text class="reference-heading " x="595" y="53" text-anchor="middle">P2SH-P2WPKH</text>
+<text class="reference-label " x="595" y="79" text-anchor="middle">P2SH wrapper</text>
+<rect class="reference-box tone-green" x="443" y="95" width="304" height="49" rx="11"/>
+<text class="reference-heading " x="595.0" y="126.5" text-anchor="middle">Public key hash</text>
+<rect class="reference-box tone-blue" x="25" y="183" width="360" height="142" rx="13"/><text class="reference-heading " x="205" y="216" text-anchor="middle">P2WSH</text>
+<rect class="reference-box tone-green" x="53" y="258" width="304" height="49" rx="11"/>
+<text class="reference-heading " x="205.0" y="289.5" text-anchor="middle">Script hash</text>
+<rect class="reference-box tone-amber" x="415" y="183" width="360" height="142" rx="13"/><text class="reference-heading " x="595" y="216" text-anchor="middle">P2SH-P2WSH</text>
+<text class="reference-label " x="595" y="242" text-anchor="middle">P2SH wrapper</text>
+<rect class="reference-box tone-green" x="443" y="258" width="304" height="49" rx="11"/>
+<text class="reference-heading " x="595.0" y="289.5" text-anchor="middle">Script hash</text>
+</svg>
+</figure>
+<p><span class="ref-pill">Mastering_Blockchain_Third_Edition (1).pdf</span></p>
+<p><span class="ref-pill">Mastering_Blockchain_Third_Edition (1).pdf</span></p>
+<p><span class="ref-pill">Bitcoin client and payment (1).pptx</span></p>
+<h2 id="unit4-section-6"><strong>Topic 6: Bitcoin Cash (BCH)</strong></h2>
+<h3><strong>1. Definition</strong></h3>
+<p>Bitcoin Cash is a cryptocurrency created through a hard fork of Bitcoin to improve on-chain transaction capacity by increasing the block size limit.</p>
+<h3><strong>2. Main Features</strong></h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Bitcoin Cash</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Symbol</td>
+<td>BCH</td>
+</tr>
+<tr>
+<td>Fork type</td>
+<td>Hard fork</td>
+</tr>
+<tr>
+<td>Introduction</td>
+<td>2017</td>
+</tr>
+<tr>
+<td>Initial block size limit</td>
+<td>8 MB</td>
+</tr>
+<tr>
+<td>Consensus</td>
+<td>Proof of Work</td>
+</tr>
+<tr>
+<td>Mining algorithm</td>
+<td>SHA-256</td>
+</tr>
+<tr>
+<td>Mining hardware</td>
+<td>ASIC</td>
+</tr>
+<tr>
+<td>Main objective</td>
+<td>Increased transaction throughput</td>
+</tr>
+</tbody>
+</table></div>
+<h3><strong>3. Working</strong></h3>
+<figure class="reference-figure" id="u4-bitcoin-cash-fork" tabindex="0">
+<svg viewBox="0 0 800 343" role="img" aria-labelledby="u4-bitcoin-cash-fork-title">
+<title id="u4-bitcoin-cash-fork-title">Bitcoin Cash and Bitcoin share history until the hard fork</title>
+<text class="reference-heading " x="400" y="42" text-anchor="middle">Original Bitcoin blockchain</text>
+<polyline class="reference-line  " points="140,105 174,105"/>
+<polyline class="reference-line  " points="290,105 324,105"/>
+<polyline class="reference-line  " points="440,105 505,105 505,279"/>
+<polyline class="reference-line  " points="505,191 550,191"/>
+<polyline class="reference-line  " points="505,279 550,279"/>
+<text class="reference-label " x="453" y="235" text-anchor="middle">Hard fork</text>
+<rect class="reference-box " x="24" y="70" width="116" height="70" rx="11"/>
+<text class="reference-heading " x="82.0" y="112.0" text-anchor="middle">Block 1</text>
+<rect class="reference-box " x="174" y="70" width="116" height="70" rx="11"/>
+<text class="reference-heading " x="232.0" y="112.0" text-anchor="middle">Block 2</text>
+<rect class="reference-box " x="324" y="70" width="116" height="70" rx="11"/>
+<text class="reference-heading " x="382.0" y="112.0" text-anchor="middle">Block 3</text>
+<rect class="reference-box tone-blue" x="550" y="153" width="220" height="76" rx="11"/>
+<text class="reference-heading " x="660.0" y="198.0" text-anchor="middle">Bitcoin (BTC)</text>
+<rect class="reference-box tone-green" x="550" y="241" width="220" height="76" rx="11"/>
+<text class="reference-heading " x="660.0" y="273.5" text-anchor="middle">Bitcoin Cash</text>
+<text class="reference-label " x="660.0" y="298.5" text-anchor="middle">BCH</text>
+</svg>
+</figure>
+<p>Bitcoin Cash increased the original block size limit from 1 MB to 8 MB at launch, allowing more transactions to be included in a single block.</p>
+<p>It also introduced replay protection to help prevent transactions intended for one chain from being replayed on the other chain.</p>
+<h3><strong>4. Replay Attack</strong></h3>
+<p>A replay attack occurs when a valid transaction intended for one blockchain is reused on another compatible blockchain without the user's intended authorization.</p>
+<p>Replay protection differentiates transaction signatures or validation rules between the two chains.</p>
+<h3><strong>5. Advantages and Disadvantages</strong></h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Advantages</th>
+<th>Disadvantages</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Larger block capacity</td>
+<td>Higher potential storage requirements</td>
+</tr>
+<tr>
+<td>Greater on-chain throughput</td>
+<td>Greater bandwidth requirements</td>
+</tr>
+<tr>
+<td>Potentially lower congestion</td>
+<td>Larger blocks may take longer to propagate</td>
+</tr>
+<tr>
+<td>Replay protection</td>
+<td>Mining centralization concerns remain</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Source clarification:</strong> Your textbook contains misleading statements about BCH block intervals and its hashing algorithm. BCH retains SHA-256 Proof of Work and a target average block interval of approximately 10 minutes. The 8 MB figure refers to its initial historical block limit. </p>
+<p><span class="ref-pill">Mastering_Blockchain_Third_Edition (1).pdf</span></p>
+<h2 id="unit4-section-7"><strong>Topic 7: Bitcoin Unlimited (BU)</strong></h2>
+<h3><strong>1. Definition</strong></h3>
+<p>Bitcoin Unlimited is an alternative Bitcoin protocol implementation that proposes flexible block size limits instead of a single permanently fixed block size cap.</p>
+<p>Its objective is to improve scalability and network performance.</p>
+<h3><strong>2. Three Major Concepts</strong></h3>
+<figure class="reference-figure unit4-cards" style="--columns:1" aria-label="Three major concepts"><div class="unit4-card tone-blue"><strong>Flexible block size</strong><span>Participants configure acceptable block sizes.</span></div><div class="unit4-card tone-blue"><strong>Extremely thin blocks</strong><span>Reduce redundant transaction transmission.</span></div><div class="unit4-card tone-blue"><strong>Parallel validation</strong><span>Validate multiple blocks and transactions concurrently.</span></div></figure>
+<h3><strong>3. Flexible Block Size</strong></h3>
+<p>Unlike the original fixed 1 MB block size limit, Bitcoin Unlimited proposes that network participants configure block acceptance limits, allowing an emergent block size policy.</p>
+<h3><strong>4. Extremely Thin Blocks (Xthin)</strong></h3>
+<p>Extremely thin blocks reduce the amount of duplicate transaction data transmitted between Bitcoin nodes.</p>
+<h4><strong>Working</strong></h4>
+<figure class="reference-figure" id="u4-xthin" tabindex="0">
+<svg viewBox="0 0 800 466" role="img" aria-labelledby="u4-xthin-title">
+<title id="u4-xthin-title">Extremely thin block propagation</title>
+<polyline class="reference-line  dashed" points="145,87 145,414"/>
+<polyline class="reference-line  dashed" points="655,87 655,414"/>
+<rect class="reference-box tone-blue" x="20" y="15" width="250" height="72" rx="11"/>
+<text class="reference-heading " x="145.0" y="58.0" text-anchor="middle">Node A</text>
+<rect class="reference-box tone-blue" x="530" y="15" width="250" height="72" rx="11"/>
+<text class="reference-heading " x="655.0" y="58.0" text-anchor="middle">Node B</text>
+<polyline class="reference-line tone-blue " points="145,145 655,145"/>
+<polyline class="reference-line tone-blue " points="644.0,139.0 655,145 644.0,151.0"/>
+<text class="reference-heading " x="400" y="128" text-anchor="middle">getdata + Bloom filter</text>
+<text class="reference-label " x="400" y="174" text-anchor="middle">Indicates known transactions</text>
+<rect class="reference-box " x="525" y="221" width="260" height="72" rx="11"/>
+<text class="reference-heading " x="655.0" y="251.5" text-anchor="middle">Identify missing</text>
+<text class="reference-label " x="655.0" y="276.5" text-anchor="middle">transactions</text>
+<polyline class="reference-line tone-green " points="655,353 145,353"/>
+<polyline class="reference-line tone-green " points="156.0,359.0 145,353 156.0,347.0"/>
+<text class="reference-heading " x="400" y="336" text-anchor="middle">Thin block</text>
+<text class="reference-label " x="400" y="382" text-anchor="middle">Identifiers + missing transactions</text>
+<text class="reference-label " x="400" y="444" text-anchor="middle">Node A reconstructs the block</text>
+</svg>
+</figure>
+<ol>
+<li>Node A requests a block using a <code>getdata</code> request and Bloom filter.</li>
+<li>The Bloom filter represents transactions already available in its mempool.</li>
+<li>Node B identifies transactions that Node A is likely missing.</li>
+<li>Node B sends compact transaction identifiers and necessary missing transaction data.</li>
+<li>Node A reconstructs and validates the block.</li>
+</ol>
+<h4><strong>Example</strong></h4>
+<p>Suppose a block contains 1,000 transactions.</p>
+<p>Node A already has 900 transactions in its mempool.</p>
+<p>Only approximately 100 missing complete transactions need to be transmitted, along with reconstruction information.</p>
+<p>This reduces redundant data transmission.</p>
+<h3><strong>5. Parallel Validation</strong></h3>
+<p>Parallel validation allows nodes to validate multiple blocks and incoming transactions concurrently.</p>
+<figure class="reference-figure" id="u4-parallel-validation" tabindex="0">
+<svg viewBox="0 0 800 360" role="img" aria-labelledby="u4-parallel-validation-title">
+<title id="u4-parallel-validation-title">Sequential blocks compared with concurrent validation</title>
+<text class="reference-heading " x="146" y="33" text-anchor="middle">Sequential validation</text>
+<text class="reference-heading " x="145" y="168" text-anchor="middle">Parallel validation</text>
+<rect class="reference-box " x="20" y="56" width="237" height="60" rx="11"/>
+<text class="reference-heading " x="138.5" y="93.0" text-anchor="middle">Block 1</text>
+<rect class="reference-box " x="274" y="56" width="237" height="60" rx="11"/>
+<text class="reference-heading " x="392.5" y="93.0" text-anchor="middle">Block 2</text>
+<rect class="reference-box " x="528" y="56" width="237" height="60" rx="11"/>
+<text class="reference-heading " x="646.5" y="93.0" text-anchor="middle">Block 3</text>
+<rect class="reference-box tone-green" x="20" y="190" width="237" height="46" rx="11"/>
+<text class="reference-heading " x="138.5" y="220.0" text-anchor="middle">Block 1</text>
+<rect class="reference-box tone-green" x="20" y="243" width="237" height="46" rx="11"/>
+<text class="reference-heading " x="138.5" y="273.0" text-anchor="middle">Block 2</text>
+<rect class="reference-box tone-green" x="20" y="296" width="237" height="46" rx="11"/>
+<text class="reference-heading " x="138.5" y="326.0" text-anchor="middle">Block 3</text>
+<polyline class="reference-line  dashed" points="281,190 281,342"/>
+<text class="reference-label " x="535" y="275" text-anchor="middle">Concurrent processing</text>
+</svg>
+</figure>
+<h3><strong>6. Advantages and Limitations</strong></h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Advantages</th>
+<th>Limitations</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Flexible block size policy</td>
+<td>Coordination challenges</td>
+</tr>
+<tr>
+<td>Faster block propagation</td>
+<td>Potential network fragmentation</td>
+</tr>
+<tr>
+<td>Reduced redundant transmission</td>
+<td>More complex implementation</td>
+</tr>
+<tr>
+<td>Parallel processing</td>
+<td>Larger blocks may increase resource requirements</td>
+</tr>
+</tbody>
+</table></div>
+<p><span class="ref-pill">Mastering_Blockchain_Third_Edition (1).pdf</span></p>
+<h2 id="unit4-section-8"><strong>Topic 8: Bitcoin Gold (BTG)</strong></h2>
+<h3><strong>1. Definition</strong></h3>
+<p>Bitcoin Gold is a cryptocurrency created through a hard fork of Bitcoin to reduce mining centralization and make mining more accessible using GPUs.</p>
+<h3><strong>2. Important Features</strong></h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Bitcoin Gold</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Symbol</td>
+<td>BTG</td>
+</tr>
+<tr>
+<td>Fork type</td>
+<td>Hard fork</td>
+</tr>
+<tr>
+<td>Fork block</td>
+<td>491407</td>
+</tr>
+<tr>
+<td>Introduction</td>
+<td>2017</td>
+</tr>
+<tr>
+<td>Mining algorithm</td>
+<td>Equihash family</td>
+</tr>
+<tr>
+<td>Consensus mechanism</td>
+<td>Proof of Work</td>
+</tr>
+<tr>
+<td>Intended mining hardware</td>
+<td>GPU</td>
+</tr>
+<tr>
+<td>Main objective</td>
+<td>Mining decentralization</td>
+</tr>
+</tbody>
+</table></div>
+<h3><strong>3. Why Bitcoin Gold Was Introduced</strong></h3>
+<p>Traditional Bitcoin mining became dominated by specialized ASIC hardware.</p>
+<p>ASIC mining can require substantial capital and infrastructure, creating barriers for smaller miners.</p>
+<p>Bitcoin Gold was introduced to reduce dependence on specialized mining hardware.</p>
+<h3><strong>4. Bitcoin vs Bitcoin Gold Mining</strong></h3>
+<figure class="reference-figure unit4-cards" style="--columns:2" aria-label="Bitcoin vs Bitcoin Gold mining"><div class="unit4-card tone-blue"><strong>Bitcoin</strong><span>SHA-256 mining|ASIC hardware|Specialized equipment</span></div><div class="unit4-card tone-amber"><strong>Bitcoin Gold</strong><span>Equihash mining|GPU-oriented hardware|Memory-intensive algorithm</span></div></figure>
+<h3><strong>5. Equihash Algorithm</strong></h3>
+<p>Equihash is a memory-hard Proof of Work algorithm designed to require significant memory resources during mining.</p>
+<h4><strong>Features</strong></h4>
+<ul>
+<li>Memory-intensive computations.</li>
+<li>Designed to reduce ASIC advantages.</li>
+<li>Supports GPU-oriented mining.</li>
+<li>Intended to encourage wider mining participation.</li>
+</ul>
+<h3><strong>6. Advantages and Disadvantages</strong></h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Advantages</th>
+<th>Disadvantages</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lower intended barriers to mining</td>
+<td>Smaller network security budget</td>
+</tr>
+<tr>
+<td>GPU-oriented mining</td>
+<td>Potential 51% attacks</td>
+</tr>
+<tr>
+<td>Reduced dependence on Bitcoin ASICs</td>
+<td>ASIC resistance is not guaranteed permanently</td>
+</tr>
+<tr>
+<td>Encourages mining participation</td>
+<td>Lower adoption than Bitcoin</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Important correction:</strong> Your textbook describes Equihash as being used instead of PoW. Technically, Equihash is itself a Proof of Work algorithm. </p>
+<p><span class="ref-pill">Mastering_Blockchain_Third_Edition (1).pdf</span></p>
+<h2 id="unit4-section-9"><strong>Most Important Comparison: Advanced Bitcoin Protocols</strong></h2>
+<p>This table is particularly useful for a 10-mark comparison question.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>SegWit</th>
+<th>Bitcoin Cash</th>
+<th>Bitcoin Unlimited</th>
+<th>Bitcoin Gold</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Main objective</td>
+<td>Security and scalability</td>
+<td>Higher throughput</td>
+<td>Flexible scalability</td>
+<td>Mining decentralization</td>
+</tr>
+<tr>
+<td>Approach</td>
+<td>Separate witness data</td>
+<td>Increase block size</td>
+<td>Configurable block size</td>
+<td>Change mining algorithm</td>
+</tr>
+<tr>
+<td>Fork type</td>
+<td>Soft fork</td>
+<td>Hard fork</td>
+<td>Alternative implementation</td>
+<td>Hard fork</td>
+</tr>
+<tr>
+<td>Block policy</td>
+<td>4 million WU</td>
+<td>Initially 8 MB</td>
+<td>Flexible</td>
+<td>Bitcoin-derived</td>
+</tr>
+<tr>
+<td>Mining</td>
+<td>SHA-256</td>
+<td>SHA-256</td>
+<td>SHA-256</td>
+<td>Equihash family</td>
+</tr>
+<tr>
+<td>Hardware</td>
+<td>ASIC</td>
+<td>ASIC</td>
+<td>ASIC</td>
+<td>GPU-oriented</td>
+</tr>
+<tr>
+<td>Main innovation</td>
+<td>Malleability fix</td>
+<td>Larger blocks</td>
+<td>Xthin and parallel validation</td>
+<td>Memory-hard mining</td>
+</tr>
+</tbody>
+</table></div>
+<h4><strong>Easy way to remember</strong></h4>
+<figure class="reference-figure unit4-cards" style="--columns:1" aria-label="Easy way to remember"><div class="unit4-card tone-blue"><strong>SegWit</strong><span>Separate signatures</span></div><div class="unit4-card tone-green"><strong>Bitcoin Cash</strong><span>Larger blocks</span></div><div class="unit4-card "><strong>Bitcoin Unlimited</strong><span>Flexible blocks</span></div><div class="unit4-card tone-amber"><strong>Bitcoin Gold</strong><span>GPU-oriented mining</span></div></figure>
+<h2 id="unit4-section-10"><strong>Topic 9: Bitcoin Investment and Buying and Selling Bitcoin</strong></h2>
+<h3><strong>1. Bitcoin Investment</strong></h3>
+<p>Bitcoin investment refers to acquiring Bitcoin as a digital asset with the expectation of future value appreciation, while accepting the possibility of financial loss.</p>
+<p>Bitcoin trading involves buying and selling Bitcoin based on market prices.</p>
+<h3><strong>2. Cryptocurrency Exchange</strong></h3>
+<p>A cryptocurrency exchange is an online platform that enables users to buy, sell and exchange cryptocurrencies.</p>
+<p>The textbook uses CEX.IO as an example of an exchange interface.</p>
+<h3><strong>3. Functions of Cryptocurrency Exchanges</strong></h3>
+<ul>
+<li>Buying and selling Bitcoin.</li>
+<li>Cryptocurrency-to-cryptocurrency exchange.</li>
+<li>Fiat-to-cryptocurrency exchange.</li>
+<li>Market price information.</li>
+<li>Order matching.</li>
+<li>Trading charts and historical data.</li>
+<li>Deposit and withdrawal facilities.</li>
+</ul>
+<h3><strong>4. General Buying and Selling Process</strong></h3>
+<ol class="reference-figure reference-flow unit4-flow">
+    <li class="reference-step">Create exchange account</li>
+    <li class="reference-step">Complete required verification</li>
+    <li class="reference-step">Deposit funds</li>
+    <li class="reference-step">Select trading pair</li>
+    <li class="reference-step">Place buy or sell order</li>
+    <li class="reference-step">Exchange matches the order</li>
+    <li class="reference-step">Trade execution</li>
+    <li class="reference-step">Balance updated</li>
+</ol>
+<h3><strong>5. Important Trading Terminologies</strong></h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Long position</td>
+<td>Position that benefits from a price increase.</td>
+</tr>
+<tr>
+<td>Short position</td>
+<td>Position that benefits from a price decrease.</td>
+</tr>
+<tr>
+<td>Margin trading</td>
+<td>Trading using borrowed funds or leverage.</td>
+</tr>
+<tr>
+<td>CFD</td>
+<td>Contract for Difference, based on changes in asset price.</td>
+</tr>
+<tr>
+<td>Spread betting</td>
+<td>Speculation on price movements without owning the underlying asset.</td>
+</tr>
+<tr>
+<td>Trading pair</td>
+<td>Two assets exchanged against each other, such as BTC/INR.</td>
+</tr>
+</tbody>
+</table></div>
+<p>These are academic definitions of the trading methods mentioned in your textbook, not recommendations to use them. </p>
+<p><span class="ref-pill">Mastering_Blockchain_Third_Edition (1).pdf</span></p>
+<h2 id="unit4-section-11"><strong>Topic 10: Bitcoin Order Book</strong></h2>
+<h3><strong>1. Definition</strong></h3>
+<p>An order book is an electronic record of outstanding buy and sell orders for a particular trading pair on a cryptocurrency exchange.</p>
+<h3><strong>2. Bid and Ask Orders</strong></h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bid order</td>
+<td>Order to buy Bitcoin.</td>
+</tr>
+<tr>
+<td>Ask order</td>
+<td>Order to sell Bitcoin.</td>
+</tr>
+<tr>
+<td>Bid price</td>
+<td>Price a buyer is willing to pay.</td>
+</tr>
+<tr>
+<td>Ask price</td>
+<td>Price a seller is willing to accept.</td>
+</tr>
+<tr>
+<td>Best bid</td>
+<td>Highest available bid price.</td>
+</tr>
+<tr>
+<td>Best ask</td>
+<td>Lowest available ask price.</td>
+</tr>
+<tr>
+<td>Spread</td>
+<td>Difference between best ask and best bid.</td>
+</tr>
+</tbody>
+</table></div>
+<h3><strong>3. Example of Bitcoin Order Book</strong></h3>
+<figure class="reference-figure unit4-order"><figcaption><strong>BTC/INR Order Book</strong><span>Hypothetical prices</span></figcaption><div class="unit4-pair"><span>Price (₹)</span><span>Quantity (BTC)</span></div><div class="unit4-order-row tone-red"><div class="unit4-pair"><strong>60,10,000</strong><span>0.50</span></div><div class="reference-track" aria-hidden="true"><span style="--bar-size:50%"></span></div></div><div class="unit4-order-row tone-red"><div class="unit4-pair"><strong>60,05,000</strong><span>0.80</span></div><div class="reference-track" aria-hidden="true"><span style="--bar-size:80%"></span></div></div><div class="unit4-order-row tone-red"><div class="unit4-pair"><strong>60,02,000</strong><span>0.40</span></div><div class="reference-track" aria-hidden="true"><span style="--bar-size:40%"></span></div></div><div class="unit4-spread unit4-pair"><span>Bid–ask spread</span><strong>₹2,000</strong></div><div class="unit4-order-row tone-green"><div class="unit4-pair"><strong>60,00,000</strong><span>0.60</span></div><div class="reference-track" aria-hidden="true"><span style="--bar-size:60%"></span></div></div><div class="unit4-order-row tone-green"><div class="unit4-pair"><strong>59,95,000</strong><span>0.90</span></div><div class="reference-track" aria-hidden="true"><span style="--bar-size:90%"></span></div></div><div class="unit4-order-row tone-green"><div class="unit4-pair"><strong>59,90,000</strong><span>0.30</span></div><div class="reference-track" aria-hidden="true"><span style="--bar-size:30%"></span></div></div><div class="unit4-order-legend"><span class="tone-red">■ Sell orders</span> <span class="tone-green">■ Buy orders</span></div></figure>
+<h3><strong>4. Bid–Ask Spread Numerical</strong></h3>
+<div class="math-display">\[Spread=Best\ Ask-Best\ Bid\]</div>
+<p>From the above example:</p>
+<div class="math-display">\[Best\ Ask=\text{₹}60,02,000\]</div>
+<div class="math-display">\[Best\ Bid=\text{₹}60,00,000\]</div>
+<div class="math-display">\[\boxed{Spread=\text{₹}2,000}\]</div>
+<p>A trade can occur when compatible buy and sell orders are matched.</p>
+<h2 id="unit4-section-12"><strong>Topic 11: Market Order and Limit Order</strong></h2>
+<h3><strong>1. Market Order</strong></h3>
+<p>A market order is an instruction to buy or sell an asset immediately at the best available market prices.</p>
+<h4><strong>Features</strong></h4>
+<ul>
+<li>Prioritizes execution speed.</li>
+<li>Does not guarantee a specific execution price.</li>
+<li>May execute at multiple prices.</li>
+<li>Depends on available market liquidity.</li>
+</ul>
+<h3><strong>2. Limit Order</strong></h3>
+<p>A limit order is an instruction to buy or sell an asset at a specified price or better.</p>
+<h4><strong>Features</strong></h4>
+<ul>
+<li>Provides price control.</li>
+<li>May remain pending.</li>
+<li>Execution is not guaranteed.</li>
+<li>Can be cancelled if unexecuted.</li>
+</ul>
+<h3><strong>3. Comparison</strong></h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Basis</th>
+<th>Market Order</th>
+<th>Limit Order</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Execution</td>
+<td>Usually immediate</td>
+<td>When price conditions are satisfied</td>
+</tr>
+<tr>
+<td>Price</td>
+<td>Best available market price</td>
+<td>Specified price or better</td>
+</tr>
+<tr>
+<td>Price control</td>
+<td>Low</td>
+<td>High</td>
+</tr>
+<tr>
+<td>Execution certainty</td>
+<td>Higher with sufficient liquidity</td>
+<td>Not guaranteed</td>
+</tr>
+<tr>
+<td>Slippage</td>
+<td>Possible</td>
+<td>Limited by specified price</td>
+</tr>
+</tbody>
+</table></div>
+<p><span class="ref-pill">Mastering_Blockchain_Third_Edition (1).pdf</span></p>
+<h3><strong>4. Interactive Example</strong></h3>
+<section class="reference-figure unit4-widget" data-widget="trade" aria-label="Simulated Bitcoin buy order">
+<strong>Simulated Bitcoin buy order</strong>
+<p>Best available ask: ₹60,02,000 · Educational simulation</p>
+<label>Order type <select data-type><option value="market">Market order</option><option value="limit">Limit order</option></select></label>
+<label data-limit-field hidden>Limit price (₹) <input type="number" step="1000" min="0" value="6000000" data-limit></label>
+<label>Quantity <output data-quantity-label>0.10 BTC</output><input type="range" min="0.01" max="1" step="0.01" value="0.10" data-quantity></label>
+<div class="unit4-stats"><div>Estimated execution value<output data-value>₹6,00,200</output></div></div>
+<p data-trade-state>Executable against the available ask</p>
+<p>Assumes sufficient liquidity at the displayed price and ignores trading fees. No real transaction is performed.</p>
+</section>
+<h2 id="unit4-section-13"><strong>Important 2-Mark Questions</strong></h2>
+<ol>
+<li>
+<p>What is transaction malleability?</p>
+</li>
+<li>
+<p>What is SegWit?</p>
+</li>
+<li>
+<p>When was SegWit activated?</p>
+</li>
+<li>
+<p>At which block was SegWit activated?</p>
+</li>
+<li>
+<p>Which BIPs introduced SegWit?</p>
+</li>
+<li>
+<p>What is the maximum Bitcoin block weight?</p>
+</li>
+<li>
+<p>What is the block weight formula?</p>
+</li>
+<li>
+<p>What is virtual transaction size?</p>
+</li>
+<li>
+<p>What is Bech32?</p>
+</li>
+<li>
+<p>What is P2WPKH?</p>
+</li>
+<li>
+<p>What is P2WSH?</p>
+</li>
+<li>
+<p>What is the hash size in P2WPKH?</p>
+</li>
+<li>
+<p>What is the hash size in P2WSH?</p>
+</li>
+<li>
+<p>What is Bitcoin Cash?</p>
+</li>
+<li>
+<p>What was Bitcoin Cash's initial block size limit?</p>
+</li>
+<li>
+<p>What is a replay attack?</p>
+</li>
+<li>
+<p>What is Bitcoin Unlimited?</p>
+</li>
+<li>
+<p>What are extremely thin blocks?</p>
+</li>
+<li>
+<p>What is parallel validation?</p>
+</li>
+<li>
+<p>What is Bitcoin Gold?</p>
+</li>
+<li>
+<p>Which mining algorithm is used by Bitcoin Gold?</p>
+</li>
+<li>
+<p>At which block did Bitcoin Gold fork?</p>
+</li>
+<li>
+<p>What is a cryptocurrency exchange?</p>
+</li>
+<li>
+<p>What is an order book?</p>
+</li>
+<li>
+<p>What is a bid price?</p>
+</li>
+<li>
+<p>What is an ask price?</p>
+</li>
+<li>
+<p>What is bid–ask spread?</p>
+</li>
+<li>
+<p>What is a market order?</p>
+</li>
+<li>
+<p>What is a limit order?</p>
+</li>
+<li>
+<p>What is a long position?</p>
+</li>
+<li>
+<p>What is a short position?</p>
+</li>
+</ol>
+<h2 id="unit4-section-14"><strong>Most Important 10-Mark Questions</strong></h2>
+<section class="reference-figure unit4-checklist" data-widget="revision" aria-label="Revision checklist">
+<strong>Revision checklist</strong>
+<output data-revised>0/9 revised</output>
+<label><input type="checkbox"> <span>Explain transaction malleability and how SegWit addresses it.</span></label>
+<label><input type="checkbox"> <span>Explain Segregated Witness with architecture, working and its six major improvements.</span></label>
+<label><input type="checkbox"> <span>Explain the SegWit block weight mechanism with suitable numerical examples.</span></label>
+<label><input type="checkbox"> <span>Explain the four types of SegWit transactions with their script structures.</span></label>
+<label><input type="checkbox"> <span>Explain Bitcoin Cash, its features, working, advantages and limitations.</span></label>
+<label><input type="checkbox"> <span>Explain Bitcoin Unlimited with flexible block size, extremely thin blocks and parallel validation.</span></label>
+<label><input type="checkbox"> <span>Explain Bitcoin Gold and its approach to mining decentralization.</span></label>
+<label><input type="checkbox"> <span>Compare SegWit, Bitcoin Cash, Bitcoin Unlimited and Bitcoin Gold.</span></label>
+<label><input type="checkbox"> <span>Explain Bitcoin trading, order books, bid and ask prices, market orders and limit orders.</span></label>
+</section>
+<h2 id="unit4-section-15"><strong>Last-Minute Formula Sheet</strong></h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Formula</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Transaction weight</td>
+<td><span class="math-inline">\(3B+T\)</span></td>
+</tr>
+<tr>
+<td>Alternative weight formula</td>
+<td><span class="math-inline">\(4B+W\)</span></td>
+</tr>
+<tr>
+<td>Virtual size</td>
+<td><span class="math-inline">\(\lceil Weight/4\rceil\)</span></td>
+</tr>
+<tr>
+<td>Maximum block weight</td>
+<td>4,000,000 WU</td>
+</tr>
+<tr>
+<td>Theoretical block capacity</td>
+<td><span class="math-inline">\(\lfloor4000000/Weight\rfloor\)</span></td>
+</tr>
+<tr>
+<td>Percentage reduction</td>
+<td><span class="math-inline">\(\frac{Old-New}{Old}\times100\)</span></td>
+</tr>
+<tr>
+<td>Bid–ask spread</td>
+<td>Best Ask − Best Bid</td>
+</tr>
+<tr>
+<td>Trading value</td>
+<td>Price × Quantity</td>
+</tr>
+<tr>
+<td>Profit before fees</td>
+<td>Selling value − Buying value</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Source coverage:</strong> This module follows your teacher's Bitcoin PPT and <em>Mastering Blockchain</em>, Chapter 7, pages 244–249. Virtual size, WTXID, numerical examples and interactive simulations are supplementary teaching explanations. I have explicitly identified technical inaccuracies in the textbook concerning Bitcoin Cash and Bitcoin Gold rather than silently reproducing them.</p>
+<h2 id="unit4-section-16"><strong>Unit IV – Successfully Completed</strong></h2>
+<p><strong>All four modules completed</strong></p>
+<p class="unit4-stat"><strong>100%</strong></p>
+<p>Module 1 – The Bitcoin Network</p>
+<p>Completed</p>
+<p>Module 2 – Bitcoin Wallets</p>
+<p>Completed</p>
+<p>Module 3 – Bitcoin Payments and Innovation</p>
+<p>Completed</p>
+<p>Module 4 – Advanced Protocols and Bitcoin Trading</p>
+<p>Completed</p>
+<p>Removed topics — intentionally excluded</p>
+<p><s>Bitcoin client installation</s></p>
+<p><s>Experimenting further with bitcoin-cli</s></p>
+<p><s>Bitcoin programming</s></p>
+<h3><strong>Overall examination preparation</strong></h3>
+<p>Unit IV – The Bitcoin Network and Payments</p>
+<p>100%</p>
+<p>Unit V – Alternative Coins and Smart Contracts</p>
+<p>100%</p>
+<p>Unit VI – Ethereum and Web3</p>
+<p>100%</p>
+<p class="unit4-stat"><strong>3/3</strong></p>
+<p>Units completed</p>
+<p class="unit4-stat"><strong>11/11</strong></p>
+<p>Modules completed</p>
+<p class="unit4-stat"><strong>100%</strong></p>
+<p>Updated syllabus coverage</p>
+<h3><strong>What should we revise next?</strong></h3>
+<p>Important 10-mark questionsComplete exam-ready answers from Units IV, V and VI.All formulas and numericalsTopic-wise formulas with solved examples.Important 2-mark questionsQuick revision of definitions, facts and terminology.Last-minute revision notesRevise all 11 modules concisely.Mock examinationPractice 2-mark and 10-mark questions.</p>
+<p>I recommend revising the <strong>30 most important 10-mark questions first</strong>, followed by all numericals and then the 2-mark questions, considering your examination pattern.</p>
+    </article>
+    <div class="module-content unit4-old" id="old-unit4-notes">
 <p>Module 4</p>
 <p>Important for 5-mark and 10-mark questions</p>
 <p>In the previous module, we studied how Bitcoin payments work. Now we will understand how Bitcoin has been improved over time to solve its limitations.</p>
@@ -2359,14 +3584,15 @@ th {
         
     </div>
 
-    <div class="prev-next">
+    <nav class="prev-next" aria-label="Module navigation">
         <a class="pn-btn" href="blockchain-module-16.html">&larr; Module 16</a>
-        <a class="pn-reader" href="blockchain.html">📋 Blockchain Hub</a>
-        <a class="pn-btn" href="blockchain-module-18.html">Module 18 &rarr;</a>
-    </div>
+        <a class="pn-reader" href="blockchain.html#unit-4">Blockchain Hub</a>
+        <a class="pn-btn" href="blockchain-module-19.html">Unit V · Module 19 &rarr;</a>
+    </nav>
 
 </div>
 
 <script src="shared.js"></script>
+<script src="blockchain-unit4.js"></script>
 </body>
 </html>

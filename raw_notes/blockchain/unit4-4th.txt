@@ -1,0 +1,986 @@
+# **Unit IV – Module 4/4: Advanced Protocols and Bitcoin Trading**
+
+CSE436 Blockchain
+
+Final module
+
+This is the final module of your updated Unit IV syllabus. We will cover transaction malleability, Segregated Witness (SegWit), Bitcoin Cash, Bitcoin Unlimited, Bitcoin Gold, Bitcoin investment and buying and selling Bitcoin.
+
+**Most important topics for 10 marks:** SegWit, transaction malleability and comparison of advanced Bitcoin protocols.
+
+# **Topic 1: Advanced Bitcoin Protocols**
+
+## **1. Definition (2 marks)**
+
+Advanced Bitcoin protocols are improvements or modifications introduced to overcome the scalability, performance, security and decentralization limitations of the original Bitcoin protocol.
+
+## **2. Why Advanced Protocols Are Required**
+
+| Problem                  | Explanation                                                                           |
+| ------------------------ | ------------------------------------------------------------------------------------- |
+| Low throughput           | Bitcoin processes approximately 3–7 transactions per second.                          |
+| Limited block capacity   | Restricts the number of transactions in a block.                                      |
+| Transaction malleability | Transaction identifiers may be modified before confirmation in certain circumstances. |
+| Mining centralization    | Concentration of mining power among large miners.                                     |
+| Network congestion       | Causes delays and potentially higher transaction fees.                                |
+
+## **3. Major Advanced Protocols**
+
+# **Topic 2: Transaction Malleability**
+
+**Important for both 2-mark and 10-mark questions.**
+
+## **1. Definition**
+
+Transaction malleability is a property of Bitcoin transactions in which certain transaction data can be modified before confirmation, resulting in a different transaction ID (TXID) without changing the intended payment.
+
+## **2. Why Does It Occur?**
+
+In legacy Bitcoin transactions, signature information is included in the data used to calculate the transaction ID.
+
+\\[ TXID=SHA256(SHA256(Transaction)) \\]
+
+If the signature representation is modified in a way that remains valid, the transaction hash may change.
+
+## **3. Working of Transaction Malleability**
+
+## **4. Problems Caused by Transaction Malleability**
+
+- Incorrect transaction tracking.
+- Problems with dependent unconfirmed transactions.
+- Payment processing difficulties.
+- Denial-of-service risks.
+- Difficulties implementing off-chain payment channels.
+
+## **5. Solution**
+
+Segregated Witness solves witness-related transaction malleability by separating signature information from the data used to calculate the traditional transaction ID.
+
+Mastering_Blockchain_Third_Edition (1).pdf
+
+# **Topic 3: Segregated Witness (SegWit)**
+
+**Most important 10-mark topic of Module 4.**
+
+## **1. Definition**
+
+Segregated Witness is a soft fork-based upgrade of the Bitcoin protocol that separates witness data, including digital signatures, from the traditional transaction structure to improve security, scalability and transaction capacity.
+
+## **2. Important Facts**
+
+| Parameter               | Value                                  |
+| ----------------------- | -------------------------------------- |
+| Full form               | Segregated Witness                     |
+| Abbreviation            | SegWit                                 |
+| Fork type               | Soft fork                              |
+| Activation date         | 24 August 2017                         |
+| Activation block        | 481824                                 |
+| Related proposals       | BIP141, BIP143, BIP144, BIP145         |
+| Maximum block weight    | 4,000,000 weight units                 |
+| Native address encoding | Bech32 for version 0 witness addresses |
+
+## **3. Architecture of SegWit**
+
+Simplified conceptual structure, not the exact serialized byte order.
+
+## **4. Working of SegWit**
+
+1. A user creates a Bitcoin transaction.
+2. Signature and other witness information are stored in a separate witness structure.
+3. The traditional transaction ID is calculated without witness data.
+4. SegWit-aware nodes verify both transaction data and witness information.
+5. Witness bytes receive a lower weight than non-witness bytes.
+6. More transactions can potentially fit within the block weight limit.
+
+**Important:** SegWit does not eliminate digital signatures. It separates them from the traditional TXID calculation.
+
+## **5. TXID vs WTXID**
+
+| Identifier | Meaning                                                                    |
+| ---------- | -------------------------------------------------------------------------- |
+| TXID       | Transaction identifier calculated without witness serialization.           |
+| WTXID      | Witness transaction identifier calculated including witness serialization. |
+
+This distinction explains why witness modifications do not change the traditional TXID.
+
+## **6. Six Major Improvements of SegWit**
+
+Your teacher's PPT specifically emphasizes these improvements.&#x20;
+
+Bitcoin client and payment (1).pptx
+
+
+
+| Improvement                   | Explanation                                                        |
+| ----------------------------- | ------------------------------------------------------------------ |
+| Transaction malleability fix  | Separates signature data from TXID calculation.                    |
+| Bandwidth efficiency          | Clients that do not require witness data can avoid downloading it. |
+| Faster signature verification | BIP143 introduces an improved signature hashing algorithm.         |
+| Script versioning             | Allows easier future upgrades to Bitcoin Script.                   |
+| Increased block capacity      | Introduces a block weight limit instead of only a byte-size limit. |
+| Improved address format       | Bech32 addresses provide better readability and error detection.   |
+
+### **Signature Verification Complexity**
+
+The improved hashing mechanism described in BIP143 reduces repeated hashing work for transactions with many inputs.
+
+| Legacy hashing | Improved hashing |
+| -------------- | ---------------- |
+| O(n²)          | O(n)             |
+
+Here, \\(n\\) represents the number of transaction inputs.
+
+## **7. BIPs Related to SegWit**
+
+| BIP    | Purpose                                              |
+| ------ | ---------------------------------------------------- |
+| BIP141 | SegWit consensus rules                               |
+| BIP143 | Improved signature verification hashing              |
+| BIP144 | Peer-to-peer witness serialization and communication |
+| BIP145 | SegWit support in block template generation          |
+
+# **Topic 4: SegWit Block Weight and Numericals**
+
+**Most important numerical topic from this module.**
+
+## **1. Block Weight Formula**
+
+According to your textbook:
+
+\\[ \boxed{Weight=3B+T} \\]
+
+Where:
+
+- \\(B\\) = transaction size without witness data.
+- \\(T\\) = total transaction size including witness data.
+
+Since:
+
+\\[ T=B+W \\]
+
+Where \\(W\\) is the additional witness serialization size.
+
+Therefore:
+
+\\[ \boxed{Weight=4B+W} \\]
+
+Maximum block weight:
+
+\\[ \boxed{4,000,000\ WU} \\]
+
+WU stands for Weight Units.
+
+Mastering_Blockchain_Third_Edition (1).pdf
+
+## **2. Virtual Transaction Size**
+
+Virtual size is a useful supplementary calculation based on transaction weight.
+
+\\[ \boxed{vSize=\left\lceil\frac{Weight}{4}\right\rceil} \\]
+
+The unit is virtual bytes (vB).
+
+## **Numerical 1: Calculate Transaction Weight**
+
+**Question:** A SegWit transaction has a base size of 200 bytes and a total size of 350 bytes. Calculate its weight.
+
+**Solution:**
+
+\\[ Weight=3B+T \\]
+
+\\[ =3(200)+350 \\]
+
+\\[ =600+350 \\]
+
+\\[ \boxed{950\ WU} \\]
+
+Virtual size:
+
+\\[ vSize=\left\lceil\frac{950}{4}\right\rceil \\]
+
+\\[ \boxed{238\ vB} \\]
+
+## **Numerical 2: Calculate Maximum Transactions**
+
+**Question:** Each transaction has a weight of 1,000 WU. How many such transactions can theoretically fit within the maximum Bitcoin block weight?
+
+\\[ N=\frac{Maximum\ block\ weight}{Transaction\ weight} \\]
+
+\\[ N=\frac{4,000,000}{1000} \\]
+
+\\[ \boxed{4000\ transactions} \\]
+
+This theoretical calculation ignores block overhead and the coinbase transaction.
+
+## **Numerical 3: Legacy vs SegWit Transaction**
+
+Consider two transactions, each having a total size of 400 bytes.
+
+| Parameter               | Legacy    | SegWit    |
+| ----------------------- | --------- | --------- |
+| Base size               | 400 bytes | 200 bytes |
+| Additional witness size | 0 bytes   | 200 bytes |
+| Total size              | 400 bytes | 400 bytes |
+| Weight                  | 1,600 WU  | 1,000 WU  |
+| Virtual size            | 400 vB    | 250 vB    |
+
+Percentage reduction in weight:
+
+\\[ =\frac{1600-1000}{1600}\times100 \\]
+
+\\[ \boxed{37.5\\%} \\]
+
+**Transaction weight comparison**
+
+Legacy
+
+**1,600 WU**
+
+SegWit
+
+**1,000 WU**
+
+37.5% lower weight in this illustrative example.
+
+## **Interactive SegWit Numerical Calculator**
+
+Base transaction size
+
+**200 bytes**
+
+Additional witness size
+
+**150 bytes**
+
+Total size
+
+# **350 bytes**
+
+Transaction weight
+
+# **950 WU**
+
+Virtual size
+
+# **238 vB**
+
+Theoretical block capacity
+
+# **4,210**
+
+\\[ Weight=4(200)+150=950 \\]
+
+Base weight
+
+Witness weight
+
+Reset example
+
+# **Topic 5: Four Types of SegWit Transactions**
+
+**Very important 10-mark question:** Explain the four transaction types introduced by SegWit.
+
+## **1. P2WPKH**
+
+**Pay to Witness Public Key Hash**
+
+It is similar to the traditional P2PKH transaction, but the signature and public key are moved to the witness field.
+
+### **Traditional P2PKH locking script**
+
+```
+OP_DUP OP_HASH160 <pubKeyHash>
+OP_EQUALVERIFY OP_CHECKSIG
+```
+
+### **P2WPKH locking script**
+
+```
+OP_0 <pubKeyHash>
+```
+
+### **Features**
+
+- Uses a 20-byte public key hash.
+- Native ScriptSig is empty.
+- Signature and public key are stored in the witness.
+- Reduces transaction weight.
+
+## **2. P2SH-P2WPKH**
+
+**Pay to Script Hash – Pay to Witness Public Key Hash**
+
+This transaction type nests a P2WPKH witness program inside a traditional P2SH structure.
+
+### **Purpose**
+
+- Supports compatibility with older wallet software.
+- Provides SegWit benefits.
+- Uses a traditional P2SH-style payment destination.
+
+## **3. P2WSH**
+
+**Pay to Witness Script Hash**
+
+It is similar to traditional P2SH, but the signature and witness script are stored in the witness field.
+
+### **Locking script**
+
+```
+OP_0 <scriptHash>
+```
+
+### **Features**
+
+- Uses a 32-byte SHA-256 script hash.
+- Native ScriptSig is empty.
+- Supports complex scripts and multisignature arrangements.
+- Reduces the weight of witness information.
+
+## **4. P2SH-P2WSH**
+
+**Pay to Script Hash – Pay to Witness Script Hash**
+
+It nests a P2WSH witness program inside a traditional P2SH structure to support compatibility with legacy payment infrastructure.
+
+## **5. Comparison**
+
+| Type        | Hash size of witness program | Structure     |
+| ----------- | ---------------------------- | ------------- |
+| P2WPKH      | 20 bytes                     | Native SegWit |
+| P2SH-P2WPKH | 20 bytes                     | Nested SegWit |
+| P2WSH       | 32 bytes                     | Native SegWit |
+| P2SH-P2WSH  | 32 bytes                     | Nested SegWit |
+
+
+
+Mastering_Blockchain_Third_Edition (1).pdf
+
+Mastering_Blockchain_Third_Edition (1).pdf
+
+Bitcoin client and payment (1).pptx
+
+
+
+# **Topic 6: Bitcoin Cash (BCH)**
+
+## **1. Definition**
+
+Bitcoin Cash is a cryptocurrency created through a hard fork of Bitcoin to improve on-chain transaction capacity by increasing the block size limit.
+
+## **2. Main Features**
+
+| Parameter                | Bitcoin Cash                     |
+| ------------------------ | -------------------------------- |
+| Symbol                   | BCH                              |
+| Fork type                | Hard fork                        |
+| Introduction             | 2017                             |
+| Initial block size limit | 8 MB                             |
+| Consensus                | Proof of Work                    |
+| Mining algorithm         | SHA-256                          |
+| Mining hardware          | ASIC                             |
+| Main objective           | Increased transaction throughput |
+
+## **3. Working**
+
+Bitcoin Cash increased the original block size limit from 1 MB to 8 MB at launch, allowing more transactions to be included in a single block.
+
+It also introduced replay protection to help prevent transactions intended for one chain from being replayed on the other chain.
+
+## **4. Replay Attack**
+
+A replay attack occurs when a valid transaction intended for one blockchain is reused on another compatible blockchain without the user's intended authorization.
+
+Replay protection differentiates transaction signatures or validation rules between the two chains.
+
+## **5. Advantages and Disadvantages**
+
+| Advantages                   | Disadvantages                              |
+| ---------------------------- | ------------------------------------------ |
+| Larger block capacity        | Higher potential storage requirements      |
+| Greater on-chain throughput  | Greater bandwidth requirements             |
+| Potentially lower congestion | Larger blocks may take longer to propagate |
+| Replay protection            | Mining centralization concerns remain      |
+
+**Source clarification:** Your textbook contains misleading statements about BCH block intervals and its hashing algorithm. BCH retains SHA-256 Proof of Work and a target average block interval of approximately 10 minutes. The 8 MB figure refers to its initial historical block limit.&#x20;
+
+Mastering_Blockchain_Third_Edition (1).pdf
+
+
+
+# **Topic 7: Bitcoin Unlimited (BU)**
+
+## **1. Definition**
+
+Bitcoin Unlimited is an alternative Bitcoin protocol implementation that proposes flexible block size limits instead of a single permanently fixed block size cap.
+
+Its objective is to improve scalability and network performance.
+
+## **2. Three Major Concepts**
+
+**Flexible block size**
+
+Participants configure acceptable block sizes.
+
+**Extremely thin blocks**
+
+Reduce redundant transaction transmission.
+
+**Parallel validation**
+
+Validate multiple blocks and transactions concurrently.
+
+## **3. Flexible Block Size**
+
+Unlike the original fixed 1 MB block size limit, Bitcoin Unlimited proposes that network participants configure block acceptance limits, allowing an emergent block size policy.
+
+## **4. Extremely Thin Blocks (Xthin)**
+
+Extremely thin blocks reduce the amount of duplicate transaction data transmitted between Bitcoin nodes.
+
+### **Working**
+
+1. Node A requests a block using a `getdata` request and Bloom filter.
+2. The Bloom filter represents transactions already available in its mempool.
+3. Node B identifies transactions that Node A is likely missing.
+4. Node B sends compact transaction identifiers and necessary missing transaction data.
+5. Node A reconstructs and validates the block.
+
+### **Example**
+
+Suppose a block contains 1,000 transactions.
+
+Node A already has 900 transactions in its mempool.
+
+Only approximately 100 missing complete transactions need to be transmitted, along with reconstruction information.
+
+This reduces redundant data transmission.
+
+## **5. Parallel Validation**
+
+Parallel validation allows nodes to validate multiple blocks and incoming transactions concurrently.
+
+## **6. Advantages and Limitations**
+
+| Advantages                     | Limitations                                      |
+| ------------------------------ | ------------------------------------------------ |
+| Flexible block size policy     | Coordination challenges                          |
+| Faster block propagation       | Potential network fragmentation                  |
+| Reduced redundant transmission | More complex implementation                      |
+| Parallel processing            | Larger blocks may increase resource requirements |
+
+Mastering_Blockchain_Third_Edition (1).pdf
+
+# **Topic 8: Bitcoin Gold (BTG)**
+
+## **1. Definition**
+
+Bitcoin Gold is a cryptocurrency created through a hard fork of Bitcoin to reduce mining centralization and make mining more accessible using GPUs.
+
+## **2. Important Features**
+
+| Parameter                | Bitcoin Gold            |
+| ------------------------ | ----------------------- |
+| Symbol                   | BTG                     |
+| Fork type                | Hard fork               |
+| Fork block               | 491407                  |
+| Introduction             | 2017                    |
+| Mining algorithm         | Equihash family         |
+| Consensus mechanism      | Proof of Work           |
+| Intended mining hardware | GPU                     |
+| Main objective           | Mining decentralization |
+
+## **3. Why Bitcoin Gold Was Introduced**
+
+Traditional Bitcoin mining became dominated by specialized ASIC hardware.
+
+ASIC mining can require substantial capital and infrastructure, creating barriers for smaller miners.
+
+Bitcoin Gold was introduced to reduce dependence on specialized mining hardware.
+
+## **4. Bitcoin vs Bitcoin Gold Mining**
+
+**Bitcoin**
+
+SHA-256 mining
+
+ASIC hardware
+
+Specialized equipment
+
+**Bitcoin Gold**
+
+Equihash mining
+
+GPU-oriented hardware
+
+Memory-intensive algorithm
+
+## **5. Equihash Algorithm**
+
+Equihash is a memory-hard Proof of Work algorithm designed to require significant memory resources during mining.
+
+### **Features**
+
+- Memory-intensive computations.
+- Designed to reduce ASIC advantages.
+- Supports GPU-oriented mining.
+- Intended to encourage wider mining participation.
+
+## **6. Advantages and Disadvantages**
+
+| Advantages                          | Disadvantages                                 |
+| ----------------------------------- | --------------------------------------------- |
+| Lower intended barriers to mining   | Smaller network security budget               |
+| GPU-oriented mining                 | Potential 51% attacks                         |
+| Reduced dependence on Bitcoin ASICs | ASIC resistance is not guaranteed permanently |
+| Encourages mining participation     | Lower adoption than Bitcoin                   |
+
+**Important correction:** Your textbook describes Equihash as being used instead of PoW. Technically, Equihash is itself a Proof of Work algorithm.&#x20;
+
+Mastering_Blockchain_Third_Edition (1).pdf
+
+
+
+# **Most Important Comparison: Advanced Bitcoin Protocols**
+
+This table is particularly useful for a 10-mark comparison question.
+
+| Feature         | SegWit                   | Bitcoin Cash        | Bitcoin Unlimited             | Bitcoin Gold            |
+| --------------- | ------------------------ | ------------------- | ----------------------------- | ----------------------- |
+| Main objective  | Security and scalability | Higher throughput   | Flexible scalability          | Mining decentralization |
+| Approach        | Separate witness data    | Increase block size | Configurable block size       | Change mining algorithm |
+| Fork type       | Soft fork                | Hard fork           | Alternative implementation    | Hard fork               |
+| Block policy    | 4 million WU             | Initially 8 MB      | Flexible                      | Bitcoin-derived         |
+| Mining          | SHA-256                  | SHA-256             | SHA-256                       | Equihash family         |
+| Hardware        | ASIC                     | ASIC                | ASIC                          | GPU-oriented            |
+| Main innovation | Malleability fix         | Larger blocks       | Xthin and parallel validation | Memory-hard mining      |
+
+### **Easy way to remember**
+
+**SegWit** — Separate signatures
+
+**Bitcoin Cash** — Larger blocks
+
+**Bitcoin Unlimited** — Flexible blocks
+
+**Bitcoin Gold** — GPU-oriented mining
+
+# **Topic 9: Bitcoin Investment and Buying and Selling Bitcoin**
+
+## **1. Bitcoin Investment**
+
+Bitcoin investment refers to acquiring Bitcoin as a digital asset with the expectation of future value appreciation, while accepting the possibility of financial loss.
+
+Bitcoin trading involves buying and selling Bitcoin based on market prices.
+
+## **2. Cryptocurrency Exchange**
+
+A cryptocurrency exchange is an online platform that enables users to buy, sell and exchange cryptocurrencies.
+
+The textbook uses CEX.IO as an example of an exchange interface.
+
+## **3. Functions of Cryptocurrency Exchanges**
+
+- Buying and selling Bitcoin.
+- Cryptocurrency-to-cryptocurrency exchange.
+- Fiat-to-cryptocurrency exchange.
+- Market price information.
+- Order matching.
+- Trading charts and historical data.
+- Deposit and withdrawal facilities.
+
+## **4. General Buying and Selling Process**
+
+Create exchange account
+
+Complete required verification
+
+Deposit funds
+
+Select trading pair
+
+Place buy or sell order
+
+Exchange matches the order
+
+Trade execution
+
+Balance updated
+
+## **5. Important Trading Terminologies**
+
+| Term           | Meaning                                                             |
+| -------------- | ------------------------------------------------------------------- |
+| Long position  | Position that benefits from a price increase.                       |
+| Short position | Position that benefits from a price decrease.                       |
+| Margin trading | Trading using borrowed funds or leverage.                           |
+| CFD            | Contract for Difference, based on changes in asset price.           |
+| Spread betting | Speculation on price movements without owning the underlying asset. |
+| Trading pair   | Two assets exchanged against each other, such as BTC/INR.           |
+
+These are academic definitions of the trading methods mentioned in your textbook, not recommendations to use them.&#x20;
+
+Mastering_Blockchain_Third_Edition (1).pdf
+
+
+
+# **Topic 10: Bitcoin Order Book**
+
+## **1. Definition**
+
+An order book is an electronic record of outstanding buy and sell orders for a particular trading pair on a cryptocurrency exchange.
+
+## **2. Bid and Ask Orders**
+
+| Term      | Meaning                                   |
+| --------- | ----------------------------------------- |
+| Bid order | Order to buy Bitcoin.                     |
+| Ask order | Order to sell Bitcoin.                    |
+| Bid price | Price a buyer is willing to pay.          |
+| Ask price | Price a seller is willing to accept.      |
+| Best bid  | Highest available bid price.              |
+| Best ask  | Lowest available ask price.               |
+| Spread    | Difference between best ask and best bid. |
+
+## **3. Example of Bitcoin Order Book**
+
+**BTC/INR Order Book**
+
+Hypothetical prices
+
+Price (₹)
+
+Quantity (BTC)
+
+60,10,000
+
+0.50
+
+60,05,000
+
+0.80
+
+60,02,000
+
+0.40
+
+Bid–ask spread
+
+**₹2,000**
+
+60,00,000
+
+0.60
+
+59,95,000
+
+0.90
+
+59,90,000
+
+0.30
+
+Sell orders
+
+Buy orders
+
+## **4. Bid–Ask Spread Numerical**
+
+\\[ Spread=Best\ Ask-Best\ Bid \\]
+
+From the above example:
+
+\\[ Best\ Ask=₹60,02,000 \\]
+
+\\[ Best\ Bid=₹60,00,000 \\]
+
+\\[ \boxed{Spread=₹2,000} \\]
+
+A trade can occur when compatible buy and sell orders are matched.
+
+# **Topic 11: Market Order and Limit Order**
+
+## **1. Market Order**
+
+A market order is an instruction to buy or sell an asset immediately at the best available market prices.
+
+### **Features**
+
+- Prioritizes execution speed.
+- Does not guarantee a specific execution price.
+- May execute at multiple prices.
+- Depends on available market liquidity.
+
+## **2. Limit Order**
+
+A limit order is an instruction to buy or sell an asset at a specified price or better.
+
+### **Features**
+
+- Provides price control.
+- May remain pending.
+- Execution is not guaranteed.
+- Can be cancelled if unexecuted.
+
+## **3. Comparison**
+
+| Basis               | Market Order                     | Limit Order                         |
+| ------------------- | -------------------------------- | ----------------------------------- |
+| Execution           | Usually immediate                | When price conditions are satisfied |
+| Price               | Best available market price      | Specified price or better           |
+| Price control       | Low                              | High                                |
+| Execution certainty | Higher with sufficient liquidity | Not guaranteed                      |
+| Slippage            | Possible                         | Limited by specified price          |
+
+Mastering_Blockchain_Third_Edition (1).pdf
+
+## **4. Interactive Example**
+
+**Simulated Bitcoin buy order**
+
+Best available ask: ₹60,02,000 · Educational simulation
+
+Market orderLimit order
+
+Quantity
+
+**0.10 BTC**
+
+Estimated execution value
+
+# **₹6,00,200**
+
+Executable against the available ask
+
+Assumes sufficient liquidity at the displayed price and ignores trading fees. No real transaction is performed.
+
+# **Important 2-Mark Questions**
+
+Tap any question to reveal its answer.
+
+1\.
+
+What is transaction malleability?
+
+2\.
+
+What is SegWit?
+
+3\.
+
+When was SegWit activated?
+
+4\.
+
+At which block was SegWit activated?
+
+5\.
+
+Which BIPs introduced SegWit?
+
+6\.
+
+What is the maximum Bitcoin block weight?
+
+7\.
+
+What is the block weight formula?
+
+8\.
+
+What is virtual transaction size?
+
+9\.
+
+What is Bech32?
+
+10\.
+
+What is P2WPKH?
+
+11\.
+
+What is P2WSH?
+
+12\.
+
+What is the hash size in P2WPKH?
+
+13\.
+
+What is the hash size in P2WSH?
+
+14\.
+
+What is Bitcoin Cash?
+
+15\.
+
+What was Bitcoin Cash's initial block size limit?
+
+16\.
+
+What is a replay attack?
+
+17\.
+
+What is Bitcoin Unlimited?
+
+18\.
+
+What are extremely thin blocks?
+
+19\.
+
+What is parallel validation?
+
+20\.
+
+What is Bitcoin Gold?
+
+21\.
+
+Which mining algorithm is used by Bitcoin Gold?
+
+22\.
+
+At which block did Bitcoin Gold fork?
+
+23\.
+
+What is a cryptocurrency exchange?
+
+24\.
+
+What is an order book?
+
+25\.
+
+What is a bid price?
+
+26\.
+
+What is an ask price?
+
+27\.
+
+What is bid–ask spread?
+
+28\.
+
+What is a market order?
+
+29\.
+
+What is a limit order?
+
+30\.
+
+What is a long position?
+
+31\.
+
+What is a short position?
+
+# **Most Important 10-Mark Questions**
+
+**Revision checklist**
+
+0/9 revised
+
+Explain transaction malleability and how SegWit addresses it.
+
+Explain Segregated Witness with architecture, working and its six major improvements.
+
+Explain the SegWit block weight mechanism with suitable numerical examples.
+
+Explain the four types of SegWit transactions with their script structures.
+
+Explain Bitcoin Cash, its features, working, advantages and limitations.
+
+Explain Bitcoin Unlimited with flexible block size, extremely thin blocks and parallel validation.
+
+Explain Bitcoin Gold and its approach to mining decentralization.
+
+Compare SegWit, Bitcoin Cash, Bitcoin Unlimited and Bitcoin Gold.
+
+Explain Bitcoin trading, order books, bid and ask prices, market orders and limit orders.
+
+# **Last-Minute Formula Sheet**
+
+| Concept                    | Formula                            |
+| -------------------------- | ---------------------------------- |
+| Transaction weight         | \\(3B+T\\)                         |
+| Alternative weight formula | \\(4B+W\\)                         |
+| Virtual size               | \\(\lceil Weight/4\rceil\\)        |
+| Maximum block weight       | 4,000,000 WU                       |
+| Theoretical block capacity | \\(\lfloor4000000/Weight\rfloor\\) |
+| Percentage reduction       | \\(\frac{Old-New}{Old}\times100\\) |
+| Bid–ask spread             | Best Ask − Best Bid                |
+| Trading value              | Price × Quantity                   |
+| Profit before fees         | Selling value − Buying value       |
+
+**Source coverage:** This module follows your teacher's Bitcoin PPT and *Mastering Blockchain*, Chapter 7, pages 244–249. Virtual size, WTXID, numerical examples and interactive simulations are supplementary teaching explanations. I have explicitly identified technical inaccuracies in the textbook concerning Bitcoin Cash and Bitcoin Gold rather than silently reproducing them.
+
+# **Unit IV – Successfully Completed**
+
+**All four modules completed**
+
+# **100%**
+
+Module 1 – The Bitcoin Network
+
+Completed
+
+Module 2 – Bitcoin Wallets
+
+Completed
+
+Module 3 – Bitcoin Payments and Innovation
+
+Completed
+
+Module 4 – Advanced Protocols and Bitcoin Trading
+
+Completed
+
+Removed topics — intentionally excluded
+
+~~Bitcoin client installation~~
+
+~~Experimenting further with bitcoin-cli~~
+
+~~Bitcoin programming~~
+
+## **Overall examination preparation**
+
+Unit IV – The Bitcoin Network and Payments
+
+100%
+
+Unit V – Alternative Coins and Smart Contracts
+
+100%
+
+Unit VI – Ethereum and Web3
+
+100%
+
+# **3/3**
+
+Units completed
+
+# **11/11**
+
+Modules completed
+
+# **100%**
+
+Updated syllabus coverage
+
+## **What should we revise next?**
+
+Important 10-mark questionsComplete exam-ready answers from Units IV, V and VI.All formulas and numericalsTopic-wise formulas with solved examples.Important 2-mark questionsQuick revision of definitions, facts and terminology.Last-minute revision notesRevise all 11 modules concisely.Mock examinationPractice 2-mark and 10-mark questions.
+
+I recommend revising the **30 most important 10-mark questions first**, followed by all numericals and then the 2-mark questions, considering your examination pattern.

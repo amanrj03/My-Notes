@@ -1,0 +1,635 @@
+# **Unit IV – Module 2/4: Bitcoin Wallets**
+
+CSE436 Blockchain
+
+Module 2 of 4
+
+Bitcoin wallets are an important topic for both 2-mark and 10-mark questions. Pay special attention to deterministic wallets, non-deterministic wallets and hierarchical deterministic wallets.
+
+# **Topic 1: Introduction to Bitcoin Wallets**
+
+## **1. Definition (2 marks)**
+
+A Bitcoin wallet is a software application or physical device used to generate, store and manage cryptographic keys, allowing users to send and receive Bitcoin.
+
+**Important:** A Bitcoin wallet does not actually store bitcoins. It stores cryptographic keys that allow users to spend unspent transaction outputs (UTXOs) recorded on the blockchain.
+
+## **2. Functions of Bitcoin Wallets**
+
+| Function               | Description                              |
+| ---------------------- | ---------------------------------------- |
+| Key generation         | Generates private and public keys.       |
+| Key storage            | Protects cryptographic keys.             |
+| Sending Bitcoin        | Creates and signs outgoing transactions. |
+| Receiving Bitcoin      | Provides receiving addresses.            |
+| Balance tracking       | Calculates balance using UTXOs.          |
+| Backup                 | Helps recover cryptographic keys.        |
+| Transaction management | Maintains transaction information.       |
+
+## **3. Working of a Bitcoin Wallet**
+
+Generate private key (256-bit)
+
+Derive public key
+
+Generate Bitcoin address
+
+Receive Bitcoin
+
+Create outgoing transaction
+
+Sign using private key
+
+Broadcast to Bitcoin network
+
+Network validates transaction
+
+### **Cryptographic components**
+
+| Component         | Purpose                                |
+| ----------------- | -------------------------------------- |
+| Private key       | Authorizes spending Bitcoin.           |
+| Public key        | Helps verify digital signatures.       |
+| Bitcoin address   | Identifies a payment destination.      |
+| Digital signature | Proves authorization of a transaction. |
+
+The textbook describes historical Bitcoin Core wallets as using a Berkeley DB file named `wallet.dat`. This storage format is a historical course detail, not a universal format for modern wallets.&#x20;
+
+Mastering_Blockchain_Third_Edition (1).pdf
+
+
+
+## **4. Classification of Bitcoin Wallets**
+
+Your teacher's PPT covers these eight wallet types. These classifications can overlap; for example, a hardware wallet can also be an HD wallet.&#x20;
+
+Bitcoin client and payment (1).pptx
+
+
+
+# **Topic 2: Non-Deterministic Wallets**
+
+## **1. Definition**
+
+A non-deterministic wallet is a Bitcoin wallet in which private keys are generated independently and randomly.
+
+It is also known as a **JBOK wallet – Just a Bunch of Keys**.
+
+## **2. Working**
+
+Every private key is independently generated.
+
+Each private key is unrelated to the other private keys. Newly generated keys must be included in wallet backups.
+
+## **3. Example**
+
+Suppose Aman generates three Bitcoin addresses.
+
+- Address A uses private key K1.
+- Address B uses private key K2.
+- Address C uses private key K3.
+
+Knowing K1 does not allow him to regenerate K2 or K3.
+
+## **4. Advantages and Disadvantages**
+
+| Advantages                                           | Disadvantages                          |
+| ---------------------------------------------------- | -------------------------------------- |
+| Independent private keys                             | Difficult key management               |
+| Simple generation mechanism                          | Frequent backups required              |
+| One exposed key does not automatically reveal others | Recovery is difficult                  |
+| No common derivation seed                            | Greater risk of losing individual keys |
+
+Mastering_Blockchain_Third_Edition (1).pdf
+
+# **Topic 3: Deterministic Wallets**
+
+## **1. Definition**
+
+A deterministic wallet is a wallet in which multiple private keys are derived from a single randomly generated seed using deterministic cryptographic functions.
+
+The same seed and derivation procedure always generate the same sequence of keys.
+
+## **2. Working**
+
+A simplified conceptual representation is:
+
+\\[ K_i=F(Seed,i) \\]
+
+Where:
+
+- \\(K_i\\) = derived private key.
+- \\(F\\) = deterministic key derivation function.
+- \\(i\\) = key index.
+
+This is a conceptual formula, not the exact BIP32 derivation algorithm.
+
+## **3. Mnemonic Seed Phrase – BIP39**
+
+A mnemonic phrase is a human-readable sequence of words representing entropy used to derive a wallet seed.
+
+BIP39 defines a standardized mnemonic generation and seed derivation mechanism.
+
+Common mnemonic lengths include 12 and 24 words.
+
+Random entropy
+
+Mnemonic words (BIP39)
+
+Wallet seed
+
+Multiple private keys
+
+Bitcoin addresses
+
+## **4. Example**
+
+Suppose a deterministic wallet generates 100 private keys from one seed.
+
+If the device is lost, the user can recover the derived keys using the original recovery phrase and compatible wallet settings.
+
+## **5. Advantages and Disadvantages**
+
+| Advantages                  | Disadvantages                                       |
+| --------------------------- | --------------------------------------------------- |
+| Easy backup                 | Seed becomes a critical secret                      |
+| Easy recovery               | Seed theft can compromise derived keys              |
+| Simplified key management   | Recovery requires compatible derivation settings    |
+| Multiple keys from one seed | Losing the seed and wallet may cause permanent loss |
+
+Mastering_Blockchain_Third_Edition (1).pdf
+
+# **Topic 4: Hierarchical Deterministic (HD) Wallets**
+
+**Most important 10-mark topic from this module.**
+
+## **1. Definition**
+
+A hierarchical deterministic wallet is a type of deterministic wallet in which cryptographic keys are generated from a single seed and organized into a hierarchical tree structure.
+
+HD wallets are described by **BIP32**, with **BIP44** defining a standardized multi-account hierarchy.
+
+## **2. Architecture of HD Wallets**
+
+## **3. Working of HD Wallets**
+
+1. A random seed is generated.
+2. Master key information is derived from the seed.
+3. The master key generates child keys.
+4. Child keys generate grandchild keys.
+5. Public keys and Bitcoin addresses are derived.
+6. The hierarchy can be recovered using the seed and appropriate derivation information.
+
+Bitcoin client and payment (1).pptx
+
+## **4. Important Bitcoin Improvement Proposals**
+
+| BIP   | Purpose                                   |
+| ----- | ----------------------------------------- |
+| BIP32 | Hierarchical deterministic key derivation |
+| BIP39 | Mnemonic phrases and seed generation      |
+| BIP44 | Standardized multi-account hierarchy      |
+
+### **BIP44 Derivation Path**
+
+As a supplementary technical example, a BIP44 derivation path looks like:
+
+```
+m / 44' / 0' / 0' / 0 / 5
+```
+
+| Element | Meaning                  |
+| ------- | ------------------------ |
+| `m`     | Master key               |
+| `44'`   | BIP44 purpose            |
+| `0'`    | Bitcoin coin type        |
+| `0'`    | Account number           |
+| `0`     | External receiving chain |
+| `5`     | Address index            |
+
+## **5. Real-Life Example**
+
+Imagine a company using an HD wallet.
+
+- **Company master wallet**
+  - **Sales department**
+
+    Receiving address 1, 2, 3...
+  - **Finance department**
+
+    Receiving address 1, 2, 3...
+  - **Operations department**
+
+    Receiving address 1, 2, 3...
+
+Different accounts and addresses can be organized under one master wallet.
+
+## **6. Advantages**
+
+- Hierarchical key organization.
+- Simplified backup and recovery.
+- Multiple accounts from one seed.
+- Improved key management.
+- Portability between compatible wallets.
+- Generation of multiple receiving addresses.
+
+## **7. Disadvantages**
+
+- More complex implementation.
+- Compromise of the master seed can compromise the wallet hierarchy.
+- Incorrect derivation settings can complicate recovery.
+
+## **8. Examples**
+
+The textbook mentions Trezor and Electrum as examples of wallets supporting hierarchical deterministic key management.&#x20;
+
+Mastering_Blockchain_Third_Edition (1).pdf
+
+
+
+# **Topic 5: Brain Wallets**
+
+## **1. Definition**
+
+A brain wallet is a wallet in which private key information is derived from a password or passphrase memorized by the user.
+
+## **2. Working**
+
+Memorized passphrase
+
+Cryptographic hashing / key derivation
+
+Private key
+
+Public key
+
+Bitcoin address
+
+## **3. Key Stretching**
+
+Key stretching is a cryptographic technique that increases the computational effort required to derive a key from a password.
+
+It makes brute-force password guessing slower.
+
+However, it does not make weak or predictable passphrases reliably secure.
+
+## **4. Advantages and Disadvantages**
+
+| Advantages                                  | Disadvantages                                    |
+| ------------------------------------------- | ------------------------------------------------ |
+| Can be recovered from memorized information | Vulnerable to password guessing                  |
+| No physical storage necessarily required    | Brute-force attacks                              |
+| Portable                                    | Risk of forgetting the passphrase                |
+| Simple concept                              | Human-generated passwords often have low entropy |
+
+**Exam point:** Brain wallets are vulnerable to brute-force and dictionary attacks and are generally unsuitable for secure Bitcoin storage.
+
+Bitcoin client and payment (1).pptx
+
+# **Topic 6: Paper Wallets**
+
+[Secure Bitcoin Cold Wallet & Personalized Crypto Gift Cards](https://images.openai.com/static-rsc-4/VI8tt_T2Z0-aEBNJ5vyn-bmHmUN7w3kKotUyPVa2lJJhkPlky2DXNSUcxQF1g4dXfSRT2eFqdcf2sL9OH_P3sUVp35uGULM6-j_6DpX-CMNu02Jd5x9GRuVPIkD1zr1iHpSiujBPwofZru5jFCQhU5uD4d3UA8u1W8mq0SMM0X8?purpose=inline)
+
+## **1. Definition**
+
+A paper wallet is a physical wallet in which Bitcoin private key information and receiving addresses are printed on paper, often using QR codes.
+
+## **2. Working**
+
+- Generate cryptographic keys.
+- Print the receiving address and private key information.
+- Use the receiving address to receive Bitcoin.
+- Use the private key information to authorize spending through compatible wallet software.
+
+## **3. Advantages and Disadvantages**
+
+| Advantages                                                              | Disadvantages                                  |
+| ----------------------------------------------------------------------- | ---------------------------------------------- |
+| Offline storage possible                                                | Physical damage                                |
+| No electronic device required for storage                               | Theft or loss                                  |
+| Protection from remote attacks when securely generated and kept offline | Inconvenient for regular payments              |
+| Simple physical backup                                                  | Unsafe generation or importing can expose keys |
+
+Paper wallets require strong physical security and are considered a legacy wallet approach.
+
+# **Topic 7: Hardware Wallets**
+
+[Latest Crypto News | CoinDesk](https://images.openai.com/static-rsc-4/0s_IQzAB55ttC9a2QEwplBK6c6WkfzdWG-Fyt3vbINxqLr3ZG_ZMbLDNV-vHmh3P7EcxBzao1IAWj8LNKlnZz1ryH9Dd3vmxhIC8n3fIUVK47gMmr_D_-Q67m9GdCuJe4HH7gUqR8YH7arY2is36KxQHJZ8asedl2yyAyKz-7so?purpose=inline)
+
+## **1. Definition**
+
+A hardware wallet is a dedicated physical device designed to securely store cryptographic keys and authorize Bitcoin transactions.
+
+## **2. Working**
+
+Computer creates unsigned transaction
+
+Transaction sent to hardware wallet
+
+User verifies transaction details
+
+Hardware wallet signs internally
+
+Signed transaction returned to computer
+
+Broadcast to Bitcoin network
+
+**Important:** The private key is designed to remain inside the hardware wallet during normal transaction signing.
+
+## **3. Examples**
+
+[Ledger Nano S Plus Matte Black Crypto Hardware Wallet | Auf Lager](https://images.openai.com/static-rsc-4/jKuXi1tX58s6jw7Lsh2YhJ5h9WTGh747cJVWlpBDGA5GXhl8vu_q7ZzyS92VcNN1HIZTNacv3DBJuZbG_WZlIRNoNlpLitNV6N-H6ooa0OCNtsRQmf1fWOoECYx8BMTUTf_FoGbVwyZVVQNMT2_XxoOYdYRjhVlNewHn_W3Ntec?purpose=inline)
+
+**Ledger**
+
+[Trezor Trezor Model T](https://images.openai.com/static-rsc-4/smnwB3VAghwVpb7t9Y2V9F1r_Sx5GWRjPTBmN2HeVkPTDBsyBlJ2-dy0OwMpIlxt4NIz1DqpU08N0hjQw4OwsWt37bDUZQ5djvkcZjJsuEQECyN0KGSvQMQFz8sCJtLcZQVBZtbvuLVJsQcKGrq4d_c5vfDeXV8OyrHWrl7zHdU?purpose=inline)
+
+**Trezor**
+
+## **4. Advantages and Disadvantages**
+
+| Advantages                               | Disadvantages                             |
+| ---------------------------------------- | ----------------------------------------- |
+| Isolated private key storage             | Device purchase cost                      |
+| Protection against many software attacks | Device can be lost or damaged             |
+| Secure transaction signing               | Requires recovery backup                  |
+| Suitable for offline key storage         | Less convenient for frequent transactions |
+
+Mastering_Blockchain_Third_Edition (1).pdf
+
+# **Topic 8: Online Wallets**
+
+## **1. Definition**
+
+An online wallet is a Bitcoin wallet accessed through an internet-based service, usually using a web interface.
+
+## **2. Working**
+
+Users access the wallet through a website to manage balances, receive payments and initiate transactions.
+
+In a custodial online wallet, the service provider controls the private keys. Non-custodial web wallets may allow users to retain control of their keys.
+
+## **3. Advantages and Disadvantages**
+
+| Advantages                       | Disadvantages                   |
+| -------------------------------- | ------------------------------- |
+| Accessible from multiple devices | Internet-related security risks |
+| Easy to use                      | Possible phishing attacks       |
+| Convenient transactions          | Service availability dependency |
+| No dedicated hardware required   | Custodial provider risk         |
+
+# **Topic 9: Mobile Wallets**
+
+[Blockstream: Bitcoin and digital asset infrastructure](https://images.openai.com/static-rsc-4/6pq_saFMu-Omsh2Snj-ATrRcp76gLthKke5AwAUFofDwPybfegl4VKpRB6QpSU9FlM5hBACoaq_SJf87cROBk2N4a1HIp2QWeb95LIPw_nSEDqEHQu3uoL_iNvi7QS7Gdd6t4QUdUGThEv2dciFVfxsezYJnJRtvYKttVYO3azA?purpose=inline)
+
+## **1. Definition**
+
+A mobile wallet is a cryptocurrency wallet application installed on a smartphone that allows users to manage, send and receive Bitcoin.
+
+## **2. Working**
+
+- User opens the wallet application.
+- Enters or scans the receiver's Bitcoin address.
+- Specifies the payment amount.
+- Authorizes the transaction.
+- The signed transaction is broadcast to the Bitcoin network.
+
+## **3. Features**
+
+- QR code scanning.
+- Balance tracking.
+- Transaction history.
+- Sending and receiving Bitcoin.
+- PIN or biometric authentication, depending on the wallet.
+- Backup and recovery functionality.
+
+## **4. Advantages and Disadvantages**
+
+| Advantages          | Disadvantages          |
+| ------------------- | ---------------------- |
+| Portable            | Smartphone theft       |
+| Convenient payments | Malware risks          |
+| QR code support     | Device damage          |
+| Easy accessibility  | Requires secure backup |
+
+Bitcoin client and payment (1).pptx
+
+# **Topic 10: Hot Wallets vs Cold Wallets**
+
+This is a supplementary comparison that helps you answer wallet classification questions.
+
+## **1. Hot Wallet**
+
+A hot wallet is a wallet whose key-management environment is connected to the internet.
+
+Examples include many online and mobile wallets.
+
+## **2. Cold Wallet**
+
+A cold wallet keeps private keys offline to reduce exposure to internet-based attacks.
+
+Examples include securely generated offline paper wallets and offline signing devices.
+
+**Hot wallet**
+
+Internet-connected
+
+[Guide to the CoinFlip Wallet App | CoinFlip](https://images.openai.com/static-rsc-4/hnuTAstRf-TqT2eN2qtUzVflul4m6FLnWfyTDfy8cbrQ3d3Xrh_LYwdt4frkawZAViO_l1KAhgOa_7Xd2EvN67IsdHCpHjWqJF9KOv0G6k5cV4mmJqSdhP2OtACqETyrgzivFIhhKOM_nrFwJDcmV1V_TeNBE4Hvn3U-17wUNH8?purpose=inline)
+
+Convenient payments
+
+**Cold wallet**
+
+Offline key storage
+
+[ELLIPAL Titan 2.0 Cold Wallet | Secure Your Crypto Storage](https://images.openai.com/static-rsc-4/YppuqeBapPqwYIZFok2pGfVyAvIaC55Ml9zpBISbiVsCekA2TINBA6qzzZf-_a_brgTGb6A5J0g-5O9dP9Nn2cufr9WQjEIoEQz2aO4Dz_S7fNGGbo_1rhoZgW2u6L4AXD2IctUgZ4EnI0NFc6ctCE8gz7YR2wuOZFmaJoEqZ0g?purpose=inline)
+
+Reduced online exposure
+
+| Basis                  | Hot Wallet             | Cold Wallet                        |
+| ---------------------- | ---------------------- | ---------------------------------- |
+| Connectivity           | Online                 | Offline key storage                |
+| Convenience            | Higher                 | Lower                              |
+| Remote attack exposure | Higher                 | Lower                              |
+| Transaction frequency  | Frequent               | Less frequent                      |
+| Examples               | Web and mobile wallets | Offline paper and hardware wallets |
+
+# **Most Important Comparison: Non-Deterministic vs Deterministic vs HD Wallets**
+
+This comparison can independently appear as a 10-mark question.
+
+| Basis             | Non-deterministic    | Deterministic          | HD                              |
+| ----------------- | -------------------- | ---------------------- | ------------------------------- |
+| Key generation    | Independently random | From one seed          | From one seed                   |
+| Structure         | Unrelated keys       | Derived sequence       | Hierarchical tree               |
+| Backup            | Multiple keys        | Seed backup            | Seed backup                     |
+| Recovery          | Difficult            | Easier                 | Easier                          |
+| Key organization  | Poor                 | Sequential             | Hierarchical                    |
+| Multiple accounts | Difficult to manage  | Depends on design      | Standardized hierarchy possible |
+| Main terminology  | JBOK                 | BIP39 mnemonic support | BIP32, BIP44                    |
+| Portability       | Lower                | Higher                 | Higher                          |
+
+### **Easy way to remember**
+
+# **Important 2-Mark Questions**
+
+Tap a question to reveal its answer.
+
+1\.
+
+What is a Bitcoin wallet?
+
+2\.
+
+Does a Bitcoin wallet store bitcoins?
+
+3\.
+
+What is the size of a Bitcoin private key?
+
+4\.
+
+What is JBOK?
+
+5\.
+
+What is a non-deterministic wallet?
+
+6\.
+
+What is a deterministic wallet?
+
+7\.
+
+What is an HD wallet?
+
+8\.
+
+What is BIP32?
+
+9\.
+
+What is BIP39?
+
+10\.
+
+What is BIP44?
+
+11\.
+
+What is a mnemonic phrase?
+
+12\.
+
+What is a brain wallet?
+
+13\.
+
+What is key stretching?
+
+14\.
+
+What is a paper wallet?
+
+15\.
+
+What is a hardware wallet?
+
+16\.
+
+Give two examples of hardware wallets.
+
+17\.
+
+What is an online wallet?
+
+18\.
+
+What is a mobile wallet?
+
+19\.
+
+What is a hot wallet?
+
+20\.
+
+What is a cold wallet?
+
+21\.
+
+Which key signs Bitcoin transactions?
+
+22\.
+
+What is UTXO?
+
+23\.
+
+What is the main disadvantage of brain wallets?
+
+# **Most Important 10-Mark Questions**
+
+**Revision checklist**
+
+0/6 revised
+
+Define Bitcoin wallets and explain all eight types with examples, advantages and disadvantages.
+
+Explain hierarchical deterministic wallets with architecture, working and BIP32, BIP39 and BIP44.
+
+Differentiate non-deterministic, deterministic and hierarchical deterministic wallets with diagrams.
+
+Explain brain, paper and hardware wallets with their working and security limitations.
+
+Explain online and mobile wallets with advantages and disadvantages.
+
+Differentiate hot and cold wallets with suitable examples.
+
+# **Last-Minute Revision Sheet**
+
+| Wallet            | Main concept              |
+| ----------------- | ------------------------- |
+| Non-deterministic | Independent random keys   |
+| Deterministic     | One seed, multiple keys   |
+| HD                | Hierarchical tree of keys |
+| Brain             | Memorized passphrase      |
+| Paper             | Printed keys              |
+| Hardware          | Dedicated physical device |
+| Online            | Web-based access          |
+| Mobile            | Smartphone application    |
+| Hot               | Internet-connected        |
+| Cold              | Offline key storage       |
+| BIP32             | HD key derivation         |
+| BIP39             | Mnemonic phrases          |
+| BIP44             | Multi-account hierarchy   |
+| JBOK              | Just a Bunch of Keys      |
+
+**Source coverage:** All eight principal wallet types are covered according to your teacher's *Bitcoin client and payment (1).pptx* and *Mastering Blockchain*, Chapter 7, pages 237–239. Hot versus cold wallets, the BIP44 path, conceptual formula and simplified diagrams are supplementary explanations. The removed Bitcoin Clients and APIs section remains excluded.
+
+**Module 2 completed**
+
+# **50%**
+
+2 of 4 modules completed
+
+Module 1 – The Bitcoin Network
+
+Completed
+
+Module 2 – Bitcoin Wallets
+
+Completed
+
+Module 3 – Bitcoin Payments and Innovation
+
+Pending
+
+Module 4 – Advanced Protocols and Bitcoin Trading
+
+Pending
+
+**Up next: Module 3 – Bitcoin Payments and Innovation**
+
+Bitcoin payment mechanisms, POS terminals, BIPs, BIP21, BIP70, BIP71, BIP72 and Lightning Network.
+
+NEXT – Start Module 3

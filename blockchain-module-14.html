@@ -3,11 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Module 14: The Bitcoin Network — Blockchain Study Guide</title>
-    <meta name="description" content="Blockchain &amp; Cryptography study guide — Unit IV — Module 14 of 25 — The Bitcoin Network: P2P network architecture, full nodes vs SPV light clients, network discovery, protocol messages (version, verack, inv, getdata, tx, block), Initial Block Download (blocks-first vs headers-first), and mining pool protocols (Stratum).">
+    <title>Unit IV · The Bitcoin Network — Blockchain Study Guide</title>
+    <meta name="description" content="Unit IV Blockchain study notes on The Bitcoin Network. Includes the new and previous editions.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="shared.css">
+    <link rel="stylesheet" href="blockchain-visuals.css">
+    <link rel="stylesheet" href="blockchain-unit4.css">
+    <script>if (new URLSearchParams(location.search).get("notes") === "old") document.documentElement.dataset.notesEdition = "old";</script>
 
     <!-- MathJax for LaTeX rendering -->
     <script>
@@ -312,9 +315,9 @@ th {
         <div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #0284c7; padding: 4px 14px; text-transform: uppercase;">Unit IV (Mods 14–18)</div>
         <a href="blockchain-module-14.html">Module 14: The Bitcoin Network</a>
         <a href="blockchain-module-15.html">Module 15: Bitcoin Wallets</a>
-        <a href="blockchain-module-16.html">Module 16: Bitcoin Payments</a>
-        <a href="blockchain-module-17.html">Module 17: Innovation in Bitcoin and Advanced Protocols</a>
-        <a href="blockchain-module-18.html">Module 18: Bitcoin Investment, Buying and Selling Bitcoin</a>
+        <a href="blockchain-module-16.html">Module 16: Bitcoin Payments and Innovation</a>
+        <a href="blockchain-module-17.html">Module 17: Advanced Protocols and Bitcoin Trading</a>
+        <a href="blockchain-module-18.html">Module 18: Old Notes: Bitcoin Investment, Buying and Selling Bitcoin</a>
         <div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #0284c7; padding: 4px 14px; text-transform: uppercase;">Unit V (Mods 19–22)</div>
         <a href="blockchain-module-19.html">Module 19: Alternative Coins: Foundations</a>
         <a href="blockchain-module-20.html">Module 20: Alternative Coins: Development</a>
@@ -386,8 +389,8 @@ th {
 <div class="page-container">
 
     <div class="module-banner">
-        <div class="module-badge">Unit IV — Module 14 of 25 — The Bitcoin Network</div>
-        <h1 class="module-banner-title">The Bitcoin Network</h1>
+        <div class="module-badge"><span class="unit4-new">Unit IV · Module 1 of 4</span><span class="unit4-old">Unit IV — Module 14 of 25 — The Bitcoin Network</span></div>
+        <h1 class="module-banner-title"><span class="unit4-new">The Bitcoin Network</span><span class="unit4-old">The Bitcoin Network</span></h1>
     </div>
 
     <div class="nav-toggle">
@@ -414,9 +417,9 @@ th {
 <div class="nav-unit-header" style="font-weight: 800; font-size: 11.5px; text-transform: uppercase; color: #0284c7; margin: 12px 0 6px 4px; letter-spacing: 0.5px; break-inside: avoid;">Unit IV: Bitcoin Network, Wallets, Payments & Economics</div>
 <span class="nav-item current">14. The Bitcoin Network</span>
 <a class="nav-item" href="blockchain-module-15.html">15. Bitcoin Wallets</a>
-<a class="nav-item" href="blockchain-module-16.html">16. Bitcoin Payments</a>
-<a class="nav-item" href="blockchain-module-17.html">17. Innovation in Bitcoin and Advanced Protocols</a>
-<a class="nav-item" href="blockchain-module-18.html">18. Bitcoin Investment, Buying and Selling Bitcoin</a>
+<a class="nav-item" href="blockchain-module-16.html">16. Bitcoin Payments and Innovation</a>
+<a class="nav-item" href="blockchain-module-17.html">17. Advanced Protocols and Bitcoin Trading</a>
+<a class="nav-item" href="blockchain-module-18.html">18. Old Notes: Bitcoin Investment, Buying and Selling Bitcoin</a>
 <div class="nav-unit-header" style="font-weight: 800; font-size: 11.5px; text-transform: uppercase; color: #0284c7; margin: 12px 0 6px 4px; letter-spacing: 0.5px; break-inside: avoid;">Unit V: Alternative Coins &amp; Smart Contracts</div>
 <a class="nav-item" href="blockchain-module-19.html">19. Alternative Coins: Foundations</a>
 <a class="nav-item" href="blockchain-module-20.html">20. Alternative Coins: Development</a>
@@ -429,7 +432,997 @@ th {
         </div>
     </div>
 
-    <div class="module-content">
+    <nav class="unit4-editions" aria-label="Notes edition">
+        <a href="blockchain-module-14.html" class="unit4-edition-new">New Notes</a>
+        <a href="blockchain-module-14.html?notes=old" class="unit4-edition-old">Old Notes</a>
+    </nav>
+    <article class="module-content unit4-new">
+<details class="unit4-toc"><summary>On this page</summary><ul><li><a href="#unit4-section-1"><strong>Topic 1: The Bitcoin Network</strong></a></li><li><a href="#unit4-section-2"><strong>Topic 2: Bitcoin Network Identification</strong></a></li><li><a href="#unit4-section-3"><strong>Topic 3: Bitcoin Network Messages</strong></a></li><li><a href="#unit4-section-4"><strong>Topic 4: Bitcoin Node Discovery Protocol</strong></a></li><li><a href="#unit4-section-5"><strong>Topic 5: Bitcoin Blockchain Synchronization</strong></a></li><li><a href="#unit4-section-6"><strong>Topic 6: Full Client and SPV Client</strong></a></li><li><a href="#unit4-section-7"><strong>Topic 7: Bloom Filters</strong></a></li><li><a href="#unit4-section-8"><strong>Topic 8: Stratum Protocol</strong></a></li><li><a href="#unit4-section-9"><strong>Important 2-Mark Questions</strong></a></li><li><a href="#unit4-section-10"><strong>Most Important 10-Mark Questions</strong></a></li><li><a href="#unit4-section-11"><strong>Last-Minute Revision Sheet</strong></a></li></ul></details>
+<p>CSE436 Blockchain</p>
+<p>Module 1 of 4</p>
+<p>In this module, we will cover Bitcoin network architecture, types of nodes, node discovery, blockchain synchronization, network messages, SPV, Bloom filters and the Stratum protocol.</p>
+<h2 id="unit4-section-1"><strong>Topic 1: The Bitcoin Network</strong></h2>
+<h3><strong>1. Definition (2 marks)</strong></h3>
+<p>The Bitcoin network is a decentralized peer-to-peer (P2P) network in which nodes communicate with each other to verify and propagate transactions and blocks without requiring a central authority.</p>
+<h3><strong>2. Bitcoin Network Architecture</strong></h3>
+<figure class="reference-figure" id="u4-network" tabindex="0">
+<svg viewBox="0 0 800 530" role="img" aria-labelledby="u4-network-title">
+<title id="u4-network-title">Peer-to-peer Bitcoin network with no central server</title>
+<polyline class="reference-line  " points="170,95 400,60"/>
+<polyline class="reference-line  " points="400,60 630,95"/>
+<polyline class="reference-line  " points="170,95 123,284"/>
+<polyline class="reference-line  " points="630,95 677,284"/>
+<polyline class="reference-line  " points="123,284 237,464"/>
+<polyline class="reference-line  " points="677,284 563,464"/>
+<polyline class="reference-line  " points="237,464 563,464"/>
+<polyline class="reference-line  " points="170,95 400,259"/>
+<polyline class="reference-line  " points="400,60 400,259"/>
+<polyline class="reference-line  " points="630,95 400,259"/>
+<polyline class="reference-line  " points="123,284 400,259"/>
+<polyline class="reference-line  " points="400,259 677,284"/>
+<polyline class="reference-line  " points="400,259 237,464"/>
+<polyline class="reference-line  " points="400,259 563,464"/>
+<circle class="reference-box tone-blue" cx="170" cy="95" r="52"/>
+<text class="reference-heading " x="170" y="102" text-anchor="middle">Full node</text>
+<circle class="reference-box tone-amber" cx="400" cy="60" r="52"/>
+<text class="reference-heading " x="400" y="67" text-anchor="middle">Miner</text>
+<circle class="reference-box tone-blue" cx="630" cy="95" r="52"/>
+<text class="reference-heading " x="630" y="102" text-anchor="middle">Full node</text>
+<circle class="reference-box tone-blue" cx="123" cy="284" r="52"/>
+<text class="reference-heading " x="123" y="291" text-anchor="middle">SPV</text>
+<circle class="reference-box tone-blue" cx="400" cy="259" r="52"/>
+<text class="reference-heading " x="400" y="266" text-anchor="middle">Full node</text>
+<circle class="reference-box tone-amber" cx="677" cy="284" r="52"/>
+<text class="reference-heading " x="677" y="291" text-anchor="middle">Miner</text>
+<circle class="reference-box tone-blue" cx="237" cy="464" r="52"/>
+<text class="reference-heading " x="237" y="471" text-anchor="middle">Wallet</text>
+<circle class="reference-box tone-blue" cx="563" cy="464" r="52"/>
+<text class="reference-heading " x="563" y="471" text-anchor="middle">Full node</text>
+<p></svg><figcaption>Peer-to-peer Bitcoin network with no central server.</figcaption></p>
+</figure>
+<h4><strong>Main characteristics</strong></h4>
+<ul>
+<li><strong>Decentralization:</strong> No central authority controls the network.</li>
+<li><strong>Peer-to-peer communication:</strong> Nodes communicate directly with other nodes.</li>
+<li><strong>Distributed ledger:</strong> Blockchain information is maintained across multiple nodes.</li>
+<li><strong>Independent verification:</strong> Full nodes independently validate transactions and blocks.</li>
+<li><strong>Fault tolerance:</strong> Failure of individual nodes does not stop the entire network.</li>
+<li><strong>Consensus:</strong> Proof of Work and consensus rules help establish a common blockchain history.</li>
+</ul>
+<h3><strong>3. Four Main Functions of Bitcoin Nodes</strong></h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wallet</td>
+<td>Manages keys and creates transactions.</td>
+</tr>
+<tr>
+<td>Mining</td>
+<td>Produces new blocks through Proof of Work.</td>
+</tr>
+<tr>
+<td>Blockchain storage</td>
+<td>Stores blockchain information.</td>
+</tr>
+<tr>
+<td>Network routing</td>
+<td>Receives and propagates transactions and blocks.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Not every Bitcoin node performs all four functions. </p>
+<p><span class="ref-pill">Mastering_Blockchain_Third_Edition (1).pdf</span></p>
+<h3><strong>4. Types of Bitcoin Nodes</strong></h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Node type</th>
+<th>Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Full node</td>
+<td>Independently validates transactions and blocks.</td>
+</tr>
+<tr>
+<td>SPV node</td>
+<td>Verifies payments using block headers and Merkle proofs.</td>
+</tr>
+<tr>
+<td>Solo miner node</td>
+<td>Performs mining independently and may maintain the complete blockchain.</td>
+</tr>
+<tr>
+<td>Mining node</td>
+<td>Performs mining computations.</td>
+</tr>
+<tr>
+<td>Pool protocol server</td>
+<td>Coordinates miners participating in a mining pool.</td>
+</tr>
+<tr>
+<td>Routing node</td>
+<td>Propagates transactions and blocks across the network.</td>
+</tr>
+</tbody>
+</table></div>
+<h4><strong>Full Node</strong></h4>
+<p>A full node independently verifies blockchain information according to Bitcoin's consensus rules.</p>
+<p><strong>Functions:</strong></p>
+<ul>
+<li>Validates transactions and blocks.</li>
+<li>Maintains blockchain information.</li>
+<li>Detects invalid transactions.</li>
+<li>Helps prevent double spending.</li>
+<li>Propagates valid transactions and blocks.</li>
+<li>Enforces Bitcoin consensus rules.</li>
+</ul>
+<h4><strong>SPV Node</strong></h4>
+<p>SPV stands for <strong>Simplified Payment Verification</strong>.</p>
+<p>An SPV node downloads block headers instead of downloading the entire blockchain. It uses Merkle proofs to verify whether a transaction is included in a block.</p>
+<h4><strong>Advantages of the Bitcoin Network</strong></h4>
+<ul>
+<li>No single point of failure.</li>
+<li>Distributed transaction verification.</li>
+<li>Transparency and security.</li>
+<li>Resistance to centralized control.</li>
+<li>Global accessibility.</li>
+</ul>
+<h4><strong>Limitations</strong></h4>
+<ul>
+<li>Network propagation delays.</li>
+<li>Storage and bandwidth requirements.</li>
+<li>Limited transaction throughput.</li>
+<li>Energy consumption associated with mining.</li>
+</ul>
+<h2 id="unit4-section-2"><strong>Topic 2: Bitcoin Network Identification</strong></h2>
+<h3><strong>1. Magic Value</strong></h3>
+<p>A magic value is a unique identifier used to identify the Bitcoin network to which a protocol message belongs.</p>
+<p>It helps distinguish mainnet messages from test network messages.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Network</th>
+<th>Magic value (hexadecimal)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mainnet</td>
+<td><code>0xD9B4BEF9</code></td>
+</tr>
+<tr>
+<td>Historical Testnet</td>
+<td><code>0xDAB5BFFA</code></td>
+</tr>
+<tr>
+<td>Testnet3</td>
+<td><code>0x0709110B</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3><strong>2. Important Port Numbers</strong></h3>
+<p>Bitcoin Mainnet</p>
+<p class="unit4-stat"><strong>8333</strong></p>
+<p>TCP port</p>
+<p>Bitcoin Testnet3</p>
+<p class="unit4-stat"><strong>18333</strong></p>
+<p>TCP port</p>
+<p>These are the network identifiers and port numbers described in your course material. </p>
+<p><span class="ref-pill">Mastering_Blockchain_Third_Edition (1).pdf</span></p>
+<p><span class="ref-pill">Mastering_Blockchain_Third_Edition (1).pdf</span></p>
+<h2 id="unit4-section-3"><strong>Topic 3: Bitcoin Network Messages</strong></h2>
+<p><strong>Very important 10-mark question:</strong> Explain the different types of Bitcoin protocol messages with their functions.</p>
+<p>Bitcoin nodes communicate using predefined protocol messages. These messages are responsible for establishing connections, discovering peers, transferring transactions and synchronizing blocks.</p>
+<p>Your lecture PPT describes 27 message types in its historical protocol version. The following 13 are the principal messages covered.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Message</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>version</code></td>
+<td>Advertises protocol version and node information.</td>
+</tr>
+<tr>
+<td><code>verack</code></td>
+<td>Acknowledges the version message.</td>
+</tr>
+<tr>
+<td><code>inv</code></td>
+<td>Advertises known transactions or blocks.</td>
+</tr>
+<tr>
+<td><code>getdata</code></td>
+<td>Requests advertised transactions or blocks.</td>
+</tr>
+<tr>
+<td><code>getblocks</code></td>
+<td>Requests block inventory information.</td>
+</tr>
+<tr>
+<td><code>getheaders</code></td>
+<td>Requests block headers.</td>
+</tr>
+<tr>
+<td><code>tx</code></td>
+<td>Transfers transaction data.</td>
+</tr>
+<tr>
+<td><code>block</code></td>
+<td>Transfers complete block data.</td>
+</tr>
+<tr>
+<td><code>headers</code></td>
+<td>Transfers requested block headers.</td>
+</tr>
+<tr>
+<td><code>getaddr</code></td>
+<td>Requests known peer addresses.</td>
+</tr>
+<tr>
+<td><code>addr</code></td>
+<td>Provides known peer addresses.</td>
+</tr>
+<tr>
+<td><code>ping</code></td>
+<td>Checks whether a connection is active.</td>
+</tr>
+<tr>
+<td><code>pong</code></td>
+<td>Responds to a ping message.</td>
+</tr>
+</tbody>
+</table></div>
+<p><span class="ref-pill">Bitcoin client and payment (1).pptx</span></p>
+<h3><strong>Example: Propagation of a New Transaction</strong></h3>
+<figure class="reference-figure" id="u4-transaction-propagation" tabindex="0">
+<svg viewBox="0 0 800 466" role="img" aria-labelledby="u4-transaction-propagation-title">
+<title id="u4-transaction-propagation-title">Transaction propagation between two Bitcoin nodes</title>
+<polyline class="reference-line  dashed" points="145,87 145,414"/>
+<polyline class="reference-line  dashed" points="655,87 655,414"/>
+<rect class="reference-box tone-blue" x="20" y="15" width="250" height="72" rx="11"/>
+<text class="reference-heading " x="145.0" y="58.0" text-anchor="middle">Node A</text>
+<rect class="reference-box tone-blue" x="530" y="15" width="250" height="72" rx="11"/>
+<text class="reference-heading " x="655.0" y="58.0" text-anchor="middle">Node B</text>
+<polyline class="reference-line tone-blue " points="145,145 655,145"/>
+<polyline class="reference-line tone-blue " points="644.0,139.0 655,145 644.0,151.0"/>
+<text class="reference-heading " x="400" y="128" text-anchor="middle">inv</text>
+<text class="reference-label " x="400" y="174" text-anchor="middle">I have a new transaction</text>
+<polyline class="reference-line tone-blue " points="655,249 145,249"/>
+<polyline class="reference-line tone-blue " points="156.0,255.0 145,249 156.0,243.0"/>
+<text class="reference-heading " x="400" y="232" text-anchor="middle">getdata</text>
+<text class="reference-label " x="400" y="278" text-anchor="middle">Send me the transaction</text>
+<polyline class="reference-line tone-blue " points="145,353 655,353"/>
+<polyline class="reference-line tone-blue " points="644.0,347.0 655,353 644.0,359.0"/>
+<text class="reference-heading " x="400" y="336" text-anchor="middle">tx</text>
+<text class="reference-label " x="400" y="382" text-anchor="middle">Here is the transaction</text>
+</svg>
+</figure>
+<p>The same mechanism can be used to propagate blocks using <code>inv</code>, <code>getdata</code> and <code>block</code> messages.</p>
+<h4><strong>Important facts</strong></h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Message</th>
+<th>Maximum response size</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>getblocks</code></td>
+<td>Inventory of up to 500 blocks</td>
+</tr>
+<tr>
+<td><code>getheaders</code></td>
+<td>Up to 2,000 block headers</td>
+</tr>
+</tbody>
+</table></div>
+<h4><strong>Easy memorization</strong></h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Messages</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Connection</td>
+<td>version, verack</td>
+</tr>
+<tr>
+<td>Peer discovery</td>
+<td>getaddr, addr</td>
+</tr>
+<tr>
+<td>Data transfer</td>
+<td>inv, getdata, tx, block</td>
+</tr>
+<tr>
+<td>Synchronization</td>
+<td>getblocks, getheaders, headers</td>
+</tr>
+<tr>
+<td>Connection checking</td>
+<td>ping, pong</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="unit4-section-4"><strong>Topic 4: Bitcoin Node Discovery Protocol</strong></h2>
+<p><strong>Very important 10-mark question:</strong> Explain the Bitcoin node discovery protocol with a sequence diagram.</p>
+<h3><strong>1. Definition</strong></h3>
+<p>Node discovery is the process through which a Bitcoin node identifies and establishes connections with other nodes in the peer-to-peer network.</p>
+<h3><strong>2. Working of Node Discovery</strong></h3>
+<h4><strong>Step 1: DNS Seed Lookup</strong></h4>
+<p>When a new Bitcoin node starts, it can query predefined DNS seeds.</p>
+<p>DNS seeds provide IP addresses of available Bitcoin nodes.</p>
+<h4><strong>Step 2: Establish TCP Connection</strong></h4>
+<p>The new node establishes a TCP connection with a discovered peer.</p>
+<p>The conventional Bitcoin mainnet port is 8333.</p>
+<h4><strong>Step 3: Exchange Version Messages</strong></h4>
+<p>Node A sends a <code>version</code> message to Node B.</p>
+<p>The message contains information such as protocol version, timestamp, network address, supported services and block height.</p>
+<p>Node B responds with its own version message.</p>
+<h4><strong>Step 4: Exchange Verack Messages</strong></h4>
+<p>Both nodes exchange <code>verack</code> messages to acknowledge the version handshake.</p>
+<h4><strong>Step 5: Discover Additional Peers</strong></h4>
+<p>The new node sends a <code>getaddr</code> message.</p>
+<p>The remote node responds with an <code>addr</code> message containing information about known peers.</p>
+<h4><strong>Step 6: Maintain Connection</strong></h4>
+<p>Nodes exchange <code>ping</code> and <code>pong</code> messages to check connection responsiveness.</p>
+<h3><strong>3. Node Discovery Sequence Diagram</strong></h3>
+<figure class="reference-figure" id="u4-node-discovery" tabindex="0">
+<svg viewBox="0 0 800 762" role="img" aria-labelledby="u4-node-discovery-title">
+<title id="u4-node-discovery-title">Discovery handshake and peer address exchange</title>
+<polyline class="reference-line  dashed" points="145,87 145,710"/>
+<polyline class="reference-line  dashed" points="655,87 655,710"/>
+<rect class="reference-box tone-blue" x="20" y="15" width="250" height="72" rx="11"/>
+<text class="reference-heading " x="145.0" y="58.0" text-anchor="middle">Node A (New)</text>
+<rect class="reference-box tone-blue" x="530" y="15" width="250" height="72" rx="11"/>
+<text class="reference-heading " x="655.0" y="58.0" text-anchor="middle">Node B (Peer)</text>
+<polyline class="reference-line tone-blue " points="145,145 655,145"/>
+<polyline class="reference-line tone-blue " points="644.0,139.0 655,145 644.0,151.0"/>
+<text class="reference-heading " x="400" y="128" text-anchor="middle">version</text>
+<polyline class="reference-line tone-blue " points="655,221 145,221"/>
+<polyline class="reference-line tone-blue " points="156.0,227.0 145,221 156.0,215.0"/>
+<text class="reference-heading " x="400" y="204" text-anchor="middle">version</text>
+<polyline class="reference-line tone-blue " points="145,297 655,297"/>
+<polyline class="reference-line tone-blue " points="644.0,291.0 655,297 644.0,303.0"/>
+<text class="reference-heading " x="400" y="280" text-anchor="middle">verack</text>
+<polyline class="reference-line tone-blue " points="655,373 145,373"/>
+<polyline class="reference-line tone-blue " points="156.0,379.0 145,373 156.0,367.0"/>
+<text class="reference-heading " x="400" y="356" text-anchor="middle">verack</text>
+<polyline class="reference-line tone-green " points="145,449 655,449"/>
+<polyline class="reference-line tone-green " points="644.0,443.0 655,449 644.0,455.0"/>
+<text class="reference-heading " x="400" y="432" text-anchor="middle">getaddr</text>
+<polyline class="reference-line tone-green " points="655,525 145,525"/>
+<polyline class="reference-line tone-green " points="156.0,531.0 145,525 156.0,519.0"/>
+<text class="reference-heading " x="400" y="508" text-anchor="middle">addr</text>
+<polyline class="reference-line tone-amber " points="145,601 655,601"/>
+<polyline class="reference-line tone-amber " points="644.0,595.0 655,601 644.0,607.0"/>
+<text class="reference-heading " x="400" y="584" text-anchor="middle">ping</text>
+<polyline class="reference-line tone-amber " points="655,677 145,677"/>
+<polyline class="reference-line tone-amber " points="156.0,683.0 145,677 156.0,671.0"/>
+<text class="reference-heading " x="400" y="660" text-anchor="middle">pong</text>
+<p></svg><figcaption>Draw this sequence diagram in your examination.</figcaption></p>
+</figure>
+<p><span class="ref-pill">Mastering_Blockchain_Third_Edition (1).pdf</span></p>
+<h3><strong>4. Advantages of Node Discovery</strong></h3>
+<ul>
+<li>Automatically discovers network participants.</li>
+<li>Eliminates the need for a central connection server.</li>
+<li>Helps new nodes join the network.</li>
+<li>Maintains connectivity.</li>
+<li>Supports decentralized network expansion.</li>
+</ul>
+<h2 id="unit4-section-5"><strong>Topic 5: Bitcoin Blockchain Synchronization</strong></h2>
+<p><strong>Very important 10-mark question:</strong> Explain the blocks-first and headers-first blockchain synchronization approaches.</p>
+<h3><strong>1. Definition</strong></h3>
+<p>Blockchain synchronization is the process through which a Bitcoin node downloads and verifies blockchain information to update its local blockchain state.</p>
+<p>When a new node joins the network, it performs an <strong>Initial Block Download (IBD)</strong>.</p>
+<p>There are two approaches described in your textbook.</p>
+<h3><strong>2. Blocks-First Approach</strong></h3>
+<p>The blocks-first approach is the historical synchronization method in which nodes request block inventories and download complete blocks.</p>
+<h4><strong>Working</strong></h4>
+<ol class="reference-figure reference-flow unit4-flow">
+    <li class="reference-step">New node joins network</li>
+    <li class="reference-step">Send getblocks message</li>
+    <li class="reference-step">Receive inv message</li>
+    <li class="reference-step">Send getdata message</li>
+    <li class="reference-step">Receive complete blocks</li>
+    <li class="reference-step">Validate and store blocks</li>
+    <li class="reference-step">Repeat until synchronized</li>
+</ol>
+<h4><strong>Limitations</strong></h4>
+<ul>
+<li>Slow synchronization.</li>
+<li>Inefficient downloading.</li>
+<li>Limited parallelism.</li>
+<li>Greater dependence on individual synchronization peers.</li>
+</ul>
+<p>This approach was replaced in Bitcoin Core version 0.10.0 in February 2015.</p>
+<h3><strong>3. Headers-First Approach</strong></h3>
+<p>The headers-first approach is a synchronization method in which a node first downloads and validates block headers and then downloads complete blocks, potentially from multiple peers in parallel.</p>
+<h4><strong>Working</strong></h4>
+<figure class="reference-figure" id="u4-headers-first" tabindex="0">
+<svg viewBox="0 0 800 674" role="img" aria-labelledby="u4-headers-first-title">
+<title id="u4-headers-first-title">Headers-first blockchain synchronization</title>
+<polyline class="reference-line  dashed" points="145,87 145,622"/>
+<polyline class="reference-line  dashed" points="655,87 655,622"/>
+<rect class="reference-box tone-blue" x="20" y="15" width="250" height="72" rx="11"/>
+<text class="reference-heading " x="145.0" y="58.0" text-anchor="middle">IBD Node</text>
+<rect class="reference-box tone-blue" x="530" y="15" width="250" height="72" rx="11"/>
+<text class="reference-heading " x="655.0" y="58.0" text-anchor="middle">Sync Node</text>
+<polyline class="reference-line tone-blue " points="145,145 655,145"/>
+<polyline class="reference-line tone-blue " points="644.0,139.0 655,145 644.0,151.0"/>
+<text class="reference-heading " x="400" y="128" text-anchor="middle">getheaders</text>
+<polyline class="reference-line tone-blue " points="655,249 145,249"/>
+<polyline class="reference-line tone-blue " points="156.0,255.0 145,249 156.0,243.0"/>
+<text class="reference-heading " x="400" y="232" text-anchor="middle">headers</text>
+<rect class="reference-box " x="15" y="325" width="260" height="72" rx="11"/>
+<text class="reference-heading " x="145.0" y="355.5" text-anchor="middle">Validate headers</text>
+<text class="reference-label " x="145.0" y="380.5" text-anchor="middle">Build header chain</text>
+<polyline class="reference-line tone-blue " points="145,457 655,457"/>
+<polyline class="reference-line tone-blue " points="644.0,451.0 655,457 644.0,463.0"/>
+<text class="reference-heading " x="400" y="440" text-anchor="middle">getdata</text>
+<polyline class="reference-line tone-blue " points="655,561 145,561"/>
+<polyline class="reference-line tone-blue " points="156.0,567.0 145,561 156.0,555.0"/>
+<text class="reference-heading " x="400" y="544" text-anchor="middle">block</text>
+<text class="reference-label " x="400" y="652" text-anchor="middle">Validate downloaded blocks</text>
+</svg>
+</figure>
+<p>The node repeats header requests as needed, validates the header chain and requests complete blocks from available peers.</p>
+<h4><strong>Advantages</strong></h4>
+<ul>
+<li>Faster synchronization.</li>
+<li>Parallel block downloading.</li>
+<li>Efficient peer utilization.</li>
+<li>Early verification of header information.</li>
+<li>Better network performance.</li>
+</ul>
+<p><span class="ref-pill">Mastering_Blockchain_Third_Edition (1).pdf</span></p>
+<h3><strong>4. Blocks-First vs Headers-First</strong></h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Basis</th>
+<th>Blocks-First</th>
+<th>Headers-First</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>First downloads</td>
+<td>Block inventory and blocks</td>
+<td>Block headers</td>
+</tr>
+<tr>
+<td>Main request</td>
+<td><code>getblocks</code></td>
+<td><code>getheaders</code></td>
+</tr>
+<tr>
+<td>Download speed</td>
+<td>Slower</td>
+<td>Faster</td>
+</tr>
+<tr>
+<td>Parallel downloading</td>
+<td>Limited</td>
+<td>Supported</td>
+</tr>
+<tr>
+<td>Initial validation</td>
+<td>Complete blocks</td>
+<td>Block headers</td>
+</tr>
+<tr>
+<td>Efficiency</td>
+<td>Lower</td>
+<td>Higher</td>
+</tr>
+<tr>
+<td>Bitcoin Core</td>
+<td>Historical approach</td>
+<td>Introduced in 0.10.0</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="unit4-section-6"><strong>Topic 6: Full Client and SPV Client</strong></h2>
+<p><strong>Very important 10-mark question:</strong> Explain full clients and SPV clients. How does SPV verify transactions using Merkle trees?</p>
+<h3><strong>1. Full Client</strong></h3>
+<p>A full client, also called a thick client, independently downloads and validates blockchain data.</p>
+<p>It provides strong security because it independently checks consensus rules.</p>
+<h3><strong>2. SPV Client</strong></h3>
+<p>A Simplified Payment Verification client is a lightweight client that verifies transaction inclusion without downloading the complete blockchain.</p>
+<p>It downloads block headers and requests Merkle proofs from full nodes.</p>
+<h3><strong>3. Working of SPV Using Merkle Tree</strong></h3>
+<p>Consider a block containing four transactions:</p>
+<figure class="reference-figure" id="u4-merkle" tabindex="0">
+<svg viewBox="0 0 800 500" role="img" aria-labelledby="u4-merkle-title">
+<title id="u4-merkle-title">SPV verification path and sibling hashes H2 and H34</title>
+<polyline class="reference-line  " points="400,98 205,162"/>
+<polyline class="reference-line  " points="400,98 595,162"/>
+<polyline class="reference-line  " points="205,230 100,294"/>
+<polyline class="reference-line  " points="205,230 300,294"/>
+<polyline class="reference-line  " points="595,230 500,294"/>
+<polyline class="reference-line  " points="595,230 700,294"/>
+<rect class="reference-box tone-green" x="318" y="30" width="164" height="68" rx="11"/>
+<text class="reference-heading " x="400.0" y="71.0" text-anchor="middle">Merkle Root</text>
+<rect class="reference-box tone-green" x="123" y="162" width="164" height="68" rx="11"/>
+<text class="reference-heading " x="205.0" y="203.0" text-anchor="middle">H12</text>
+<rect class="reference-box tone-amber" x="513" y="162" width="164" height="68" rx="11"/>
+<text class="reference-heading " x="595.0" y="203.0" text-anchor="middle">H34</text>
+<rect class="reference-box tone-green" x="18" y="294" width="164" height="68" rx="11"/>
+<text class="reference-heading " x="100.0" y="335.0" text-anchor="middle">H1</text>
+<rect class="reference-box tone-amber" x="218" y="294" width="164" height="68" rx="11"/>
+<text class="reference-heading " x="300.0" y="335.0" text-anchor="middle">H2</text>
+<rect class="reference-box " x="418" y="294" width="164" height="68" rx="11"/>
+<text class="reference-heading " x="500.0" y="335.0" text-anchor="middle">H3</text>
+<rect class="reference-box " x="618" y="294" width="164" height="68" rx="11"/>
+<text class="reference-heading " x="700.0" y="335.0" text-anchor="middle">H4</text>
+<text class="reference-label " x="100" y="394" text-anchor="middle">Tx1</text>
+<text class="reference-label " x="300" y="394" text-anchor="middle">Tx2</text>
+<text class="reference-label " x="500" y="394" text-anchor="middle">Tx3</text>
+<text class="reference-label " x="700" y="394" text-anchor="middle">Tx4</text>
+<text class="reference-heading tone-amber" x="400" y="446" text-anchor="middle">Required sibling hashes: H2 and H34</text>
+<text class="reference-label tone-green" x="280" y="482" text-anchor="middle">● Verification path</text>
+<text class="reference-label tone-amber" x="522" y="482" text-anchor="middle">● Merkle proof</text>
+</svg>
+</figure>
+<p>Suppose an SPV client wants to verify transaction Tx1.</p>
+<h4><strong>Step 1: Calculate transaction hash</strong></h4>
+<div class="math-display">\[H_1=Hash(Tx_1)\]</div>
+<h4><strong>Step 2: Obtain sibling hashes</strong></h4>
+<p>The full node provides <span class="math-inline">\(H_2\)</span> and <span class="math-inline">\(H_{34}\)</span>.</p>
+<h4><strong>Step 3: Calculate parent hash</strong></h4>
+<div class="math-display">\[H_{12}=Hash(H_1||H_2)\]</div>
+<h4><strong>Step 4: Calculate Merkle root</strong></h4>
+<div class="math-display">\[R=Hash(H_{12}||H_{34})\]</div>
+<h4><strong>Step 5: Compare Merkle roots</strong></h4>
+<p>Compare the calculated root with the Merkle root stored in the verified block header.</p>
+<p>If both match, the transaction's inclusion in that block is verified.</p>
+<p>Here, <code>||</code> represents concatenation. Bitcoin uses double SHA-256 for these Merkle hash calculations.</p>
+<p><strong>Important:</strong> SPV verifies transaction inclusion but does not independently validate every transaction and consensus rule like a full node.</p>
+<p><span class="ref-pill">Bitcoin client and payment (1).pptx</span></p>
+<p><span class="ref-pill">Mastering_Blockchain_Third_Edition (1).pdf</span></p>
+<h3><strong>4. Full Client vs SPV Client</strong></h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Basis</th>
+<th>Full Client</th>
+<th>SPV Client</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Full form</td>
+<td>Full blockchain client</td>
+<td>Simplified Payment Verification</td>
+</tr>
+<tr>
+<td>Downloads</td>
+<td>Complete blocks for validation</td>
+<td>Block headers</td>
+</tr>
+<tr>
+<td>Storage</td>
+<td>High</td>
+<td>Low</td>
+</tr>
+<tr>
+<td>Bandwidth</td>
+<td>High</td>
+<td>Low</td>
+</tr>
+<tr>
+<td>Verification</td>
+<td>Independent consensus validation</td>
+<td>Merkle proofs and header chain</td>
+</tr>
+<tr>
+<td>Security</td>
+<td>Stronger independent verification</td>
+<td>More dependent on peers</td>
+</tr>
+<tr>
+<td>Synchronization</td>
+<td>Generally slower</td>
+<td>Generally faster</td>
+</tr>
+<tr>
+<td>Suitable devices</td>
+<td>Computers and servers</td>
+<td>Lightweight devices</td>
+</tr>
+</tbody>
+</table></div>
+<h3><strong>5. Merkle Proof Numerical Example</strong></h3>
+<p>For a balanced Merkle tree containing 1,024 transactions, how many sibling hashes are required to verify one transaction?</p>
+<div class="math-display">\[Number\ of\ hashes=\log_2(n)\]</div>
+<div class="math-display">\[=\log_2(1024)\]</div>
+<div class="math-display">\[\boxed{10\ hashes}\]</div>
+<p>For comparison, a full block contains all 1,024 transactions, whereas the Merkle inclusion proof requires only 10 sibling hashes, along with the transaction and necessary verification information.</p>
+<h2 id="unit4-section-7"><strong>Topic 7: Bloom Filters</strong></h2>
+<p><strong>Important 10-mark question:</strong> Explain Bloom filters, their working and their application in Bitcoin SPV clients.</p>
+<h3><strong>1. Definition</strong></h3>
+<p>A Bloom filter is a space-efficient probabilistic data structure used to determine whether an element may belong to a set.</p>
+<p>It allows:</p>
+<ul>
+<li>False positives.</li>
+<li>No false negatives under standard insertion-only operation.</li>
+</ul>
+<h3><strong>2. Components</strong></h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bit array</td>
+<td>Stores binary values, initially zero.</td>
+</tr>
+<tr>
+<td>Hash functions</td>
+<td>Generate positions in the bit array.</td>
+</tr>
+<tr>
+<td>Elements</td>
+<td>Data inserted into or tested against the filter.</td>
+</tr>
+</tbody>
+</table></div>
+<h3><strong>3. Working of Bloom Filter</strong></h3>
+<p>Consider a bit array of size 10 and two hash functions.</p>
+<p>Initially, all bits are zero.</p>
+<section class="reference-figure unit4-widget" data-widget="bloom" aria-label="Interactive Bloom filter example">
+<strong>Interactive Bloom filter example</strong>
+<p>Bit array of size 10. Assume h₁(A) = 2 and h₂(A) = 7.</p>
+<ol class="unit4-bits" aria-label="Bits indexed from 0 to 9"><li><small>0</small><output data-bit="0">0</output></li><li><small>1</small><output data-bit="1">0</output></li><li><small>2</small><output data-bit="2">0</output></li><li><small>3</small><output data-bit="3">0</output></li><li><small>4</small><output data-bit="4">0</output></li><li><small>5</small><output data-bit="5">0</output></li><li><small>6</small><output data-bit="6">0</output></li><li><small>7</small><output data-bit="7">0</output></li><li><small>8</small><output data-bit="8">0</output></li><li><small>9</small><output data-bit="9">0</output></li></ol>
+<div class="unit4-actions"><button type="button" data-insert>Insert A</button><button type="button" data-reset>Reset</button></div>
+<label>Test an element <select data-probe><option value="A">A — hash positions 2, 7</option><option value="B">B — hash positions 2, 5</option><option value="C">C — hash positions 2, 7</option></select></label>
+<p aria-live="polite" data-result>Definitely not present. At least one required bit is zero.</p>
+</section>
+<h4><strong>Insertion</strong></h4>
+<p>Apply hash functions to the element and set the corresponding bit positions to 1.</p>
+<h4><strong>Searching</strong></h4>
+<p>Apply the same hash functions to the searched element.</p>
+<p>If all corresponding bits are 1, the element may be present. If any corresponding bit is 0, the element is definitely absent.</p>
+<h3><strong>4. False Positive vs False Negative</strong></h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+<th>Bloom filter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>False positive</td>
+<td>Absent element incorrectly reported as possibly present</td>
+<td>Possible</td>
+</tr>
+<tr>
+<td>False negative</td>
+<td>Present element incorrectly reported as absent</td>
+<td>Not possible under standard operation</td>
+</tr>
+</tbody>
+</table></div>
+<h3><strong>5. Application in Bitcoin</strong></h3>
+<p>Historically, Bitcoin SPV clients used Bloom filters to request only transactions relevant to their wallets.</p>
+<p>This reduced bandwidth consumption because the client did not need to download every transaction.</p>
+<h4><strong>Working in Bitcoin</strong></h4>
+<p>SPV client creates Bloom filter</p>
+<p>Send filter to full node</p>
+<p>Full node checks transactions</p>
+<p>Return matching transactions and Merkle information</p>
+<p>SPV client verifies transaction inclusion</p>
+<h3><strong>6. BIP37 Bloom Filter Messages</strong></h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Message</th>
+<th>Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>filterload</code></td>
+<td>Loads a Bloom filter.</td>
+</tr>
+<tr>
+<td><code>filteradd</code></td>
+<td>Adds an element to the existing filter.</td>
+</tr>
+<tr>
+<td><code>filterclear</code></td>
+<td>Removes the loaded filter.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>BIP37</strong> introduced Bloom filter support for Bitcoin SPV clients.</p>
+<h3><strong>7. Advantages and Limitations</strong></h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Advantages</th>
+<th>Limitations</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Low memory consumption</td>
+<td>False positives possible</td>
+</tr>
+<tr>
+<td>Fast membership testing</td>
+<td>Cannot guarantee membership</td>
+</tr>
+<tr>
+<td>Reduces bandwidth</td>
+<td>Potential privacy leakage</td>
+</tr>
+<tr>
+<td>Efficient transaction filtering</td>
+<td>Standard filters do not support safe deletion</td>
+</tr>
+</tbody>
+</table></div>
+<p>A strict filter may reveal information about wallet addresses, while a loose filter may retrieve more unrelated transactions.</p>
+<p>Bloom filters are taught here as the historical BIP37 mechanism described in your textbook.</p>
+<p><span class="ref-pill">Mastering_Blockchain_Third_Edition (1).pdf</span></p>
+<p><span class="ref-pill">Mastering_Blockchain_Third_Edition (1).pdf</span></p>
+<h2 id="unit4-section-8"><strong>Topic 8: Stratum Protocol</strong></h2>
+<h3><strong>1. Definition</strong></h3>
+<p>Stratum is a communication protocol commonly used between Bitcoin mining pool servers and individual miners.</p>
+<p>The historical Stratum protocol uses TCP sockets and JSON-RPC-style messages to exchange mining information.</p>
+<h3><strong>2. Why Stratum Is Required</strong></h3>
+<p>Individual miners participating in a mining pool require a mechanism to receive mining jobs and submit their computational results.</p>
+<p>Stratum provides this communication mechanism.</p>
+<h3><strong>3. Working</strong></h3>
+<figure class="reference-figure" id="u4-stratum" tabindex="0">
+<svg viewBox="0 0 800 256" role="img" aria-labelledby="u4-stratum-title">
+<title id="u4-stratum-title">Stratum connects a mining pool server to three miners</title>
+<polyline class="reference-line  " points="400,101 400,125.5 140,125.5 140,150"/>
+<polyline class="reference-line  " points="400,101 400,125.5 400,125.5 400,150"/>
+<polyline class="reference-line  " points="400,101 400,125.5 660,125.5 660,150"/>
+<rect class="reference-box tone-blue" x="205.0" y="20" width="390" height="81" rx="11"/>
+<text class="reference-heading " x="400.0" y="55.0" text-anchor="middle">Mining Pool Server</text>
+<text class="reference-label " x="400.0" y="80.0" text-anchor="middle">Distributes mining jobs</text>
+<rect class="reference-box tone-green" x="22.5" y="150" width="235" height="81" rx="11"/>
+<text class="reference-heading " x="140.0" y="185.0" text-anchor="middle">Miner 1</text>
+<text class="reference-label " x="140.0" y="210.0" text-anchor="middle">Computes hashes</text>
+<rect class="reference-box tone-green" x="282.5" y="150" width="235" height="81" rx="11"/>
+<text class="reference-heading " x="400.0" y="185.0" text-anchor="middle">Miner 2</text>
+<text class="reference-label " x="400.0" y="210.0" text-anchor="middle">Computes hashes</text>
+<rect class="reference-box tone-green" x="542.5" y="150" width="235" height="81" rx="11"/>
+<text class="reference-heading " x="660.0" y="185.0" text-anchor="middle">Miner 3</text>
+<text class="reference-label " x="660.0" y="210.0" text-anchor="middle">Computes hashes</text>
+<p></svg><figcaption>Stratum Protocol · Miners submit shares to the pool</figcaption></p>
+</figure>
+<p>The mining pool distributes mining jobs, miners perform hash computations and submit shares. The pool verifies the shares and submits a valid block when a solution satisfies the network difficulty target.</p>
+<h3><strong>4. Advantages</strong></h3>
+<ul>
+<li>Efficient mining pool communication.</li>
+<li>Supports distributed mining.</li>
+<li>Reduces unnecessary communication.</li>
+<li>Allows miners to submit computational results.</li>
+<li>Coordinates multiple mining participants.</li>
+</ul>
+<p><span class="ref-pill">Mastering_Blockchain_Third_Edition (1).pdf</span></p>
+<h2 id="unit4-section-9"><strong>Important 2-Mark Questions</strong></h2>
+<ol>
+<li>
+<p>What is the Bitcoin network?</p>
+</li>
+<li>
+<p>What are the four functions of Bitcoin nodes?</p>
+</li>
+<li>
+<p>What is SPV?</p>
+</li>
+<li>
+<p>What is the Bitcoin mainnet port?</p>
+</li>
+<li>
+<p>What is the Testnet3 port?</p>
+</li>
+<li>
+<p>What is a magic value?</p>
+</li>
+<li>
+<p>What is the purpose of version and verack?</p>
+</li>
+<li>
+<p>What is the purpose of inv?</p>
+</li>
+<li>
+<p>What is the purpose of getdata?</p>
+</li>
+<li>
+<p>What is the purpose of getaddr and addr?</p>
+</li>
+<li>
+<p>What is the purpose of ping and pong?</p>
+</li>
+<li>
+<p>What is IBD?</p>
+</li>
+<li>
+<p>What is the maximum number of headers returned by headers?</p>
+</li>
+<li>
+<p>What is the maximum block inventory returned for getblocks?</p>
+</li>
+<li>
+<p>What are the two synchronization approaches?</p>
+</li>
+<li>
+<p>Which Bitcoin Core version introduced headers-first synchronization?</p>
+</li>
+<li>
+<p>What is a Merkle proof?</p>
+</li>
+<li>
+<p>What is a Bloom filter?</p>
+</li>
+<li>
+<p>Can Bloom filters produce false positives?</p>
+</li>
+<li>
+<p>Can standard insertion-only Bloom filters produce false negatives?</p>
+</li>
+<li>
+<p>Which BIP introduced Bloom filters for SPV clients?</p>
+</li>
+<li>
+<p>Name the three Bloom filter messages.</p>
+</li>
+<li>
+<p>What is Stratum?</p>
+</li>
+<li>
+<p>What is a DNS seed?</p>
+</li>
+</ol>
+<h2 id="unit4-section-10"><strong>Most Important 10-Mark Questions</strong></h2>
+<section class="reference-figure unit4-checklist" data-widget="revision" aria-label="Revision checklist">
+<strong>Revision checklist</strong>
+<output data-revised>0/7 revised</output>
+<label><input type="checkbox"> <span>Explain Bitcoin network architecture, characteristics and different types of nodes.</span></label>
+<label><input type="checkbox"> <span>Explain Bitcoin protocol messages with their functions and examples.</span></label>
+<label><input type="checkbox"> <span>Explain the Bitcoin node discovery protocol with a sequence diagram.</span></label>
+<label><input type="checkbox"> <span>Explain and compare blocks-first and headers-first synchronization.</span></label>
+<label><input type="checkbox"> <span>Explain full clients and SPV clients with Merkle proof verification.</span></label>
+<label><input type="checkbox"> <span>Explain Bloom filters, their working, advantages and application in Bitcoin.</span></label>
+<label><input type="checkbox"> <span>Explain the Stratum protocol and its role in Bitcoin mining pools.</span></label>
+</section>
+<h2 id="unit4-section-11"><strong>Last-Minute Revision Sheet</strong></h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Remember</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bitcoin network</td>
+<td>Peer-to-peer</td>
+</tr>
+<tr>
+<td>Node functions</td>
+<td>Wallet, mining, storage, routing</td>
+</tr>
+<tr>
+<td>Mainnet port</td>
+<td>8333</td>
+</tr>
+<tr>
+<td>Testnet3 port</td>
+<td>18333</td>
+</tr>
+<tr>
+<td>Connection</td>
+<td>version, verack</td>
+</tr>
+<tr>
+<td>Peer discovery</td>
+<td>getaddr, addr</td>
+</tr>
+<tr>
+<td>Data request</td>
+<td>inv, getdata</td>
+</tr>
+<tr>
+<td>Connection checking</td>
+<td>ping, pong</td>
+</tr>
+<tr>
+<td>Maximum block inventory</td>
+<td>500</td>
+</tr>
+<tr>
+<td>Maximum headers</td>
+<td>2,000</td>
+</tr>
+<tr>
+<td>Initial synchronization</td>
+<td>IBD</td>
+</tr>
+<tr>
+<td>Efficient synchronization</td>
+<td>Headers-first</td>
+</tr>
+<tr>
+<td>Headers-first introduced</td>
+<td>Bitcoin Core 0.10.0</td>
+</tr>
+<tr>
+<td>SPV verification</td>
+<td>Merkle proof</td>
+</tr>
+<tr>
+<td>Balanced Merkle proof size</td>
+<td>log₂(n)</td>
+</tr>
+<tr>
+<td>Bloom filter</td>
+<td>Probabilistic membership</td>
+</tr>
+<tr>
+<td>False positives</td>
+<td>Possible</td>
+</tr>
+<tr>
+<td>False negatives</td>
+<td>Not possible under standard operation</td>
+</tr>
+<tr>
+<td>Bloom filter proposal</td>
+<td>BIP37</td>
+</tr>
+<tr>
+<td>Mining pool communication</td>
+<td>Stratum</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Source coverage:</strong> I followed your <em>Bitcoin client and payment (1).pptx</em> and supplemented it with Chapter 7, pages 229–237, of <em>Mastering Blockchain</em>. The Merkle proof numerical, interactive Bloom filter and simplified diagrams are teaching examples. Historical protocol details are retained for examination purposes. The removed Bitcoin Clients and APIs section has not been included.</p>
+<p><strong>Module 1 completed</strong></p>
+<p class="unit4-stat"><strong>25%</strong></p>
+<p>1 of 4 modules completed</p>
+<p>Module 1 – The Bitcoin Network</p>
+<p>Completed</p>
+<p>Module 2 – Bitcoin Wallets</p>
+<p>Pending</p>
+<p>Module 3 – Bitcoin Payments and Innovation</p>
+<p>Pending</p>
+<p>Module 4 – Advanced Protocols and Bitcoin Trading</p>
+<p>Pending</p>
+<p><strong>Up next: Module 2 – Bitcoin Wallets</strong></p>
+<p>Non-deterministic wallets, deterministic wallets, HD wallets, brain wallets, paper wallets, hardware wallets, online wallets and mobile wallets.</p>
+<p><a class="pn-btn" href="blockchain-module-15.html">NEXT – Start Module 2</a></p>
+    </article>
+    <div class="module-content unit4-old" id="old-unit4-notes">
 <p>Starting Module 1</p>
 <p>Beginner level</p>
 <p>In this module, we'll understand how Bitcoin computers communicate with each other, how a new computer joins the network, how nodes exchange information, and how a new node downloads the blockchain.</p>
@@ -2328,14 +3321,15 @@ th {
         
     </div>
 
-    <div class="prev-next">
+    <nav class="prev-next" aria-label="Module navigation">
         <a class="pn-btn" href="blockchain-module-13.html">&larr; Module 13</a>
-        <a class="pn-reader" href="blockchain.html">📋 Blockchain Hub</a>
+        <a class="pn-reader" href="blockchain.html#unit-4">Blockchain Hub</a>
         <a class="pn-btn" href="blockchain-module-15.html">Module 15 &rarr;</a>
-    </div>
+    </nav>
 
 </div>
 
 <script src="shared.js"></script>
+<script src="blockchain-unit4.js"></script>
 </body>
 </html>

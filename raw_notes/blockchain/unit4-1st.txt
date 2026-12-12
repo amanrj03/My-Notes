@@ -1,0 +1,695 @@
+# **Unit IV – Module 1/4: The Bitcoin Network**
+
+CSE436 Blockchain
+
+Module 1 of 4
+
+In this module, we will cover Bitcoin network architecture, types of nodes, node discovery, blockchain synchronization, network messages, SPV, Bloom filters and the Stratum protocol.
+
+# **Topic 1: The Bitcoin Network**
+
+## **1. Definition (2 marks)**
+
+The Bitcoin network is a decentralized peer-to-peer (P2P) network in which nodes communicate with each other to verify and propagate transactions and blocks without requiring a central authority.
+
+## **2. Bitcoin Network Architecture**
+
+Peer-to-peer Bitcoin network with no central server.
+
+### **Main characteristics**
+
+- **Decentralization:** No central authority controls the network.
+- **Peer-to-peer communication:** Nodes communicate directly with other nodes.
+- **Distributed ledger:** Blockchain information is maintained across multiple nodes.
+- **Independent verification:** Full nodes independently validate transactions and blocks.
+- **Fault tolerance:** Failure of individual nodes does not stop the entire network.
+- **Consensus:** Proof of Work and consensus rules help establish a common blockchain history.
+
+## **3. Four Main Functions of Bitcoin Nodes**
+
+| Function           | Explanation                                      |
+| ------------------ | ------------------------------------------------ |
+| Wallet             | Manages keys and creates transactions.           |
+| Mining             | Produces new blocks through Proof of Work.       |
+| Blockchain storage | Stores blockchain information.                   |
+| Network routing    | Receives and propagates transactions and blocks. |
+
+Not every Bitcoin node performs all four functions.&#x20;
+
+Mastering_Blockchain_Third_Edition (1).pdf
+
+
+
+## **4. Types of Bitcoin Nodes**
+
+| Node type            | Function                                                                |
+| -------------------- | ----------------------------------------------------------------------- |
+| Full node            | Independently validates transactions and blocks.                        |
+| SPV node             | Verifies payments using block headers and Merkle proofs.                |
+| Solo miner node      | Performs mining independently and may maintain the complete blockchain. |
+| Mining node          | Performs mining computations.                                           |
+| Pool protocol server | Coordinates miners participating in a mining pool.                      |
+| Routing node         | Propagates transactions and blocks across the network.                  |
+
+### **Full Node**
+
+A full node independently verifies blockchain information according to Bitcoin's consensus rules.
+
+**Functions:**
+
+- Validates transactions and blocks.
+- Maintains blockchain information.
+- Detects invalid transactions.
+- Helps prevent double spending.
+- Propagates valid transactions and blocks.
+- Enforces Bitcoin consensus rules.
+
+### **SPV Node**
+
+SPV stands for **Simplified Payment Verification**.
+
+An SPV node downloads block headers instead of downloading the entire blockchain. It uses Merkle proofs to verify whether a transaction is included in a block.
+
+### **Advantages of the Bitcoin Network**
+
+- No single point of failure.
+- Distributed transaction verification.
+- Transparency and security.
+- Resistance to centralized control.
+- Global accessibility.
+
+### **Limitations**
+
+- Network propagation delays.
+- Storage and bandwidth requirements.
+- Limited transaction throughput.
+- Energy consumption associated with mining.
+
+# **Topic 2: Bitcoin Network Identification**
+
+## **1. Magic Value**
+
+A magic value is a unique identifier used to identify the Bitcoin network to which a protocol message belongs.
+
+It helps distinguish mainnet messages from test network messages.
+
+| Network            | Magic value (hexadecimal) |
+| ------------------ | ------------------------- |
+| Mainnet            | `0xD9B4BEF9`              |
+| Historical Testnet | `0xDAB5BFFA`              |
+| Testnet3           | `0x0709110B`              |
+
+## **2. Important Port Numbers**
+
+Bitcoin Mainnet
+
+# **8333**
+
+TCP port
+
+Bitcoin Testnet3
+
+# **18333**
+
+TCP port
+
+These are the network identifiers and port numbers described in your course material.&#x20;
+
+Mastering_Blockchain_Third_Edition (1).pdf
+
+Mastering_Blockchain_Third_Edition (1).pdf
+
+
+
+# **Topic 3: Bitcoin Network Messages**
+
+**Very important 10-mark question:** Explain the different types of Bitcoin protocol messages with their functions.
+
+Bitcoin nodes communicate using predefined protocol messages. These messages are responsible for establishing connections, discovering peers, transferring transactions and synchronizing blocks.
+
+Your lecture PPT describes 27 message types in its historical protocol version. The following 13 are the principal messages covered.
+
+| Message      | Purpose                                           |
+| ------------ | ------------------------------------------------- |
+| `version`    | Advertises protocol version and node information. |
+| `verack`     | Acknowledges the version message.                 |
+| `inv`        | Advertises known transactions or blocks.          |
+| `getdata`    | Requests advertised transactions or blocks.       |
+| `getblocks`  | Requests block inventory information.             |
+| `getheaders` | Requests block headers.                           |
+| `tx`         | Transfers transaction data.                       |
+| `block`      | Transfers complete block data.                    |
+| `headers`    | Transfers requested block headers.                |
+| `getaddr`    | Requests known peer addresses.                    |
+| `addr`       | Provides known peer addresses.                    |
+| `ping`       | Checks whether a connection is active.            |
+| `pong`       | Responds to a ping message.                       |
+
+Bitcoin client and payment (1).pptx
+
+## **Example: Propagation of a New Transaction**
+
+The same mechanism can be used to propagate blocks using `inv`, `getdata` and `block` messages.
+
+### **Important facts**
+
+| Message      | Maximum response size         |
+| ------------ | ----------------------------- |
+| `getblocks`  | Inventory of up to 500 blocks |
+| `getheaders` | Up to 2,000 block headers     |
+
+### **Easy memorization**
+
+| Operation           | Messages                       |
+| ------------------- | ------------------------------ |
+| Connection          | version, verack                |
+| Peer discovery      | getaddr, addr                  |
+| Data transfer       | inv, getdata, tx, block        |
+| Synchronization     | getblocks, getheaders, headers |
+| Connection checking | ping, pong                     |
+
+# **Topic 4: Bitcoin Node Discovery Protocol**
+
+**Very important 10-mark question:** Explain the Bitcoin node discovery protocol with a sequence diagram.
+
+## **1. Definition**
+
+Node discovery is the process through which a Bitcoin node identifies and establishes connections with other nodes in the peer-to-peer network.
+
+## **2. Working of Node Discovery**
+
+### **Step 1: DNS Seed Lookup**
+
+When a new Bitcoin node starts, it can query predefined DNS seeds.
+
+DNS seeds provide IP addresses of available Bitcoin nodes.
+
+### **Step 2: Establish TCP Connection**
+
+The new node establishes a TCP connection with a discovered peer.
+
+The conventional Bitcoin mainnet port is 8333.
+
+### **Step 3: Exchange Version Messages**
+
+Node A sends a `version` message to Node B.
+
+The message contains information such as protocol version, timestamp, network address, supported services and block height.
+
+Node B responds with its own version message.
+
+### **Step 4: Exchange Verack Messages**
+
+Both nodes exchange `verack` messages to acknowledge the version handshake.
+
+### **Step 5: Discover Additional Peers**
+
+The new node sends a `getaddr` message.
+
+The remote node responds with an `addr` message containing information about known peers.
+
+### **Step 6: Maintain Connection**
+
+Nodes exchange `ping` and `pong` messages to check connection responsiveness.
+
+## **3. Node Discovery Sequence Diagram**
+
+Draw this sequence diagram in your examination.
+
+Mastering_Blockchain_Third_Edition (1).pdf
+
+## **4. Advantages of Node Discovery**
+
+- Automatically discovers network participants.
+- Eliminates the need for a central connection server.
+- Helps new nodes join the network.
+- Maintains connectivity.
+- Supports decentralized network expansion.
+
+# **Topic 5: Bitcoin Blockchain Synchronization**
+
+**Very important 10-mark question:** Explain the blocks-first and headers-first blockchain synchronization approaches.
+
+## **1. Definition**
+
+Blockchain synchronization is the process through which a Bitcoin node downloads and verifies blockchain information to update its local blockchain state.
+
+When a new node joins the network, it performs an **Initial Block Download (IBD)**.
+
+There are two approaches described in your textbook.
+
+## **2. Blocks-First Approach**
+
+The blocks-first approach is the historical synchronization method in which nodes request block inventories and download complete blocks.
+
+### **Working**
+
+New node joins network
+
+Send getblocks message
+
+Receive inv message
+
+Send getdata message
+
+Receive complete blocks
+
+Validate and store blocks
+
+Repeat until synchronized
+
+### **Limitations**
+
+- Slow synchronization.
+- Inefficient downloading.
+- Limited parallelism.
+- Greater dependence on individual synchronization peers.
+
+This approach was replaced in Bitcoin Core version 0.10.0 in February 2015.
+
+## **3. Headers-First Approach**
+
+The headers-first approach is a synchronization method in which a node first downloads and validates block headers and then downloads complete blocks, potentially from multiple peers in parallel.
+
+### **Working**
+
+The node repeats header requests as needed, validates the header chain and requests complete blocks from available peers.
+
+### **Advantages**
+
+- Faster synchronization.
+- Parallel block downloading.
+- Efficient peer utilization.
+- Early verification of header information.
+- Better network performance.
+
+Mastering_Blockchain_Third_Edition (1).pdf
+
+## **4. Blocks-First vs Headers-First**
+
+| Basis                | Blocks-First               | Headers-First        |
+| -------------------- | -------------------------- | -------------------- |
+| First downloads      | Block inventory and blocks | Block headers        |
+| Main request         | `getblocks`                | `getheaders`         |
+| Download speed       | Slower                     | Faster               |
+| Parallel downloading | Limited                    | Supported            |
+| Initial validation   | Complete blocks            | Block headers        |
+| Efficiency           | Lower                      | Higher               |
+| Bitcoin Core         | Historical approach        | Introduced in 0.10.0 |
+
+# **Topic 6: Full Client and SPV Client**
+
+**Very important 10-mark question:** Explain full clients and SPV clients. How does SPV verify transactions using Merkle trees?
+
+## **1. Full Client**
+
+A full client, also called a thick client, independently downloads and validates blockchain data.
+
+It provides strong security because it independently checks consensus rules.
+
+## **2. SPV Client**
+
+A Simplified Payment Verification client is a lightweight client that verifies transaction inclusion without downloading the complete blockchain.
+
+It downloads block headers and requests Merkle proofs from full nodes.
+
+## **3. Working of SPV Using Merkle Tree**
+
+Consider a block containing four transactions:
+
+Verification path
+
+Merkle proof
+
+Suppose an SPV client wants to verify transaction Tx1.
+
+### **Step 1: Calculate transaction hash**
+
+\\[ H_1=Hash(Tx_1) \\]
+
+### **Step 2: Obtain sibling hashes**
+
+The full node provides \\(H_2\\) and \\(H\_{34}\\).
+
+### **Step 3: Calculate parent hash**
+
+\\[ H\_{12}=Hash(H_1||H_2) \\]
+
+### **Step 4: Calculate Merkle root**
+
+\\[ R=Hash(H\_{12}||H\_{34}) \\]
+
+### **Step 5: Compare Merkle roots**
+
+Compare the calculated root with the Merkle root stored in the verified block header.
+
+If both match, the transaction's inclusion in that block is verified.
+
+Here, `||` represents concatenation. Bitcoin uses double SHA-256 for these Merkle hash calculations.
+
+**Important:** SPV verifies transaction inclusion but does not independently validate every transaction and consensus rule like a full node.
+
+
+
+Bitcoin client and payment (1).pptx
+
+Mastering_Blockchain_Third_Edition (1).pdf
+
+
+
+## **4. Full Client vs SPV Client**
+
+| Basis            | Full Client                       | SPV Client                      |
+| ---------------- | --------------------------------- | ------------------------------- |
+| Full form        | Full blockchain client            | Simplified Payment Verification |
+| Downloads        | Complete blocks for validation    | Block headers                   |
+| Storage          | High                              | Low                             |
+| Bandwidth        | High                              | Low                             |
+| Verification     | Independent consensus validation  | Merkle proofs and header chain  |
+| Security         | Stronger independent verification | More dependent on peers         |
+| Synchronization  | Generally slower                  | Generally faster                |
+| Suitable devices | Computers and servers             | Lightweight devices             |
+
+## **5. Merkle Proof Numerical Example**
+
+For a balanced Merkle tree containing 1,024 transactions, how many sibling hashes are required to verify one transaction?
+
+\\[ Number\ of\ hashes=\log_2(n) \\]
+
+\\[ =\log_2(1024) \\]
+
+\\[ \boxed{10\ hashes} \\]
+
+For comparison, a full block contains all 1,024 transactions, whereas the Merkle inclusion proof requires only 10 sibling hashes, along with the transaction and necessary verification information.
+
+# **Topic 7: Bloom Filters**
+
+**Important 10-mark question:** Explain Bloom filters, their working and their application in Bitcoin SPV clients.
+
+## **1. Definition**
+
+A Bloom filter is a space-efficient probabilistic data structure used to determine whether an element may belong to a set.
+
+It allows:
+
+- False positives.
+- No false negatives under standard insertion-only operation.
+
+## **2. Components**
+
+| Component      | Function                                         |
+| -------------- | ------------------------------------------------ |
+| Bit array      | Stores binary values, initially zero.            |
+| Hash functions | Generate positions in the bit array.             |
+| Elements       | Data inserted into or tested against the filter. |
+
+## **3. Working of Bloom Filter**
+
+Consider a bit array of size 10 and two hash functions.
+
+Initially, all bits are zero.
+
+**Interactive Bloom filter example**
+
+Bit array of size 10Assume h₁(A) = 2 and h₂(A) = 7.
+
+Insert AReset
+
+Test an element
+
+A — hash positions 2, 7
+
+B — hash positions 2, 5
+
+C — hash positions 2, 7
+
+Definitely not presentAt least one required bit is zero.
+
+### **Insertion**
+
+Apply hash functions to the element and set the corresponding bit positions to 1.
+
+### **Searching**
+
+Apply the same hash functions to the searched element.
+
+If all corresponding bits are 1, the element may be present. If any corresponding bit is 0, the element is definitely absent.
+
+## **4. False Positive vs False Negative**
+
+| Term           | Meaning                                                 | Bloom filter                          |
+| -------------- | ------------------------------------------------------- | ------------------------------------- |
+| False positive | Absent element incorrectly reported as possibly present | Possible                              |
+| False negative | Present element incorrectly reported as absent          | Not possible under standard operation |
+
+## **5. Application in Bitcoin**
+
+Historically, Bitcoin SPV clients used Bloom filters to request only transactions relevant to their wallets.
+
+This reduced bandwidth consumption because the client did not need to download every transaction.
+
+### **Working in Bitcoin**
+
+SPV client creates Bloom filter
+
+Send filter to full node
+
+Full node checks transactions
+
+Return matching transactions and Merkle information
+
+SPV client verifies transaction inclusion
+
+## **6. BIP37 Bloom Filter Messages**
+
+| Message       | Function                                |
+| ------------- | --------------------------------------- |
+| `filterload`  | Loads a Bloom filter.                   |
+| `filteradd`   | Adds an element to the existing filter. |
+| `filterclear` | Removes the loaded filter.              |
+
+**BIP37** introduced Bloom filter support for Bitcoin SPV clients.
+
+## **7. Advantages and Limitations**
+
+| Advantages                      | Limitations                                   |
+| ------------------------------- | --------------------------------------------- |
+| Low memory consumption          | False positives possible                      |
+| Fast membership testing         | Cannot guarantee membership                   |
+| Reduces bandwidth               | Potential privacy leakage                     |
+| Efficient transaction filtering | Standard filters do not support safe deletion |
+
+A strict filter may reveal information about wallet addresses, while a loose filter may retrieve more unrelated transactions.
+
+Bloom filters are taught here as the historical BIP37 mechanism described in your textbook.
+
+
+
+Mastering_Blockchain_Third_Edition (1).pdf
+
+Mastering_Blockchain_Third_Edition (1).pdf
+
+
+
+# **Topic 8: Stratum Protocol**
+
+## **1. Definition**
+
+Stratum is a communication protocol commonly used between Bitcoin mining pool servers and individual miners.
+
+The historical Stratum protocol uses TCP sockets and JSON-RPC-style messages to exchange mining information.
+
+## **2. Why Stratum Is Required**
+
+Individual miners participating in a mining pool require a mechanism to receive mining jobs and submit their computational results.
+
+Stratum provides this communication mechanism.
+
+## **3. Working**
+
+The mining pool distributes mining jobs, miners perform hash computations and submit shares. The pool verifies the shares and submits a valid block when a solution satisfies the network difficulty target.
+
+## **4. Advantages**
+
+- Efficient mining pool communication.
+- Supports distributed mining.
+- Reduces unnecessary communication.
+- Allows miners to submit computational results.
+- Coordinates multiple mining participants.
+
+Mastering_Blockchain_Third_Edition (1).pdf
+
+# **Important 2-Mark Questions**
+
+Tap any question to reveal its answer.
+
+1\.
+
+What is the Bitcoin network?
+
+2\.
+
+What are the four functions of Bitcoin nodes?
+
+3\.
+
+What is SPV?
+
+4\.
+
+What is the Bitcoin mainnet port?
+
+5\.
+
+What is the Testnet3 port?
+
+6\.
+
+What is a magic value?
+
+7\.
+
+What is the purpose of version and verack?
+
+8\.
+
+What is the purpose of inv?
+
+9\.
+
+What is the purpose of getdata?
+
+10\.
+
+What is the purpose of getaddr and addr?
+
+11\.
+
+What is the purpose of ping and pong?
+
+12\.
+
+What is IBD?
+
+13\.
+
+What is the maximum number of headers returned by headers?
+
+14\.
+
+What is the maximum block inventory returned for getblocks?
+
+15\.
+
+What are the two synchronization approaches?
+
+16\.
+
+Which Bitcoin Core version introduced headers-first synchronization?
+
+17\.
+
+What is a Merkle proof?
+
+18\.
+
+What is a Bloom filter?
+
+19\.
+
+Can Bloom filters produce false positives?
+
+20\.
+
+Can standard insertion-only Bloom filters produce false negatives?
+
+21\.
+
+Which BIP introduced Bloom filters for SPV clients?
+
+22\.
+
+Name the three Bloom filter messages.
+
+23\.
+
+What is Stratum?
+
+24\.
+
+What is a DNS seed?
+
+# **Most Important 10-Mark Questions**
+
+**Revision checklist**
+
+0/7 revised
+
+Explain Bitcoin network architecture, characteristics and different types of nodes.
+
+Explain Bitcoin protocol messages with their functions and examples.
+
+Explain the Bitcoin node discovery protocol with a sequence diagram.
+
+Explain and compare blocks-first and headers-first synchronization.
+
+Explain full clients and SPV clients with Merkle proof verification.
+
+Explain Bloom filters, their working, advantages and application in Bitcoin.
+
+Explain the Stratum protocol and its role in Bitcoin mining pools.
+
+# **Last-Minute Revision Sheet**
+
+| Concept                    | Remember                              |
+| -------------------------- | ------------------------------------- |
+| Bitcoin network            | Peer-to-peer                          |
+| Node functions             | Wallet, mining, storage, routing      |
+| Mainnet port               | 8333                                  |
+| Testnet3 port              | 18333                                 |
+| Connection                 | version, verack                       |
+| Peer discovery             | getaddr, addr                         |
+| Data request               | inv, getdata                          |
+| Connection checking        | ping, pong                            |
+| Maximum block inventory    | 500                                   |
+| Maximum headers            | 2,000                                 |
+| Initial synchronization    | IBD                                   |
+| Efficient synchronization  | Headers-first                         |
+| Headers-first introduced   | Bitcoin Core 0.10.0                   |
+| SPV verification           | Merkle proof                          |
+| Balanced Merkle proof size | log₂(n)                               |
+| Bloom filter               | Probabilistic membership              |
+| False positives            | Possible                              |
+| False negatives            | Not possible under standard operation |
+| Bloom filter proposal      | BIP37                                 |
+| Mining pool communication  | Stratum                               |
+
+**Source coverage:** I followed your *Bitcoin client and payment (1).pptx* and supplemented it with Chapter 7, pages 229–237, of *Mastering Blockchain*. The Merkle proof numerical, interactive Bloom filter and simplified diagrams are teaching examples. Historical protocol details are retained for examination purposes. The removed Bitcoin Clients and APIs section has not been included.
+
+**Module 1 completed**
+
+# **25%**
+
+1 of 4 modules completed
+
+Module 1 – The Bitcoin Network
+
+Completed
+
+Module 2 – Bitcoin Wallets
+
+Pending
+
+Module 3 – Bitcoin Payments and Innovation
+
+Pending
+
+Module 4 – Advanced Protocols and Bitcoin Trading
+
+Pending
+
+**Up next: Module 2 – Bitcoin Wallets**
+
+Non-deterministic wallets, deterministic wallets, HD wallets, brain wallets, paper wallets, hardware wallets, online wallets and mobile wallets.
+
+NEXT – Start Module 2

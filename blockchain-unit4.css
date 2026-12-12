@@ -1,0 +1,124 @@
+﻿.unit4-old { display: none; }
+[data-notes-edition="old"] .unit4-old { display: revert; }
+[data-notes-edition="old"] .unit4-new { display: none; }
+
+.unit4-editions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0 0 24px;
+}
+.unit4-editions a {
+    padding: 8px 14px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    color: var(--link-color);
+    font-weight: 700;
+    text-decoration: none;
+}
+html:not([data-notes-edition="old"]) .unit4-edition-new,
+[data-notes-edition="old"] .unit4-edition-old,
+.unit4-editions [aria-current="page"] {
+    background: #0369a1;
+    color: #fff;
+    border-color: #0369a1;
+}
+.unit4-editions a:focus-visible { outline: 2px solid var(--link-color); outline-offset: 3px; }
+.unit4-archive-link { margin-top: -10px; }
+.unit4-toc {
+    margin-bottom: 24px;
+    padding: 12px 16px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background: var(--bg-subtle);
+}
+.unit4-toc summary { cursor: pointer; font-weight: 700; }
+.unit4-new h2[id] { scroll-margin-top: 86px; }
+.unit4-stat { font-size: 1.2em; color: var(--link-color); }
+
+.unit4-cards {
+    display: grid;
+    grid-template-columns: repeat(var(--columns, 2), minmax(0, 1fr));
+    gap: 12px;
+}
+.unit4-card {
+    display: grid;
+    gap: 4px;
+    padding: 12px;
+    background: var(--figure-node);
+    border: 1px solid var(--diagram-accent, var(--figure-line));
+    border-radius: 8px;
+}
+.unit4-card > span { white-space: pre-line; }
+.unit4-widget { background: var(--figure-node); }
+.unit4-widget label { display: block; margin: 10px 0; }
+.unit4-widget input[type="range"] { display: block; width: 100%; accent-color: var(--blue); }
+.unit4-widget :is(button, select, input[type="number"]) {
+    padding: 6px 10px;
+    border: 1px solid var(--figure-line);
+    border-radius: 7px;
+    background: var(--figure-surface);
+    color: var(--figure-text);
+    font: inherit;
+}
+.unit4-widget button { cursor: pointer; }
+.unit4-widget button:disabled { opacity: .55; cursor: default; }
+.unit4-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.unit4-bits {
+    display: grid;
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+    gap: 4px;
+    padding: 0;
+    list-style: none;
+}
+.unit4-bits li { margin: 0; text-align: center; }
+.unit4-bits output {
+    display: block;
+    background: var(--figure-surface);
+    border: 1px solid var(--figure-line);
+    border-radius: 6px;
+    font-weight: 700;
+}
+.unit4-bits output[data-set] { background: var(--blue); color: var(--figure-surface); }
+.unit4-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 12px 0;
+}
+.unit4-stats output { display: block; font-size: 1.15em; font-weight: 700; }
+.unit4-output { text-align: center; }
+.unit4-split {
+    height: 14px;
+    border-radius: 8px;
+    background: linear-gradient(to right, var(--blue) var(--share), var(--green) var(--share));
+}
+.unit4-weight { background: linear-gradient(to right, var(--blue) var(--share), var(--amber) var(--share)); }
+.unit4-pair, .unit4-order figcaption {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+.unit4-order { background: var(--figure-node); }
+.unit4-order figcaption { margin: 0 0 8px; }
+.unit4-order-row { margin: 10px 0; }
+.unit4-order-row strong, .unit4-order-legend span { color: var(--diagram-accent); }
+.unit4-order-row .reference-track { height: 5px; background: var(--figure-surface); }
+.unit4-spread { padding: 12px 0; border-block: 1px solid var(--figure-line); }
+.unit4-order-legend { margin-top: 12px; text-align: center; }
+@media (max-width: 500px) {
+    .unit4-cards { grid-template-columns: minmax(0, 1fr); }
+}
+.unit4-checklist output { display: block; margin: 4px 0 10px; color: var(--figure-muted); }
+.unit4-checklist label {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    padding: 8px 0;
+    border-top: 1px solid var(--border-color);
+}
+.unit4-checklist input { accent-color: var(--blue); }
+.unit4-widget [hidden] { display: none; }
+.module-content .unit4-flow { padding: 16px; list-style: none; }
+.module-content .unit4-flow > li { margin: 0; }
