@@ -279,6 +279,10 @@ th {
     .module-banner-title { font-size: 20px; }
     .nav-panel { column-count: 1; }
 }
+html:not([data-notes-edition="old"]) .prev-next [data-archive-route],
+html[data-notes-edition="old"] .prev-next [data-current-route] {
+    display: none;
+}
 </style>
 </head>
 <body>
@@ -1457,7 +1461,6 @@ th {
 <p>Pending</p>
 <p><strong>Up next: Module 4 – Advanced Protocols and Bitcoin Trading</strong></p>
 <p>SegWit, transaction malleability, block weight numericals, Bitcoin Cash, Bitcoin Unlimited, Bitcoin Gold, cryptocurrency exchanges, order books, market orders and limit orders.</p>
-<p><a class="pn-btn" href="blockchain-module-17.html">NEXT – Start Final Module</a></p>
     </article>
     <div class="module-content unit4-old" id="old-unit4-notes">
 <p>Module 3</p>
@@ -3203,12 +3206,10 @@ th {
     </div>
 
     <nav class="prev-next" aria-label="Module navigation">
-        <a class="pn-btn unit4-new" href="blockchain-module-15.html">&larr; Module 15</a>
-        <a class="pn-btn unit4-old" href="blockchain-module-15.html?notes=old">&larr; Module 15</a>
-        <a class="pn-reader unit4-new" href="blockchain.html#unit-4">Blockchain Hub</a>
-        <a class="pn-reader unit4-old" href="blockchain.html?notes=old#unit-4">Blockchain Hub</a>
-        <a class="pn-btn unit4-new" href="blockchain-module-17.html">Module 17 &rarr;</a>
-        <a class="pn-btn unit4-old" href="blockchain-module-17.html?notes=old">Module 17 &rarr;</a>
+        <a class="pn-btn" data-current-route href="blockchain-module-15.html">&larr; Module 15</a>
+        <a class="pn-reader" data-current-route href="blockchain.html#unit-4">Blockchain Hub</a>
+        <a class="pn-reader" data-archive-route href="blockchain.html?notes=old#unit-4">Blockchain Hub</a>
+        <a class="pn-btn" data-current-route href="blockchain-module-17.html">Module 17 &rarr;</a>
     </nav>
 
 </div>

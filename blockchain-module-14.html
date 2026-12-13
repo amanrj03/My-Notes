@@ -279,6 +279,10 @@ th {
     .module-banner-title { font-size: 20px; }
     .nav-panel { column-count: 1; }
 }
+html:not([data-notes-edition="old"]) .prev-next [data-archive-route],
+html[data-notes-edition="old"] .prev-next [data-current-route] {
+    display: none;
+}
 </style>
 </head>
 <body>
@@ -1416,7 +1420,6 @@ th {
 <p>Pending</p>
 <p><strong>Up next: Module 2 – Bitcoin Wallets</strong></p>
 <p>Non-deterministic wallets, deterministic wallets, HD wallets, brain wallets, paper wallets, hardware wallets, online wallets and mobile wallets.</p>
-<p><a class="pn-btn" href="blockchain-module-15.html">NEXT – Start Module 2</a></p>
     </article>
     <div class="module-content unit4-old" id="old-unit4-notes">
 <p>Starting Module 1</p>
@@ -3318,11 +3321,10 @@ th {
     </div>
 
     <nav class="prev-next" aria-label="Module navigation">
-        <a class="pn-btn" href="blockchain-module-13.html">&larr; Module 13</a>
-        <a class="pn-reader unit4-new" href="blockchain.html#unit-4">Blockchain Hub</a>
-        <a class="pn-reader unit4-old" href="blockchain.html?notes=old#unit-4">Blockchain Hub</a>
-        <a class="pn-btn unit4-new" href="blockchain-module-15.html">Module 15 &rarr;</a>
-        <a class="pn-btn unit4-old" href="blockchain-module-15.html?notes=old">Module 15 &rarr;</a>
+        <a class="pn-btn" data-current-route href="blockchain-module-13.html">&larr; Module 13</a>
+        <a class="pn-reader" data-current-route href="blockchain.html#unit-4">Blockchain Hub</a>
+        <a class="pn-reader" data-archive-route href="blockchain.html?notes=old#unit-4">Blockchain Hub</a>
+        <a class="pn-btn" data-current-route href="blockchain-module-15.html">Module 15 &rarr;</a>
     </nav>
 
 </div>
