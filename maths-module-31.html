@@ -1,0 +1,1535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 31: Digital Signatures &amp; Security Requirements — Mathematics Study Guide</title>
+    <meta name="description" content="Digital Signatures &amp; Security Requirements study notes, diagrams, calculator and self-grading quiz.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="shared.css">
+    <link rel="stylesheet" href="blockchain-visuals.css">
+    <link rel="stylesheet" href="maths-crypto.css">
+
+    <!-- MathJax 3 configuration for crisp LaTeX rendering -->
+    <script>
+    MathJax = {
+        tex: {
+            inlineMath: [['\\(', '\\)']],
+            displayMath: [['\\[', '\\]']],
+            processEscapes: true,
+            macros: {
+                Z: '\\mathbb{Z}',
+                N: '\\mathbb{N}',
+                R: '\\mathbb{R}',
+                Q: '\\mathbb{Q}',
+                gcd: '\\operatorname{gcd}',
+                lcm: '\\operatorname{lcm}'
+            }
+        },
+        options: {
+            skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+        }
+    };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+<style>
+/* ==========================================================================
+   MATHEMATICS THEME — Imperial Oxford Amethyst & Celestial Amber
+   ========================================================================== */
+:root {
+    --math-royal-primary: #7c3aed;
+    --math-royal-hover: #6d28d9;
+    --math-gold-accent: #f59e0b;
+    --math-gold-glow: rgba(245, 158, 11, 0.25);
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--text-body, #2d3748);
+    margin: 0; padding: 0;
+    background-color: var(--bg-body, #f4f6fb);
+}
+
+.page-container {
+    max-width: 1080px;
+    margin: 25px auto 50px;
+    padding: 40px 50px;
+    background-color: var(--bg-page, #ffffff);
+    box-shadow: 0 4px 25px rgba(0, 0, 0, 0.07);
+    border-radius: 14px;
+}
+
+/* MATH HERO BANNER */
+.math-banner {
+    background: linear-gradient(135deg, #1b0a2a 0%, #341253 45%, #581c87 75%, #b45309 100%);
+    border-radius: 12px;
+    padding: 30px 34px;
+    margin-bottom: 28px;
+    color: #ffffff;
+    box-shadow: 0 6px 24px rgba(124, 58, 237, 0.25);
+    position: relative;
+    overflow: hidden;
+}
+.math-banner::after {
+    content: "∑ ∫ ∏ √";
+    position: absolute;
+    right: 20px;
+    bottom: -15px;
+    font-size: 80px;
+    font-weight: 800;
+    font-family: 'Outfit', sans-serif;
+    color: rgba(255, 255, 255, 0.05);
+    pointer-events: none;
+}
+.math-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255, 255, 255, 0.16);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 14px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    margin-bottom: 12px;
+}
+.math-banner-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 30px;
+    font-weight: 800;
+    line-height: 1.25;
+    margin: 0;
+    color: #ffffff;
+}
+
+/* NAVIGATION TOGGLE */
+.nav-toggle {
+    margin-bottom: 24px;
+}
+.nav-toggle-btn {
+    width: 100%;
+    background: var(--bg-subtle, #f8fafc);
+    border: 1px solid var(--border-color, #e2e8f0);
+    border-radius: 8px;
+    padding: 10px 18px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #7c3aed;
+    cursor: pointer;
+    text-align: left;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.2s ease;
+}
+.nav-toggle-btn:hover {
+    background: rgba(124, 58, 237, 0.06);
+    border-color: #7c3aed;
+}
+.nav-panel {
+    display: none;
+    margin-top: 10px;
+    padding: 18px;
+    background: var(--bg-subtle, #f8fafc);
+    border: 1px solid var(--border-color, #e2e8f0);
+    border-radius: 8px;
+    column-count: 2;
+    column-gap: 16px;
+}
+.nav-panel.open { display: block; }
+.nav-item {
+    display: block;
+    padding: 6px 10px;
+    font-size: 13px;
+    color: var(--text-body, #334155);
+    text-decoration: none;
+    border-radius: 4px;
+    break-inside: avoid;
+    margin-bottom: 4px;
+    transition: all 0.15s ease;
+}
+.nav-item:hover {
+    background: rgba(124, 58, 237, 0.1);
+    color: #7c3aed;
+}
+.nav-item.current {
+    background: linear-gradient(135deg, #7c3aed, #4c1d95);
+    color: #ffffff !important;
+    font-weight: 700;
+}
+
+/* CONTENT STYLES — STRICT LEFT ALIGNMENT */
+.module-content {
+    color: var(--text-body, #334155);
+    font-size: 15px;
+    text-align: left !important;
+}
+.module-content h1,
+.module-content h2,
+.module-content h3,
+.module-content h4,
+.module-content p,
+.module-content ul,
+.module-content ol,
+.module-content li,
+.module-content table {
+    text-align: left !important;
+}
+
+.module-content h1 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--text-heading, #0f172a);
+    margin: 36px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid rgba(124, 58, 237, 0.2);
+}
+.module-content h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text-heading, #0f172a);
+    margin: 30px 0 14px;
+}
+.module-content h3 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text-heading, #0f172a);
+    margin: 24px 0 10px;
+}
+.module-content p {
+    margin: 0 0 14px;
+    line-height: 1.7;
+    text-align: left !important;
+}
+.module-content ul, .module-content ol {
+    margin: 12px 0 18px 28px !important;
+    padding: 0 !important;
+    text-align: left !important;
+    list-style-position: outside !important;
+}
+.module-content li {
+    margin-bottom: 8px !important;
+    line-height: 1.65;
+    text-align: left !important;
+}
+
+/* MATHEMATICAL CALLOUTS */
+.math-callout {
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 22px 0 16px;
+    border: 1px solid var(--border-color, #e2e8f0);
+    background: var(--bg-surface, #ffffff);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    text-align: left !important;
+}
+[data-theme="dark"] .math-callout {
+    background: #141728;
+    border-color: #242944;
+}
+.callout-badge {
+    display: inline-block;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-bottom: 8px;
+}
+.callout-title {
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--text-heading, #0f172a);
+}
+.math-callout.theorem {
+    border-left: 4px solid #7c3aed;
+}
+.math-callout.theorem .callout-badge {
+    background: rgba(124, 58, 237, 0.12);
+    color: #7c3aed;
+}
+.math-callout.definition {
+    border-left: 4px solid #2563eb;
+}
+.math-callout.definition .callout-badge {
+    background: rgba(37, 99, 235, 0.12);
+    color: #2563eb;
+}
+.math-callout.property {
+    border-left: 4px solid #059669;
+}
+.math-callout.property .callout-badge {
+    background: rgba(5, 150, 105, 0.12);
+    color: #059669;
+}
+.math-callout.example {
+    border-left: 4px solid #d97706;
+}
+.math-callout.example .callout-badge {
+    background: rgba(217, 119, 6, 0.12);
+    color: #d97706;
+}
+
+/* EXAM BANNER */
+.exam-header-banner {
+    background: linear-gradient(135deg, rgba(124, 58, 237, 0.1), rgba(245, 158, 11, 0.12));
+    border-left: 4px solid #f59e0b;
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin: 28px 0 16px;
+    font-weight: 800;
+    font-size: 18px;
+    color: #b45309;
+    font-family: 'Outfit', sans-serif;
+}
+[data-theme="dark"] .exam-header-banner {
+    color: #fbbf24;
+    background: linear-gradient(135deg, rgba(124, 58, 237, 0.2), rgba(245, 158, 11, 0.15));
+}
+
+/* MATH DIAGRAM BOX */
+.math-diagram-box {
+    background: var(--bg-surface, #ffffff);
+    border: 1px solid rgba(124, 58, 237, 0.22);
+    border-radius: 12px;
+    padding: 22px 24px;
+    margin: 24px 0;
+    box-shadow: 0 4px 18px rgba(124, 58, 237, 0.06);
+}
+[data-theme="dark"] .math-diagram-box {
+    background: #111424;
+    border-color: rgba(139, 92, 246, 0.3);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+}
+.math-diagram-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 16px;
+    font-weight: 800;
+    color: #7c3aed;
+    margin: 0 0 12px;
+    text-align: center;
+}
+[data-theme="dark"] .math-diagram-title {
+    color: #c084fc;
+}
+.math-pill {
+    background: var(--bg-subtle, #f8fafc);
+    border: 1px solid var(--border-color, #e2e8f0);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 13px;
+    color: var(--text-heading);
+}
+[data-theme="dark"] .math-pill {
+    background: #181d33;
+    border-color: #2a3154;
+}
+.math-card-caption {
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 12px;
+    margin-top: 14px;
+}
+
+/* MATH DISPLAY CONTAINERS */
+.math-display {
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 12px 0;
+    margin: 14px 0;
+    text-align: center;
+}
+.math-inline {
+    white-space: nowrap;
+}
+
+/* REFERENCE PILL */
+.ref-pill {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    color: #7c3aed;
+    background: rgba(124, 58, 237, 0.08);
+    border: 1px solid rgba(124, 58, 237, 0.2);
+    border-radius: 12px;
+    padding: 2px 10px;
+    margin: 4px 0;
+}
+
+/* TABLES */
+.module-content table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 13.5px;
+}
+.module-content th {
+    background: var(--bg-subtle, #f8fafc);
+    color: var(--text-heading);
+    font-weight: 700;
+    padding: 10px 12px;
+    border: 1px solid var(--border-color, #e2e8f0);
+    text-align: left;
+}
+.module-content td {
+    padding: 10px 12px;
+    border: 1px solid var(--border-color, #e2e8f0);
+    color: var(--text-body);
+}
+
+/* PREV / NEXT NAV BUTTONS */
+.prev-next {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 45px;
+    padding-top: 25px;
+    border-top: 2px solid var(--border-color, #e2e8f0);
+    gap: 14px;
+    flex-wrap: wrap;
+}
+.pn-btn {
+    padding: 10px 20px;
+    background: var(--bg-subtle, #f8fafc);
+    border: 1px solid var(--border-color, #e2e8f0);
+    border-radius: 8px;
+    text-decoration: none;
+    color: #7c3aed;
+    font-weight: 700;
+    font-size: 14px;
+    transition: all 0.2s;
+}
+.pn-btn:hover {
+    background: #7c3aed;
+    color: #fff;
+    border-color: #7c3aed;
+}
+.pn-hub {
+    padding: 10px 18px;
+    background: linear-gradient(135deg, #7c3aed, #4c1d95);
+    color: #fff !important;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 13px;
+}
+
+/* QUIZ STYLES */
+.quiz-section-wrap {
+    margin: 45px 0 25px;
+}
+.quiz-card-container {
+    background: var(--bg-surface, #ffffff);
+    border: 1.5px solid rgba(124, 58, 237, 0.25);
+    border-radius: 14px;
+    padding: 32px 28px;
+    box-shadow: 0 4px 20px rgba(124, 58, 237, 0.08);
+}
+[data-theme="dark"] .quiz-card-container {
+    background: #111424;
+    border-color: rgba(139, 92, 246, 0.3);
+    box-shadow: 0 4px 25px rgba(0, 0, 0, 0.4);
+}
+.quiz-header {
+    border-bottom: 2px solid rgba(124, 58, 237, 0.15);
+    padding-bottom: 20px;
+    margin-bottom: 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+.quiz-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: linear-gradient(135deg, rgba(124, 58, 237, 0.12), rgba(245, 158, 11, 0.15));
+    color: #7c3aed;
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+.quiz-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--text-heading);
+    margin: 0 0 6px 0;
+}
+.quiz-subtitle {
+    font-size: 13.5px;
+    color: var(--text-secondary);
+    margin: 0;
+    max-width: 680px;
+}
+.quiz-score-badge {
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: #ffffff;
+    padding: 8px 18px;
+    border-radius: 30px;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 800;
+    font-size: 16px;
+    box-shadow: 0 4px 14px rgba(16, 185, 129, 0.3);
+}
+.q-block {
+    background: var(--bg-subtle, #f8fafc);
+    border: 1px solid var(--border-color, #e2e8f0);
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin-bottom: 20px;
+    transition: all 0.2s ease;
+}
+[data-theme="dark"] .q-block {
+    background: #181d33;
+    border-color: #272f4e;
+}
+.q-title {
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--text-heading);
+    margin-bottom: 14px;
+    display: flex;
+    gap: 10px;
+    line-height: 1.5;
+}
+.q-num {
+    color: #7c3aed;
+    font-weight: 800;
+    flex-shrink: 0;
+}
+.q-options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.q-opt {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--bg-surface, #ffffff);
+    border: 1px solid var(--border-color, #e2e8f0);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 13.5px;
+    cursor: pointer;
+    color: var(--text-body);
+    transition: all 0.15s ease;
+}
+[data-theme="dark"] .q-opt {
+    background: #111424;
+    border-color: #2a3154;
+}
+.q-opt:hover {
+    border-color: #7c3aed;
+    background: rgba(124, 58, 237, 0.04);
+}
+.q-opt input[type="radio"] {
+    margin: 0;
+    accent-color: #7c3aed;
+}
+.q-opt.correct-choice {
+    background: rgba(16, 185, 129, 0.12) !important;
+    border-color: #10b981 !important;
+    color: #065f46 !important;
+    font-weight: 600;
+}
+[data-theme="dark"] .q-opt.correct-choice {
+    color: #34d399 !important;
+}
+.q-opt.wrong-choice {
+    background: rgba(239, 68, 68, 0.12) !important;
+    border-color: #ef4444 !important;
+    color: #991b1b !important;
+}
+[data-theme="dark"] .q-opt.wrong-choice {
+    color: #f87171 !important;
+}
+.q-explanation {
+    display: none;
+    margin-top: 12px;
+    padding: 12px 14px;
+    background: rgba(124, 58, 237, 0.06);
+    border-left: 3px solid #7c3aed;
+    border-radius: 6px;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--text-body);
+}
+.quiz-actions {
+    display: flex;
+    gap: 14px;
+    margin-top: 24px;
+    flex-wrap: wrap;
+}
+.btn-quiz-check {
+    background: linear-gradient(135deg, #7c3aed, #5b21b6);
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 26px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(124, 58, 237, 0.3);
+    transition: all 0.2s;
+}
+.btn-quiz-check:hover {
+    background: linear-gradient(135deg, #6d28d9, #4c1d95);
+    transform: translateY(-1px);
+}
+.btn-quiz-reset {
+    background: var(--bg-subtle, #f8fafc);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color, #e2e8f0);
+    border-radius: 8px;
+    padding: 12px 20px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+.btn-quiz-reset:hover {
+    background: var(--bg-card-hover);
+    color: var(--text-heading);
+}
+
+@media (max-width: 768px) {
+    .page-container { padding: 22px 18px; margin: 15px auto; }
+    .math-banner { padding: 22px 20px; }
+    .math-banner-title { font-size: 24px; }
+    .nav-panel { column-count: 1; }
+}
+</style>
+</head>
+<body>
+
+
+    <header class="global-navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-brand">
+                <span class="nav-brand-icon">⚡</span>
+                <span class="nav-brand-text">OmniCourse<span class="nav-brand-accent">.Hub</span></span>
+            </a>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link"><span class="icon">🏠</span> All Subjects</a>
+
+                <div class="nav-dropdown">
+                    <button class="nav-dropdown-btn active" style="color: #a78bfa;"><span class="icon">📐</span> Mathematics (31) ▾</button>
+                    <div class="nav-dropdown-menu">
+                        <a href="maths.html" class="nav-dropdown-header" style="background: linear-gradient(135deg, #7c3aed, #4c1d95); color: #fff;">📋 Mathematics Syllabus Hub (All 31)</a>
+                        <div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #7c3aed; padding: 4px 14px; text-transform: uppercase; background: rgba(124, 58, 237, 0.08);">Unit I: Divisibility & Base Expansions</div>
+<a href="maths-module-1.html">Module 1: Divisibility and the Division Algorithm</a>
+<a href="maths-module-2.html">Module 2: Modular Arithmetic and Congruences</a>
+<a href="maths-module-3.html">Module 3: Integer Representations and Base Expansions</a>
+<a href="maths-module-4.html">Module 4: Octal, Hexadecimal & Fast Base Conversions</a>
+<a href="maths-module-5.html">Module 5: Algorithms for Integer Operations</a>
+<div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #7c3aed; padding: 4px 14px; text-transform: uppercase; background: rgba(124, 58, 237, 0.08);">Unit II: Primes, Divisibility Tests & GCD</div>
+<a href="maths-module-6.html">Module 6: Prime and Composite Numbers</a>
+<a href="maths-module-7.html">Module 7: Fundamental Theorem of Arithmetic</a>
+<a href="maths-module-8.html">Module 8: Trial Division and the Sieve of Eratosthenes</a>
+<a href="maths-module-9.html">Module 9: Prime Number Theorem and Prime Distribution</a>
+<a href="maths-module-10.html">Module 10: GCD, LCM and the Euclidean Algorithm</a>
+<a href="maths-module-11.html">Module 11: GCD as a Linear Combination (Bézout's Theorem)</a>
+<div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #7c3aed; padding: 4px 14px; text-transform: uppercase; background: rgba(124, 58, 237, 0.08);">Unit III: Congruences, CRT & Fermat/Euler</div>
+<a href="maths-module-12.html">Module 12: Linear Congruences and Modular Inverses</a>
+<a href="maths-module-13.html">Module 13: Chinese Remainder Theorem (CRT)</a>
+<a href="maths-module-14.html">Module 14: Computer Arithmetic with Large Integers</a>
+<a href="maths-module-15.html">Module 15: Fermat's Little Theorem (FLT)</a>
+<a href="maths-module-16.html">Module 16: Applications of Congruences</a>
+<a href="maths-module-17.html">Module 17: Mixed MCQ Mastery and Final Revision</a>
+<div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #7c3aed; padding: 4px 14px; text-transform: uppercase; background: rgba(124, 58, 237, 0.08);">Unit IV: Classical Cryptography & Ciphers</div>
+<a href="maths-module-18.html">Module 18: Introduction to Cryptography & Security Models</a>
+<a href="maths-module-19.html">Module 19: Classical Cryptography & Substitution Ciphers</a>
+<a href="maths-module-20.html">Module 20: Shift Cipher and Caesar Cipher</a>
+<a href="maths-module-21.html">Module 21: Affine Cipher & Modular Inverses</a>
+<a href="maths-module-22.html">Module 22: Vigenère Polyalphabetic Cipher & Tableau</a>
+<a href="maths-module-23.html">Module 23: Hill Cipher & Matrix Cryptography</a>
+<a href="maths-module-24.html">Module 24: Permutation & Transposition Ciphers</a>
+<a href="maths-module-25.html">Module 25: Mathematical Cryptosystems & Attack Models</a>
+<div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #7c3aed; padding: 4px 14px; text-transform: uppercase; background: rgba(124, 58, 237, 0.08);">Unit V: Public Key Cryptography & Modern Protocols</div>
+<a href="maths-module-26.html">Module 26: Public Key Cryptography &amp; Diffie–Hellman</a>
+<a href="maths-module-27.html">Module 27: RSA Cryptosystem</a>
+<a href="maths-module-28.html">Module 28: ElGamal Cryptosystem</a>
+<div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #7c3aed; padding: 4px 14px; text-transform: uppercase; background: rgba(124, 58, 237, 0.08);">Unit VI: Cryptographic Protocols</div>
+<a href="maths-module-29.html">Module 29: Hash Functions, Data Integrity &amp; Security</a>
+<a href="maths-module-30.html">Module 30: Message Authentication Codes (MAC)</a>
+<a href="maths-module-31.html">Module 31: Digital Signatures &amp; Security Requirements</a>
+                    </div>
+                </div>
+
+                <div class="nav-dropdown">
+                    <button class="nav-dropdown-btn"><span class="icon">⛓️</span> Blockchain (18) ▾</button>
+                    <div class="nav-dropdown-menu">
+                        <a href="blockchain.html" class="nav-dropdown-header">📋 Blockchain Syllabus Hub (All 18)</a>
+                        <div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #0284c7; padding: 4px 14px; text-transform: uppercase;">Unit I (Mods 1–4)</div>
+                        <a href="blockchain-module-1.html">Module 1: History &amp; Bitcoin</a>
+                        <a href="blockchain-module-2.html">Module 2: Distributed Systems</a>
+                        <a href="blockchain-module-3.html">Module 3: Consensus Protocols</a>
+                        <a href="blockchain-module-4.html">Module 4: Decentralization</a>
+                        <div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #0284c7; padding: 4px 14px; text-transform: uppercase;">Unit II (Mods 5–8)</div>
+                        <a href="blockchain-module-5.html">Module 5: Symmetric Crypto</a>
+                        <a href="blockchain-module-6.html">Module 6: Public Key Crypto</a>
+                        <a href="blockchain-module-7.html">Module 7: Digital Signatures</a>
+                        <a href="blockchain-module-8.html">Module 8: SHA &amp; Hashes</a>
+                        <div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #0284c7; padding: 4px 14px; text-transform: uppercase;">Unit III (Mods 9–13)</div>
+                        <a href="blockchain-module-9.html">Module 9: Consensus Problem &amp; Design</a>
+                        <a href="blockchain-module-10.html">Module 10: Paxos, Raft &amp; PBFT</a>
+                        <a href="blockchain-module-11.html">Module 11: PoW, PoS &amp; Selection</a>
+                        <a href="blockchain-module-12.html">Module 12: Bitcoin Keys &amp; UTXO</a>
+                        <a href="blockchain-module-13.html">Module 13: Mining, Network &amp; Forks</a>
+                        <div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #0284c7; padding: 4px 14px; text-transform: uppercase;">Unit IV (Mods 14–18)</div>
+                        <a href="blockchain-module-14.html">Module 14: The Bitcoin Network</a>
+                        <a href="blockchain-module-15.html">Module 15: Bitcoin Wallets</a>
+                        <a href="blockchain-module-16.html">Module 16: Bitcoin Payments</a>
+                        <a href="blockchain-module-17.html">Module 17: Advanced Protocols</a>
+                        <a href="blockchain-module-18.html">Module 18: Bitcoin Investment</a>
+                        <a href="blockchain_guide.html" class="nav-dropdown-special">📖 Full 8-Module Reader</a>
+                    </div>
+                </div>
+
+                <div class="nav-dropdown">
+                    <button class="nav-dropdown-btn"><span class="icon">🐍</span> Django Course (45) ▾</button>
+                    <div class="nav-dropdown-menu">
+                        <a href="django.html" class="nav-dropdown-header">📋 Django Syllabus Hub</a>
+                        <a href="module-1.html">Module 1: Fundamentals</a>
+                        <a href="module-7.html">Module 7: URL Routing</a>
+                        <a href="module-12.html">Module 12: Templates</a>
+                        <a href="module-21.html">Module 21: Forms</a>
+                        <a href="module-25.html">Module 25: Models &amp; ORM</a>
+                        <a href="module-37.html">Module 37: Authentication</a>
+                        <a href="module-42.html">Module 42: Complete Revision</a>
+                        <a href="django_guide.html" class="nav-dropdown-special">📖 Full 44-Module Reader</a>
+                    </div>
+                </div>
+            </div>
+            <div class="nav-actions">
+                <button id="themeToggleBtn" class="theme-btn" title="Toggle Dark/Light Mode">🌙</button>
+                <a href="maths.html" class="nav-action-pill" style="background: linear-gradient(135deg, #7c3aed, #4c1d95);" title="Return to Mathematics Hub">📋 Maths Hub</a>
+            </div>
+        </div>
+    </header>
+
+
+<div class="page-container">
+
+    <!-- Math Banner Header -->
+    <div class="math-banner">
+        <div class="math-badge">Unit VI · Cryptographic Protocols · Module 31 of 31</div>
+        <h1 class="math-banner-title">Digital Signatures &amp; Security Requirements</h1>
+        <div style="font-size: 13.5px; opacity: 0.9; margin-top: 6px;">Worked examples, interactive calculator, and practice MCQs</div>
+    </div>
+
+    <!-- Collapsible Course Navigation Panel -->
+    <div class="nav-toggle">
+        <button type="button" class="nav-toggle-btn" onclick="toggleNavPanel()">
+            <span>📚 Course Syllabus Navigator (Modules 01 &ndash; 31)</span>
+            <span>▾ Toggle Menu</span>
+        </button>
+        <div id="navPanel" class="nav-panel">
+            <div style="font-size: 11px; font-weight: 800; color: #7c3aed; text-transform: uppercase; margin: 10px 0 4px; padding-left: 6px; letter-spacing: 0.5px; break-inside: avoid;">Unit I (Mods 1–5)</div>
+<a class="nav-item" href="maths-module-1.html">1. Divisibility and the Division Algorithm</a>
+<a class="nav-item" href="maths-module-2.html">2. Modular Arithmetic and Congruences</a>
+<a class="nav-item" href="maths-module-3.html">3. Integer Representations and Base Expansions</a>
+<a class="nav-item" href="maths-module-4.html">4. Octal, Hexadecimal & Fast Base Conversions</a>
+<a class="nav-item" href="maths-module-5.html">5. Algorithms for Integer Operations</a>
+<div style="font-size: 11px; font-weight: 800; color: #7c3aed; text-transform: uppercase; margin: 10px 0 4px; padding-left: 6px; letter-spacing: 0.5px; break-inside: avoid;">Unit II (Mods 6–11)</div>
+<a class="nav-item" href="maths-module-6.html">6. Prime and Composite Numbers</a>
+<a class="nav-item" href="maths-module-7.html">7. Fundamental Theorem of Arithmetic</a>
+<a class="nav-item" href="maths-module-8.html">8. Trial Division and the Sieve of Eratosthenes</a>
+<a class="nav-item" href="maths-module-9.html">9. Prime Number Theorem and Prime Distribution</a>
+<a class="nav-item" href="maths-module-10.html">10. GCD, LCM and the Euclidean Algorithm</a>
+<a class="nav-item" href="maths-module-11.html">11. GCD as a Linear Combination (Bézout's Theorem)</a>
+<div style="font-size: 11px; font-weight: 800; color: #7c3aed; text-transform: uppercase; margin: 10px 0 4px; padding-left: 6px; letter-spacing: 0.5px; break-inside: avoid;">Unit III (Mods 12–17)</div>
+<a class="nav-item" href="maths-module-12.html">12. Linear Congruences and Modular Inverses</a>
+<a class="nav-item" href="maths-module-13.html">13. Chinese Remainder Theorem (CRT)</a>
+<a class="nav-item" href="maths-module-14.html">14. Computer Arithmetic with Large Integers</a>
+<a class="nav-item" href="maths-module-15.html">15. Fermat's Little Theorem (FLT)</a>
+<a class="nav-item" href="maths-module-16.html">16. Applications of Congruences</a>
+<a class="nav-item" href="maths-module-17.html">17. Mixed MCQ Mastery and Final Revision</a>
+<div style="font-size: 11px; font-weight: 800; color: #7c3aed; text-transform: uppercase; margin: 10px 0 4px; padding-left: 6px; letter-spacing: 0.5px; break-inside: avoid;">Unit IV (Mods 18–25)</div>
+<a class="nav-item" href="maths-module-18.html">18. Introduction to Cryptography & Security Models</a>
+<a class="nav-item" href="maths-module-19.html">19. Classical Cryptography & Substitution Ciphers</a>
+<a class="nav-item" href="maths-module-20.html">20. Shift Cipher and Caesar Cipher</a>
+<a class="nav-item" href="maths-module-21.html">21. Affine Cipher & Modular Inverses</a>
+<a class="nav-item" href="maths-module-22.html">22. Vigenère Polyalphabetic Cipher & Tableau</a>
+<a class="nav-item" href="maths-module-23.html">23. Hill Cipher & Matrix Cryptography</a>
+<a class="nav-item" href="maths-module-24.html">24. Permutation & Transposition Ciphers</a>
+<a class="nav-item" href="maths-module-25.html">25. Mathematical Cryptosystems & Attack Models</a>
+<div style="font-size: 11px; font-weight: 800; color: #7c3aed; text-transform: uppercase; margin: 10px 0 4px; padding-left: 6px; letter-spacing: 0.5px; break-inside: avoid;">Unit V (Mods 26–28)</div>
+<a class="nav-item" href="maths-module-26.html">26. Public Key Cryptography &amp; Diffie–Hellman</a>
+<a class="nav-item" href="maths-module-27.html">27. RSA Cryptosystem</a>
+<a class="nav-item" href="maths-module-28.html">28. ElGamal Cryptosystem</a>
+<div style="font-size: 11px; font-weight: 800; color: #7c3aed; text-transform: uppercase; margin: 10px 0 4px; padding-left: 6px; letter-spacing: 0.5px; break-inside: avoid;">Unit VI (Mods 29–31)</div>
+<a class="nav-item" href="maths-module-29.html">29. Hash Functions, Data Integrity &amp; Security</a>
+<a class="nav-item" href="maths-module-30.html">30. Message Authentication Codes (MAC)</a>
+<span class="nav-item current" aria-current="page">31. Digital Signatures &amp; Security Requirements</span>
+        </div>
+    </div>
+
+    <article class="module-content">
+<details class="crypto-toc"><summary>On this page</summary><ul><li><a href="#section-1"><strong>1. Introduction to Digital Signatures</strong></a></li><li><a href="#section-2"><strong>2. Working of Digital Signatures</strong></a></li><li><a href="#section-3"><strong>3. Properties of Digital Signatures</strong></a></li><li><a href="#section-4"><strong>4. RSA Digital Signature</strong></a></li><li><a href="#section-5"><strong>5. Solved Numerical 1 — Ma'am's Notes</strong></a></li><li><a href="#section-6"><strong>6. Solved Numerical 2 — Encryption with Digital Signature</strong></a></li><li><a href="#section-7"><strong>7. Solved Numerical 3 — Hash-Based RSA Signature</strong></a></li><li><a href="#section-8"><strong>8. Security Requirements for Signature Schemes</strong></a></li><li><a href="#section-9"><strong>9. Difference Between MAC and Digital Signature</strong></a></li><li><a href="#section-10"><strong>10. Hash vs MAC vs Digital Signature</strong></a></li><li><a href="#section-11"><strong>11. Interactive RSA Signature Calculator</strong></a></li><li><a href="#section-12"><strong>12. Important MCQ Traps</strong></a></li><li><a href="#section-13"><strong>13. Practice MCQ Test — 25 Questions</strong></a></li><li><a href="#section-14"><strong>14. Last-minute revision sheet</strong></a></li><li><a href="#section-15"><strong>Unit V &amp; Unit VI — Syllabus completed</strong></a></li><li><a href="#section-16"><strong>Next: Final examination preparation</strong></a></li></ul></details>
+<p>Unit VI · Final module (6 of 6)MCQ-oriented preparation</p>
+<h2 class="crypto-section" id="section-1"><strong>1. Introduction to Digital Signatures</strong></h2>
+<p>A digital signature is a cryptographic mechanism used to verify the authenticity, integrity and origin of a digital message or document.</p>
+<p>It uses <strong>asymmetric cryptography</strong>.</p>
+<p>The sender generates a signature using their private key, and the receiver verifies it using the sender's public key.</p>
+<div class="crypto-table"><table>
+<thead>
+<tr>
+<th>Important fact</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cryptography type</td>
+<td>Asymmetric</td>
+</tr>
+<tr>
+<td>Signing key</td>
+<td>Sender's private key</td>
+</tr>
+<tr>
+<td>Verification key</td>
+<td>Sender's public key</td>
+</tr>
+<tr>
+<td>Main purpose</td>
+<td>Authentication and integrity</td>
+</tr>
+<tr>
+<td>Non-repudiation</td>
+<td>Supported</td>
+</tr>
+<tr>
+<td>Confidentiality</td>
+<td>Not provided by signature alone</td>
+</tr>
+<tr>
+<td>Hash function</td>
+<td>Used to generate message digest</td>
+</tr>
+<tr>
+<td>Third-party verification</td>
+<td>Possible</td>
+</tr>
+</tbody>
+</table></div>
+<h2 class="crypto-section" id="section-2"><strong>2. Working of Digital Signatures</strong></h2>
+<figure class="reference-figure crypto-diagram" tabindex="0">
+    <svg viewBox="0 0 800 625" role="img" aria-labelledby="crypto-signature-title">
+        <title id="crypto-signature-title">Sender signs with the private key; receiver verifies with the sender’s public key</title>
+        <rect x="15" y="14" width="770" height="225" rx="16" fill="none" class="reference-line"/><text x="400" y="43" text-anchor="middle" class="reference-heading ">Sender — Signing</text><rect x="50" y="66" width="325" height="48" rx="12" class="reference-box "/><text x="212.5" y="97.0" text-anchor="middle" class="reference-heading ">Message M</text><polyline class="reference-line " points="212,114 212,137"/><rect x="50" y="137" width="325" height="55" rx="12" class="reference-box "/><text x="212.5" y="171.5" text-anchor="middle" class="reference-heading ">Hash H(M)</text><rect x="425" y="137" width="325" height="55" rx="12" class="reference-box tone-amber"/><text x="587.5" y="171.5" text-anchor="middle" class="reference-heading ">Sender’s private key</text><polyline class="reference-line " points="212,192 212,209 588,209 588,192"/><polyline class="reference-line " points="400,209 400,258"/><rect x="205" y="258" width="390" height="55" rx="12" class="reference-box tone-blue"/><text x="400.0" y="292.5" text-anchor="middle" class="reference-heading ">Send message + signature</text><polyline class="reference-line " points="400,313 400,341"/><rect x="15" y="341" width="770" height="266" rx="16" fill="none" class="reference-line"/><text x="400" y="373" text-anchor="middle" class="reference-heading ">Receiver — Verification</text><rect x="42" y="395" width="341" height="80" rx="12" class="reference-box "/><text x="212.5" y="429.0" text-anchor="middle" class="reference-heading ">Calculate hash</text><text x="212.5" y="455.0" text-anchor="middle" class="reference-label ">H(M′)</text><rect x="417" y="395" width="341" height="80" rx="12" class="reference-box tone-green"/><text x="587.5" y="429.0" text-anchor="middle" class="reference-heading ">Verify signature using</text><text x="587.5" y="455.0" text-anchor="middle" class="reference-label ">Sender’s public key</text><polyline class="reference-line " points="212,475 212,495 400,521"/><polyline class="reference-line " points="588,475 588,495 400,521"/><rect x="237" y="521" width="326" height="58" rx="12" class="reference-box "/><text x="400.0" y="557.0" text-anchor="middle" class="reference-heading ">Valid or invalid</text>
+    </svg>
+</figure>
+<h3><strong>Sender side</strong></h3>
+<p>Step 1: Calculate the message digest.</p>
+<div class="math-display">\[h=H(M)\]</div>
+<p>Step 2: Generate the digital signature using the sender's private key.</p>
+<div class="math-display">\[S=Sign(K_{priv},h)\]</div>
+<p>Step 3: Send the message and signature.</p>
+<div class="math-display">\[\boxed{(M,S)}\]</div>
+<h3><strong>Receiver side</strong></h3>
+<p>Step 1: Calculate the hash of the received message.</p>
+<div class="math-display">\[h&#x27;=H(M&#x27;)\]</div>
+<p>Step 2: Verify the signature using the sender's public key and the calculated digest.</p>
+<p>Step 3: Accept the signature if verification succeeds; otherwise, reject it.</p>
+<p>This is the general signing and verification process described in Chapter 13 of the available cryptography textbook. </p>
+<p><span class="ref-pill">Cryptography-and-network-security-principles-and-practice.pdf</span></p>
+<h2 class="crypto-section" id="section-3"><strong>3. Properties of Digital Signatures</strong></h2>
+<div class="crypto-table"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Authenticity</td>
+<td>The receiver can verify the sender's identity.</td>
+</tr>
+<tr>
+<td>Integrity</td>
+<td>Unauthorized changes to the signed message can be detected.</td>
+</tr>
+<tr>
+<td>Unforgeability</td>
+<td>An unauthorized person cannot feasibly generate a valid signature.</td>
+</tr>
+<tr>
+<td>Non-repudiation</td>
+<td>The signature can provide evidence against denial of signing.</td>
+</tr>
+<tr>
+<td>Non-reusability</td>
+<td>A signature cannot simply be transferred to a different message.</td>
+</tr>
+<tr>
+<td>Public verifiability</td>
+<td>Third parties can verify the signature using the public key.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Authenticity, unforgeability and non-reusability are also highlighted in the available public-key cryptography slides. </p>
+<p><span class="ref-pill">Unit 2 Public Key.pptx</span></p>
+<h2 class="crypto-section" id="section-4"><strong>4. RSA Digital Signature</strong></h2>
+<p>I have retrieved and reviewed all three pages of Ma'am's handwritten PDF, <strong>U6 RSA digital sign verif example(1).pdf</strong>. The following RSA examples are directly based on that material. </p>
+<p><span class="ref-pill">U6 RSA digital sign verif example(1).pdf</span></p>
+<h3><strong>4.1 Key generation</strong></h3>
+<p>Select two prime numbers:</p>
+<div class="math-display">\[p,\quad q\]</div>
+<p>Calculate:</p>
+<div class="math-display">\[\boxed{n=pq}\]</div>
+<div class="math-display">\[\boxed{\phi(n)=(p-1)(q-1)}\]</div>
+<p>Select public exponent \(e\) such that:</p>
+<div class="math-display">\[\gcd(e,\phi(n))=1\]</div>
+<p>Calculate private exponent \(d\):</p>
+<div class="math-display">\[\boxed{ed\equiv1\pmod{\phi(n)}}\]</div>
+<p>Public key = \((e,n)\)</p>
+<p>Private key = \((d,n)\)</p>
+<h3><strong>4.2 Signature generation</strong></h3>
+<p>According to Ma'am's mathematical notes, the signature of a numerical message \(M\) is:</p>
+<div class="math-display">\[\boxed{S=M^d\bmod n}\]</div>
+<p>The sender transmits:</p>
+<div class="math-display">\[\boxed{(M,S)}\]</div>
+<h3><strong>4.3 Signature verification</strong></h3>
+<p>The receiver calculates:</p>
+<div class="math-display">\[\boxed{V=S^e\bmod n}\]</div>
+<p>If:</p>
+<div class="math-display">\[V=M\]</div>
+<p>The signature passes verification.</p>
+<p>If:</p>
+<div class="math-display">\[V\ne M\]</div>
+<p>The signature is invalid for that message.</p>
+<h3><strong>RSA encryption vs RSA signature</strong></h3>
+<div class="crypto-table"><table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Formula</th>
+<th>Key used</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Encryption</td>
+<td>\(C=M^e\bmod n\)</td>
+<td>Receiver's public key</td>
+</tr>
+<tr>
+<td>Decryption</td>
+<td>\(M=C^d\bmod n\)</td>
+<td>Receiver's private key</td>
+</tr>
+<tr>
+<td>Signing</td>
+<td>\(S=M^d\bmod n\)</td>
+<td>Sender's private key</td>
+</tr>
+<tr>
+<td>Verification</td>
+<td>\(V=S^e\bmod n\)</td>
+<td>Sender's public key</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Most important MCQ trap:</strong> Do not confuse the sender's keys with the receiver's keys.</p>
+<h2 class="crypto-section" id="section-5"><strong>5. Solved Numerical 1 — Ma'am's Notes</strong></h2>
+<p><strong>Question:</strong> Alice has RSA modulus \(n=91=7\times13\), public exponent \(e=5\), and wants to sign document \(M=7\).</p>
+<p>Find the signed document and verify its signature. </p>
+<p><span class="ref-pill">U6 RSA digital sign verif example(1).pdf</span></p>
+<h3><strong>Step 1: Given values</strong></h3>
+<div class="math-display">\[p=7,\quad q=13,\quad e=5,\quad M=7\]</div>
+<h3><strong>Step 2: Calculate Euler's totient</strong></h3>
+<div class="math-display">\[\phi(n)=(7-1)(13-1)\]</div>
+<div class="math-display">\[=6\times12=\boxed{72}\]</div>
+<h3><strong>Step 3: Calculate private exponent</strong></h3>
+<div class="math-display">\[ed\equiv1\pmod{72}\]</div>
+<div class="math-display">\[5d\equiv1\pmod{72}\]</div>
+<p>Using the shortcut:</p>
+<div class="math-display">\[d=\frac{1+72k}{5}\]</div>
+<p>Taking \(k=2\):</p>
+<div class="math-display">\[d=\frac{145}{5}\]</div>
+<div class="math-display">\[\boxed{d=29}\]</div>
+<p>Public key = \((5,91)\)</p>
+<p>Private key = \((29,91)\)</p>
+<h3><strong>Step 4: Generate digital signature</strong></h3>
+<div class="math-display">\[S=M^d\bmod n\]</div>
+<div class="math-display">\[S=7^{29}\bmod91\]</div>
+<p>Break the exponent:</p>
+<div class="math-display">\[29=16+8+4+1\]</div>
+<p>Using repeated squaring:</p>
+<div class="crypto-table"><table>
+<thead>
+<tr>
+<th>Power</th>
+<th>Calculation</th>
+<th>Remainder mod 91</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>\(7^1\)</td>
+<td>7</td>
+<td>7</td>
+</tr>
+<tr>
+<td>\(7^2\)</td>
+<td>49</td>
+<td>49</td>
+</tr>
+<tr>
+<td>\(7^4\)</td>
+<td>\(49^2\)</td>
+<td>35</td>
+</tr>
+<tr>
+<td>\(7^8\)</td>
+<td>\(35^2\)</td>
+<td>42</td>
+</tr>
+<tr>
+<td>\(7^{16}\)</td>
+<td>\(42^2\)</td>
+<td>35</td>
+</tr>
+</tbody>
+</table></div>
+<p>Therefore:</p>
+<div class="math-display">\[S=(35\times42\times35\times7)\bmod91\]</div>
+<div class="math-display">\[\boxed{S=63}\]</div>
+<p>Signed document:</p>
+<div class="math-display">\[\boxed{(M,S)=(7,63)}\]</div>
+<h3><strong>Step 5: Verify the signature</strong></h3>
+<div class="math-display">\[V=S^e\bmod n\]</div>
+<div class="math-display">\[V=63^5\bmod91\]</div>
+<div class="math-display">\[63^2\bmod91=56\]</div>
+<div class="math-display">\[63^4\bmod91=56^2\bmod91=42\]</div>
+<div class="math-display">\[63^5\bmod91=42\times63\bmod91\]</div>
+<div class="math-display">\[\boxed{V=7}\]</div>
+<p>Since:</p>
+<div class="math-display">\[V=M=7\]</div>
+<p>The signature is valid.</p>
+<figure class="crypto-flow" aria-label="Signature verified successfully"><div class="crypto-flow-row"><div class="crypto-node" data-tone=""><strong>Message</strong><span>7</span></div><div class="crypto-node" data-tone="blue"><strong>Signature</strong><span>63</span></div><div class="crypto-node" data-tone="green"><strong>Verified value</strong><span>7</span></div></div></figure>
+<h2 class="crypto-section" id="section-6"><strong>6. Solved Numerical 2 — Encryption with Digital Signature</strong></h2>
+<p>This example is directly from pages 1 and 2 of Ma'am's handwritten notes. It demonstrates both confidentiality and authentication. </p>
+<p><span class="ref-pill">U6 RSA digital sign verif example(1).pdf</span></p>
+<h3><strong>Given</strong></h3>
+<div class="crypto-table"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Alice (Sender)</th>
+<th>Bob (Receiver)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Modulus \(n\)</td>
+<td>2059</td>
+<td>1073</td>
+</tr>
+<tr>
+<td>Public exponent \(e\)</td>
+<td>103</td>
+<td>571</td>
+</tr>
+<tr>
+<td>Private exponent \(d\)</td>
+<td>647</td>
+<td>835</td>
+</tr>
+</tbody>
+</table></div>
+<p>Original message:</p>
+<div class="math-display">\[M=331\]</div>
+<h3><strong>Step 1: Alice encrypts the message</strong></h3>
+<p>Use Bob's public key:</p>
+<div class="math-display">\[C=M^{e_B}\bmod n_B\]</div>
+<div class="math-display">\[C=331^{571}\bmod1073\]</div>
+<div class="math-display">\[\boxed{C=829}\]</div>
+<h3><strong>Step 2: Alice generates her signature</strong></h3>
+<p>Use Alice's private key:</p>
+<div class="math-display">\[S=M^{d_A}\bmod n_A\]</div>
+<div class="math-display">\[S=331^{647}\bmod2059\]</div>
+<div class="math-display">\[\boxed{S=1235}\]</div>
+<p>Alice sends:</p>
+<div class="math-display">\[\boxed{(S,C)=(1235,829)}\]</div>
+<h3><strong>Step 3: Bob decrypts the ciphertext</strong></h3>
+<p>Use Bob's private key:</p>
+<div class="math-display">\[M&#x27;=C^{d_B}\bmod n_B\]</div>
+<div class="math-display">\[M&#x27;=829^{835}\bmod1073\]</div>
+<div class="math-display">\[\boxed{M&#x27;=331}\]</div>
+<h3><strong>Step 4: Bob verifies Alice's signature</strong></h3>
+<p>Use Alice's public key:</p>
+<div class="math-display">\[V=S^{e_A}\bmod n_A\]</div>
+<div class="math-display">\[V=1235^{103}\bmod2059\]</div>
+<div class="math-display">\[\boxed{V=331}\]</div>
+<p>Since:</p>
+<div class="math-display">\[M&#x27;=V=331\]</div>
+<p>The message passes verification.</p>
+<h3><strong>What happens if Eve modifies the ciphertext?</strong></h3>
+<p>According to Ma'am's example, Eve changes the transmitted ciphertext from 829 to 851 but leaves the signature unchanged.</p>
+<figure class="crypto-flow" aria-label="185 ≠ 331 — Verification failed"><div class="crypto-flow-row"><div class="crypto-node" data-tone=""><strong>Original transmission</strong><span>(1235, 829)</span></div><div class="crypto-node" data-tone="amber"><strong>Modified transmission</strong><span>(1235, 851)</span></div></div><span class="crypto-arrow" aria-hidden="true">↓</span><div class="crypto-flow-row"><div class="crypto-node" data-tone="red"><strong>Decrypted message</strong><span>185</span></div><div class="crypto-node" data-tone="green"><strong>Signature verification</strong><span>331</span></div></div><span class="crypto-arrow" aria-hidden="true">↓</span><div class="crypto-flow-row"><div class="crypto-node" data-tone="red"><strong>185 ≠ 331</strong><span>Verification failed</span></div></div></figure>
+<p>Bob calculates:</p>
+<div class="math-display">\[851^{835}\bmod1073=185\]</div>
+<p>But signature verification gives:</p>
+<div class="math-display">\[1235^{103}\bmod2059=331\]</div>
+<p>Since:</p>
+<div class="math-display">\[185\ne331\]</div>
+<p>Bob rejects the modified message.</p>
+<p><strong>Conclusion:</strong> Encryption alone does not guarantee message integrity. Digital signatures help detect unauthorized modifications.</p>
+<h2 class="crypto-section" id="section-7"><strong>7. Solved Numerical 3 — Hash-Based RSA Signature</strong></h2>
+<p>This is a supplementary numerical for MCQ practice, not an example from Ma'am's handwritten PDF.</p>
+<p>Given:</p>
+<div class="math-display">\[p=5,\quad q=11,\quad e=3\]</div>
+<p>Message digest:</p>
+<div class="math-display">\[H(M)=7\]</div>
+<p>Find the signature and verify it.</p>
+<h3><strong>Step 1: Calculate modulus and totient</strong></h3>
+<div class="math-display">\[n=5\times11=55\]</div>
+<div class="math-display">\[\phi(n)=4\times10=40\]</div>
+<h3><strong>Step 2: Calculate private exponent</strong></h3>
+<div class="math-display">\[3d\equiv1\pmod{40}\]</div>
+<div class="math-display">\[\boxed{d=27}\]</div>
+<h3><strong>Step 3: Generate signature</strong></h3>
+<div class="math-display">\[S=[H(M)]^d\bmod n\]</div>
+<div class="math-display">\[S=7^{27}\bmod55\]</div>
+<div class="math-display">\[\boxed{S=28}\]</div>
+<h3><strong>Step 4: Verify signature</strong></h3>
+<div class="math-display">\[V=S^e\bmod n\]</div>
+<div class="math-display">\[V=28^3\bmod55\]</div>
+<div class="math-display">\[=21952\bmod55\]</div>
+<div class="math-display">\[\boxed{V=7}\]</div>
+<p>Since:</p>
+<div class="math-display">\[V=H(M)\]</div>
+<p>The signature passes verification.</p>
+<p><strong>Important distinction:</strong> These are simplified textbook RSA calculations. Real-world RSA signatures require secure hash encoding and padding, such as RSA-PSS. You do not need to study the detailed RSA-PSS algorithm for this syllabus.</p>
+<h2 class="crypto-section" id="section-8"><strong>8. Security Requirements for Signature Schemes</strong></h2>
+<p>This is explicitly mentioned in your Unit VI syllabus and is very important for theoretical MCQs.</p>
+<p>The standard textbook identifies six major requirements. </p>
+<p><span class="ref-pill">Cryptography-and-network-security-principles-and-practice.pdf</span></p>
+<div class="crypto-table"><table>
+<thead>
+<tr>
+<th>No.</th>
+<th>Requirement</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Message dependency</td>
+<td>The signature must depend on the message being signed.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Sender-specific information</td>
+<td>Signature generation must use secret information belonging to the sender.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Easy generation</td>
+<td>An authorized sender should be able to generate a signature efficiently.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Easy verification</td>
+<td>The receiver should be able to verify the signature efficiently.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Forgery resistance</td>
+<td>Creating a fraudulent signature should be computationally infeasible.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Storage feasibility</td>
+<td>It should be practical to store the digital signature.</td>
+</tr>
+</tbody>
+</table></div>
+<h3><strong>Two types of forgery that must be prevented</strong></h3>
+<ul>
+<li>Creating a different message that matches an existing signature.</li>
+<li>Creating a fraudulent signature for a particular message.</li>
+</ul>
+<p>A secure signature scheme must protect against both.</p>
+<h3><strong>Mathematical correctness requirement</strong></h3>
+<p>If a legitimate sender generates:</p>
+<div class="math-display">\[S=Sign(K_{priv},M)\]</div>
+<p>Then:</p>
+<div class="math-display">\[\boxed{Verify(K_{pub},M,S)=\text{Valid}}\]</div>
+<p>For an unauthorized modification \(M&#x27;\), verification should fail except with negligible probability.</p>
+<h2 class="crypto-section" id="section-9"><strong>9. Difference Between MAC and Digital Signature</strong></h2>
+<p>This is one of the most important comparison topics from Unit VI.</p>
+<div class="crypto-table"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>MAC</th>
+<th>Digital signature</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cryptography type</td>
+<td>Symmetric</td>
+<td>Asymmetric</td>
+</tr>
+<tr>
+<td>Number of keys</td>
+<td>One shared key</td>
+<td>Public-private key pair</td>
+</tr>
+<tr>
+<td>Generation key</td>
+<td>Shared secret key</td>
+<td>Sender's private key</td>
+</tr>
+<tr>
+<td>Verification key</td>
+<td>Shared secret key</td>
+<td>Sender's public key</td>
+</tr>
+<tr>
+<td>Data integrity</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Authentication</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Non-repudiation</td>
+<td>No</td>
+<td>Supported</td>
+</tr>
+<tr>
+<td>Public verification</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Confidentiality</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Third-party verification</td>
+<td>Not independently</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Examples</td>
+<td>HMAC, CMAC</td>
+<td>RSA signatures, DSA</td>
+</tr>
+<tr>
+<td>Relative speed</td>
+<td>Generally faster</td>
+<td>Generally slower</td>
+</tr>
+</tbody>
+</table></div>
+<h3><strong>Why does a digital signature support non-repudiation but MAC does not?</strong></h3>
+<p>In MAC, both communicating parties know the same secret key, so either can generate the authentication tag.</p>
+<p>In a digital signature scheme, only the signer should possess the private signing key. Other parties use the public key for verification.</p>
+<p>Non-repudiation depends on secure key ownership and appropriate identity verification.</p>
+<h2 class="crypto-section" id="section-10"><strong>10. Hash vs MAC vs Digital Signature</strong></h2>
+<div class="crypto-table"><table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Hash</th>
+<th>MAC</th>
+<th>Digital signature</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Secret key required</td>
+<td>No</td>
+<td>Yes</td>
+<td>Yes, for signing</td>
+</tr>
+<tr>
+<td>Integrity</td>
+<td>With trusted digest</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Authentication</td>
+<td>No, by itself</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Non-repudiation</td>
+<td>No</td>
+<td>No</td>
+<td>Supported</td>
+</tr>
+<tr>
+<td>Confidentiality</td>
+<td>No</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Public verification</td>
+<td>Digest comparison</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>Digest</td>
+<td>Tag</td>
+<td>Signature</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Memory shortcut:</strong></p>
+<ul>
+<li>Hash → Integrity checking.</li>
+<li>MAC → Integrity + Authentication.</li>
+<li>Digital signature → Integrity + Authentication + Non-repudiation.</li>
+</ul>
+<h2 class="crypto-section" id="section-11"><strong>11. Interactive RSA Signature Calculator</strong></h2>
+<p>Use this calculator to practise different numerical questions.</p>
+<section class="crypto-widget" data-crypto-calculator="signature" aria-label="SIGNATURE calculator">
+    <div class="crypto-fields"><label>Prime p<input type="text" inputmode="numeric" maxlength="13" value="7"></label><label>Prime q<input type="text" inputmode="numeric" maxlength="13" value="13"></label><label>Public exponent e<input type="text" inputmode="numeric" maxlength="13" value="5"></label><label>Message M<input type="text" inputmode="numeric" maxlength="13" value="7"></label></div>
+    <p data-input-error role="status"></p>
+    <dl class="crypto-results" aria-live="polite"><div><dt>Modulus n</dt><dd><output>—</output></dd></div><div><dt>Euler’s totient φ(n)</dt><dd><output>—</output></dd></div><div><dt>Private exponent d</dt><dd><output>—</output></dd></div><div><dt>Digital signature S</dt><dd><output>—</output></dd></div><div><dt>Verified message V</dt><dd><output>—</output></dd></div><div><dt>Status</dt><dd><output>—</output></dd></div></dl>
+    <div class="crypto-actions"><button type="button" data-preset="7,13,5,7">Ma’am’s example</button><button type="button" data-preset="5,11,3,7">Practice example</button></div>
+    <p>For textbook RSA numerical practice only.</p>
+</section>
+<h2 class="crypto-section" id="section-12"><strong>12. Important MCQ Traps</strong></h2>
+<div class="crypto-table"><table>
+<thead>
+<tr>
+<th>Statement</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Digital signatures use asymmetric cryptography.</td>
+<td>True</td>
+</tr>
+<tr>
+<td>The receiver's private key generates the signature.</td>
+<td>False</td>
+</tr>
+<tr>
+<td>The sender's private key generates the signature.</td>
+<td>True</td>
+</tr>
+<tr>
+<td>The sender's public key verifies the signature.</td>
+<td>True</td>
+</tr>
+<tr>
+<td>Digital signatures automatically provide confidentiality.</td>
+<td>False</td>
+</tr>
+<tr>
+<td>Digital signatures support non-repudiation.</td>
+<td>True</td>
+</tr>
+<tr>
+<td>MAC provides non-repudiation.</td>
+<td>False</td>
+</tr>
+<tr>
+<td>Digital signatures must depend on the message.</td>
+<td>True</td>
+</tr>
+<tr>
+<td>A signature can safely be reused for a different message.</td>
+<td>False</td>
+</tr>
+<tr>
+<td>Digital signatures should be easy to forge.</td>
+<td>False</td>
+</tr>
+<tr>
+<td>Digital signature verification should be efficient.</td>
+<td>True</td>
+</tr>
+<tr>
+<td>A third party can verify a digital signature.</td>
+<td>True</td>
+</tr>
+<tr>
+<td>RSA signing uses the public exponent e.</td>
+<td>False</td>
+</tr>
+<tr>
+<td>RSA verification uses the public exponent e.</td>
+<td>True</td>
+</tr>
+<tr>
+<td>RSA signature generation is performed modulo φ(n).</td>
+<td>False</td>
+</tr>
+<tr>
+<td>RSA signature generation is performed modulo n.</td>
+<td>True</td>
+</tr>
+<tr>
+<td>Encryption and digital signatures provide identical security services.</td>
+<td>False</td>
+</tr>
+<tr>
+<td>A digital signature alone guarantees the exact signing time.</td>
+<td>False</td>
+</tr>
+</tbody>
+</table></div>
+<h2 class="crypto-section" id="section-13"><strong>13. Practice MCQ Test — 25 Questions</strong></h2>
+<form class="crypto-quiz"><output class="crypto-score" data-score aria-live="polite">0 / 25 correct · 0 attempted</output><fieldset class="crypto-question" data-answer="B"><legend>1. Digital signatures are primarily based on:</legend><label><input type="radio" name="q-1" value="A"><span>A. Symmetric cryptography</span></label><label><input type="radio" name="q-1" value="B"><span>B. Asymmetric cryptography</span></label><label><input type="radio" name="q-1" value="C"><span>C. Classical substitution</span></label><label><input type="radio" name="q-1" value="D"><span>D. Compression</span></label><p data-feedback aria-live="polite"></p></fieldset><fieldset class="crypto-question" data-answer="C"><legend>2. Which key is used to generate a digital signature?</legend><label><input type="radio" name="q-2" value="A"><span>A. Receiver's private key</span></label><label><input type="radio" name="q-2" value="B"><span>B. Receiver's public key</span></label><label><input type="radio" name="q-2" value="C"><span>C. Sender's private key</span></label><label><input type="radio" name="q-2" value="D"><span>D. Sender's public key</span></label><p data-feedback aria-live="polite"></p></fieldset><fieldset class="crypto-question" data-answer="A"><legend>3. Which key is used to verify a digital signature?</legend><label><input type="radio" name="q-3" value="A"><span>A. Sender's public key</span></label><label><input type="radio" name="q-3" value="B"><span>B. Receiver's private key</span></label><label><input type="radio" name="q-3" value="C"><span>C. Shared secret key</span></label><label><input type="radio" name="q-3" value="D"><span>D. Sender's private key</span></label><p data-feedback aria-live="polite"></p></fieldset><fieldset class="crypto-question" data-answer="C"><legend>4. Which security service is supported by digital signatures but not MAC?</legend><label><input type="radio" name="q-4" value="A"><span>A. Integrity</span></label><label><input type="radio" name="q-4" value="B"><span>B. Authentication</span></label><label><input type="radio" name="q-4" value="C"><span>C. Non-repudiation</span></label><label><input type="radio" name="q-4" value="D"><span>D. Modification detection</span></label><p data-feedback aria-live="polite"></p></fieldset><fieldset class="crypto-question" data-answer="D"><legend>5. Which service is not provided by digital signatures alone?</legend><label><input type="radio" name="q-5" value="A"><span>A. Authentication</span></label><label><input type="radio" name="q-5" value="B"><span>B. Integrity</span></label><label><input type="radio" name="q-5" value="C"><span>C. Non-repudiation</span></label><label><input type="radio" name="q-5" value="D"><span>D. Confidentiality</span></label><p data-feedback aria-live="polite"></p></fieldset><fieldset class="crypto-question" data-answer="B"><legend>6. The RSA digital signature generation formula is:</legend><label><input type="radio" name="q-6" value="A"><span>A. S = Mᵉ mod n</span></label><label><input type="radio" name="q-6" value="B"><span>B. S = Mᵈ mod n</span></label><label><input type="radio" name="q-6" value="C"><span>C. S = Mᵈ mod φ(n)</span></label><label><input type="radio" name="q-6" value="D"><span>D. S = M × d</span></label><p data-feedback aria-live="polite"></p></fieldset><fieldset class="crypto-question" data-answer="B"><legend>7. The RSA signature verification formula is:</legend><label><input type="radio" name="q-7" value="A"><span>A. V = Sᵈ mod n</span></label><label><input type="radio" name="q-7" value="B"><span>B. V = Sᵉ mod n</span></label><label><input type="radio" name="q-7" value="C"><span>C. V = Sᵉ mod φ(n)</span></label><label><input type="radio" name="q-7" value="D"><span>D. V = S × e</span></label><p data-feedback aria-live="polite"></p></fieldset><fieldset class="crypto-question" data-answer="B"><legend>8. Given p = 7 and q = 13, find the RSA modulus.</legend><label><input type="radio" name="q-8" value="A"><span>A. 72</span></label><label><input type="radio" name="q-8" value="B"><span>B. 91</span></label><label><input type="radio" name="q-8" value="C"><span>C. 90</span></label><label><input type="radio" name="q-8" value="D"><span>D. 84</span></label><p data-feedback aria-live="polite"></p></fieldset><fieldset class="crypto-question" data-answer="A"><legend>9. Given p = 7 and q = 13, find φ(n).</legend><label><input type="radio" name="q-9" value="A"><span>A. 72</span></label><label><input type="radio" name="q-9" value="B"><span>B. 91</span></label><label><input type="radio" name="q-9" value="C"><span>C. 90</span></label><label><input type="radio" name="q-9" value="D"><span>D. 78</span></label><p data-feedback aria-live="polite"></p></fieldset><fieldset class="crypto-question" data-answer="B"><legend>10. If e = 5 and φ(n) = 72, find d.</legend><label><input type="radio" name="q-10" value="A"><span>A. 15</span></label><label><input type="radio" name="q-10" value="B"><span>B. 29</span></label><label><input type="radio" name="q-10" value="C"><span>C. 35</span></label><label><input type="radio" name="q-10" value="D"><span>D. 37</span></label><p data-feedback aria-live="polite"></p></fieldset><fieldset class="crypto-question" data-answer="C"><legend>11. For n = 91, d = 29 and M = 7, find the signature.</legend><label><input type="radio" name="q-11" value="A"><span>A. 7</span></label><label><input type="radio" name="q-11" value="B"><span>B. 29</span></label><label><input type="radio" name="q-11" value="C"><span>C. 63</span></label><label><input type="radio" name="q-11" value="D"><span>D. 72</span></label><p data-feedback aria-live="polite"></p></fieldset><fieldset class="crypto-question" data-answer="B"><legend>12. For S = 63, e = 5 and n = 91, find the verification value.</legend><label><input type="radio" name="q-12" value="A"><span>A. 5</span></label><label><input type="radio" name="q-12" value="B"><span>B. 7</span></label><label><input type="radio" name="q-12" value="C"><span>C. 29</span></label><label><input type="radio" name="q-12" value="D"><span>D. 63</span></label><p data-feedback aria-live="polite"></p></fieldset><fieldset class="crypto-question" data-answer="B"><legend>13. A signature that cannot be transferred to a different message satisfies:</legend><label><input type="radio" name="q-13" value="A"><span>A. Confidentiality</span></label><label><input type="radio" name="q-13" value="B"><span>B. Non-reusability</span></label><label><input type="radio" name="q-13" value="C"><span>C. Compression</span></label><label><input type="radio" name="q-13" value="D"><span>D. Key exchange</span></label><p data-feedback aria-live="polite"></p></fieldset><fieldset class="crypto-question" data-answer="B"><legend>14. Preventing unauthorized generation of a valid signature is called:</legend><label><input type="radio" name="q-14" value="A"><span>A. Reversibility</span></label><label><input type="radio" name="q-14" value="B"><span>B. Unforgeability</span></label><label><input type="radio" name="q-14" value="C"><span>C. Availability</span></label><label><input type="radio" name="q-14" value="D"><span>D. Encryption</span></label><p data-feedback aria-live="polite"></p></fieldset><fieldset class="crypto-question" data-answer="C"><legend>15. Which is NOT a security requirement for digital signatures?</legend><label><input type="radio" name="q-15" value="A"><span>A. Easy generation by signer</span></label><label><input type="radio" name="q-15" value="B"><span>B. Easy verification</span></label><label><input type="radio" name="q-15" value="C"><span>C. Easy forgery</span></label><label><input type="radio" name="q-15" value="D"><span>D. Message dependency</span></label><p data-feedback aria-live="polite"></p></fieldset><fieldset class="crypto-question" data-answer="C"><legend>16. Who can independently verify a digital signature?</legend><label><input type="radio" name="q-16" value="A"><span>A. Only the sender</span></label><label><input type="radio" name="q-16" value="B"><span>B. Only the receiver</span></label><label><input type="radio" name="q-16" value="C"><span>C. Anyone with the authentic public key</span></label><label><input type="radio" name="q-16" value="D"><span>D. Only someone with the private key</span></label><p data-feedback aria-live="polite"></p></fieldset><fieldset class="crypto-question" data-answer="B"><legend>17. Alice wants to encrypt a message for Bob. Which key should she use?</legend><label><input type="radio" name="q-17" value="A"><span>A. Alice's private key</span></label><label><input type="radio" name="q-17" value="B"><span>B. Bob's public key</span></label><label><input type="radio" name="q-17" value="C"><span>C. Alice's public key</span></label><label><input type="radio" name="q-17" value="D"><span>D. Bob's private key</span></label><p data-feedback aria-live="polite"></p></fieldset><fieldset class="crypto-question" data-answer="C"><legend>18. Alice wants to sign a message for Bob. Which key should she use?</legend><label><input type="radio" name="q-18" value="A"><span>A. Bob's public key</span></label><label><input type="radio" name="q-18" value="B"><span>B. Bob's private key</span></label><label><input type="radio" name="q-18" value="C"><span>C. Alice's private key</span></label><label><input type="radio" name="q-18" value="D"><span>D. Alice's public key</span></label><p data-feedback aria-live="polite"></p></fieldset><fieldset class="crypto-question" data-answer="B"><legend>19. In Ma'am's example, Bob receives ciphertext 829. What is its decrypted message?</legend><label><input type="radio" name="q-19" value="A"><span>A. 185</span></label><label><input type="radio" name="q-19" value="B"><span>B. 331</span></label><label><input type="radio" name="q-19" value="C"><span>C. 851</span></label><label><input type="radio" name="q-19" value="D"><span>D. 1235</span></label><p data-feedback aria-live="polite"></p></fieldset><fieldset class="crypto-question" data-answer="C"><legend>20. In Ma'am's example, the signature for message 331 is:</legend><label><input type="radio" name="q-20" value="A"><span>A. 829</span></label><label><input type="radio" name="q-20" value="B"><span>B. 851</span></label><label><input type="radio" name="q-20" value="C"><span>C. 1235</span></label><label><input type="radio" name="q-20" value="D"><span>D. 2059</span></label><p data-feedback aria-live="polite"></p></fieldset><fieldset class="crypto-question" data-answer="B"><legend>21. If the decrypted message is 185 but signature verification returns 331, the receiver should:</legend><label><input type="radio" name="q-21" value="A"><span>A. Accept</span></label><label><input type="radio" name="q-21" value="B"><span>B. Reject</span></label><label><input type="radio" name="q-21" value="C"><span>C. Change the public key</span></label><label><input type="radio" name="q-21" value="D"><span>D. Ignore the signature</span></label><p data-feedback aria-live="polite"></p></fieldset><fieldset class="crypto-question" data-answer="B"><legend>22. Why does MAC not provide independent non-repudiation?</legend><label><input type="radio" name="q-22" value="A"><span>A. MAC has no output</span></label><label><input type="radio" name="q-22" value="B"><span>B. Both parties know the shared secret key</span></label><label><input type="radio" name="q-22" value="C"><span>C. MAC always uses RSA</span></label><label><input type="radio" name="q-22" value="D"><span>D. MAC has no mathematical foundation</span></label><p data-feedback aria-live="polite"></p></fieldset><fieldset class="crypto-question" data-answer="B"><legend>23. Which operation is normally performed before signing a large message?</legend><label><input type="radio" name="q-23" value="A"><span>A. Factorization</span></label><label><input type="radio" name="q-23" value="B"><span>B. Hashing</span></label><label><input type="radio" name="q-23" value="C"><span>C. Decryption</span></label><label><input type="radio" name="q-23" value="D"><span>D. Key exchange</span></label><p data-feedback aria-live="polite"></p></fieldset><fieldset class="crypto-question" data-answer="C"><legend>24. If n = 55, d = 27 and the numerical digest is 7, find its textbook RSA signature.</legend><label><input type="radio" name="q-24" value="A"><span>A. 7</span></label><label><input type="radio" name="q-24" value="B"><span>B. 13</span></label><label><input type="radio" name="q-24" value="C"><span>C. 28</span></label><label><input type="radio" name="q-24" value="D"><span>D. 55</span></label><p data-feedback aria-live="polite"></p></fieldset><fieldset class="crypto-question" data-answer="C"><legend>25. Which statement about digital signatures is correct?</legend><label><input type="radio" name="q-25" value="A"><span>A. They always hide the message</span></label><label><input type="radio" name="q-25" value="B"><span>B. They require the receiver's private key for verification</span></label><label><input type="radio" name="q-25" value="C"><span>C. They support authentication, integrity and non-repudiation</span></label><label><input type="radio" name="q-25" value="D"><span>D. They are identical to ordinary hash functions</span></label><p data-feedback aria-live="polite"></p></fieldset><button type="reset">Reset test</button></form>
+<h2 class="crypto-section" id="section-14"><strong>14. Last-minute revision sheet</strong></h2>
+<div class="crypto-table"><table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Formula / Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RSA modulus</td>
+<td>\(n=pq\)</td>
+</tr>
+<tr>
+<td>Euler's totient</td>
+<td>\(\phi(n)=(p-1)(q-1)\)</td>
+</tr>
+<tr>
+<td>Public exponent condition</td>
+<td>\(\gcd(e,\phi(n))=1\)</td>
+</tr>
+<tr>
+<td>Private exponent</td>
+<td>\(ed\equiv1\pmod{\phi(n)}\)</td>
+</tr>
+<tr>
+<td>Digital signature</td>
+<td>\(S=M^d\bmod n\)</td>
+</tr>
+<tr>
+<td>Verification</td>
+<td>\(V=S^e\bmod n\)</td>
+</tr>
+<tr>
+<td>Hash-based textbook signature</td>
+<td>\(S=[H(M)]^d\bmod n\)</td>
+</tr>
+<tr>
+<td>Signed document</td>
+<td>\((M,S)\)</td>
+</tr>
+<tr>
+<td>Valid textbook signature</td>
+<td>\(V=M\)</td>
+</tr>
+<tr>
+<td>Signing key</td>
+<td>Sender's private key</td>
+</tr>
+<tr>
+<td>Verification key</td>
+<td>Sender's public key</td>
+</tr>
+<tr>
+<td>Confidentiality</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Authentication</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Integrity</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Non-repudiation</td>
+<td>Supported</td>
+</tr>
+<tr>
+<td>Main security requirement</td>
+<td>Unforgeability</td>
+</tr>
+<tr>
+<td>Signature transfer to another message</td>
+<td>Non-reusability prevents it</td>
+</tr>
+</tbody>
+</table></div>
+<h3><strong>Four formulas you must never confuse</strong></h3>
+<div class="math-display">\[\boxed{\text{Encryption: }C=M^e\bmod n}\]</div>
+<div class="math-display">\[\boxed{\text{Decryption: }M=C^d\bmod n}\]</div>
+<div class="math-display">\[\boxed{\text{Signing: }S=M^d\bmod n}\]</div>
+<div class="math-display">\[\boxed{\text{Verification: }V=S^e\bmod n}\]</div>
+<p><strong>Source note:</strong> Both handwritten RSA examples are directly from Ma'am's PDF. The six security requirements are from the available cryptography textbook, and the hash-based numerical and MCQs are supplementary practice within your syllabus.</p>
+<h2 class="crypto-section" id="section-15"><strong>Unit V &amp; Unit VI — Syllabus completed</strong></h2>
+<p><strong>100% completed</strong></p>
+<p>6 out of 6 modules</p>
+<p><strong>Unit V — Public Key Cryptography</strong></p>
+<p>Module 1 — Public Key Cryptography &amp; Diffie–Hellman</p>
+<p>Module 2 — RSA Cryptosystem, Encryption &amp; Decryption</p>
+<p>Module 3 — ElGamal Cryptosystem</p>
+<p><strong>Unit VI — Cryptographic Protocols</strong></p>
+<p>Module 4 — Hash Functions, Data Integrity &amp; Security</p>
+<p>Module 5 — Message Authentication Codes</p>
+<p>Module 6 — Digital Signatures &amp; Security Requirements</p>
+<h2 class="crypto-section" id="section-16"><strong>Next: Final examination preparation</strong></h2>
+<p>Now that all six modules are completed, focus on revision, mathematical shortcuts and mixed MCQs rather than learning additional topics.</p>
+<p><strong>Complete revision notes</strong></p>
+<p>All formulas, definitions, numerical shortcuts and MCQ traps from Units V and VI.</p>
+<p>Start rapid revision</p>
+<p><strong>100 important MCQs</strong></p>
+<p>Mixed mathematical and theoretical questions from both units.</p>
+<p>Practise 100 MCQs</p>
+<p><strong>Final mock examination</strong></p>
+<p>50 mixed MCQs with answers revealed after submission.</p>
+<p>Start mock examination</p>
+    </article>
+    <nav class="prev-next" aria-label="Module navigation">
+        <a class="pn-btn" href="maths-module-30.html">&larr; Module 30</a>
+        <a class="pn-hub" href="maths.html">Mathematics Hub</a>
+    </nav>
+</div>
+<script src="shared.js"></script>
+<script src="maths-crypto.js"></script>
+<script>
+function toggleNavPanel() {
+    document.getElementById('navPanel').classList.toggle('open');
+}
+</script>
+</body>
+</html>

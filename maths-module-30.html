@@ -1,0 +1,1283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 30: Message Authentication Codes (MAC) — Mathematics Study Guide</title>
+    <meta name="description" content="Message Authentication Codes (MAC) study notes, diagrams, calculator and self-grading quiz.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="shared.css">
+    <link rel="stylesheet" href="blockchain-visuals.css">
+    <link rel="stylesheet" href="maths-crypto.css">
+
+    <!-- MathJax 3 configuration for crisp LaTeX rendering -->
+    <script>
+    MathJax = {
+        tex: {
+            inlineMath: [['\\(', '\\)']],
+            displayMath: [['\\[', '\\]']],
+            processEscapes: true,
+            macros: {
+                Z: '\\mathbb{Z}',
+                N: '\\mathbb{N}',
+                R: '\\mathbb{R}',
+                Q: '\\mathbb{Q}',
+                gcd: '\\operatorname{gcd}',
+                lcm: '\\operatorname{lcm}'
+            }
+        },
+        options: {
+            skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+        }
+    };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+<style>
+/* ==========================================================================
+   MATHEMATICS THEME — Imperial Oxford Amethyst & Celestial Amber
+   ========================================================================== */
+:root {
+    --math-royal-primary: #7c3aed;
+    --math-royal-hover: #6d28d9;
+    --math-gold-accent: #f59e0b;
+    --math-gold-glow: rgba(245, 158, 11, 0.25);
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--text-body, #2d3748);
+    margin: 0; padding: 0;
+    background-color: var(--bg-body, #f4f6fb);
+}
+
+.page-container {
+    max-width: 1080px;
+    margin: 25px auto 50px;
+    padding: 40px 50px;
+    background-color: var(--bg-page, #ffffff);
+    box-shadow: 0 4px 25px rgba(0, 0, 0, 0.07);
+    border-radius: 14px;
+}
+
+/* MATH HERO BANNER */
+.math-banner {
+    background: linear-gradient(135deg, #1b0a2a 0%, #341253 45%, #581c87 75%, #b45309 100%);
+    border-radius: 12px;
+    padding: 30px 34px;
+    margin-bottom: 28px;
+    color: #ffffff;
+    box-shadow: 0 6px 24px rgba(124, 58, 237, 0.25);
+    position: relative;
+    overflow: hidden;
+}
+.math-banner::after {
+    content: "∑ ∫ ∏ √";
+    position: absolute;
+    right: 20px;
+    bottom: -15px;
+    font-size: 80px;
+    font-weight: 800;
+    font-family: 'Outfit', sans-serif;
+    color: rgba(255, 255, 255, 0.05);
+    pointer-events: none;
+}
+.math-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255, 255, 255, 0.16);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 14px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    margin-bottom: 12px;
+}
+.math-banner-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 30px;
+    font-weight: 800;
+    line-height: 1.25;
+    margin: 0;
+    color: #ffffff;
+}
+
+/* NAVIGATION TOGGLE */
+.nav-toggle {
+    margin-bottom: 24px;
+}
+.nav-toggle-btn {
+    width: 100%;
+    background: var(--bg-subtle, #f8fafc);
+    border: 1px solid var(--border-color, #e2e8f0);
+    border-radius: 8px;
+    padding: 10px 18px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #7c3aed;
+    cursor: pointer;
+    text-align: left;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.2s ease;
+}
+.nav-toggle-btn:hover {
+    background: rgba(124, 58, 237, 0.06);
+    border-color: #7c3aed;
+}
+.nav-panel {
+    display: none;
+    margin-top: 10px;
+    padding: 18px;
+    background: var(--bg-subtle, #f8fafc);
+    border: 1px solid var(--border-color, #e2e8f0);
+    border-radius: 8px;
+    column-count: 2;
+    column-gap: 16px;
+}
+.nav-panel.open { display: block; }
+.nav-item {
+    display: block;
+    padding: 6px 10px;
+    font-size: 13px;
+    color: var(--text-body, #334155);
+    text-decoration: none;
+    border-radius: 4px;
+    break-inside: avoid;
+    margin-bottom: 4px;
+    transition: all 0.15s ease;
+}
+.nav-item:hover {
+    background: rgba(124, 58, 237, 0.1);
+    color: #7c3aed;
+}
+.nav-item.current {
+    background: linear-gradient(135deg, #7c3aed, #4c1d95);
+    color: #ffffff !important;
+    font-weight: 700;
+}
+
+/* CONTENT STYLES — STRICT LEFT ALIGNMENT */
+.module-content {
+    color: var(--text-body, #334155);
+    font-size: 15px;
+    text-align: left !important;
+}
+.module-content h1,
+.module-content h2,
+.module-content h3,
+.module-content h4,
+.module-content p,
+.module-content ul,
+.module-content ol,
+.module-content li,
+.module-content table {
+    text-align: left !important;
+}
+
+.module-content h1 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--text-heading, #0f172a);
+    margin: 36px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid rgba(124, 58, 237, 0.2);
+}
+.module-content h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text-heading, #0f172a);
+    margin: 30px 0 14px;
+}
+.module-content h3 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text-heading, #0f172a);
+    margin: 24px 0 10px;
+}
+.module-content p {
+    margin: 0 0 14px;
+    line-height: 1.7;
+    text-align: left !important;
+}
+.module-content ul, .module-content ol {
+    margin: 12px 0 18px 28px !important;
+    padding: 0 !important;
+    text-align: left !important;
+    list-style-position: outside !important;
+}
+.module-content li {
+    margin-bottom: 8px !important;
+    line-height: 1.65;
+    text-align: left !important;
+}
+
+/* MATHEMATICAL CALLOUTS */
+.math-callout {
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 22px 0 16px;
+    border: 1px solid var(--border-color, #e2e8f0);
+    background: var(--bg-surface, #ffffff);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    text-align: left !important;
+}
+[data-theme="dark"] .math-callout {
+    background: #141728;
+    border-color: #242944;
+}
+.callout-badge {
+    display: inline-block;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-bottom: 8px;
+}
+.callout-title {
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--text-heading, #0f172a);
+}
+.math-callout.theorem {
+    border-left: 4px solid #7c3aed;
+}
+.math-callout.theorem .callout-badge {
+    background: rgba(124, 58, 237, 0.12);
+    color: #7c3aed;
+}
+.math-callout.definition {
+    border-left: 4px solid #2563eb;
+}
+.math-callout.definition .callout-badge {
+    background: rgba(37, 99, 235, 0.12);
+    color: #2563eb;
+}
+.math-callout.property {
+    border-left: 4px solid #059669;
+}
+.math-callout.property .callout-badge {
+    background: rgba(5, 150, 105, 0.12);
+    color: #059669;
+}
+.math-callout.example {
+    border-left: 4px solid #d97706;
+}
+.math-callout.example .callout-badge {
+    background: rgba(217, 119, 6, 0.12);
+    color: #d97706;
+}
+
+/* EXAM BANNER */
+.exam-header-banner {
+    background: linear-gradient(135deg, rgba(124, 58, 237, 0.1), rgba(245, 158, 11, 0.12));
+    border-left: 4px solid #f59e0b;
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin: 28px 0 16px;
+    font-weight: 800;
+    font-size: 18px;
+    color: #b45309;
+    font-family: 'Outfit', sans-serif;
+}
+[data-theme="dark"] .exam-header-banner {
+    color: #fbbf24;
+    background: linear-gradient(135deg, rgba(124, 58, 237, 0.2), rgba(245, 158, 11, 0.15));
+}
+
+/* MATH DIAGRAM BOX */
+.math-diagram-box {
+    background: var(--bg-surface, #ffffff);
+    border: 1px solid rgba(124, 58, 237, 0.22);
+    border-radius: 12px;
+    padding: 22px 24px;
+    margin: 24px 0;
+    box-shadow: 0 4px 18px rgba(124, 58, 237, 0.06);
+}
+[data-theme="dark"] .math-diagram-box {
+    background: #111424;
+    border-color: rgba(139, 92, 246, 0.3);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+}
+.math-diagram-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 16px;
+    font-weight: 800;
+    color: #7c3aed;
+    margin: 0 0 12px;
+    text-align: center;
+}
+[data-theme="dark"] .math-diagram-title {
+    color: #c084fc;
+}
+.math-pill {
+    background: var(--bg-subtle, #f8fafc);
+    border: 1px solid var(--border-color, #e2e8f0);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 13px;
+    color: var(--text-heading);
+}
+[data-theme="dark"] .math-pill {
+    background: #181d33;
+    border-color: #2a3154;
+}
+.math-card-caption {
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 12px;
+    margin-top: 14px;
+}
+
+/* MATH DISPLAY CONTAINERS */
+.math-display {
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 12px 0;
+    margin: 14px 0;
+    text-align: center;
+}
+.math-inline {
+    white-space: nowrap;
+}
+
+/* REFERENCE PILL */
+.ref-pill {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    color: #7c3aed;
+    background: rgba(124, 58, 237, 0.08);
+    border: 1px solid rgba(124, 58, 237, 0.2);
+    border-radius: 12px;
+    padding: 2px 10px;
+    margin: 4px 0;
+}
+
+/* TABLES */
+.module-content table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 13.5px;
+}
+.module-content th {
+    background: var(--bg-subtle, #f8fafc);
+    color: var(--text-heading);
+    font-weight: 700;
+    padding: 10px 12px;
+    border: 1px solid var(--border-color, #e2e8f0);
+    text-align: left;
+}
+.module-content td {
+    padding: 10px 12px;
+    border: 1px solid var(--border-color, #e2e8f0);
+    color: var(--text-body);
+}
+
+/* PREV / NEXT NAV BUTTONS */
+.prev-next {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 45px;
+    padding-top: 25px;
+    border-top: 2px solid var(--border-color, #e2e8f0);
+    gap: 14px;
+    flex-wrap: wrap;
+}
+.pn-btn {
+    padding: 10px 20px;
+    background: var(--bg-subtle, #f8fafc);
+    border: 1px solid var(--border-color, #e2e8f0);
+    border-radius: 8px;
+    text-decoration: none;
+    color: #7c3aed;
+    font-weight: 700;
+    font-size: 14px;
+    transition: all 0.2s;
+}
+.pn-btn:hover {
+    background: #7c3aed;
+    color: #fff;
+    border-color: #7c3aed;
+}
+.pn-hub {
+    padding: 10px 18px;
+    background: linear-gradient(135deg, #7c3aed, #4c1d95);
+    color: #fff !important;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 13px;
+}
+
+/* QUIZ STYLES */
+.quiz-section-wrap {
+    margin: 45px 0 25px;
+}
+.quiz-card-container {
+    background: var(--bg-surface, #ffffff);
+    border: 1.5px solid rgba(124, 58, 237, 0.25);
+    border-radius: 14px;
+    padding: 32px 28px;
+    box-shadow: 0 4px 20px rgba(124, 58, 237, 0.08);
+}
+[data-theme="dark"] .quiz-card-container {
+    background: #111424;
+    border-color: rgba(139, 92, 246, 0.3);
+    box-shadow: 0 4px 25px rgba(0, 0, 0, 0.4);
+}
+.quiz-header {
+    border-bottom: 2px solid rgba(124, 58, 237, 0.15);
+    padding-bottom: 20px;
+    margin-bottom: 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+.quiz-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: linear-gradient(135deg, rgba(124, 58, 237, 0.12), rgba(245, 158, 11, 0.15));
+    color: #7c3aed;
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+.quiz-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--text-heading);
+    margin: 0 0 6px 0;
+}
+.quiz-subtitle {
+    font-size: 13.5px;
+    color: var(--text-secondary);
+    margin: 0;
+    max-width: 680px;
+}
+.quiz-score-badge {
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: #ffffff;
+    padding: 8px 18px;
+    border-radius: 30px;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 800;
+    font-size: 16px;
+    box-shadow: 0 4px 14px rgba(16, 185, 129, 0.3);
+}
+.q-block {
+    background: var(--bg-subtle, #f8fafc);
+    border: 1px solid var(--border-color, #e2e8f0);
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin-bottom: 20px;
+    transition: all 0.2s ease;
+}
+[data-theme="dark"] .q-block {
+    background: #181d33;
+    border-color: #272f4e;
+}
+.q-title {
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--text-heading);
+    margin-bottom: 14px;
+    display: flex;
+    gap: 10px;
+    line-height: 1.5;
+}
+.q-num {
+    color: #7c3aed;
+    font-weight: 800;
+    flex-shrink: 0;
+}
+.q-options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.q-opt {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--bg-surface, #ffffff);
+    border: 1px solid var(--border-color, #e2e8f0);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 13.5px;
+    cursor: pointer;
+    color: var(--text-body);
+    transition: all 0.15s ease;
+}
+[data-theme="dark"] .q-opt {
+    background: #111424;
+    border-color: #2a3154;
+}
+.q-opt:hover {
+    border-color: #7c3aed;
+    background: rgba(124, 58, 237, 0.04);
+}
+.q-opt input[type="radio"] {
+    margin: 0;
+    accent-color: #7c3aed;
+}
+.q-opt.correct-choice {
+    background: rgba(16, 185, 129, 0.12) !important;
+    border-color: #10b981 !important;
+    color: #065f46 !important;
+    font-weight: 600;
+}
+[data-theme="dark"] .q-opt.correct-choice {
+    color: #34d399 !important;
+}
+.q-opt.wrong-choice {
+    background: rgba(239, 68, 68, 0.12) !important;
+    border-color: #ef4444 !important;
+    color: #991b1b !important;
+}
+[data-theme="dark"] .q-opt.wrong-choice {
+    color: #f87171 !important;
+}
+.q-explanation {
+    display: none;
+    margin-top: 12px;
+    padding: 12px 14px;
+    background: rgba(124, 58, 237, 0.06);
+    border-left: 3px solid #7c3aed;
+    border-radius: 6px;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--text-body);
+}
+.quiz-actions {
+    display: flex;
+    gap: 14px;
+    margin-top: 24px;
+    flex-wrap: wrap;
+}
+.btn-quiz-check {
+    background: linear-gradient(135deg, #7c3aed, #5b21b6);
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 26px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(124, 58, 237, 0.3);
+    transition: all 0.2s;
+}
+.btn-quiz-check:hover {
+    background: linear-gradient(135deg, #6d28d9, #4c1d95);
+    transform: translateY(-1px);
+}
+.btn-quiz-reset {
+    background: var(--bg-subtle, #f8fafc);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color, #e2e8f0);
+    border-radius: 8px;
+    padding: 12px 20px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+.btn-quiz-reset:hover {
+    background: var(--bg-card-hover);
+    color: var(--text-heading);
+}
+
+@media (max-width: 768px) {
+    .page-container { padding: 22px 18px; margin: 15px auto; }
+    .math-banner { padding: 22px 20px; }
+    .math-banner-title { font-size: 24px; }
+    .nav-panel { column-count: 1; }
+}
+</style>
+</head>
+<body>
+
+
+    <header class="global-navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-brand">
+                <span class="nav-brand-icon">⚡</span>
+                <span class="nav-brand-text">OmniCourse<span class="nav-brand-accent">.Hub</span></span>
+            </a>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link"><span class="icon">🏠</span> All Subjects</a>
+
+                <div class="nav-dropdown">
+                    <button class="nav-dropdown-btn active" style="color: #a78bfa;"><span class="icon">📐</span> Mathematics (31) ▾</button>
+                    <div class="nav-dropdown-menu">
+                        <a href="maths.html" class="nav-dropdown-header" style="background: linear-gradient(135deg, #7c3aed, #4c1d95); color: #fff;">📋 Mathematics Syllabus Hub (All 31)</a>
+                        <div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #7c3aed; padding: 4px 14px; text-transform: uppercase; background: rgba(124, 58, 237, 0.08);">Unit I: Divisibility & Base Expansions</div>
+<a href="maths-module-1.html">Module 1: Divisibility and the Division Algorithm</a>
+<a href="maths-module-2.html">Module 2: Modular Arithmetic and Congruences</a>
+<a href="maths-module-3.html">Module 3: Integer Representations and Base Expansions</a>
+<a href="maths-module-4.html">Module 4: Octal, Hexadecimal & Fast Base Conversions</a>
+<a href="maths-module-5.html">Module 5: Algorithms for Integer Operations</a>
+<div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #7c3aed; padding: 4px 14px; text-transform: uppercase; background: rgba(124, 58, 237, 0.08);">Unit II: Primes, Divisibility Tests & GCD</div>
+<a href="maths-module-6.html">Module 6: Prime and Composite Numbers</a>
+<a href="maths-module-7.html">Module 7: Fundamental Theorem of Arithmetic</a>
+<a href="maths-module-8.html">Module 8: Trial Division and the Sieve of Eratosthenes</a>
+<a href="maths-module-9.html">Module 9: Prime Number Theorem and Prime Distribution</a>
+<a href="maths-module-10.html">Module 10: GCD, LCM and the Euclidean Algorithm</a>
+<a href="maths-module-11.html">Module 11: GCD as a Linear Combination (Bézout's Theorem)</a>
+<div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #7c3aed; padding: 4px 14px; text-transform: uppercase; background: rgba(124, 58, 237, 0.08);">Unit III: Congruences, CRT & Fermat/Euler</div>
+<a href="maths-module-12.html">Module 12: Linear Congruences and Modular Inverses</a>
+<a href="maths-module-13.html">Module 13: Chinese Remainder Theorem (CRT)</a>
+<a href="maths-module-14.html">Module 14: Computer Arithmetic with Large Integers</a>
+<a href="maths-module-15.html">Module 15: Fermat's Little Theorem (FLT)</a>
+<a href="maths-module-16.html">Module 16: Applications of Congruences</a>
+<a href="maths-module-17.html">Module 17: Mixed MCQ Mastery and Final Revision</a>
+<div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #7c3aed; padding: 4px 14px; text-transform: uppercase; background: rgba(124, 58, 237, 0.08);">Unit IV: Classical Cryptography & Ciphers</div>
+<a href="maths-module-18.html">Module 18: Introduction to Cryptography & Security Models</a>
+<a href="maths-module-19.html">Module 19: Classical Cryptography & Substitution Ciphers</a>
+<a href="maths-module-20.html">Module 20: Shift Cipher and Caesar Cipher</a>
+<a href="maths-module-21.html">Module 21: Affine Cipher & Modular Inverses</a>
+<a href="maths-module-22.html">Module 22: Vigenère Polyalphabetic Cipher & Tableau</a>
+<a href="maths-module-23.html">Module 23: Hill Cipher & Matrix Cryptography</a>
+<a href="maths-module-24.html">Module 24: Permutation & Transposition Ciphers</a>
+<a href="maths-module-25.html">Module 25: Mathematical Cryptosystems & Attack Models</a>
+<div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #7c3aed; padding: 4px 14px; text-transform: uppercase; background: rgba(124, 58, 237, 0.08);">Unit V: Public Key Cryptography & Modern Protocols</div>
+<a href="maths-module-26.html">Module 26: Public Key Cryptography &amp; Diffie–Hellman</a>
+<a href="maths-module-27.html">Module 27: RSA Cryptosystem</a>
+<a href="maths-module-28.html">Module 28: ElGamal Cryptosystem</a>
+<div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #7c3aed; padding: 4px 14px; text-transform: uppercase; background: rgba(124, 58, 237, 0.08);">Unit VI: Cryptographic Protocols</div>
+<a href="maths-module-29.html">Module 29: Hash Functions, Data Integrity &amp; Security</a>
+<a href="maths-module-30.html">Module 30: Message Authentication Codes (MAC)</a>
+<a href="maths-module-31.html">Module 31: Digital Signatures &amp; Security Requirements</a>
+                    </div>
+                </div>
+
+                <div class="nav-dropdown">
+                    <button class="nav-dropdown-btn"><span class="icon">⛓️</span> Blockchain (18) ▾</button>
+                    <div class="nav-dropdown-menu">
+                        <a href="blockchain.html" class="nav-dropdown-header">📋 Blockchain Syllabus Hub (All 18)</a>
+                        <div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #0284c7; padding: 4px 14px; text-transform: uppercase;">Unit I (Mods 1–4)</div>
+                        <a href="blockchain-module-1.html">Module 1: History &amp; Bitcoin</a>
+                        <a href="blockchain-module-2.html">Module 2: Distributed Systems</a>
+                        <a href="blockchain-module-3.html">Module 3: Consensus Protocols</a>
+                        <a href="blockchain-module-4.html">Module 4: Decentralization</a>
+                        <div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #0284c7; padding: 4px 14px; text-transform: uppercase;">Unit II (Mods 5–8)</div>
+                        <a href="blockchain-module-5.html">Module 5: Symmetric Crypto</a>
+                        <a href="blockchain-module-6.html">Module 6: Public Key Crypto</a>
+                        <a href="blockchain-module-7.html">Module 7: Digital Signatures</a>
+                        <a href="blockchain-module-8.html">Module 8: SHA &amp; Hashes</a>
+                        <div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #0284c7; padding: 4px 14px; text-transform: uppercase;">Unit III (Mods 9–13)</div>
+                        <a href="blockchain-module-9.html">Module 9: Consensus Problem &amp; Design</a>
+                        <a href="blockchain-module-10.html">Module 10: Paxos, Raft &amp; PBFT</a>
+                        <a href="blockchain-module-11.html">Module 11: PoW, PoS &amp; Selection</a>
+                        <a href="blockchain-module-12.html">Module 12: Bitcoin Keys &amp; UTXO</a>
+                        <a href="blockchain-module-13.html">Module 13: Mining, Network &amp; Forks</a>
+                        <div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #0284c7; padding: 4px 14px; text-transform: uppercase;">Unit IV (Mods 14–18)</div>
+                        <a href="blockchain-module-14.html">Module 14: The Bitcoin Network</a>
+                        <a href="blockchain-module-15.html">Module 15: Bitcoin Wallets</a>
+                        <a href="blockchain-module-16.html">Module 16: Bitcoin Payments</a>
+                        <a href="blockchain-module-17.html">Module 17: Advanced Protocols</a>
+                        <a href="blockchain-module-18.html">Module 18: Bitcoin Investment</a>
+                        <a href="blockchain_guide.html" class="nav-dropdown-special">📖 Full 8-Module Reader</a>
+                    </div>
+                </div>
+
+                <div class="nav-dropdown">
+                    <button class="nav-dropdown-btn"><span class="icon">🐍</span> Django Course (45) ▾</button>
+                    <div class="nav-dropdown-menu">
+                        <a href="django.html" class="nav-dropdown-header">📋 Django Syllabus Hub</a>
+                        <a href="module-1.html">Module 1: Fundamentals</a>
+                        <a href="module-7.html">Module 7: URL Routing</a>
+                        <a href="module-12.html">Module 12: Templates</a>
+                        <a href="module-21.html">Module 21: Forms</a>
+                        <a href="module-25.html">Module 25: Models &amp; ORM</a>
+                        <a href="module-37.html">Module 37: Authentication</a>
+                        <a href="module-42.html">Module 42: Complete Revision</a>
+                        <a href="django_guide.html" class="nav-dropdown-special">📖 Full 44-Module Reader</a>
+                    </div>
+                </div>
+            </div>
+            <div class="nav-actions">
+                <button id="themeToggleBtn" class="theme-btn" title="Toggle Dark/Light Mode">🌙</button>
+                <a href="maths.html" class="nav-action-pill" style="background: linear-gradient(135deg, #7c3aed, #4c1d95);" title="Return to Mathematics Hub">📋 Maths Hub</a>
+            </div>
+        </div>
+    </header>
+
+
+<div class="page-container">
+
+    <!-- Math Banner Header -->
+    <div class="math-banner">
+        <div class="math-badge">Unit VI · Cryptographic Protocols · Module 30 of 31</div>
+        <h1 class="math-banner-title">Message Authentication Codes (MAC)</h1>
+        <div style="font-size: 13.5px; opacity: 0.9; margin-top: 6px;">Worked examples, interactive calculator, and practice MCQs</div>
+    </div>
+
+    <!-- Collapsible Course Navigation Panel -->
+    <div class="nav-toggle">
+        <button type="button" class="nav-toggle-btn" onclick="toggleNavPanel()">
+            <span>📚 Course Syllabus Navigator (Modules 01 &ndash; 31)</span>
+            <span>▾ Toggle Menu</span>
+        </button>
+        <div id="navPanel" class="nav-panel">
+            <div style="font-size: 11px; font-weight: 800; color: #7c3aed; text-transform: uppercase; margin: 10px 0 4px; padding-left: 6px; letter-spacing: 0.5px; break-inside: avoid;">Unit I (Mods 1–5)</div>
+<a class="nav-item" href="maths-module-1.html">1. Divisibility and the Division Algorithm</a>
+<a class="nav-item" href="maths-module-2.html">2. Modular Arithmetic and Congruences</a>
+<a class="nav-item" href="maths-module-3.html">3. Integer Representations and Base Expansions</a>
+<a class="nav-item" href="maths-module-4.html">4. Octal, Hexadecimal & Fast Base Conversions</a>
+<a class="nav-item" href="maths-module-5.html">5. Algorithms for Integer Operations</a>
+<div style="font-size: 11px; font-weight: 800; color: #7c3aed; text-transform: uppercase; margin: 10px 0 4px; padding-left: 6px; letter-spacing: 0.5px; break-inside: avoid;">Unit II (Mods 6–11)</div>
+<a class="nav-item" href="maths-module-6.html">6. Prime and Composite Numbers</a>
+<a class="nav-item" href="maths-module-7.html">7. Fundamental Theorem of Arithmetic</a>
+<a class="nav-item" href="maths-module-8.html">8. Trial Division and the Sieve of Eratosthenes</a>
+<a class="nav-item" href="maths-module-9.html">9. Prime Number Theorem and Prime Distribution</a>
+<a class="nav-item" href="maths-module-10.html">10. GCD, LCM and the Euclidean Algorithm</a>
+<a class="nav-item" href="maths-module-11.html">11. GCD as a Linear Combination (Bézout's Theorem)</a>
+<div style="font-size: 11px; font-weight: 800; color: #7c3aed; text-transform: uppercase; margin: 10px 0 4px; padding-left: 6px; letter-spacing: 0.5px; break-inside: avoid;">Unit III (Mods 12–17)</div>
+<a class="nav-item" href="maths-module-12.html">12. Linear Congruences and Modular Inverses</a>
+<a class="nav-item" href="maths-module-13.html">13. Chinese Remainder Theorem (CRT)</a>
+<a class="nav-item" href="maths-module-14.html">14. Computer Arithmetic with Large Integers</a>
+<a class="nav-item" href="maths-module-15.html">15. Fermat's Little Theorem (FLT)</a>
+<a class="nav-item" href="maths-module-16.html">16. Applications of Congruences</a>
+<a class="nav-item" href="maths-module-17.html">17. Mixed MCQ Mastery and Final Revision</a>
+<div style="font-size: 11px; font-weight: 800; color: #7c3aed; text-transform: uppercase; margin: 10px 0 4px; padding-left: 6px; letter-spacing: 0.5px; break-inside: avoid;">Unit IV (Mods 18–25)</div>
+<a class="nav-item" href="maths-module-18.html">18. Introduction to Cryptography & Security Models</a>
+<a class="nav-item" href="maths-module-19.html">19. Classical Cryptography & Substitution Ciphers</a>
+<a class="nav-item" href="maths-module-20.html">20. Shift Cipher and Caesar Cipher</a>
+<a class="nav-item" href="maths-module-21.html">21. Affine Cipher & Modular Inverses</a>
+<a class="nav-item" href="maths-module-22.html">22. Vigenère Polyalphabetic Cipher & Tableau</a>
+<a class="nav-item" href="maths-module-23.html">23. Hill Cipher & Matrix Cryptography</a>
+<a class="nav-item" href="maths-module-24.html">24. Permutation & Transposition Ciphers</a>
+<a class="nav-item" href="maths-module-25.html">25. Mathematical Cryptosystems & Attack Models</a>
+<div style="font-size: 11px; font-weight: 800; color: #7c3aed; text-transform: uppercase; margin: 10px 0 4px; padding-left: 6px; letter-spacing: 0.5px; break-inside: avoid;">Unit V (Mods 26–28)</div>
+<a class="nav-item" href="maths-module-26.html">26. Public Key Cryptography &amp; Diffie–Hellman</a>
+<a class="nav-item" href="maths-module-27.html">27. RSA Cryptosystem</a>
+<a class="nav-item" href="maths-module-28.html">28. ElGamal Cryptosystem</a>
+<div style="font-size: 11px; font-weight: 800; color: #7c3aed; text-transform: uppercase; margin: 10px 0 4px; padding-left: 6px; letter-spacing: 0.5px; break-inside: avoid;">Unit VI (Mods 29–31)</div>
+<a class="nav-item" href="maths-module-29.html">29. Hash Functions, Data Integrity &amp; Security</a>
+<span class="nav-item current" aria-current="page">30. Message Authentication Codes (MAC)</span>
+<a class="nav-item" href="maths-module-31.html">31. Digital Signatures &amp; Security Requirements</a>
+        </div>
+    </div>
+
+    <article class="module-content">
+<details class="crypto-toc"><summary>On this page</summary><ul><li><a href="#section-1"><strong>1. Introduction to MAC</strong></a></li><li><a href="#section-2"><strong>2. Working of MAC</strong></a></li><li><a href="#section-3"><strong>3. Security Services Provided by MAC</strong></a></li><li><a href="#section-4"><strong>4. Why do we need MAC if we already have hash functions?</strong></a></li><li><a href="#section-5"><strong>5. Security Requirements of MAC</strong></a></li><li><a href="#section-6"><strong>6. Mathematical Concepts and Numericals</strong></a></li><li><a href="#section-7"><strong>7. Difference Between Hash Function and MAC</strong></a></li><li><a href="#section-8"><strong>8. MAC Algorithms – Basic Awareness</strong></a></li><li><a href="#section-9"><strong>9. Important MCQ Traps</strong></a></li><li><a href="#section-10"><strong>10. Practice MCQs – 25 Questions</strong></a></li><li><a href="#section-11"><strong>11. Last-minute revision sheet</strong></a></li></ul></details>
+<p>Unit VI · Module 5 of 6 · 83% completed</p>
+<h2 class="crypto-section" id="section-1"><strong>1. Introduction to MAC</strong></h2>
+<p>A <strong>Message Authentication Code (MAC)</strong> is a fixed-length authentication tag generated using a message and a shared secret key.</p>
+<p>It provides two major security services:</p>
+<ul>
+<li><strong>Data integrity:</strong> Verifies that the message has not been modified.</li>
+<li><strong>Message authentication:</strong> Verifies that the message was generated by someone possessing the shared secret key.</li>
+</ul>
+<h3><strong>Mathematical representation</strong></h3>
+<div class="math-display">\[\boxed{T=MAC(K,M)}\]</div>
+<p>Where:</p>
+<div class="crypto-table"><table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>\(M\)</td>
+<td>Original message</td>
+</tr>
+<tr>
+<td>\(K\)</td>
+<td>Shared secret key</td>
+</tr>
+<tr>
+<td>\(MAC\)</td>
+<td>Authentication function</td>
+</tr>
+<tr>
+<td>\(T\)</td>
+<td>Authentication tag</td>
+</tr>
+</tbody>
+</table></div>
+<p>Unlike an ordinary hash function, a MAC requires a secret key.</p>
+<h2 class="crypto-section" id="section-2"><strong>2. Working of MAC</strong></h2>
+<p>Suppose Alice wants to send a message to Bob. Both possess the same secret key \(K\).</p>
+<figure class="reference-figure crypto-diagram" tabindex="0">
+    <svg viewBox="0 0 800 650" role="img" aria-labelledby="crypto-mac-title">
+        <title id="crypto-mac-title">Sender generates a MAC tag, and receiver recomputes and compares it</title>
+        <rect x="14" y="15" width="772" height="242" rx="16" fill="none" class="reference-line"/><text x="400" y="47" text-anchor="middle" class="reference-heading ">Sender (Alice)</text><polyline class="reference-line " points="195,118 195,139 400,168"/><polyline class="reference-line " points="605,118 605,139 400,168"/><rect x="48" y="60" width="294" height="58" rx="12" class="reference-box tone-blue"/><text x="195.0" y="96.0" text-anchor="middle" class="reference-heading ">Message M</text><rect x="458" y="60" width="294" height="58" rx="12" class="reference-box tone-amber"/><text x="605.0" y="96.0" text-anchor="middle" class="reference-heading ">Secret key K</text><rect x="270" y="168" width="260" height="58" rx="12" class="reference-box "/><text x="400.0" y="204.0" text-anchor="middle" class="reference-heading ">MAC(K, M)</text><polyline class="reference-line " points="400,226 400,281"/><rect x="211" y="281" width="378" height="58" rx="12" class="reference-box tone-blue"/><text x="400.0" y="317.0" text-anchor="middle" class="reference-heading ">Send message M + tag T</text><polyline class="reference-line " points="400,339 400,363"/><rect x="14" y="363" width="772" height="272" rx="16" fill="none" class="reference-line"/><text x="400" y="397" text-anchor="middle" class="reference-heading ">Receiver (Bob)</text><rect x="48" y="417" width="322" height="57" rx="12" class="reference-box "/><text x="209.0" y="452.5" text-anchor="middle" class="reference-heading ">MAC(K, M′) = T′</text><rect x="430" y="417" width="322" height="57" rx="12" class="reference-box "/><text x="591.0" y="452.5" text-anchor="middle" class="reference-heading ">Received tag T</text><polyline class="reference-line " points="209,474 209,491 400,514"/><polyline class="reference-line " points="591,474 591,491 400,514"/><rect x="265" y="514" width="270" height="54" rx="12" class="reference-box "/><text x="400.0" y="548.0" text-anchor="middle" class="reference-heading ">Compare tags</text><polyline class="reference-line " points="400,568 400,582 195,582 195,600"/><polyline class="reference-line " points="400,582 605,582 605,600"/><text x="195" y="621" text-anchor="middle" class="reference-heading tone-green">Match: Accept</text><text x="605" y="621" text-anchor="middle" class="reference-heading tone-red">Mismatch: Reject</text>
+    </svg>
+</figure>
+<h3><strong>Sender side</strong></h3>
+<p>Step 1: Take the original message \(M\).</p>
+<p>Step 2: Generate the MAC using secret key \(K\).</p>
+<div class="math-display">\[T=MAC(K,M)\]</div>
+<p>Step 3: Transmit the message along with its MAC.</p>
+<div class="math-display">\[\boxed{M\parallel T}\]</div>
+<p>Here, \(\parallel\) represents concatenation.</p>
+<h3><strong>Receiver side</strong></h3>
+<p>Step 1: Receive the message \(M&#x27;\) and tag \(T\).</p>
+<p>Step 2: Recalculate the MAC using the same secret key.</p>
+<div class="math-display">\[T&#x27;=MAC(K,M&#x27;)\]</div>
+<p>Step 3: Compare the calculated and received MAC.</p>
+<div class="math-display">\[\boxed{T&#x27;=T\implies\text{Accept}}\]</div>
+<div class="math-display">\[\boxed{T&#x27;\ne T\implies\text{Reject}}\]</div>
+<p>This is the standard MAC generation and verification mechanism described in the cryptography textbook. </p>
+<p><span class="ref-pill">Cryptography-and-network-security-principles-and-practice.pdf</span></p>
+<h2 class="crypto-section" id="section-3"><strong>3. Security Services Provided by MAC</strong></h2>
+<div class="crypto-table"><table>
+<thead>
+<tr>
+<th>Security service</th>
+<th>Provided?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Data integrity</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Message authentication</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Confidentiality</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Non-repudiation</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Replay attack prevention by itself</td>
+<td>No</td>
+</tr>
+</tbody>
+</table></div>
+<h3><strong>Why does MAC not provide confidentiality?</strong></h3>
+<p>The original message can be transmitted in plaintext along with its authentication tag.</p>
+<p>Anyone can read the message, but an attacker without the secret key should not be able to generate a valid tag for a modified message.</p>
+<h3><strong>Why does MAC not provide non-repudiation?</strong></h3>
+<p>Both sender and receiver possess the same secret key.</p>
+<p>Therefore, both can generate the same valid MAC. A third party cannot independently determine who generated it.</p>
+<p><strong>Very important MCQ:</strong> MAC provides authentication but not non-repudiation.</p>
+<h2 class="crypto-section" id="section-4"><strong>4. Why do we need MAC if we already have hash functions?</strong></h2>
+<p>Consider a communication between Alice and Bob.</p>
+<p><strong>Case 1: Ordinary hash function</strong></p>
+<p>Original message: Transfer ₹1,000</p>
+<p>Hash: \(H(M)\)</p>
+<p>Attacker modifies message and recalculates hash</p>
+<p>Modified message: Transfer ₹9,000</p>
+<p>New hash: \(H(M&#x27;)\)</p>
+<p>Receiver may accept the modified message if the original hash is not trusted.</p>
+<p><strong>Case 2: Message Authentication Code</strong></p>
+<p>Original message: Transfer ₹1,000</p>
+<p>Tag: \(MAC(K,M)\)</p>
+<p>Attacker modifies the message but does not know K</p>
+<p>Modified message: Transfer ₹9,000</p>
+<p>Valid new tag: Unknown</p>
+<p>Verification fails unless the attacker successfully forges a valid MAC.</p>
+<p>The main difference is that anyone can calculate an ordinary hash, but generating a valid MAC for a new message requires knowledge of the secret key or a successful forgery.</p>
+<h2 class="crypto-section" id="section-5"><strong>5. Security Requirements of MAC</strong></h2>
+<p>A secure MAC should satisfy the following requirements.</p>
+<h3><strong>5.1 Unforgeability</strong></h3>
+<p>An attacker without the secret key should not be able to generate a valid MAC for a new message.</p>
+<p>Even when the attacker knows multiple message-tag pairs:</p>
+<div class="math-display">\[(M_1,T_1),(M_2,T_2),\ldots\]</div>
+<p>It should be computationally infeasible to generate:</p>
+<div class="math-display">\[T_3=MAC(K,M_3)\]</div>
+<p>for a new message \(M_3\).</p>
+<h3><strong>5.2 Resistance to key recovery</strong></h3>
+<p>Given:</p>
+<div class="math-display">\[T=MAC(K,M)\]</div>
+<p>Knowing both \(M\) and \(T\) should not make it computationally feasible to recover \(K\).</p>
+<h3><strong>5.3 Uniform distribution</strong></h3>
+<p>For an ideal \(n\)-bit MAC, each possible tag should have approximately equal probability.</p>
+<div class="math-display">\[P(T=t)=\frac{1}{2^n}\]</div>
+<p>This prevents an attacker from easily predicting authentication tags.</p>
+<h3><strong>5.4 Sensitivity to message changes</strong></h3>
+<p>A small modification in the message should produce an unpredictable authentication tag.</p>
+<div class="math-display">\[M_1\ne M_2\]</div>
+<p>Their MAC values should generally differ, although collisions are mathematically possible.</p>
+<h2 class="crypto-section" id="section-6"><strong>6. Mathematical Concepts and Numericals</strong></h2>
+<p>These are supplementary mathematical examples for understanding MAC security and solving MCQs, rather than verified examples from Ma'am's notes.</p>
+<h3><strong>Formula sheet</strong></h3>
+<div class="crypto-table"><table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Formula</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MAC generation</td>
+<td>\(T=MAC(K,M)\)</td>
+</tr>
+<tr>
+<td>Possible n-bit tags</td>
+<td>\(2^n\)</td>
+</tr>
+<tr>
+<td>Random tag guessing probability</td>
+<td>\(1/2^n\)</td>
+</tr>
+<tr>
+<td>Possible k-bit keys</td>
+<td>\(2^k\)</td>
+</tr>
+<tr>
+<td>Exhaustive key search space</td>
+<td>\(2^k\)</td>
+</tr>
+<tr>
+<td>Tag size in bytes</td>
+<td>\(n/8\)</td>
+</tr>
+<tr>
+<td>Tag size in hexadecimal</td>
+<td>\(n/4\)</td>
+</tr>
+</tbody>
+</table></div>
+<h3><strong>Example 1: Calculate possible MAC values</strong></h3>
+<p>A MAC produces an 8-bit authentication tag. Find the total number of possible tags.</p>
+<div class="math-display">\[2^n=2^8\]</div>
+<div class="math-display">\[\boxed{256}\]</div>
+<h3><strong>Example 2: Probability of successful forgery</strong></h3>
+<p>An ideal MAC produces a 16-bit tag. Find the probability of guessing a valid tag in one attempt.</p>
+<div class="math-display">\[P=\frac{1}{2^{16}}\]</div>
+<div class="math-display">\[\boxed{P=\frac{1}{65536}}\]</div>
+<h3><strong>Example 3: Key search space</strong></h3>
+<p>A MAC uses a 128-bit secret key and produces a 64-bit authentication tag.</p>
+<p>Total possible keys:</p>
+<div class="math-display">\[\boxed{2^{128}}\]</div>
+<p>Total possible authentication tags:</p>
+<div class="math-display">\[\boxed{2^{64}}\]</div>
+<p>Probability of randomly guessing a valid tag:</p>
+<div class="math-display">\[\boxed{\frac{1}{2^{64}}}\]</div>
+<p><strong>MCQ trap:</strong> Key length and MAC output length are not necessarily equal.</p>
+<h3><strong>Example 4: Simple modular MAC</strong></h3>
+<p>Consider the following illustrative mathematical function:</p>
+<div class="math-display">\[MAC(K,M)=(K+M)\bmod16\]</div>
+<p>Given:</p>
+<div class="math-display">\[K=7,\quad M=25\]</div>
+<p>Calculate the authentication tag.</p>
+<div class="math-display">\[T=(7+25)\bmod16\]</div>
+<div class="math-display">\[T=32\bmod16\]</div>
+<div class="math-display">\[\boxed{T=0}\]</div>
+<p>Now suppose an attacker modifies the message to \(M&#x27;=26\).</p>
+<p>The receiver calculates:</p>
+<div class="math-display">\[T&#x27;=(7+26)\bmod16\]</div>
+<div class="math-display">\[T&#x27;=33\bmod16=1\]</div>
+<p>Since:</p>
+<div class="math-display">\[T&#x27;\ne T\]</div>
+<p>The message is rejected.</p>
+<p><strong>Note:</strong> This is only a mathematical illustration. This particular modular function is not a secure MAC because its key and valid tags are easily derived.</p>
+<section class="crypto-widget" data-security-calculator="mac"><strong>MAC security calculator</strong><fieldset class="crypto-options"><legend>Authentication tag length</legend><label><input type="radio" name="security-size" value="16"> 16-bit</label><label><input type="radio" name="security-size" value="32"> 32-bit</label><label><input type="radio" name="security-size" value="64" checked> 64-bit</label><label><input type="radio" name="security-size" value="128"> 128-bit</label></fieldset><fieldset class="crypto-options"><legend>Secret key length</legend><label><input type="radio" name="key-size" value="64"> 64-bit</label><label><input type="radio" name="key-size" value="128" checked> 128-bit</label><label><input type="radio" name="key-size" value="256"> 256-bit</label></fieldset><dl class="crypto-results" aria-live="polite"><div><dt>Possible MAC values</dt><dd>2<sup data-exponent="full"></sup></dd></div><div><dt>Possible secret keys</dt><dd>2<sup data-exponent="key"></sup></dd></div><div><dt>Random forgery probability</dt><dd>1 / 2<sup data-exponent="full"></sup></dd></div><div><dt>Tag size in bytes</dt><dd><span data-bytes></span></dd></div></dl></section>
+<h2 class="crypto-section" id="section-7"><strong>7. Difference Between Hash Function and MAC</strong></h2>
+<p><strong>Extremely important for examinations.</strong></p>
+<div class="crypto-table"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Hash function</th>
+<th>MAC</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Formula</td>
+<td>\(H(M)\)</td>
+<td>\(MAC(K,M)\)</td>
+</tr>
+<tr>
+<td>Input</td>
+<td>Message</td>
+<td>Message and secret key</td>
+</tr>
+<tr>
+<td>Secret key</td>
+<td>Not required</td>
+<td>Required</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>Message digest</td>
+<td>Authentication tag</td>
+</tr>
+<tr>
+<td>Output length</td>
+<td>Fixed</td>
+<td>Fixed</td>
+</tr>
+<tr>
+<td>Data integrity</td>
+<td>With trusted digest</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Message authentication</td>
+<td>No, by itself</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Confidentiality</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Non-repudiation</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Who can calculate it?</td>
+<td>Anyone</td>
+<td>Authorized key holders</td>
+</tr>
+<tr>
+<td>Examples</td>
+<td>MD5, SHA-256</td>
+<td>HMAC, CMAC</td>
+</tr>
+</tbody>
+</table></div>
+<h3><strong>Remember these three formulas</strong></h3>
+<div class="math-display">\[\boxed{\text{Hash}=H(M)}\]</div>
+<div class="math-display">\[\boxed{\text{MAC}=MAC(K,M)}\]</div>
+<div class="math-display">\[\boxed{\text{Encryption}=E_K(M)}\]</div>
+<p>Hashing generates a digest, MAC generates an authentication tag, and encryption generates ciphertext.</p>
+<h2 class="crypto-section" id="section-8"><strong>8. MAC Algorithms – Basic Awareness</strong></h2>
+<p>These are standard examples of MAC constructions. I am keeping them at the definition level because their detailed algorithms have not been verified against your syllabus.</p>
+<div class="crypto-table"><table>
+<thead>
+<tr>
+<th>Algorithm</th>
+<th>Full form</th>
+<th>Based on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HMAC</td>
+<td>Hash-based Message Authentication Code</td>
+<td>Cryptographic hash function</td>
+</tr>
+<tr>
+<td>CMAC</td>
+<td>Cipher-based Message Authentication Code</td>
+<td>Block cipher</td>
+</tr>
+<tr>
+<td>CBC-MAC</td>
+<td>Cipher Block Chaining MAC</td>
+<td>Block cipher</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>MCQ trap:</strong> All HMACs are MACs, but not all MACs are HMACs.</p>
+<h2 class="crypto-section" id="section-9"><strong>9. Important MCQ Traps</strong></h2>
+<div class="crypto-table"><table>
+<thead>
+<tr>
+<th>Statement</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MAC requires a shared secret key.</td>
+<td>True</td>
+</tr>
+<tr>
+<td>MAC encrypts the original message.</td>
+<td>False</td>
+</tr>
+<tr>
+<td>MAC provides data integrity.</td>
+<td>True</td>
+</tr>
+<tr>
+<td>MAC provides message authentication.</td>
+<td>True</td>
+</tr>
+<tr>
+<td>MAC provides confidentiality by itself.</td>
+<td>False</td>
+</tr>
+<tr>
+<td>MAC provides non-repudiation.</td>
+<td>False</td>
+</tr>
+<tr>
+<td>MAC is an asymmetric cryptographic mechanism.</td>
+<td>False</td>
+</tr>
+<tr>
+<td>Sender and receiver use the same secret key.</td>
+<td>True</td>
+</tr>
+<tr>
+<td>MAC output is called an authentication tag.</td>
+<td>True</td>
+</tr>
+<tr>
+<td>MAC can accept variable-length messages.</td>
+<td>True</td>
+</tr>
+<tr>
+<td>MAC must have the same length as its key.</td>
+<td>False</td>
+</tr>
+<tr>
+<td>MAC collisions are mathematically impossible.</td>
+<td>False</td>
+</tr>
+<tr>
+<td>A plain SHA-256 digest is a MAC.</td>
+<td>False</td>
+</tr>
+<tr>
+<td>HMAC uses a cryptographic hash function.</td>
+<td>True</td>
+</tr>
+<tr>
+<td>MAC automatically prevents replay attacks.</td>
+<td>False</td>
+</tr>
+<tr>
+<td>MAC verification requires decryption.</td>
+<td>False</td>
+</tr>
+</tbody>
+</table></div>
+<h2 class="crypto-section" id="section-10"><strong>10. Practice MCQs – 25 Questions</strong></h2>
+<form class="crypto-quiz"><output class="crypto-score" data-score aria-live="polite">0 / 25 correct · 0 attempted</output><fieldset class="crypto-question" data-answer="A"><legend>1. What is the full form of MAC?</legend><label><input type="radio" name="q-1" value="A"><span>A. Message Authentication Code</span></label><label><input type="radio" name="q-1" value="B"><span>B. Message Access Control</span></label><label><input type="radio" name="q-1" value="C"><span>C. Modular Authentication Cipher</span></label><label><input type="radio" name="q-1" value="D"><span>D. Message Authentication Cipher</span></label><p data-feedback aria-live="polite"></p></fieldset><fieldset class="crypto-question" data-answer="C"><legend>2. Which inputs are required to generate a MAC?</legend><label><input type="radio" name="q-2" value="A"><span>A. Only message</span></label><label><input type="radio" name="q-2" value="B"><span>B. Only public key</span></label><label><input type="radio" name="q-2" value="C"><span>C. Message and secret key</span></label><label><input type="radio" name="q-2" value="D"><span>D. Message and public key</span></label><p data-feedback aria-live="polite"></p></fieldset><fieldset class="crypto-question" data-answer="B"><legend>3. The output of a MAC function is called:</legend><label><input type="radio" name="q-3" value="A"><span>A. Ciphertext</span></label><label><input type="radio" name="q-3" value="B"><span>B. Authentication tag</span></label><label><input type="radio" name="q-3" value="C"><span>C. Plaintext</span></label><label><input type="radio" name="q-3" value="D"><span>D. Public key</span></label><p data-feedback aria-live="polite"></p></fieldset><fieldset class="crypto-question" data-answer="C"><legend>4. Which security services are provided by MAC?</legend><label><input type="radio" name="q-4" value="A"><span>A. Confidentiality only</span></label><label><input type="radio" name="q-4" value="B"><span>B. Non-repudiation only</span></label><label><input type="radio" name="q-4" value="C"><span>C. Integrity and authentication</span></label><label><input type="radio" name="q-4" value="D"><span>D. Availability and confidentiality</span></label><p data-feedback aria-live="polite"></p></fieldset><fieldset class="crypto-question" data-answer="C"><legend>5. Which service is NOT provided by MAC?</legend><label><input type="radio" name="q-5" value="A"><span>A. Integrity</span></label><label><input type="radio" name="q-5" value="B"><span>B. Authentication</span></label><label><input type="radio" name="q-5" value="C"><span>C. Non-repudiation</span></label><label><input type="radio" name="q-5" value="D"><span>D. Modification detection</span></label><p data-feedback aria-live="polite"></p></fieldset><fieldset class="crypto-question" data-answer="B"><legend>6. Which is the correct mathematical representation of MAC?</legend><label><input type="radio" name="q-6" value="A"><span>A. T = H(M)</span></label><label><input type="radio" name="q-6" value="B"><span>B. T = MAC(K,M)</span></label><label><input type="radio" name="q-6" value="C"><span>C. T = M + H</span></label><label><input type="radio" name="q-6" value="D"><span>D. T = K</span></label><p data-feedback aria-live="polite"></p></fieldset><fieldset class="crypto-question" data-answer="B"><legend>7. MAC is primarily based on which key mechanism?</legend><label><input type="radio" name="q-7" value="A"><span>A. Asymmetric key</span></label><label><input type="radio" name="q-7" value="B"><span>B. Shared secret key</span></label><label><input type="radio" name="q-7" value="C"><span>C. Public key only</span></label><label><input type="radio" name="q-7" value="D"><span>D. No key</span></label><p data-feedback aria-live="polite"></p></fieldset><fieldset class="crypto-question" data-answer="C"><legend>8. If the received and recalculated MAC values differ, the receiver should:</legend><label><input type="radio" name="q-8" value="A"><span>A. Accept the message</span></label><label><input type="radio" name="q-8" value="B"><span>B. Decrypt the tag</span></label><label><input type="radio" name="q-8" value="C"><span>C. Reject the message</span></label><label><input type="radio" name="q-8" value="D"><span>D. Generate a public key</span></label><p data-feedback aria-live="polite"></p></fieldset><fieldset class="crypto-question" data-answer="C"><legend>9. Which distinguishes a MAC from an ordinary hash function?</legend><label><input type="radio" name="q-9" value="A"><span>A. Fixed output length</span></label><label><input type="radio" name="q-9" value="B"><span>B. Variable input length</span></label><label><input type="radio" name="q-9" value="C"><span>C. Use of a secret key</span></label><label><input type="radio" name="q-9" value="D"><span>D. Use of mathematical functions</span></label><p data-feedback aria-live="polite"></p></fieldset><fieldset class="crypto-question" data-answer="C"><legend>10. A 16-bit MAC has how many possible tags?</legend><label><input type="radio" name="q-10" value="A"><span>A. 16</span></label><label><input type="radio" name="q-10" value="B"><span>B. 256</span></label><label><input type="radio" name="q-10" value="C"><span>C. 65536</span></label><label><input type="radio" name="q-10" value="D"><span>D. 128</span></label><p data-feedback aria-live="polite"></p></fieldset><fieldset class="crypto-question" data-answer="D"><legend>11. The probability of guessing an ideal 8-bit MAC in one attempt is:</legend><label><input type="radio" name="q-11" value="A"><span>A. 1/8</span></label><label><input type="radio" name="q-11" value="B"><span>B. 1/16</span></label><label><input type="radio" name="q-11" value="C"><span>C. 1/128</span></label><label><input type="radio" name="q-11" value="D"><span>D. 1/256</span></label><p data-feedback aria-live="polite"></p></fieldset><fieldset class="crypto-question" data-answer="B"><legend>12. A 128-bit MAC tag contains how many bytes?</legend><label><input type="radio" name="q-12" value="A"><span>A. 8</span></label><label><input type="radio" name="q-12" value="B"><span>B. 16</span></label><label><input type="radio" name="q-12" value="C"><span>C. 32</span></label><label><input type="radio" name="q-12" value="D"><span>D. 64</span></label><p data-feedback aria-live="polite"></p></fieldset><fieldset class="crypto-question" data-answer="B"><legend>13. A 64-bit MAC has how many hexadecimal characters?</legend><label><input type="radio" name="q-13" value="A"><span>A. 8</span></label><label><input type="radio" name="q-13" value="B"><span>B. 16</span></label><label><input type="radio" name="q-13" value="C"><span>C. 32</span></label><label><input type="radio" name="q-13" value="D"><span>D. 64</span></label><p data-feedback aria-live="polite"></p></fieldset><fieldset class="crypto-question" data-answer="B"><legend>14. Why does MAC not provide non-repudiation?</legend><label><input type="radio" name="q-14" value="A"><span>A. The tag is too short</span></label><label><input type="radio" name="q-14" value="B"><span>B. Both parties possess the same secret key</span></label><label><input type="radio" name="q-14" value="C"><span>C. It uses a public key</span></label><label><input type="radio" name="q-14" value="D"><span>D. It cannot detect modifications</span></label><p data-feedback aria-live="polite"></p></fieldset><fieldset class="crypto-question" data-answer="A"><legend>15. HMAC is based on:</legend><label><input type="radio" name="q-15" value="A"><span>A. Cryptographic hash functions</span></label><label><input type="radio" name="q-15" value="B"><span>B. RSA only</span></label><label><input type="radio" name="q-15" value="C"><span>C. Diffie–Hellman only</span></label><label><input type="radio" name="q-15" value="D"><span>D. Prime factorization only</span></label><p data-feedback aria-live="polite"></p></fieldset><fieldset class="crypto-question" data-answer="B"><legend>16. CMAC stands for:</legend><label><input type="radio" name="q-16" value="A"><span>A. Cryptographic Message Access Code</span></label><label><input type="radio" name="q-16" value="B"><span>B. Cipher-based Message Authentication Code</span></label><label><input type="radio" name="q-16" value="C"><span>C. Common Message Authentication Cipher</span></label><label><input type="radio" name="q-16" value="D"><span>D. Collision Message Authentication Code</span></label><p data-feedback aria-live="polite"></p></fieldset><fieldset class="crypto-question" data-answer="C"><legend>17. Does MAC alone hide the contents of a message?</legend><label><input type="radio" name="q-17" value="A"><span>A. Always</span></label><label><input type="radio" name="q-17" value="B"><span>B. Only for short messages</span></label><label><input type="radio" name="q-17" value="C"><span>C. No</span></label><label><input type="radio" name="q-17" value="D"><span>D. Only with a 128-bit tag</span></label><p data-feedback aria-live="polite"></p></fieldset><fieldset class="crypto-question" data-answer="C"><legend>18. Generating a valid MAC for a new message without knowing the key is called:</legend><label><input type="radio" name="q-18" value="A"><span>A. Decryption</span></label><label><input type="radio" name="q-18" value="B"><span>B. Compression</span></label><label><input type="radio" name="q-18" value="C"><span>C. Forgery</span></label><label><input type="radio" name="q-18" value="D"><span>D. Key exchange</span></label><p data-feedback aria-live="polite"></p></fieldset><fieldset class="crypto-question" data-answer="B"><legend>19. If MAC(K,M) = (K+M) mod 10, K=7 and M=28, find the tag.</legend><label><input type="radio" name="q-19" value="A"><span>A. 3</span></label><label><input type="radio" name="q-19" value="B"><span>B. 5</span></label><label><input type="radio" name="q-19" value="C"><span>C. 7</span></label><label><input type="radio" name="q-19" value="D"><span>D. 9</span></label><p data-feedback aria-live="polite"></p></fieldset><fieldset class="crypto-question" data-answer="C"><legend>20. A 128-bit key has how many possible values?</legend><label><input type="radio" name="q-20" value="A"><span>A. 128</span></label><label><input type="radio" name="q-20" value="B"><span>B. 2⁶⁴</span></label><label><input type="radio" name="q-20" value="C"><span>C. 2¹²⁸</span></label><label><input type="radio" name="q-20" value="D"><span>D. 2²⁵⁶</span></label><p data-feedback aria-live="polite"></p></fieldset><fieldset class="crypto-question" data-answer="B"><legend>21. A 128-bit key with a 32-bit tag has how many possible tags?</legend><label><input type="radio" name="q-21" value="A"><span>A. 2¹²⁸</span></label><label><input type="radio" name="q-21" value="B"><span>B. 2³²</span></label><label><input type="radio" name="q-21" value="C"><span>C. 2⁹⁶</span></label><label><input type="radio" name="q-21" value="D"><span>D. 32</span></label><p data-feedback aria-live="polite"></p></fieldset><fieldset class="crypto-question" data-answer="B"><legend>22. Which property prevents attackers from creating valid tags for new messages?</legend><label><input type="radio" name="q-22" value="A"><span>A. Confidentiality</span></label><label><input type="radio" name="q-22" value="B"><span>B. Unforgeability</span></label><label><input type="radio" name="q-22" value="C"><span>C. Compression</span></label><label><input type="radio" name="q-22" value="D"><span>D. Reversibility</span></label><p data-feedback aria-live="polite"></p></fieldset><fieldset class="crypto-question" data-answer="B"><legend>23. Which statement is correct?</legend><label><input type="radio" name="q-23" value="A"><span>A. Every MAC is an HMAC</span></label><label><input type="radio" name="q-23" value="B"><span>B. Every HMAC is a MAC</span></label><label><input type="radio" name="q-23" value="C"><span>C. Every hash is a MAC</span></label><label><input type="radio" name="q-23" value="D"><span>D. Every MAC is encryption</span></label><p data-feedback aria-live="polite"></p></fieldset><fieldset class="crypto-question" data-answer="B"><legend>24. Can a valid message and its MAC be captured and replayed?</legend><label><input type="radio" name="q-24" value="A"><span>A. No, never</span></label><label><input type="radio" name="q-24" value="B"><span>B. Yes, unless additional freshness protection is used</span></label><label><input type="radio" name="q-24" value="C"><span>C. Only with public keys</span></label><label><input type="radio" name="q-24" value="D"><span>D. Only with MD5</span></label><p data-feedback aria-live="polite"></p></fieldset><fieldset class="crypto-question" data-answer="C"><legend>25. If an attacker knows the message and its MAC, a secure MAC should make which operation infeasible?</legend><label><input type="radio" name="q-25" value="A"><span>A. Reading the plaintext</span></label><label><input type="radio" name="q-25" value="B"><span>B. Transmitting the message</span></label><label><input type="radio" name="q-25" value="C"><span>C. Recovering the secret key</span></label><label><input type="radio" name="q-25" value="D"><span>D. Reading the tag</span></label><p data-feedback aria-live="polite"></p></fieldset><button type="reset">Reset test</button></form>
+<h2 class="crypto-section" id="section-11"><strong>11. Last-minute revision sheet</strong></h2>
+<div class="crypto-table"><table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Remember</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MAC full form</td>
+<td>Message Authentication Code</td>
+</tr>
+<tr>
+<td>Formula</td>
+<td>\(T=MAC(K,M)\)</td>
+</tr>
+<tr>
+<td>Key</td>
+<td>Shared secret key</td>
+</tr>
+<tr>
+<td>Input</td>
+<td>Variable-length message and key</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>Fixed-length authentication tag</td>
+</tr>
+<tr>
+<td>Verification</td>
+<td>Recalculate and compare</td>
+</tr>
+<tr>
+<td>Integrity</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Authentication</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Confidentiality</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Non-repudiation</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Main security property</td>
+<td>Unforgeability</td>
+</tr>
+<tr>
+<td>Possible n-bit tags</td>
+<td>\(2^n\)</td>
+</tr>
+<tr>
+<td>Possible k-bit keys</td>
+<td>\(2^k\)</td>
+</tr>
+<tr>
+<td>Random tag guessing</td>
+<td>\(2^{-n}\)</td>
+</tr>
+<tr>
+<td>HMAC</td>
+<td>Hash-based</td>
+</tr>
+<tr>
+<td>CMAC</td>
+<td>Cipher-based</td>
+</tr>
+<tr>
+<td>Replay protection</td>
+<td>Requires additional mechanisms</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Source limitation:</strong> I could retrieve the standard textbook material on MAC, but not Ma'am's specific MAC notes or the exact syllabus page in this turn. Therefore, I have restricted the lesson to your requested MAC concepts, marked supplementary mathematical examples, and avoided detailed HMAC and CMAC algorithms. Exact alignment with Ma'am's notes remains unverified.</p>
+<p><strong>Module 5 completed</strong></p>
+<p>5/6 modules</p>
+<p>Module 1 — Public Key Cryptography &amp; Diffie–Hellman</p>
+<p>Module 2 — RSA Cryptosystem</p>
+<p>Module 3 — ElGamal Cryptosystem</p>
+<p>Module 4 — Hash Functions, Data Integrity &amp; Security</p>
+<p>Module 5 — Message Authentication Codes</p>
+<p>Module 6 — Digital Signatures &amp; Security Requirements</p>
+    </article>
+    <nav class="prev-next" aria-label="Module navigation">
+        <a class="pn-btn" href="maths-module-29.html">&larr; Module 29</a>
+        <a class="pn-hub" href="maths.html">Mathematics Hub</a>
+        <a class="pn-btn" href="maths-module-31.html">Module 31 &rarr;</a>
+    </nav>
+</div>
+<script src="shared.js"></script>
+<script src="maths-crypto.js"></script>
+<script>
+function toggleNavPanel() {
+    document.getElementById('navPanel').classList.toggle('open');
+}
+</script>
+</body>
+</html>

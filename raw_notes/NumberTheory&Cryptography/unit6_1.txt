@@ -1,0 +1,748 @@
+# **Module 4: Hash Functions, Data Integrity & Security**
+
+Unit VI · Module 4 of 6MCQ-oriented notes
+
+**Source:** I have reviewed all six pages of Ma'am's *U6 Hash functions (1)(1).pdf*. We will cover all its important concepts, with supplementary mathematical shortcuts for MCQs within your syllabus.&#x20;
+
+U6 Hash functions (1)(1).pdf
+
+
+
+## **1. Hash Function**
+
+A hash function \\(H\\) accepts a variable-length block of input data \\(M\\) and produces a fixed-length output called a **hash value or message digest**.
+
+\\[ \boxed{h=H(M)} \\]
+
+Where:
+
+- \\(M\\) = Original message
+- \\(H\\) = Hash function
+- \\(h\\) = Hash value or message digest
+
+**Message (M)**
+
+Variable-length input
+
+**Hash Function (H)**
+
+**Hash Value (h)**
+
+Fixed-length output
+
+| Important fact        | Answer                         |
+| --------------------- | ------------------------------ |
+| Input size            | Variable                       |
+| Output size           | Fixed                          |
+| Output name           | Hash value, digest             |
+| Main security service | Data integrity                 |
+| Reversible            | No, computationally infeasible |
+| Secret key required   | No                             |
+| Same input produces   | Same output                    |
+| Nature                | Deterministic, many-to-one     |
+
+A hash function designed to provide cryptographic security is called a **cryptographic hash function**.
+
+## **2. Characteristics of Hash Functions**
+
+Ma'am's notes specify the following characteristics.&#x20;
+
+U6 Hash functions (1)(1).pdf
+
+
+
+| Characteristic             | Meaning                                                             |
+| -------------------------- | ------------------------------------------------------------------- |
+| Variable-length input      | Accepts messages of different lengths                               |
+| Fixed-length output        | Digest length remains constant                                      |
+| Efficiency                 | Quick and easy to calculate                                         |
+| One-way property           | Computationally difficult to reverse                                |
+| Sensitivity                | Small input changes should significantly change the output          |
+| Complete input utilization | Uses all input data                                                 |
+| Uniform distribution       | Outputs should be distributed uniformly across possible hash values |
+| Compression                | Maps large messages into smaller digests                            |
+
+**MCQ trap:** Compression does not mean the original message can be recovered through decompression. Hashing is not reversible data compression.
+
+## **3. Avalanche Effect**
+
+A small change in the input should produce a significant and unpredictable change in the hash output.
+
+Ideally, changing one input bit changes approximately **50% of the output bits** on average.
+
+### **Example from Ma'am's notes**
+
+Illustrative hash outputs
+
+**Input 1**
+
+The red fox runs across the ice
+
+52ED879E
+
+**Input 2**
+
+The red fox walks across the ice
+
+46042841
+
+A small input modification produces a substantially different digest.
+
+This example follows page 2 of your teacher's notes.&#x20;
+
+U6 Hash functions (1)(1).pdf
+
+
+
+### **Numerical example**
+
+If a hash function produces a 256-bit digest, approximately how many output bits should change when one input bit is modified?
+
+\\[ 256\times\frac{50}{100} \\]
+
+\\[ \boxed{128\text{ bits}} \\]
+
+This is an ideal average, not a guaranteed exact number.
+
+## **4. Security Properties of Hash Functions**
+
+This is the **most important topic of this module**.
+
+There are three major security properties:
+
+### **4.1 Pre-image Resistance (One-way property)**
+
+Given a hash value \\(h\\), it should be computationally infeasible to find a message \\(M\\) such that:
+
+\\[ \boxed{H(M)=h} \\]
+
+# **?**
+
+Unknown message
+
+H(M)
+
+**h**
+
+Given hash
+
+**Given:** Hash value.
+
+**Find:** Any message producing that hash.
+
+**Purpose:** Prevent reversing a hash function.
+
+### **4.2 Weak Collision Resistance (Second Pre-image Resistance)**
+
+Given a particular message \\(M_1\\), it should be computationally infeasible to find another message \\(M_2\\) such that:
+
+\\[ \boxed{H(M_1)=H(M_2)} \\]
+
+Where:
+
+\\[ M_1\ne M_2 \\]
+
+**Given:** One original message.
+
+**Find:** Another message with the same hash.
+
+**Purpose:** Prevent replacing a particular message with another message having the same digest.
+
+### **4.3 Strong Collision Resistance (Collision Resistance)**
+
+It should be computationally infeasible to find any two distinct messages \\(M_1\\) and \\(M_2\\) such that:
+
+\\[ \boxed{H(M_1)=H(M_2)} \\]
+
+Where:
+
+\\[ M_1\ne M_2 \\]
+
+**Given:** No particular message.
+
+**Find:** Any two different messages with identical hashes.
+
+### **Difference between all three properties**
+
+| Property                    | Given              | Find                      |
+| --------------------------- | ------------------ | ------------------------- |
+| Pre-image resistance        | Hash value \\(h\\) | Message \\(M\\)           |
+| Weak collision resistance   | Message \\(M_1\\)  | Another message \\(M_2\\) |
+| Strong collision resistance | No fixed message   | Any pair \\(M_1,M_2\\)    |
+
+Ma'am specifically highlights that weak collision resistance is bound to a particular input, whereas strong collision resistance applies to any two arbitrary inputs.&#x20;
+
+U6 Hash functions (1)(1).pdf
+
+
+
+**Memory shortcut:**
+
+- Pre-image → Find original input from hash.
+- Weak collision → One message is fixed.
+- Strong collision → Both messages can be selected freely.
+
+## **5. Hash Collision**
+
+A collision occurs when two different inputs produce the same hash value.
+
+\\[ M_1\ne M_2 \\]
+
+\\[ \boxed{H(M_1)=H(M_2)} \\]
+
+### **Mathematical example**
+
+Consider a simple illustrative hash function:
+
+\\[ H(M)=M\bmod10 \\]
+
+For \\(M_1=17\\):
+
+\\[ H(17)=17\bmod10=7 \\]
+
+For \\(M_2=27\\):
+
+\\[ H(27)=27\bmod10=7 \\]
+
+Therefore:
+
+\\[ H(17)=H(27) \\]
+
+\\[ \boxed{\text{Collision occurs}} \\]
+
+This is an ordinary mathematical hash example, not a secure cryptographic hash function.
+
+### **Can collisions be completely avoided?**
+
+No. A hash function maps a potentially unlimited number of inputs into a finite number of outputs.
+
+According to the pigeonhole principle, collisions must exist.
+
+A secure hash function makes finding collisions **computationally infeasible**, rather than mathematically impossible.
+
+## **6. Mathematical Security and Birthday Attack**
+
+These are supplementary mathematical concepts within the security of hash functions portion of your syllabus. They are not explicitly explained in Ma'am's six-page PDF.
+
+For an ideal \\(n\\)-bit cryptographic hash function:
+
+| Operation                  | Approximate generic complexity |
+| -------------------------- | ------------------------------ |
+| Total possible hash values | \\(2^n\\)                      |
+| Pre-image attack           | \\(2^n\\)                      |
+| Second pre-image attack    | \\(2^n\\)                      |
+| Collision attack           | \\(2^{n/2}\\)                  |
+
+The birthday attack exploits the probability of finding two inputs with the same hash.
+
+\\[ \boxed{\text{Collision complexity}\approx2^{n/2}} \\]
+
+### **Example 1**
+
+A hash function produces a 128-bit digest. Find the approximate number of attempts required for a generic collision attack.
+
+\\[ 2^{128/2} \\]
+
+\\[ \boxed{2^{64}} \\]
+
+### **Example 2**
+
+A hash function has 8-bit output. How many different hash values are possible?
+
+\\[ 2^8=\boxed{256} \\]
+
+What is the minimum number of distinct inputs that guarantees a collision?
+
+\\[ 2^8+1=\boxed{257} \\]
+
+### **Example 3**
+
+If a hash function produces a 256-bit digest, find its ideal collision resistance.
+
+\\[ 2^{256/2}=\boxed{2^{128}} \\]
+
+**Hash security calculator**
+
+Hash output size
+
+64-bit128-bit256-bit512-bit
+
+Possible hash values\\(2^{512}\\)
+
+Pre-image complexity\\(2^{512}\\)
+
+Collision complexity\\(2^{256}\\)
+
+Output size in bytes
+
+# **64**
+
+Ideal generic security estimates. Actual algorithms may have weaknesses that reduce security.
+
+## **7. Data Integrity**
+
+Data integrity ensures that information has not been modified, corrupted or altered without authorization.
+
+Hash functions can be used to detect modifications by comparing message digests.
+
+### **Working**
+
+Sender calculates:
+
+\\[ h_1=H(M) \\]
+
+Receiver calculates the hash of the received message \\(M'\\):
+
+\\[ h_2=H(M') \\]
+
+Compare both hashes:
+
+\\[ h_1\stackrel{?}{=}h_2 \\]
+
+| Condition        | Conclusion                   |
+| ---------------- | ---------------------------- |
+| \\(h_1=h_2\\)    | Integrity check passes       |
+| \\(h_1\ne h_2\\) | Data differs or is corrupted |
+
+**Important MCQ trap:** A plain hash function alone does not guarantee sender authentication or confidentiality. The original digest must come from a trusted source; otherwise, an attacker could modify both the message and its hash.
+
+## **8. Applications of Hash Functions**
+
+Ma'am's notes explain two major applications.&#x20;
+
+U6 Hash functions (1)(1).pdf
+
+
+
+### **8.1 Password Hash Storage**
+
+During registration, the system stores a password hash rather than the original password.
+
+\\[ h\_{\text{stored}}=H(P) \\]
+
+During login:
+
+\\[ h\_{\text{login}}=H(P') \\]
+
+If:
+
+\\[ h\_{\text{stored}}=h\_{\text{login}} \\]
+
+Password verification succeeds.
+
+In real systems, specialized salted password-hashing algorithms should be used instead of plain MD5 or SHA.
+
+### **8.2 File Integrity Verification**
+
+Before downloading:
+
+\\[ h_1=H(\text{Original file}) \\]
+
+After downloading:
+
+\\[ h_2=H(\text{Downloaded file}) \\]
+
+If the hashes match, the integrity check passes against the trusted original digest.
+
+Other syllabus-related applications include message authentication codes and digital signatures, which we will cover in Modules 5 and 6.
+
+## **9. MD5 (Message Digest 5)**
+
+Ma'am's notes specifically explain MD5, so remember its important facts.
+
+| Property                  | Answer                      |
+| ------------------------- | --------------------------- |
+| Full form                 | Message Digest 5            |
+| Developer                 | Ronald Rivest               |
+| Designed in               | 1991                        |
+| Output size               | 128 bits                    |
+| Output in bytes           | 16 bytes                    |
+| Hexadecimal digest length | 32 characters               |
+| Nature                    | One-way hash function       |
+| Original purpose          | Digital signatures          |
+| Current security          | Broken collision resistance |
+
+The developer, year, digest size and original purpose are directly covered in your teacher's notes.&#x20;
+
+U6 Hash functions (1)(1).pdf
+
+
+
+### **Numerical conversion**
+
+\\[ 1\text{ byte}=8\text{ bits} \\]
+
+\\[ 128/8=\boxed{16\text{ bytes}} \\]
+
+Since one hexadecimal digit represents four bits:
+
+\\[ 128/4=\boxed{32\text{ hexadecimal characters}} \\]
+
+### **MD5 hash example**
+
+From Ma'am's notes:
+
+| Input              | MD5 digest                         |
+| ------------------ | ---------------------------------- |
+| Cryptography       | `d2fc0657a64a3291826136c7712abbe7` |
+| Cryptographyabc123 | `c56db83ab5482b4e94536f4a29b21de0` |
+| Cryptographyxyz456 | `783b10b483435e05f3f2705bdd5a825c` |
+
+Notice that all outputs contain 32 hexadecimal characters, regardless of input length.
+
+**Important:** MD5 is no longer considered secure for applications requiring collision resistance, including digital signatures.
+
+## **10. SHA (Secure Hash Algorithm)**
+
+Ma'am's notes mention SHA alongside MD5. The following digest sizes are supplementary MCQ facts.
+
+| Algorithm | Digest size | Bytes | Hex characters |
+| --------- | ----------- | ----- | -------------- |
+| MD5       | 128 bits    | 16    | 32             |
+| SHA-1     | 160 bits    | 20    | 40             |
+| SHA-224   | 224 bits    | 28    | 56             |
+| SHA-256   | 256 bits    | 32    | 64             |
+| SHA-384   | 384 bits    | 48    | 96             |
+| SHA-512   | 512 bits    | 64    | 128            |
+
+SHA-224, SHA-256, SHA-384 and SHA-512 belong to the SHA-2 family.
+
+MD5 and SHA-1 have broken collision resistance.
+
+## **11. Hashing vs Encryption**
+
+| Property            | Hashing                         | Encryption                    |
+| ------------------- | ------------------------------- | ----------------------------- |
+| Main purpose        | Integrity                       | Confidentiality               |
+| Reversible          | Computationally infeasible      | Yes, with appropriate key     |
+| Key required        | No                              | Yes                           |
+| Output length       | Fixed for a given hash function | Depends on message and scheme |
+| Output name         | Message digest                  | Ciphertext                    |
+| Examples            | MD5, SHA-256                    | RSA, AES, ElGamal             |
+| Decryption possible | No                              | Yes                           |
+
+## **12. Important MCQ Traps**
+
+| Statement                                                                    | Answer |
+| ---------------------------------------------------------------------------- | ------ |
+| Hash functions accept variable-length inputs.                                | True   |
+| Hash functions produce variable-length outputs.                              | False  |
+| Hashing and encryption are identical.                                        | False  |
+| A hash function requires a secret key.                                       | False  |
+| Hashing provides confidentiality by itself.                                  | False  |
+| Hash functions are deterministic.                                            | True   |
+| Collisions can never occur in secure hashes.                                 | False  |
+| Weak collision resistance fixes one input.                                   | True   |
+| Strong collision resistance allows both inputs to vary.                      | True   |
+| Pre-image resistance is the one-way property.                                | True   |
+| MD5 produces a 128-bit digest.                                               | True   |
+| MD5 was developed by Ronald Rivest.                                          | True   |
+| MD5 is secure against collision attacks today.                               | False  |
+| SHA-256 produces 64 hexadecimal characters.                                  | True   |
+| Strong collision resistance implies second pre-image resistance.             | True   |
+| Second pre-image resistance necessarily implies strong collision resistance. | False  |
+| A matching plain hash independently proves sender identity.                  | False  |
+
+## **13. Practice MCQ Test**
+
+Your score
+
+# **0 / 25**
+
+0 attempted
+
+**1. A hash function converts a variable-length message into:**
+
+A. Variable-length ciphertext
+
+B. Fixed-length digest
+
+C. Private key
+
+D. Public key
+
+**2. The primary security service associated with hash functions is:**
+
+A. Confidentiality
+
+B. Availability
+
+C. Data integrity
+
+D. Key exchange
+
+**3. Which property makes reversing a hash computationally infeasible?**
+
+A. Compression
+
+B. Pre-image resistance
+
+C. Uniform distribution
+
+D. Collision generation
+
+**4. Given M₁, finding M₂ ≠ M₁ such that H(M₁) = H(M₂) violates:**
+
+A. Pre-image resistance
+
+B. Weak collision resistance
+
+C. Compression
+
+D. Confidentiality
+
+**5. Finding any two distinct messages with identical hashes violates:**
+
+A. Strong collision resistance
+
+B. Pre-image resistance
+
+C. Efficiency
+
+D. Compression
+
+**6. A small input change producing a significant output change is called:**
+
+A. Birthday effect
+
+B. Avalanche effect
+
+C. Compression effect
+
+D. RSA effect
+
+**7. MD5 stands for:**
+
+A. Message Data 5
+
+B. Message Digest 5
+
+C. Modular Digest 5
+
+D. Message Decryption 5
+
+**8. Who developed MD5?**
+
+A. Martin Hellman
+
+B. Taher Elgamal
+
+C. Ronald Rivest
+
+D. Whitfield Diffie
+
+**9. MD5 produces a digest of:**
+
+A. 64 bits
+
+B. 128 bits
+
+C. 160 bits
+
+D. 256 bits
+
+**10. How many hexadecimal characters are in an MD5 digest?**
+
+A. 16
+
+B. 32
+
+C. 64
+
+D. 128
+
+**11. SHA stands for:**
+
+A. Secret Hash Authentication
+
+B. Secure Hash Algorithm
+
+C. Symmetric Hash Algorithm
+
+D. Secure Hybrid Algorithm
+
+**12. How many possible outputs exist for an 8-bit hash function?**
+
+A. 8
+
+B. 64
+
+C. 128
+
+D. 256
+
+**13. For an ideal 128-bit hash, generic collision attack complexity is approximately:**
+
+A. 2³²
+
+B. 2⁶⁴
+
+C. 2¹²⁸
+
+D. 128
+
+**14. The ideal generic pre-image resistance of SHA-256 is:**
+
+A. 2⁶⁴
+
+B. 2¹²⁸
+
+C. 2²⁵⁶
+
+D. 256
+
+**15. A 256-bit hash contains how many bytes?**
+
+A. 16
+
+B. 32
+
+C. 64
+
+D. 128
+
+**16. Which principle explains why hash collisions must exist?**
+
+A. Fermat's little theorem
+
+B. Euler's theorem
+
+C. Pigeonhole principle
+
+D. Chinese remainder theorem
+
+**17. How many distinct inputs guarantee a collision for a 4-bit hash?**
+
+A. 4
+
+B. 8
+
+C. 16
+
+D. 17
+
+**18. If the original and received message hashes differ, then:**
+
+A. Messages must be identical
+
+B. The message data differs
+
+C. The private key is correct
+
+D. The message is encrypted
+
+**19. Which is NOT a characteristic of a cryptographic hash function?**
+
+A. Fixed-length output
+
+B. One-way property
+
+C. Easy computation
+
+D. Easy reversal
+
+**20. Which statement about MD5 is correct?**
+
+A. It produces 256-bit hashes
+
+B. It is a symmetric cipher
+
+C. It has known collision vulnerabilities
+
+D. It requires a public key
+
+**21. Which resistance property implies second pre-image resistance?**
+
+A. Compression
+
+B. Strong collision resistance
+
+C. Fixed output size
+
+D. Efficiency
+
+**22. MD5 was initially designed for use in:**
+
+A. Key exchange
+
+B. Digital signatures
+
+C. RSA decryption
+
+D. File compression
+
+**23. If H(x) = x mod 10, which pair produces a collision?**
+
+A. 12 and 23
+
+B. 15 and 26
+
+C. 17 and 27
+
+D. 18 and 29
+
+**24. Ideally, changing one input bit of a 512-bit hash changes approximately:**
+
+A. 1 bit
+
+B. 128 bits
+
+C. 256 bits
+
+D. 512 bits
+
+**25. A plain hash function independently guarantees which of the following?**
+
+A. Sender identity
+
+B. Confidentiality
+
+C. Non-repudiation
+
+D. None of these
+
+Reset test
+
+## **14. Last-minute revision sheet**
+
+| Concept                     | Remember                             |
+| --------------------------- | ------------------------------------ |
+| Hash function               | \\(h=H(M)\\)                         |
+| Input length                | Variable                             |
+| Output length               | Fixed                                |
+| Primary purpose             | Data integrity                       |
+| Pre-image resistance        | Given hash, find input               |
+| Weak collision resistance   | Given one input, find another        |
+| Strong collision resistance | Find any two colliding inputs        |
+| Collision condition         | \\(H(M_1)=H(M_2),\ M_1\ne M_2\\)     |
+| Avalanche effect            | Approximately 50% output bits change |
+| Possible n-bit hashes       | \\(2^n\\)                            |
+| Guaranteed collision inputs | \\(2^n+1\\)                          |
+| Ideal pre-image complexity  | \\(2^n\\)                            |
+| Ideal collision complexity  | \\(2^{n/2}\\)                        |
+| Digest bytes                | Bits ÷ 8                             |
+| Hexadecimal characters      | Bits ÷ 4                             |
+| MD5                         | 128 bits                             |
+| SHA-1                       | 160 bits                             |
+| SHA-256                     | 256 bits                             |
+| MD5 developer               | Ronald Rivest                        |
+| MD5 designed                | 1991                                 |
+| MD5 original purpose        | Digital signatures                   |
+
+**Module 4 completed**
+
+4/6 modules
+
+Module 1 — Public Key Cryptography & Diffie–Hellman
+
+Module 2 — RSA Cryptosystem
+
+Module 3 — ElGamal Cryptosystem
+
+Module 4 — Hash Functions, Data Integrity & Security
+
+Module 5 — Message Authentication Codes
+
+Module 6 — Digital Signatures & Security Requirements
+
+NEXT — Module 5: Message Authentication Codes

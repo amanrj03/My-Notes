@@ -3,18 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Module 26: Foundations of Public Key Cryptography & Fast Modular Exponentiation — Mathematics Study Guide</title>
-    <meta name="description" content="Number Theory &amp; Cryptography study notes — Module 26 of 29: Foundations of Public Key Cryptography & Fast Modular Exponentiation. Complete with theorems, proofs, worked examples, and interactive self-test quiz.">
+    <title>Module 26: Public Key Cryptography &amp; Diffie–Hellman — Mathematics Study Guide</title>
+    <meta name="description" content="Public Key Cryptography &amp; Diffie–Hellman study notes, diagrams, calculator and self-grading quiz.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="shared.css">
+    <link rel="stylesheet" href="blockchain-visuals.css">
+    <link rel="stylesheet" href="maths-crypto.css">
 
     <!-- MathJax 3 configuration for crisp LaTeX rendering -->
     <script>
     MathJax = {
         tex: {
-            inlineMath: [['\\(', '\\)'], ['$', '$']],
-            displayMath: [['$$', '$$'], ['\\[', '\\]']],
+            inlineMath: [['\\(', '\\)']],
+            displayMath: [['\\[', '\\]']],
             processEscapes: true,
             macros: {
                 Z: '\\mathbb{Z}',
@@ -168,14 +170,14 @@ body {
     font-size: 15px;
     text-align: left !important;
 }
-.module-content h1, 
-.module-content h2, 
-.module-content h3, 
-.module-content h4, 
-.module-content p, 
-.module-content ul, 
-.module-content ol, 
-.module-content li, 
+.module-content h1,
+.module-content h2,
+.module-content h3,
+.module-content h4,
+.module-content p,
+.module-content ul,
+.module-content ol,
+.module-content li,
 .module-content table {
     text-align: left !important;
 }
@@ -626,11 +628,11 @@ body {
             </a>
             <div class="nav-links">
                 <a href="index.html" class="nav-link"><span class="icon">🏠</span> All Subjects</a>
-                
+
                 <div class="nav-dropdown">
-                    <button class="nav-dropdown-btn active" style="color: #a78bfa;"><span class="icon">📐</span> Mathematics (29) ▾</button>
+                    <button class="nav-dropdown-btn active" style="color: #a78bfa;"><span class="icon">📐</span> Mathematics (31) ▾</button>
                     <div class="nav-dropdown-menu">
-                        <a href="maths.html" class="nav-dropdown-header" style="background: linear-gradient(135deg, #7c3aed, #4c1d95); color: #fff;">📋 Mathematics Syllabus Hub (All 29)</a>
+                        <a href="maths.html" class="nav-dropdown-header" style="background: linear-gradient(135deg, #7c3aed, #4c1d95); color: #fff;">📋 Mathematics Syllabus Hub (All 31)</a>
                         <div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #7c3aed; padding: 4px 14px; text-transform: uppercase; background: rgba(124, 58, 237, 0.08);">Unit I: Divisibility & Base Expansions</div>
 <a href="maths-module-1.html">Module 1: Divisibility and the Division Algorithm</a>
 <a href="maths-module-2.html">Module 2: Modular Arithmetic and Congruences</a>
@@ -661,10 +663,13 @@ body {
 <a href="maths-module-24.html">Module 24: Permutation & Transposition Ciphers</a>
 <a href="maths-module-25.html">Module 25: Mathematical Cryptosystems & Attack Models</a>
 <div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #7c3aed; padding: 4px 14px; text-transform: uppercase; background: rgba(124, 58, 237, 0.08);">Unit V: Public Key Cryptography & Modern Protocols</div>
-<a href="maths-module-26.html">Module 26: Foundations of Public Key Cryptography & Fast Modular Exponentiation</a>
-<a href="maths-module-27.html">Module 27: Diffie-Hellman Key Exchange & Discrete Logarithm Problem</a>
-<a href="maths-module-28.html">Module 28: The RSA Cryptosystem: Key Generation, Encryption & Decryption</a>
-<a href="maths-module-29.html">Module 29: The ElGamal Cryptosystem & Comprehensive Unit V Exam Mastery</a>
+<a href="maths-module-26.html">Module 26: Public Key Cryptography &amp; Diffie–Hellman</a>
+<a href="maths-module-27.html">Module 27: RSA Cryptosystem</a>
+<a href="maths-module-28.html">Module 28: ElGamal Cryptosystem</a>
+<div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #7c3aed; padding: 4px 14px; text-transform: uppercase; background: rgba(124, 58, 237, 0.08);">Unit VI: Cryptographic Protocols</div>
+<a href="maths-module-29.html">Module 29: Hash Functions, Data Integrity &amp; Security</a>
+<a href="maths-module-30.html">Module 30: Message Authentication Codes (MAC)</a>
+<a href="maths-module-31.html">Module 31: Digital Signatures &amp; Security Requirements</a>
                     </div>
                 </div>
 
@@ -719,21 +724,21 @@ body {
             </div>
         </div>
     </header>
-    
+
 
 <div class="page-container">
 
     <!-- Math Banner Header -->
     <div class="math-banner">
-        <div class="math-badge">📐 Unit V: Public Key Cryptography & Modern Protocols &bull; Module 26 of 29</div>
-        <h1 class="math-banner-title">Foundations of Public Key Cryptography & Fast Modular Exponentiation</h1>
-        <div style="font-size: 13.5px; opacity: 0.9; margin-top: 6px;">Rigorous lecture notes, theorems, proofs, worked calculation steps &amp; self-grading quiz</div>
+        <div class="math-badge">Unit V · Public Key Cryptography · Module 26 of 31</div>
+        <h1 class="math-banner-title">Public Key Cryptography &amp; Diffie–Hellman</h1>
+        <div style="font-size: 13.5px; opacity: 0.9; margin-top: 6px;">Worked examples, interactive calculator, and practice MCQs</div>
     </div>
 
     <!-- Collapsible Course Navigation Panel -->
     <div class="nav-toggle">
         <button type="button" class="nav-toggle-btn" onclick="toggleNavPanel()">
-            <span>📚 Course Syllabus Navigator (Modules 01 &ndash; 29)</span>
+            <span>📚 Course Syllabus Navigator (Modules 01 &ndash; 31)</span>
             <span>▾ Toggle Menu</span>
         </button>
         <div id="navPanel" class="nav-panel">
@@ -766,795 +771,435 @@ body {
 <a class="nav-item" href="maths-module-23.html">23. Hill Cipher & Matrix Cryptography</a>
 <a class="nav-item" href="maths-module-24.html">24. Permutation & Transposition Ciphers</a>
 <a class="nav-item" href="maths-module-25.html">25. Mathematical Cryptosystems & Attack Models</a>
-<div style="font-size: 11px; font-weight: 800; color: #7c3aed; text-transform: uppercase; margin: 10px 0 4px; padding-left: 6px; letter-spacing: 0.5px; break-inside: avoid;">Unit V (Mods 26–29)</div>
-<span class="nav-item current">26. Foundations of Public Key Cryptography & Fast Modular Exponentiation</span>
-<a class="nav-item" href="maths-module-27.html">27. Diffie-Hellman Key Exchange & Discrete Logarithm Problem</a>
-<a class="nav-item" href="maths-module-28.html">28. The RSA Cryptosystem: Key Generation, Encryption & Decryption</a>
-<a class="nav-item" href="maths-module-29.html">29. The ElGamal Cryptosystem & Comprehensive Unit V Exam Mastery</a>
+<div style="font-size: 11px; font-weight: 800; color: #7c3aed; text-transform: uppercase; margin: 10px 0 4px; padding-left: 6px; letter-spacing: 0.5px; break-inside: avoid;">Unit V (Mods 26–28)</div>
+<span class="nav-item current" aria-current="page">26. Public Key Cryptography &amp; Diffie–Hellman</span>
+<a class="nav-item" href="maths-module-27.html">27. RSA Cryptosystem</a>
+<a class="nav-item" href="maths-module-28.html">28. ElGamal Cryptosystem</a>
+<div style="font-size: 11px; font-weight: 800; color: #7c3aed; text-transform: uppercase; margin: 10px 0 4px; padding-left: 6px; letter-spacing: 0.5px; break-inside: avoid;">Unit VI (Mods 29–31)</div>
+<a class="nav-item" href="maths-module-29.html">29. Hash Functions, Data Integrity &amp; Security</a>
+<a class="nav-item" href="maths-module-30.html">30. Message Authentication Codes (MAC)</a>
+<a class="nav-item" href="maths-module-31.html">31. Digital Signatures &amp; Security Requirements</a>
         </div>
     </div>
 
-    <!-- Core Module Academic Content -->
-    <div class="module-content">
-<p>You are absolutely right to ask for more detail. For a 10-mark exam, you need to see the <strong>exact mathematical definitions, proofs, and step-by-step logic</strong>, not just summaries.</p>
-<p>Let’s restart <strong>Module 1</strong> from the ground up, treating it like a proper university lecture. Grab a pen and paper; we are going to derive everything.</p>
-<hr />
-<h1>📘 MODULE 1 (Detailed): Foundations of Public Key Cryptography</h1>
-<h2>1. The Problem with Classical Cryptography (Why Public Key?)</h2>
-<p>In Unit IV, you studied <strong>Private Key Cryptography</strong> (like the Shift or Affine cipher).</p>
+    <article class="module-content">
+<details class="crypto-toc"><summary>On this page</summary><ul><li><a href="#section-1"><strong>1. Public Key Cryptography</strong></a></li><li><a href="#section-2"><strong>2. Symmetric vs Asymmetric Cryptography</strong></a></li><li><a href="#section-3"><strong>3. Diffie–Hellman Key Exchange</strong></a></li><li><a href="#section-4"><strong>4. Primitive Root</strong></a></li><li><a href="#section-5"><strong>5. Diffie–Hellman Algorithm and Formulas</strong></a></li><li><a href="#section-6"><strong>6. Solved Numerical — Rosen Textbook</strong></a></li><li><a href="#section-7"><strong>7. Numerical Shortcut for MCQs</strong></a></li><li><a href="#section-8"><strong>8. Security of Diffie–Hellman</strong></a></li><li><a href="#section-9"><strong>9. Important MCQ facts</strong></a></li><li><a href="#section-10"><strong>10. Practice MCQ Test</strong></a></li><li><a href="#section-11"><strong>11. Last-minute revision sheet</strong></a></li></ul></details>
+<p>Unit V · Module 1 of 6 · MCQ-oriented notes</p>
+<h2 class="crypto-section" id="section-1"><strong>1. Public Key Cryptography</strong></h2>
+<p>Public key cryptography, also known as <strong>asymmetric cryptography</strong>, uses two mathematically related keys.</p>
 <ul>
-<li><strong>The Rule:</strong> The encryption key and decryption key are mathematically linked. If you know <span class="math-inline">\(k\)</span>, you can easily find <span class="math-inline">\(k^{-1}\)</span>.</li>
-<li><strong>The Flaw:</strong> If Alice wants to send a secret to Bob, she needs the key. But to get the key to Bob securely, she must send it over a channel. If a hacker intercepts the key, the entire system is broken.</li>
+<li><strong>Public key:</strong> Available to everyone.</li>
+<li><strong>Private key:</strong> Kept secret by its owner.</li>
 </ul>
-<p><strong>The Public Key Solution (Diffie &amp; Hellman, 1976):</strong>
-What if the encryption key and decryption key are <strong>different</strong>? </p>
+<p>For public key encryption, the sender encrypts the message using the receiver's public key, and the receiver decrypts it using their private key.</p>
+<figure class="reference-figure crypto-diagram" tabindex="0">
+    <svg viewBox="0 0 800 344" role="img" aria-labelledby="crypto-pk-title">
+        <title id="crypto-pk-title">Alice encrypts with Bob’s public key and Bob decrypts with his private key</title>
+        <rect x="22" y="18" width="340" height="67" rx="12" class="reference-box "/><text x="192.0" y="58.5" text-anchor="middle" class="reference-heading ">Alice (Sender)</text><rect x="438" y="18" width="340" height="67" rx="12" class="reference-box "/><text x="608.0" y="58.5" text-anchor="middle" class="reference-heading ">Bob (Receiver)</text><polyline class="reference-line " points="192,85 192,126"/><polyline class="reference-line " points="608,85 608,126"/><rect x="22" y="126" width="340" height="95" rx="12" class="reference-box tone-blue"/><text x="192.0" y="167.5" text-anchor="middle" class="reference-heading ">Encrypt using</text><text x="192.0" y="193.5" text-anchor="middle" class="reference-label ">Bob’s public key</text><rect x="438" y="126" width="340" height="95" rx="12" class="reference-box tone-green"/><text x="608.0" y="167.5" text-anchor="middle" class="reference-heading ">Decrypt using</text><text x="608.0" y="193.5" text-anchor="middle" class="reference-label ">Bob’s private key</text><polyline class="reference-line " points="192,221 192,275 608,275 608,221"/><polyline class="reference-line " points="601.0,233.0 608,221 615.0,233.0"/><text x="400" y="308" text-anchor="middle" class="reference-label ">Ciphertext transmitted</text>
+    </svg>
+</figure>
+<p>Mathematically,</p>
+<div class="math-display">\[C=E_{K_{pub}}(M)\]</div>
+<div class="math-display">\[M=D_{K_{priv}}(C)\]</div>
+<p>Where \(M\) is the plaintext and \(C\) is the ciphertext.</p>
+<h2 class="crypto-section" id="section-2"><strong>2. Symmetric vs Asymmetric Cryptography</strong></h2>
+<div class="crypto-table"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Symmetric</th>
+<th>Asymmetric</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Number of keys</td>
+<td>One shared secret key</td>
+<td>Two related keys</td>
+</tr>
+<tr>
+<td>Encryption key</td>
+<td>Secret</td>
+<td>Public</td>
+</tr>
+<tr>
+<td>Decryption key</td>
+<td>Secret</td>
+<td>Private</td>
+</tr>
+<tr>
+<td>Speed</td>
+<td>Generally faster</td>
+<td>Generally slower</td>
+</tr>
+<tr>
+<td>Key distribution</td>
+<td>Requires secure sharing</td>
+<td>Public key can be distributed openly</td>
+</tr>
+<tr>
+<td>Examples</td>
+<td>AES, DES</td>
+<td>RSA, ElGamal</td>
+</tr>
+</tbody>
+</table></div>
+<p>For \(n\) users, assuming each pair needs its own symmetric key:</p>
+<div class="math-display">\[\boxed{\text{Symmetric keys}=\frac{n(n-1)}{2}}\]</div>
+<p>If each user has one asymmetric key pair:</p>
+<div class="math-display">\[\boxed{\text{Asymmetric keys}=2n}\]</div>
+<p><strong>Example:</strong> For 10 users:</p>
+<div class="math-display">\[\text{Symmetric keys}=\frac{10(9)}2=45\]</div>
+<div class="math-display">\[\text{Asymmetric keys}=2(10)=20\]</div>
+<p>These key-count formulas are supplementary MCQ shortcuts.</p>
+<h2 class="crypto-section" id="section-3"><strong>3. Diffie–Hellman Key Exchange</strong></h2>
+<p>Diffie–Hellman is a cryptographic protocol that allows two parties to establish a common secret key over an insecure communication channel.</p>
+<div class="crypto-table"><table>
+<thead>
+<tr>
+<th>Important fact</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Introduced publicly</td>
+<td>1976</td>
+</tr>
+<tr>
+<td>Developers</td>
+<td>Whitfield Diffie and Martin Hellman</td>
+</tr>
+<tr>
+<td>Purpose</td>
+<td>Shared secret key establishment</td>
+</tr>
+<tr>
+<td>Mathematical foundation</td>
+<td>Modular exponentiation</td>
+</tr>
+<tr>
+<td>Underlying hard problem</td>
+<td>Discrete logarithm problem</td>
+</tr>
+<tr>
+<td>Direct message encryption</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Shared key transmitted directly</td>
+<td>No</td>
+</tr>
+</tbody>
+</table></div>
+<p>Diffie–Hellman establishes a secret key that can subsequently be used with a symmetric cryptosystem.</p>
+<p>The textbook explains this protocol in Section 4.6, pages 302–303. </p>
+<p><span class="ref-pill">U123456 MTH381 TB(Ch4 Rosen)(1).pdf</span></p>
+<h2 class="crypto-section" id="section-4"><strong>4. Primitive Root</strong></h2>
+<p>An integer \(g\) is a primitive root modulo a prime \(p\) if its successive powers generate all nonzero residues modulo \(p\).</p>
+<h3><strong>Example: Is 3 a primitive root of 7?</strong></h3>
+<div class="crypto-table"><table>
+<thead>
+<tr>
+<th>Power</th>
+<th>Modulo 7</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>\(3^1\)</td>
+<td>3</td>
+</tr>
+<tr>
+<td>\(3^2\)</td>
+<td>2</td>
+</tr>
+<tr>
+<td>\(3^3\)</td>
+<td>6</td>
+</tr>
+<tr>
+<td>\(3^4\)</td>
+<td>4</td>
+</tr>
+<tr>
+<td>\(3^5\)</td>
+<td>5</td>
+</tr>
+<tr>
+<td>\(3^6\)</td>
+<td>1</td>
+</tr>
+</tbody>
+</table></div>
+<p>All numbers from 1 to 6 appear exactly once.</p>
+<div class="math-display">\[\boxed{3\text{ is a primitive root of }7}\]</div>
+<h3><strong>Important mathematical shortcuts</strong></h3>
+<p>For a prime \(p\):</p>
 <ul>
-<li>Everyone has a <strong>Public Key (<span class="math-inline">\(E\)</span>)</strong>. You can shout it to the world.</li>
-<li>Everyone has a <strong>Private Key (<span class="math-inline">\(D\)</span>)</strong>. You keep it locked in a safe.</li>
-<li>Anyone can use your Public Key to encrypt a message, but <strong>only you</strong> can use your Private Key to decrypt it.</li>
+<li>Order of a primitive root = \(p-1\).</li>
+<li>Number of primitive roots = \(\phi(p-1)\).</li>
+<li>The first positive exponent giving remainder 1 must be \(p-1\).</li>
 </ul>
-<p>Mathematically, this requires a <strong>Trapdoor One-Way Function</strong>:</p>
+<p><strong>Example:</strong> Number of primitive roots of 23:</p>
+<div class="math-display">\[\phi(23-1)=\phi(22)\]</div>
+<div class="math-display">\[=22\left(1-\frac12\right)\left(1-\frac1{11}\right)\]</div>
+<div class="math-display">\[\boxed{10}\]</div>
+<p>These primitive-root counting facts are supplementary mathematical shortcuts.</p>
+<h2 class="crypto-section" id="section-5"><strong>5. Diffie–Hellman Algorithm and Formulas</strong></h2>
+<h3><strong>Step 1: Select public parameters</strong></h3>
+<p>Both Alice and Bob agree upon:</p>
 <ul>
-<li><span class="math-inline">\(f(x) = y\)</span> is easy to compute.</li>
-<li><span class="math-inline">\(f^{-1}(y) = x\)</span> is practically impossible to compute... <strong>UNLESS</strong> you have a secret piece of information (the trapdoor).</li>
+<li>\(p\): Prime number.</li>
+<li>\(g\): Primitive root modulo \(p\).</li>
 </ul>
-<hr />
-<h2>2. The Number Theory Tools (The Engine of Unit V)</h2>
-
-    <div class="math-diagram-box">
-        <h4 class="math-diagram-title">One-Way Trapdoor Functions &amp; Fast Modular Exponentiation</h4>
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0;">
-            <div style="padding: 14px; background: rgba(124, 58, 237, 0.06); border-radius: 8px; border: 1px solid rgba(124, 58, 237, 0.2);">
-                <div style="font-weight: 700; color: #7c3aed; margin-bottom: 6px;">🚪 The Trapdoor Mechanism</div>
-                <div style="font-size: 13px; line-height: 1.6; color: var(--text-body);">
-                    <strong>Easy:</strong> Computing \(y = f(x)\) in polynomial time \(O(\log^3 n)\).<br>
-                    <strong>Hard:</strong> Finding \(x\) given \(y\) without special knowledge (infeasible).<br>
-                    <strong>Trapdoor:</strong> With private key \(K_{priv}\), inverting \(x = f^{-1}(y)\) becomes computationally easy.
-                </div>
-            </div>
-            <div style="padding: 14px; background: rgba(245, 158, 11, 0.06); border-radius: 8px; border: 1px solid rgba(245, 158, 11, 0.2);">
-                <div style="font-weight: 700; color: #d97706; margin-bottom: 6px;">⚡ Fast Repeated Squaring</div>
-                <div style="font-size: 13px; line-height: 1.6; color: var(--text-body);">
-                    To calculate \(a^b \bmod n\):<br>
-                    Convert exponent \(b\) into binary: \(b = \sum b_i 2^i\).<br>
-                    Square intermediate results at each step and multiply by \(a\) only when bit \(b_i = 1\).<br>
-                    Reduces \(O(b)\) naive multiplications to \(O(\log b)\)!
-                </div>
-            </div>
-        </div>
-    </div>
-    
-<p>To understand RSA and ElGamal (Modules 3 and 4), you must be a master of these four mathematical tools.</p>
-
-    <div class="math-diagram-box">
-        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; flex-wrap: wrap; gap: 8px;">
-            <h4 class="math-diagram-title" style="margin: 0;">Tool 1 &amp; 2: Extended Euclidean Algorithm &amp; Modular Inverse Engine</h4>
-            <span class="callout-badge" style="background: rgba(124, 58, 237, 0.12); color: #7c3aed; font-weight: 700; padding: 4px 10px; border-radius: 6px; font-size: 11px;">GUARANTEED EXAM TOPIC</span>
-        </div>
-        <p style="font-size: 13.5px; color: var(--text-secondary); margin: 0 0 16px;">
-            The mathematical heart of RSA key derivation: Computing \(\gcd(a, b)\), expressing it as a linear combination \(ax + by = \gcd(a, b)\) (B&eacute;zout's Identity), and deriving the modular multiplicative inverse \(a^{-1} \pmod m\).
-        </p>
-
-        <!-- Tool 1: Euclidean & Bezout -->
-        <div style="background: rgba(124, 58, 237, 0.04); border: 1.5px solid rgba(124, 58, 237, 0.25); border-radius: 10px; padding: 18px; margin-bottom: 20px;">
-            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 10px;">
-                <span style="background: #7c3aed; color: #fff; width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px;">1</span>
-                <strong style="color: #7c3aed; font-size: 15px;">Worked Exam Example: Find \(\gcd(26, 7)\) and Express as \(26x + 7y\)</strong>
-            </div>
-
-            <div style="display: grid; grid-template-columns: 1fr 1.15fr; gap: 18px; margin-top: 14px;">
-                <!-- Forward Division Table -->
-                <div style="background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 8px; padding: 14px;">
-                    <div style="font-weight: 700; color: var(--text-heading); font-size: 13.5px; margin-bottom: 10px; display: flex; align-items: center; gap: 6px;">
-                        <span>&darr;</span> Step 1: Forward Euclidean Divisions
-                    </div>
-                    <table style="width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left;">
-                        <thead>
-                            <tr style="border-bottom: 1px solid var(--border-color); color: var(--text-secondary);">
-                                <th style="padding: 6px 8px;">Step</th>
-                                <th style="padding: 6px 8px;">Division Equation</th>
-                                <th style="padding: 6px 8px;">Remainder</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr style="border-bottom: 1px solid rgba(124,58,237,0.08);">
-                                <td style="padding: 8px;"><strong>Div 1</strong></td>
-                                <td style="padding: 8px;">\(26 = 3 	imes 7 + 5\)</td>
-                                <td style="padding: 8px; color: #7c3aed; font-weight: 700;">\(r_1 = 5\)</td>
-                            </tr>
-                            <tr style="border-bottom: 1px solid rgba(124,58,237,0.08);">
-                                <td style="padding: 8px;"><strong>Div 2</strong></td>
-                                <td style="padding: 8px;">\(7 = 1 	imes 5 + 2\)</td>
-                                <td style="padding: 8px; color: #7c3aed; font-weight: 700;">\(r_2 = 2\)</td>
-                            </tr>
-                            <tr style="border-bottom: 1px solid rgba(124,58,237,0.08);">
-                                <td style="padding: 8px;"><strong>Div 3</strong></td>
-                                <td style="padding: 8px;">\(5 = 2 	imes 2 + 1\)</td>
-                                <td style="padding: 8px; color: #059669; font-weight: 800;">\(r_3 = 1\) (GCD)</td>
-                            </tr>
-                            <tr>
-                                <td style="padding: 8px;"><strong>Div 4</strong></td>
-                                <td style="padding: 8px;">\(2 = 2 	imes 1 + 0\)</td>
-                                <td style="padding: 8px; color: var(--text-secondary);">\(r_4 = 0\) (Stop)</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                    <div style="margin-top: 10px; padding: 6px 10px; background: rgba(16, 185, 129, 0.1); border-radius: 6px; font-size: 12px; color: #059669; font-weight: 700;">
-                        &check; Last non-zero remainder is 1 &rarr; \(\gcd(26, 7) = 1\) (Coprime).
-                    </div>
-                </div>
-
-                <!-- Backward Substitution Card -->
-                <div style="background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 8px; padding: 14px;">
-                    <div style="font-weight: 700; color: var(--text-heading); font-size: 13.5px; margin-bottom: 10px; display: flex; align-items: center; gap: 6px;">
-                        <span>&uarr;</span> Step 2: Backward Substitution (B&eacute;zout Form)
-                    </div>
-                    <div style="display: flex; flex-direction: column; gap: 8px; font-size: 12.5px;">
-                        <div style="padding: 7px 10px; background: rgba(124, 58, 237, 0.05); border-left: 3px solid #7c3aed; border-radius: 4px;">
-                            <strong>Isolate GCD (1) from Div 3:</strong><br>
-                            \(1 = 5 - 2 	imes 2\)
-                        </div>
-                        <div style="padding: 7px 10px; background: rgba(124, 58, 237, 0.05); border-left: 3px solid #7c3aed; border-radius: 4px;">
-                            <strong>Substitute \(2 = 7 - 1 	imes 5\) from Div 2:</strong><br>
-                            \(1 = 5 - 2 	imes (7 - 1 	imes 5) = 3 	imes 5 - 2 	imes 7\)
-                        </div>
-                        <div style="padding: 7px 10px; background: rgba(124, 58, 237, 0.05); border-left: 3px solid #7c3aed; border-radius: 4px;">
-                            <strong>Substitute \(5 = 26 - 3 	imes 7\) from Div 1:</strong><br>
-                            \(1 = 3 	imes (26 - 3 	imes 7) - 2 	imes 7 = 3 	imes 26 - 11 	imes 7\)
-                        </div>
-                    </div>
-                    <div style="margin-top: 10px; padding: 8px 12px; background: rgba(124, 58, 237, 0.1); border-radius: 6px; font-size: 13px; color: #7c3aed; font-weight: 800; text-align: center;">
-                        B&eacute;zout Form: \(26(3) + 7(-11) = 1\) &bull; \(x = 3, \; y = -11\)
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Tool 2: Modular Inverse Engine -->
-        <div style="background: rgba(16, 185, 129, 0.04); border: 1.5px solid rgba(16, 185, 129, 0.25); border-radius: 10px; padding: 18px;">
-            <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;">
-                <div style="display: flex; align-items: center; gap: 8px;">
-                    <span style="background: #059669; color: #fff; width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px;">2</span>
-                    <strong style="color: #059669; font-size: 15px;">Tool 2: Deriving the Modular Multiplicative Inverse</strong>
-                </div>
-                <span style="font-size: 12px; font-weight: 700; color: #059669; background: rgba(16, 185, 129, 0.12); padding: 3px 8px; border-radius: 4px;">
-                    Rule: Inverse exists &hArr; \(\gcd(a, m) = 1\)
-                </span>
-            </div>
-
-            <p style="font-size: 13px; line-height: 1.6; margin: 0 0 12px; color: var(--text-body);">
-                The inverse of \(a \pmod m\) is an integer \(a^{-1}\) satisfying <strong>\(a \cdot a^{-1} \equiv 1 \pmod m\)</strong>. From B&eacute;zout's identity \(ax + my = 1\), reducing modulo \(m\) gives:
-                <br>
-                <span style="display: block; text-align: center; margin: 6px 0; font-weight: 700; color: #059669; font-size: 14px;">\(ax + my \equiv 1 \pmod m \implies ax + 0 \equiv 1 \pmod m \implies a \cdot x \equiv 1 \pmod m\)</span>
-                Therefore, <strong>the B&eacute;zout coefficient \(x\) is the modular multiplicative inverse of \(a \pmod m\)</strong>.
-            </p>
-
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
-                <div style="background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 8px; padding: 12px 14px; font-size: 12.5px;">
-                    <strong style="color: var(--text-heading);">Step 1: Extract Coefficient</strong><br>
-                    From our example: \(3 	imes 26 - 11 	imes 7 = 1\).<br>
-                    Modulo 26: \((-11 	imes 7) \equiv 1 \pmod{26}\).<br>
-                    Raw modular inverse of \(7 \pmod{26}\) is \(-11\).
-                </div>
-                <div style="background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 8px; padding: 12px 14px; font-size: 12.5px;">
-                    <strong style="color: var(--text-heading);">Step 2: Convert to Positive Standard Range</strong><br>
-                    Add modulus \(26\) to make it positive in range \(\{0, 1, \dots, 25\}\):<br>
-                    <span style="display: inline-block; margin-top: 4px; font-weight: 800; color: #059669; font-size: 13.5px;">\(-11 + 26 = 15 \pmod{26}\)</span><br>
-                    <span style="color: var(--text-secondary); font-size: 11.5px;">Check: \(7 	imes 15 = 105 = 4 	imes 26 + 1 \equiv 1 \pmod{26}\). Correct!</span>
-                </div>
-            </div>
-        </div>
-    </div>
-    
-<h3>Tool 3: Euler’s Totient Function, <span class="math-inline">\(\phi(n)\)</span></h3>
-<p><span class="math-inline">\(\phi(n)\)</span> is the count of integers from <span class="math-inline">\(1\)</span> to <span class="math-inline">\(n\)</span> that are relatively prime to <span class="math-inline">\(n\)</span> (i.e., <span class="math-inline">\(\gcd(k, n) = 1\)</span>).</p>
-<ul>
-<li>If <span class="math-inline">\(n\)</span> is prime (<span class="math-inline">\(p\)</span>), then all numbers from <span class="math-inline">\(1\)</span> to <span class="math-inline">\(p-1\)</span> are coprime to it. So, <span class="math-inline">\(\phi(p) = p - 1\)</span>.</li>
-<li>If <span class="math-inline">\(n = p \times q\)</span> (where <span class="math-inline">\(p\)</span> and <span class="math-inline">\(q\)</span> are distinct primes), we use the formula:</li>
-</ul>
-<div class="math-display">\[\phi(n) = \phi(p) \times \phi(q) = (p - 1)(q - 1)\]</div>
-<h3>Tool 4: Fermat’s Little Theorem &amp; Euler’s Theorem</h3>
-<p>These theorems are the reason RSA decryption actually works.</p>
-<ul>
-<li><strong>Fermat’s Little Theorem:</strong> If <span class="math-inline">\(p\)</span> is prime and <span class="math-inline">\(\gcd(a, p) = 1\)</span>, then:</li>
-</ul>
-<div class="math-display">\[a^{p-1} \equiv 1 \pmod p\]</div>
-<ul>
-<li><strong>Euler’s Theorem (Generalization):</strong> If <span class="math-inline">\(\gcd(a, n) = 1\)</span>, then:</li>
-</ul>
-<div class="math-display">\[a^{\phi(n)} \equiv 1 \pmod n\]</div>
-<hr />
-
-    <div class="math-diagram-box">
-        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; flex-wrap: wrap; gap: 8px;">
-            <h4 class="math-diagram-title" style="margin: 0;">Fast Modular Exponentiation: Step-by-Step Repeated Squaring Walkthrough</h4>
-            <span class="callout-badge" style="background: rgba(217, 119, 6, 0.12); color: #d97706; font-weight: 700; padding: 4px 10px; border-radius: 6px; font-size: 11px;">CRUCIAL EXAM TECHNIQUE</span>
-        </div>
-        <p style="font-size: 13.5px; color: var(--text-secondary); margin: 0 0 16px;">
-            Calculating large powers like \(a^b mod n\) by hand without a calculator: Decompose the exponent into binary powers of 2 and square modulo \(n\) successively.
-        </p>
-
-        <div style="background: rgba(245, 158, 11, 0.05); border: 1.5px solid rgba(245, 158, 11, 0.25); border-radius: 10px; padding: 18px;">
-            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px;">
-                <span style="background: #d97706; color: #fff; width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px;">&bull;</span>
-                <strong style="color: #d97706; font-size: 15px;">Worked Example: Calculate \(2^{13} mod 11\)</strong>
-            </div>
-
-            <div style="display: grid; grid-template-columns: 1fr 1.25fr; gap: 16px;">
-                <div style="background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 8px; padding: 14px;">
-                    <div style="font-weight: 700; color: var(--text-heading); font-size: 13px; margin-bottom: 8px;">1. Binary Exponent Decomposition</div>
-                    <div style="font-size: 13px; line-height: 1.7; color: var(--text-body);">
-                        Write exponent \(13\) as sum of powers of 2:<br>
-                        <span style="display: block; padding: 6px 10px; background: rgba(245, 158, 11, 0.1); border-radius: 6px; font-weight: 700; color: #d97706; text-align: center; margin: 6px 0;">
-                            \(13 = 8 + 4 + 1 = (1101)_2\)
-                        </span>
-                        Therefore, by exponent addition laws:<br>
-                        \(2^{13} = 2^8 \cdot 2^4 \cdot 2^1 \pmod{11}\)
-                    </div>
-                </div>
-
-                <div style="background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 8px; padding: 14px;">
-                    <div style="font-weight: 700; color: var(--text-heading); font-size: 13px; margin-bottom: 8px;">2. Successive Squaring Table (mod 11)</div>
-                    <table style="width: 100%; border-collapse: collapse; font-size: 12px;">
-                        <thead>
-                            <tr style="border-bottom: 1px solid var(--border-color); color: var(--text-secondary); text-align: left;">
-                                <th style="padding: 4px 6px;">Power</th>
-                                <th style="padding: 4px 6px;">Calculation</th>
-                                <th style="padding: 4px 6px;">Result (mod 11)</th>
-                                <th style="padding: 4px 6px;">Status</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr style="border-bottom: 1px solid rgba(245,158,11,0.1);">
-                                <td style="padding: 6px;">\(2^1\)</td>
-                                <td style="padding: 6px;">Base value</td>
-                                <td style="padding: 6px; font-weight: 700; color: #d97706;">\(2\)</td>
-                                <td style="padding: 6px;"><span style="background: rgba(16,185,129,0.12); color:#059669; padding:2px 6px; border-radius:4px; font-weight:700;">Included (bit=1)</span></td>
-                            </tr>
-                            <tr style="border-bottom: 1px solid rgba(245,158,11,0.1);">
-                                <td style="padding: 6px;">\(2^2\)</td>
-                                <td style="padding: 6px;">\(2^2 = 4\)</td>
-                                <td style="padding: 6px; font-weight: 700; color: var(--text-secondary);">\(4\)</td>
-                                <td style="padding: 6px;"><span style="color: var(--text-secondary); font-size:11px;">Skipped (bit=0)</span></td>
-                            </tr>
-                            <tr style="border-bottom: 1px solid rgba(245,158,11,0.1);">
-                                <td style="padding: 6px;">\(2^4\)</td>
-                                <td style="padding: 6px;">\(4^2 = 16 = 11 + 5\)</td>
-                                <td style="padding: 6px; font-weight: 700; color: #d97706;">\(5\)</td>
-                                <td style="padding: 6px;"><span style="background: rgba(16,185,129,0.12); color:#059669; padding:2px 6px; border-radius:4px; font-weight:700;">Included (bit=1)</span></td>
-                            </tr>
-                            <tr>
-                                <td style="padding: 6px;">\(2^8\)</td>
-                                <td style="padding: 6px;">\(5^2 = 25 = 2(11) + 3\)</td>
-                                <td style="padding: 6px; font-weight: 700; color: #d97706;">\(3\)</td>
-                                <td style="padding: 6px;"><span style="background: rgba(16,185,129,0.12); color:#059669; padding:2px 6px; border-radius:4px; font-weight:700;">Included (bit=1)</span></td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-
-            <!-- Final Product Assembly -->
-            <div style="margin-top: 14px; padding: 12px 16px; background: rgba(16, 185, 129, 0.08); border: 1px solid #10b981; border-radius: 8px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
-                <div style="font-size: 13.5px; color: var(--text-heading);">
-                    <strong>3. Multiply Included Powers:</strong> \(2^{13} = 2^8 \cdot 2^4 \cdot 2^1 \equiv 3 	imes 5 	imes 2 = 30 \equiv 8 \pmod{11}\)
-                </div>
-                <div style="background: #10b981; color: #fff; padding: 4px 14px; border-radius: 6px; font-weight: 800; font-size: 14px;">
-                    Answer: \(2^{13} \equiv 8 \pmod{11}\) &check;
-                </div>
-            </div>
-        </div>
-    </div>
-    
-
-    <div class="math-diagram-box">
-        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; flex-wrap: wrap; gap: 8px;">
-            <h4 class="math-diagram-title" style="margin: 0;">Exam-Style Questions (Step-by-Step &amp; Line-by-Line Solutions)</h4>
-            <span class="callout-badge" style="background: rgba(124, 58, 237, 0.12); color: #7c3aed; font-weight: 700; padding: 4px 10px; border-radius: 6px; font-size: 11px;">SOLVED IN DETAIL</span>
-        </div>
-        <p style="font-size: 13.5px; color: var(--text-secondary); margin: 0 0 16px;">
-            Every single step and mathematical equation is formatted line-by-line for effortless reading, maximum clarity, and instant exam recall.
-        </p>
-
-        <!-- Q1: MCQ 1 Mark -->
-        <div style="background: rgba(37, 99, 235, 0.04); border: 1.5px solid rgba(37, 99, 235, 0.25); border-radius: 10px; padding: 18px; margin-bottom: 18px;">
-            <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 8px;">
-                <strong style="color: #2563eb; font-size: 15px;">Q1. (MCQ &mdash; 1 Mark)</strong>
-                <span style="font-size: 11px; background: rgba(37, 99, 235, 0.12); color: #2563eb; padding: 3px 8px; border-radius: 4px; font-weight: 700;">Totient Calculation</span>
-            </div>
-            <p style="font-size: 13.5px; font-weight: 600; color: var(--text-heading); margin: 0 0 10px;">
-                If \(n = 77\), what is \(\phi(n)\)?
-            </p>
-            <div style="display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px;">
-                <div style="padding: 7px 12px; background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 6px; font-size: 13px;">
-                    <strong>A)</strong> 76
-                </div>
-                <div style="padding: 7px 12px; background: rgba(16, 185, 129, 0.08); border: 1.5px solid #10b981; border-radius: 6px; font-size: 13px; font-weight: 700; color: #059669;">
-                    <strong>B)</strong> 60 &check; (Correct Option)
-                </div>
-                <div style="padding: 7px 12px; background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 6px; font-size: 13px;">
-                    <strong>C)</strong> 70
-                </div>
-                <div style="padding: 7px 12px; background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 6px; font-size: 13px;">
-                    <strong>D)</strong> 66
-                </div>
-            </div>
-            <div style="padding: 10px 14px; background: rgba(16, 185, 129, 0.08); border-radius: 6px; font-size: 12.5px; line-height: 1.7; color: var(--text-body);">
-                <strong>Step-by-Step Derivation:</strong><br>
-                &bull; Step 1: Factor \(77\) into prime factors: \(77 = 7 	imes 11\)<br>
-                &bull; Step 2: Apply Euler's product formula for distinct primes: \(\phi(n) = (p-1)(q-1)\)<br>
-                &bull; Step 3: Compute: \(\phi(77) = (7-1)(11-1) = 6 	imes 10 = \mathbf{60}\)<br>
-                <span style="font-weight: 800; color: #059669;">&rArr; Answer: B</span>
-            </div>
-        </div>
-
-        <!-- Q2: Solving 5 Marks -->
-        <div style="background: rgba(124, 58, 237, 0.04); border: 1.5px solid rgba(124, 58, 237, 0.25); border-radius: 10px; padding: 18px; margin-bottom: 18px;">
-            <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 8px;">
-                <strong style="color: #7c3aed; font-size: 15px;">Q2. (Solving &mdash; 5 Marks)</strong>
-                <span style="font-size: 11px; background: rgba(124, 58, 237, 0.12); color: #7c3aed; padding: 3px 8px; border-radius: 4px; font-weight: 700;">Extended Euclidean Algorithm</span>
-            </div>
-            <p style="font-size: 13.5px; font-weight: 600; color: var(--text-heading); margin: 0 0 12px;">
-                Find the modular inverse of \(13 \pmod{42}\) using the Extended Euclidean Algorithm.
-            </p>
-            <div style="font-size: 13px; line-height: 1.7; color: var(--text-body);">
-                <div style="margin-bottom: 10px; padding: 10px 14px; background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 6px;">
-                    <strong style="color: #7c3aed;">Step 1: Forward Euclidean Divisions on 42 and 13:</strong><br>
-                    1. \(42 = 3 	imes 13 + 3\) &nbsp; &bull; &nbsp; (Remainder = 3)<br>
-                    2. \(13 = 4 	imes 3 + 1\) &nbsp; &bull; &nbsp; (Remainder = 1)<br>
-                    3. \(3 = 3 	imes 1 + 0\) &nbsp; &bull; &nbsp; (Remainder = 0 &rarr; \(\gcd(42, 13) = 1\), so inverse exists)
-                </div>
-                <div style="margin-bottom: 10px; padding: 10px 14px; background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 6px;">
-                    <strong style="color: #7c3aed;">Step 2: Backward Substitution (Isolate Remainder 1):</strong><br>
-                    &bull; From division 2: \(1 = 13 - 4 	imes 3\)<br>
-                    &bull; Substitute \(3 = 42 - 3 	imes 13\) from division 1:<br>
-                    &nbsp;&nbsp; \(1 = 13 - 4 	imes (42 - 3 	imes 13)\)<br>
-                    &nbsp;&nbsp; \(1 = 13 - 4 	imes 42 + 12 	imes 13\)<br>
-                    &nbsp;&nbsp; \(1 = 13 	imes 13 - 4 	imes 42\)
-                </div>
-                <div style="padding: 10px 14px; background: rgba(16, 185, 129, 0.08); border: 1px solid #10b981; border-radius: 6px;">
-                    <strong style="color: #059669;">Step 3: Read Coefficient Modulo 42:</strong><br>
-                    Reducing modulo 42 eliminates the multiple of 42:<br>
-                    \(13 	imes 13 \equiv 1 \pmod{42}\)<br>
-                    <span style="font-weight: 800; color: #059669; font-size: 13.5px;">&rArr; The modular inverse of \(13 \pmod{42}\) is \(\mathbf{13}\).</span><br>
-                    <span style="font-size: 12px; color: var(--text-secondary);">Check: \(13 	imes 13 = 169 = 4 	imes 42 + 1 \equiv 1 \pmod{42}\). (Exact match!)</span>
-                </div>
-            </div>
-        </div>
-
-        <!-- Q3: Solving 4 Marks -->
-        <div style="background: rgba(245, 158, 11, 0.04); border: 1.5px solid rgba(245, 158, 11, 0.25); border-radius: 10px; padding: 18px;">
-            <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 8px;">
-                <strong style="color: #d97706; font-size: 15px;">Q3. (Solving &mdash; 4 Marks)</strong>
-                <span style="font-size: 11px; background: rgba(245, 158, 11, 0.12); color: #d97706; padding: 3px 8px; border-radius: 4px; font-weight: 700;">FLT &amp; Exponentiation</span>
-            </div>
-            <p style="font-size: 13.5px; font-weight: 600; color: var(--text-heading); margin: 0 0 12px;">
-                Calculate \(3^{17} mod 5\) using Fermat's Little Theorem and modular exponentiation.
-            </p>
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; font-size: 12.5px;">
-                <div style="background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 8px; padding: 12px 14px; line-height: 1.7;">
-                    <strong style="color: #d97706;">Method 1: Fermat's Little Theorem (Fastest)</strong><br>
-                    &bull; Since \(p = 5\) is prime and \(\gcd(3, 5) = 1\):<br>
-                    &nbsp;&nbsp; \(3^{5-1} = 3^4 \equiv 1 \pmod 5\)<br>
-                    &bull; Decompose exponent \(17\): \(17 = 4 	imes 4 + 1\)<br>
-                    &bull; Substitute:<br>
-                    &nbsp;&nbsp; \(3^{17} = (3^4)^4 	imes 3^1 \equiv 1^4 	imes 3 \equiv \mathbf{3} \pmod 5\)
-                </div>
-                <div style="background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 8px; padding: 12px 14px; line-height: 1.7;">
-                    <strong style="color: #d97706;">Method 2: Binary Exponentiation (Step-by-Step)</strong><br>
-                    &bull; Binary for 17: \(17 = 16 + 1\)<br>
-                    &bull; \(3^1 = 3\)<br>
-                    &bull; \(3^2 = 9 \equiv 4 \equiv -1 \pmod 5\)<br>
-                    &bull; \(3^4 = (-1)^2 = 1\)<br>
-                    &bull; \(3^8 = 1^2 = 1\)<br>
-                    &bull; \(3^{16} = 1^2 = 1\)<br>
-                    &bull; Product: \(3^{17} = 3^{16} \cdot 3^1 = 1 \cdot 3 = \mathbf{3} \pmod 5\)
-                </div>
-            </div>
-            <div style="margin-top: 12px; padding: 8px 12px; background: rgba(16, 185, 129, 0.1); border-radius: 6px; font-weight: 800; color: #059669; text-align: center; font-size: 13.5px;">
-                &rArr; Final Answer: \(3^{17} \equiv 3 \pmod 5\) &check;
-            </div>
-        </div>
-    </div>
-    
-<hr />
-<h3>🎯 Module 1 Checklist (What you must know for the exam):</h3>
-<ol>
-<li><strong>Explain the difference</strong> between private and public key cryptography.</li>
-<li><strong>Calculate <span class="math-inline">\(\phi(n)\)</span></strong> quickly for any product of two primes.</li>
-<li><strong>Find modular inverses</strong> using the Extended Euclidean Algorithm (This is a guaranteed question in RSA).</li>
-<li><strong>Reduce large exponents</strong> using Fermat's Little Theorem or binary exponentiation.</li>
-</ol>
-<p>Take your time to practice the Extended Euclidean Algorithm; if you master it here, RSA will be a breeze.</p>
-<p>When you are ready to learn the Diffie-Hellman Key Exchange, just say <strong>"next"</strong>!</p>
-
-    <div class="quiz-section-wrap" id="moduleQuizContainer_26">
-        <div class="quiz-card-container">
-            <div class="quiz-header">
-                <div>
-                    <div class="quiz-badge">🧠 Interactive Knowledge Check &bull; Module 26</div>
-                    <h3 class="quiz-title">Self-Grading Multiple Choice Examination</h3>
-                    <p class="quiz-subtitle">Attempt all 8 questions to test your mathematical comprehension and exam readiness. Solutions and step-by-step logic unlock instantly.</p>
-                </div>
-                <div class="quiz-score-badge" id="quizScoreBadge_26" style="display: none;">
-                    <span id="quizScoreVal_26">0</span>/8 &bull; <span id="quizScorePct_26">0%</span>
-                </div>
-            </div>
-
-            <div class="quiz-body">
-                
-        <div class="q-block" id="q_block_26_1" data-corr="1">
-            <div class="q-title"><span class="q-num">1.</span> <span>What mathematical construct forms the foundational requirement for public key cryptography?</span></div>
-            <div class="q-options">
-                
-            <label class="q-opt" id="q_26_1_opt_0">
-                <input type="radio" name="math_q_26_1" value="0">
-                <span><strong>A.</strong> Symmetric permutation tables</span>
-            </label>
-            
-
-            <label class="q-opt" id="q_26_1_opt_1">
-                <input type="radio" name="math_q_26_1" value="1">
-                <span><strong>B.</strong> Trapdoor one-way functions</span>
-            </label>
-            
-
-            <label class="q-opt" id="q_26_1_opt_2">
-                <input type="radio" name="math_q_26_1" value="2">
-                <span><strong>C.</strong> Linear congruential generators</span>
-            </label>
-            
-
-            <label class="q-opt" id="q_26_1_opt_3">
-                <input type="radio" name="math_q_26_1" value="3">
-                <span><strong>D.</strong> Direct substitution tables</span>
-            </label>
-            
-            </div>
-            <div class="q-explanation" id="q_expl_26_1">
-                <strong>Mathematical Explanation:</strong> Public key cryptography is founded upon one-way trapdoor functions that are computationally easy to evaluate forward but infeasible to invert without the secret trapdoor.
-            </div>
-        </div>
-        
-
-        <div class="q-block" id="q_block_26_2" data-corr="1">
-            <div class="q-title"><span class="q-num">2.</span> <span>What is the time complexity of naive modular exponentiation a^b mod n compared to repeated squaring?</span></div>
-            <div class="q-options">
-                
-            <label class="q-opt" id="q_26_2_opt_0">
-                <input type="radio" name="math_q_26_2" value="0">
-                <span><strong>A.</strong> O(log b) vs O(b)</span>
-            </label>
-            
-
-            <label class="q-opt" id="q_26_2_opt_1">
-                <input type="radio" name="math_q_26_2" value="1">
-                <span><strong>B.</strong> O(b) vs O(log b)</span>
-            </label>
-            
-
-            <label class="q-opt" id="q_26_2_opt_2">
-                <input type="radio" name="math_q_26_2" value="2">
-                <span><strong>C.</strong> O(n) vs O(log n)</span>
-            </label>
-            
-
-            <label class="q-opt" id="q_26_2_opt_3">
-                <input type="radio" name="math_q_26_2" value="3">
-                <span><strong>D.</strong> O(b²) vs O(b)</span>
-            </label>
-            
-            </div>
-            <div class="q-explanation" id="q_expl_26_2">
-                <strong>Mathematical Explanation:</strong> Fast modular exponentiation (repeated squaring) evaluates a^b mod n in O(log b) multiplications, whereas naive multiplication requires O(b).
-            </div>
-        </div>
-        
-
-        <div class="q-block" id="q_block_26_3" data-corr="0">
-            <div class="q-title"><span class="q-num">3.</span> <span>For any prime integer p, what is Euler's totient function φ(p)?</span></div>
-            <div class="q-options">
-                
-            <label class="q-opt" id="q_26_3_opt_0">
-                <input type="radio" name="math_q_26_3" value="0">
-                <span><strong>A.</strong> p − 1</span>
-            </label>
-            
-
-            <label class="q-opt" id="q_26_3_opt_1">
-                <input type="radio" name="math_q_26_3" value="1">
-                <span><strong>B.</strong> p + 1</span>
-            </label>
-            
-
-            <label class="q-opt" id="q_26_3_opt_2">
-                <input type="radio" name="math_q_26_3" value="2">
-                <span><strong>C.</strong> p / 2</span>
-            </label>
-            
-
-            <label class="q-opt" id="q_26_3_opt_3">
-                <input type="radio" name="math_q_26_3" value="3">
-                <span><strong>D.</strong> 2^p − 1</span>
-            </label>
-            
-            </div>
-            <div class="q-explanation" id="q_expl_26_3">
-                <strong>Mathematical Explanation:</strong> For any prime p, Euler's totient function is φ(p) = p - 1.
-            </div>
-        </div>
-        
-
-        <div class="q-block" id="q_block_26_4" data-corr="2">
-            <div class="q-title"><span class="q-num">4.</span> <span>If p = 5 and q = 11 are distinct primes, what is φ(pq)?</span></div>
-            <div class="q-options">
-                
-            <label class="q-opt" id="q_26_4_opt_0">
-                <input type="radio" name="math_q_26_4" value="0">
-                <span><strong>A.</strong> 55</span>
-            </label>
-            
-
-            <label class="q-opt" id="q_26_4_opt_1">
-                <input type="radio" name="math_q_26_4" value="1">
-                <span><strong>B.</strong> 50</span>
-            </label>
-            
-
-            <label class="q-opt" id="q_26_4_opt_2">
-                <input type="radio" name="math_q_26_4" value="2">
-                <span><strong>C.</strong> 40</span>
-            </label>
-            
-
-            <label class="q-opt" id="q_26_4_opt_3">
-                <input type="radio" name="math_q_26_4" value="3">
-                <span><strong>D.</strong> 44</span>
-            </label>
-            
-            </div>
-            <div class="q-explanation" id="q_expl_26_4">
-                <strong>Mathematical Explanation:</strong> Since 5 and 11 are prime, φ(55) = (5 - 1)(11 - 1) = 4 × 10 = 40.
-            </div>
-        </div>
-        
-
-        <div class="q-block" id="q_block_26_5" data-corr="0">
-            <div class="q-title"><span class="q-num">5.</span> <span>Under what condition does an integer a possess a modular multiplicative inverse modulo m?</span></div>
-            <div class="q-options">
-                
-            <label class="q-opt" id="q_26_5_opt_0">
-                <input type="radio" name="math_q_26_5" value="0">
-                <span><strong>A.</strong> gcd(a, m) = 1</span>
-            </label>
-            
-
-            <label class="q-opt" id="q_26_5_opt_1">
-                <input type="radio" name="math_q_26_5" value="1">
-                <span><strong>B.</strong> a is prime</span>
-            </label>
-            
-
-            <label class="q-opt" id="q_26_5_opt_2">
-                <input type="radio" name="math_q_26_5" value="2">
-                <span><strong>C.</strong> m divides a</span>
-            </label>
-            
-
-            <label class="q-opt" id="q_26_5_opt_3">
-                <input type="radio" name="math_q_26_5" value="3">
-                <span><strong>D.</strong> a > m</span>
-            </label>
-            
-            </div>
-            <div class="q-explanation" id="q_expl_26_5">
-                <strong>Mathematical Explanation:</strong> A modular multiplicative inverse of a modulo m exists if and only if gcd(a, m) = 1.
-            </div>
-        </div>
-        
-
-        <div class="q-block" id="q_block_26_6" data-corr="2">
-            <div class="q-title"><span class="q-num">6.</span> <span>What is the modular multiplicative inverse of 3 modulo 11?</span></div>
-            <div class="q-options">
-                
-            <label class="q-opt" id="q_26_6_opt_0">
-                <input type="radio" name="math_q_26_6" value="0">
-                <span><strong>A.</strong> 3</span>
-            </label>
-            
-
-            <label class="q-opt" id="q_26_6_opt_1">
-                <input type="radio" name="math_q_26_6" value="1">
-                <span><strong>B.</strong> 7</span>
-            </label>
-            
-
-            <label class="q-opt" id="q_26_6_opt_2">
-                <input type="radio" name="math_q_26_6" value="2">
-                <span><strong>C.</strong> 4</span>
-            </label>
-            
-
-            <label class="q-opt" id="q_26_6_opt_3">
-                <input type="radio" name="math_q_26_6" value="3">
-                <span><strong>D.</strong> 9</span>
-            </label>
-            
-            </div>
-            <div class="q-explanation" id="q_expl_26_6">
-                <strong>Mathematical Explanation:</strong> 3 × 4 = 12 ≡ 1 (mod 11), so the modular inverse of 3 modulo 11 is 4.
-            </div>
-        </div>
-        
-
-        <div class="q-block" id="q_block_26_7" data-corr="2">
-            <div class="q-title"><span class="q-num">7.</span> <span>Compute 3¹⁷ mod 5 using Fermat's Little Theorem.</span></div>
-            <div class="q-options">
-                
-            <label class="q-opt" id="q_26_7_opt_0">
-                <input type="radio" name="math_q_26_7" value="0">
-                <span><strong>A.</strong> 1</span>
-            </label>
-            
-
-            <label class="q-opt" id="q_26_7_opt_1">
-                <input type="radio" name="math_q_26_7" value="1">
-                <span><strong>B.</strong> 2</span>
-            </label>
-            
-
-            <label class="q-opt" id="q_26_7_opt_2">
-                <input type="radio" name="math_q_26_7" value="2">
-                <span><strong>C.</strong> 3</span>
-            </label>
-            
-
-            <label class="q-opt" id="q_26_7_opt_3">
-                <input type="radio" name="math_q_26_7" value="3">
-                <span><strong>D.</strong> 4</span>
-            </label>
-            
-            </div>
-            <div class="q-explanation" id="q_expl_26_7">
-                <strong>Mathematical Explanation:</strong> By Fermat's Little Theorem, 3⁴ ≡ 1 (mod 5). 3¹⁷ = (3⁴)⁴ · 3¹ ≡ 1⁴ · 3 ≡ 3 (mod 5).
-            </div>
-        </div>
-        
-
-        <div class="q-block" id="q_block_26_8" data-corr="1">
-            <div class="q-title"><span class="q-num">8.</span> <span>How many pairwise secret keys are required for n users in symmetric private-key cryptography?</span></div>
-            <div class="q-options">
-                
-            <label class="q-opt" id="q_26_8_opt_0">
-                <input type="radio" name="math_q_26_8" value="0">
-                <span><strong>A.</strong> n</span>
-            </label>
-            
-
-            <label class="q-opt" id="q_26_8_opt_1">
-                <input type="radio" name="math_q_26_8" value="1">
-                <span><strong>B.</strong> n(n − 1) / 2</span>
-            </label>
-            
-
-            <label class="q-opt" id="q_26_8_opt_2">
-                <input type="radio" name="math_q_26_8" value="2">
-                <span><strong>C.</strong> 2^n</span>
-            </label>
-            
-
-            <label class="q-opt" id="q_26_8_opt_3">
-                <input type="radio" name="math_q_26_8" value="3">
-                <span><strong>D.</strong> n!</span>
-            </label>
-            
-            </div>
-            <div class="q-explanation" id="q_expl_26_8">
-                <strong>Mathematical Explanation:</strong> For n users to communicate in symmetric pairs, n(n - 1)/2 shared keys are needed, creating an O(n²) key distribution bottleneck.
-            </div>
-        </div>
-        
-            </div>
-
-            <div class="quiz-actions">
-                <button type="button" class="btn-quiz-check" onclick="checkMathQuiz(26, 8)">✓ Check Answers &amp; View Solutions</button>
-                <button type="button" class="btn-quiz-reset" onclick="resetMathQuiz(26, 8)">↺ Reset Quiz</button>
-            </div>
-        </div>
-    </div>
-    
-
-        <div style="margin-top: 35px; padding: 20px 24px; background: rgba(124, 58, 237, 0.05); border: 1.5px solid rgba(124, 58, 237, 0.25); border-radius: 12px;">
-            <h4 style="margin: 0 0 6px 0; color: #7c3aed; font-size: 16px;">🚀 Ready for the Next Step?</h4>
-            <p style="margin: 0; font-size: 14px; color: var(--text-body);">
-                You have completed <strong>Module 26: Foundations of Public Key Cryptography & Fast Modular Exponentiation</strong>. Test your knowledge with the interactive quiz above, review key theorems, and proceed to <a href="maths-module-27.html" style="color: #7c3aed; font-weight: 700;">Module 27: Diffie-Hellman Key Exchange & Discrete Logarithm Problem &rarr;</a>
-            </p>
-        </div>
-        
-    </div>
-
-    <!-- Prev / Next Footer Navigation -->
-    <div class="prev-next">
+<h3><strong>Step 2: Select private keys</strong></h3>
+<p>Alice selects private key \(a\).</p>
+<p>Bob selects private key \(b\).</p>
+<h3><strong>Step 3: Calculate public keys</strong></h3>
+<p>Alice's public key:</p>
+<div class="math-display">\[\boxed{A=g^a\bmod p}\]</div>
+<p>Bob's public key:</p>
+<div class="math-display">\[\boxed{B=g^b\bmod p}\]</div>
+<h3><strong>Step 4: Exchange public keys</strong></h3>
+<figure class="reference-figure crypto-diagram" tabindex="0">
+    <svg viewBox="0 0 800 544" role="img" aria-labelledby="crypto-dh-title">
+        <title id="crypto-dh-title">Diffie–Hellman public exchange and independent shared-secret calculations</title>
+        <rect x="157" y="14" width="486" height="62" rx="12" class="reference-box "/><text x="400.0" y="52.0" text-anchor="middle" class="reference-heading ">Public parameters: p, g</text><text x="185" y="110" text-anchor="middle" class="reference-heading ">Alice</text><text x="615" y="110" text-anchor="middle" class="reference-heading ">Bob</text><rect x="20" y="131" width="330" height="86" rx="12" class="reference-box "/><text x="185.0" y="168.0" text-anchor="middle" class="reference-heading ">Private key: a</text><text x="185.0" y="194.0" text-anchor="middle" class="reference-label ">A = gᵃ mod p</text><rect x="450" y="131" width="330" height="86" rx="12" class="reference-box "/><text x="615.0" y="168.0" text-anchor="middle" class="reference-heading ">Private key: b</text><text x="615.0" y="194.0" text-anchor="middle" class="reference-label ">B = gᵇ mod p</text><polyline class="reference-line tone-blue" points="185,277 615,277"/><polyline class="reference-line tone-blue" points="603.0,270.0 615,277 603.0,284.0"/><text x="400" y="260" text-anchor="middle" class="reference-heading tone-blue">Send A</text><polyline class="reference-line tone-blue" points="615,330 185,330"/><polyline class="reference-line tone-blue" points="197.0,337.0 185,330 197.0,323.0"/><text x="400" y="313" text-anchor="middle" class="reference-heading tone-blue">Send B</text><rect x="20" y="365" width="330" height="75" rx="12" class="reference-box tone-green"/><text x="185.0" y="409.5" text-anchor="middle" class="reference-heading ">K = Bᵃ mod p</text><rect x="450" y="365" width="330" height="75" rx="12" class="reference-box tone-green"/><text x="615.0" y="409.5" text-anchor="middle" class="reference-heading ">K = Aᵇ mod p</text><text x="400" y="484" text-anchor="middle" class="reference-heading tone-green">Identical shared secret key</text>
+    </svg>
+</figure>
+<h3><strong>Step 5: Calculate shared secret key</strong></h3>
+<p>Alice calculates:</p>
+<div class="math-display">\[\boxed{K=B^a\bmod p}\]</div>
+<p>Bob calculates:</p>
+<div class="math-display">\[\boxed{K=A^b\bmod p}\]</div>
+<p>Both obtain:</p>
+<div class="math-display">\[\boxed{K=g^{ab}\bmod p}\]</div>
+<p>Because:</p>
+<div class="math-display">\[(g^b)^a=(g^a)^b=g^{ab}\]</div>
+<h2 class="crypto-section" id="section-6"><strong>6. Solved Numerical — Rosen Textbook</strong></h2>
+<p><strong>Exercise 29, page 305.</strong> </p>
+<p><span class="ref-pill">U123456 MTH381 TB(Ch4 Rosen)(1).pdf</span></p>
+<p>Given:</p>
+<div class="math-display">\[p=23,\quad g=5,\quad a=8,\quad b=5\]</div>
+<p>Find both public keys and the shared secret key.</p>
+<h3><strong>Step 1: Alice's public key</strong></h3>
+<div class="math-display">\[A=5^8\bmod23\]</div>
+<p>Using repeated squaring:</p>
+<div class="math-display">\[5^2\bmod23=2\]</div>
+<div class="math-display">\[5^4\bmod23=2^2=4\]</div>
+<div class="math-display">\[5^8\bmod23=4^2=16\]</div>
+<div class="math-display">\[\boxed{A=16}\]</div>
+<h3><strong>Step 2: Bob's public key</strong></h3>
+<div class="math-display">\[B=5^5\bmod23\]</div>
+<div class="math-display">\[=5^4\times5\bmod23\]</div>
+<div class="math-display">\[=4\times5\bmod23\]</div>
+<div class="math-display">\[\boxed{B=20}\]</div>
+<h3><strong>Step 3: Shared key calculated by Alice</strong></h3>
+<div class="math-display">\[K=20^8\bmod23\]</div>
+<div class="math-display">\[20^2\bmod23=9\]</div>
+<div class="math-display">\[20^4\bmod23=9^2\bmod23=12\]</div>
+<div class="math-display">\[20^8\bmod23=12^2\bmod23=6\]</div>
+<div class="math-display">\[\boxed{K=6}\]</div>
+<h3><strong>Step 4: Shared key calculated by Bob</strong></h3>
+<div class="math-display">\[K=16^5\bmod23\]</div>
+<div class="math-display">\[16^2\bmod23=3\]</div>
+<div class="math-display">\[16^4\bmod23=9\]</div>
+<div class="math-display">\[16^5\bmod23=9\times16\bmod23\]</div>
+<div class="math-display">\[\boxed{K=6}\]</div>
+<p>Alice's public key</p>
+<p><strong>16</strong></p>
+<p>Bob's public key</p>
+<p><strong>20</strong></p>
+<p>Shared secret</p>
+<p><strong>6</strong></p>
+<h2 class="crypto-section" id="section-7"><strong>7. Numerical Shortcut for MCQs</strong></h2>
+<p>If both private keys are given and the question only asks for the shared secret, directly use:</p>
+<div class="math-display">\[\boxed{K=g^{ab}\bmod p}\]</div>
+<p>For the previous example:</p>
+<div class="math-display">\[K=5^{8\times5}\bmod23\]</div>
+<div class="math-display">\[=5^{40}\bmod23\]</div>
+<p>Using Fermat's little theorem:</p>
+<div class="math-display">\[5^{22}\equiv1\pmod{23}\]</div>
+<p>Reduce the exponent:</p>
+<div class="math-display">\[40\bmod22=18\]</div>
+<div class="math-display">\[K=5^{18}\bmod23\]</div>
+<div class="math-display">\[=5^{16}\times5^2\bmod23\]</div>
+<div class="math-display">\[=(16^2)\times2\bmod23\]</div>
+<div class="math-display">\[=3\times2\bmod23\]</div>
+<div class="math-display">\[\boxed{K=6}\]</div>
+<h3><strong>Interactive numerical calculator</strong></h3>
+<section class="crypto-widget" data-crypto-calculator="dh" aria-label="DH calculator">
+    <div class="crypto-fields"><label>Prime number (p)<input type="text" inputmode="numeric" maxlength="13" value="23"></label><label>Primitive root (g)<input type="text" inputmode="numeric" maxlength="13" value="5"></label><label>Alice’s private key (a)<input type="text" inputmode="numeric" maxlength="13" value="8"></label><label>Bob’s private key (b)<input type="text" inputmode="numeric" maxlength="13" value="5"></label></div>
+    <p data-input-error role="status"></p>
+    <dl class="crypto-results" aria-live="polite"><div><dt>Public key A</dt><dd><output>—</output></dd></div><div><dt>Public key B</dt><dd><output>—</output></dd></div><div><dt>Shared key</dt><dd><output>—</output></dd></div></dl>
+    <div class="crypto-actions"><button type="button" data-preset="23,5,8,5">Rosen example</button><button type="button" data-preset="11,2,3,4">Practice example</button></div>
+    <p>For numerical practice. Primality and the primitive-root condition are checked.</p>
+</section>
+<h2 class="crypto-section" id="section-8"><strong>8. Security of Diffie–Hellman</strong></h2>
+<h3><strong>Discrete Logarithm Problem (DLP)</strong></h3>
+<p>Given:</p>
+<div class="math-display">\[A=g^a\bmod p\]</div>
+<p>Finding \(A\) when \(g,a,p\) are known is easy.</p>
+<p>Finding \(a\) when \(A,g,p\) are known is computationally difficult for suitable large parameters.</p>
+<p>This reverse calculation is called the <strong>discrete logarithm problem</strong>.</p>
+<div class="crypto-table"><table>
+<thead>
+<tr>
+<th>Public information</th>
+<th>Secret information</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Prime \(p\)</td>
+<td>Alice's private key \(a\)</td>
+</tr>
+<tr>
+<td>Primitive root \(g\)</td>
+<td>Bob's private key \(b\)</td>
+</tr>
+<tr>
+<td>Alice's public key \(A\)</td>
+<td>Shared secret \(K\)</td>
+</tr>
+<tr>
+<td>Bob's public key \(B\)</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3><strong>Man-in-the-Middle Attack (MITM)</strong></h3>
+<p>An important supplementary security concept within Diffie–Hellman.</p>
+<p>Unauthenticated Diffie–Hellman is vulnerable to a man-in-the-middle attack because it does not independently authenticate the communicating parties.</p>
+<p>An attacker may establish separate shared keys with Alice and Bob by substituting public values.</p>
+<p><strong>Prevention:</strong> Authenticate the key exchange, for example using digital signatures.</p>
+<h2 class="crypto-section" id="section-9"><strong>9. Important MCQ facts</strong></h2>
+<div class="crypto-table"><table>
+<thead>
+<tr>
+<th>Question concept</th>
+<th>Remember</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Diffie–Hellman purpose</td>
+<td>Key agreement</td>
+</tr>
+<tr>
+<td>RSA security foundation</td>
+<td>Integer factorization</td>
+</tr>
+<tr>
+<td>DH mathematical foundation</td>
+<td>Discrete logarithms</td>
+</tr>
+<tr>
+<td>DH modulus</td>
+<td>Prime number</td>
+</tr>
+<tr>
+<td>DH generator</td>
+<td>Primitive root in textbook version</td>
+</tr>
+<tr>
+<td>Shared secret transmitted?</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Does DH directly encrypt messages?</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Does basic DH authenticate users?</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Major vulnerability of unauthenticated DH</td>
+<td>MITM attack</td>
+</tr>
+<tr>
+<td>Number of primitive roots of prime \(p\)</td>
+<td>\(\phi(p-1)\)</td>
+</tr>
+<tr>
+<td>Order of primitive root</td>
+<td>\(p-1\)</td>
+</tr>
+<tr>
+<td>Shared key formula</td>
+<td>\(g^{ab}\bmod p\)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 class="crypto-section" id="section-10"><strong>10. Practice MCQ Test</strong></h2>
+<form class="crypto-quiz"><output class="crypto-score" data-score aria-live="polite">0 / 15 correct · 0 attempted</output><fieldset class="crypto-question" data-answer="B"><legend>1. Public key cryptography is also known as:</legend><label><input type="radio" name="q-1" value="A"><span>A. Symmetric cryptography</span></label><label><input type="radio" name="q-1" value="B"><span>B. Asymmetric cryptography</span></label><label><input type="radio" name="q-1" value="C"><span>C. Classical cryptography</span></label><label><input type="radio" name="q-1" value="D"><span>D. Hashing</span></label><p data-feedback aria-live="polite"></p></fieldset><fieldset class="crypto-question" data-answer="C"><legend>2. Which key is used to encrypt a confidential message for Bob?</legend><label><input type="radio" name="q-2" value="A"><span>A. Alice's private key</span></label><label><input type="radio" name="q-2" value="B"><span>B. Alice's public key</span></label><label><input type="radio" name="q-2" value="C"><span>C. Bob's public key</span></label><label><input type="radio" name="q-2" value="D"><span>D. Bob's private key</span></label><p data-feedback aria-live="polite"></p></fieldset><fieldset class="crypto-question" data-answer="B"><legend>3. Diffie–Hellman was publicly introduced in:</legend><label><input type="radio" name="q-3" value="A"><span>A. 1972</span></label><label><input type="radio" name="q-3" value="B"><span>B. 1976</span></label><label><input type="radio" name="q-3" value="C"><span>C. 1985</span></label><label><input type="radio" name="q-3" value="D"><span>D. 1991</span></label><p data-feedback aria-live="polite"></p></fieldset><fieldset class="crypto-question" data-answer="C"><legend>4. The primary purpose of Diffie–Hellman is:</legend><label><input type="radio" name="q-4" value="A"><span>A. Message encryption</span></label><label><input type="radio" name="q-4" value="B"><span>B. Hash generation</span></label><label><input type="radio" name="q-4" value="C"><span>C. Shared secret establishment</span></label><label><input type="radio" name="q-4" value="D"><span>D. Digital signature generation</span></label><p data-feedback aria-live="polite"></p></fieldset><fieldset class="crypto-question" data-answer="B"><legend>5. Diffie–Hellman is associated with which mathematical problem?</legend><label><input type="radio" name="q-5" value="A"><span>A. Integer factorization</span></label><label><input type="radio" name="q-5" value="B"><span>B. Discrete logarithm</span></label><label><input type="radio" name="q-5" value="C"><span>C. Matrix inversion</span></label><label><input type="radio" name="q-5" value="D"><span>D. Linear programming</span></label><p data-feedback aria-live="polite"></p></fieldset><fieldset class="crypto-question" data-answer="B"><legend>6. How many primitive roots exist modulo 11?</legend><label><input type="radio" name="q-6" value="A"><span>A. 2</span></label><label><input type="radio" name="q-6" value="B"><span>B. 4</span></label><label><input type="radio" name="q-6" value="C"><span>C. 5</span></label><label><input type="radio" name="q-6" value="D"><span>D. 10</span></label><p data-feedback aria-live="polite"></p></fieldset><fieldset class="crypto-question" data-answer="A"><legend>7. If p = 23, g = 5 and Alice's private key is 6, find her public key.</legend><label><input type="radio" name="q-7" value="A"><span>A. 8</span></label><label><input type="radio" name="q-7" value="B"><span>B. 12</span></label><label><input type="radio" name="q-7" value="C"><span>C. 16</span></label><label><input type="radio" name="q-7" value="D"><span>D. 20</span></label><p data-feedback aria-live="polite"></p></fieldset><fieldset class="crypto-question" data-answer="A"><legend>8. If p = 23, g = 5, a = 6 and b = 15, find the shared secret.</legend><label><input type="radio" name="q-8" value="A"><span>A. 2</span></label><label><input type="radio" name="q-8" value="B"><span>B. 8</span></label><label><input type="radio" name="q-8" value="C"><span>C. 19</span></label><label><input type="radio" name="q-8" value="D"><span>D. 22</span></label><p data-feedback aria-live="polite"></p></fieldset><fieldset class="crypto-question" data-answer="D"><legend>9. Which information is not publicly exchanged in DH?</legend><label><input type="radio" name="q-9" value="A"><span>A. Prime number</span></label><label><input type="radio" name="q-9" value="B"><span>B. Primitive root</span></label><label><input type="radio" name="q-9" value="C"><span>C. Public keys</span></label><label><input type="radio" name="q-9" value="D"><span>D. Shared secret key</span></label><p data-feedback aria-live="polite"></p></fieldset><fieldset class="crypto-question" data-answer="A"><legend>10. Unauthenticated Diffie–Hellman is vulnerable to:</legend><label><input type="radio" name="q-10" value="A"><span>A. Man-in-the-middle attack</span></label><label><input type="radio" name="q-10" value="B"><span>B. Integer overflow only</span></label><label><input type="radio" name="q-10" value="C"><span>C. Hash collision only</span></label><label><input type="radio" name="q-10" value="D"><span>D. None of these</span></label><p data-feedback aria-live="polite"></p></fieldset><fieldset class="crypto-question" data-answer="C"><legend>11. The multiplicative order of a primitive root modulo 17 is:</legend><label><input type="radio" name="q-11" value="A"><span>A. 4</span></label><label><input type="radio" name="q-11" value="B"><span>B. 8</span></label><label><input type="radio" name="q-11" value="C"><span>C. 16</span></label><label><input type="radio" name="q-11" value="D"><span>D. 17</span></label><p data-feedback aria-live="polite"></p></fieldset><fieldset class="crypto-question" data-answer="C"><legend>12. For 20 users, how many distinct pairwise symmetric keys are required?</legend><label><input type="radio" name="q-12" value="A"><span>A. 20</span></label><label><input type="radio" name="q-12" value="B"><span>B. 40</span></label><label><input type="radio" name="q-12" value="C"><span>C. 190</span></label><label><input type="radio" name="q-12" value="D"><span>D. 380</span></label><p data-feedback aria-live="polite"></p></fieldset><fieldset class="crypto-question" data-answer="B"><legend>13. If p = 11, g = 2, a = 3 and b = 4, what is the shared secret?</legend><label><input type="radio" name="q-13" value="A"><span>A. 2</span></label><label><input type="radio" name="q-13" value="B"><span>B. 4</span></label><label><input type="radio" name="q-13" value="C"><span>C. 8</span></label><label><input type="radio" name="q-13" value="D"><span>D. 9</span></label><p data-feedback aria-live="polite"></p></fieldset><fieldset class="crypto-question" data-answer="A"><legend>14. If Bob's public key is B and Alice's private key is a, Alice calculates:</legend><label><input type="radio" name="q-14" value="A"><span>A. Bᵃ mod p</span></label><label><input type="radio" name="q-14" value="B"><span>B. B × a mod p</span></label><label><input type="radio" name="q-14" value="C"><span>C. B + a mod p</span></label><label><input type="radio" name="q-14" value="D"><span>D. aᴮ mod p</span></label><p data-feedback aria-live="polite"></p></fieldset><fieldset class="crypto-question" data-answer="C"><legend>15. Which statement about Diffie–Hellman is false?</legend><label><input type="radio" name="q-15" value="A"><span>A. Both parties calculate the same secret</span></label><label><input type="radio" name="q-15" value="B"><span>B. Public parameters can be exchanged openly</span></label><label><input type="radio" name="q-15" value="C"><span>C. The shared secret must be transmitted</span></label><label><input type="radio" name="q-15" value="D"><span>D. Modular exponentiation is used</span></label><p data-feedback aria-live="polite"></p></fieldset><button type="reset">Reset test</button></form>
+<h2 class="crypto-section" id="section-11"><strong>11. Last-minute revision sheet</strong></h2>
+<div class="crypto-table"><table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Formula</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Alice's public key</td>
+<td>\(A=g^a\bmod p\)</td>
+</tr>
+<tr>
+<td>Bob's public key</td>
+<td>\(B=g^b\bmod p\)</td>
+</tr>
+<tr>
+<td>Alice's shared key</td>
+<td>\(K=B^a\bmod p\)</td>
+</tr>
+<tr>
+<td>Bob's shared key</td>
+<td>\(K=A^b\bmod p\)</td>
+</tr>
+<tr>
+<td>Direct shared key</td>
+<td>\(K=g^{ab}\bmod p\)</td>
+</tr>
+<tr>
+<td>Number of primitive roots</td>
+<td>\(\phi(p-1)\)</td>
+</tr>
+<tr>
+<td>Order of primitive root</td>
+<td>\(p-1\)</td>
+</tr>
+<tr>
+<td>Fermat's little theorem</td>
+<td>\(g^{p-1}\equiv1\pmod p\), if \(p\nmid g\)</td>
+</tr>
+<tr>
+<td>Pairwise symmetric keys</td>
+<td>\(n(n-1)/2\)</td>
+</tr>
+<tr>
+<td>Asymmetric keys</td>
+<td>\(2n\)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Module 1 completed</strong></p>
+<p>1/6 modules</p>
+    </article>
+    <nav class="prev-next" aria-label="Module navigation">
         <a class="pn-btn" href="maths-module-25.html">&larr; Module 25</a>
-        <a class="pn-hub" href="maths.html">📋 Mathematics Hub (29 Modules)</a>
+        <a class="pn-hub" href="maths.html">Mathematics Hub</a>
         <a class="pn-btn" href="maths-module-27.html">Module 27 &rarr;</a>
-    </div>
-
+    </nav>
 </div>
-
 <script src="shared.js"></script>
+<script src="maths-crypto.js"></script>
 <script>
 function toggleNavPanel() {
-    var panel = document.getElementById('navPanel');
-    if (panel) panel.classList.toggle('open');
-}
-
-function checkMathQuiz(modNum, total) {
-    let score = 0;
-    for (let i = 1; i <= total; i++) {
-        let block = document.getElementById("q_block_" + modNum + "_" + i);
-        if (!block) continue;
-        let corr = parseInt(block.getAttribute("data-corr"));
-        let radios = document.getElementsByName("math_q_" + modNum + "_" + i);
-        let selected = -1;
-        for (let r of radios) {
-            if (r.checked) {
-                selected = parseInt(r.value);
-                break;
-            }
-        }
-
-        for (let j = 0; j < 4; j++) {
-            let optEl = document.getElementById("q_" + modNum + "_" + i + "_opt_" + j);
-            if (optEl) {
-                optEl.classList.remove("correct-choice", "wrong-choice");
-            }
-        }
-
-        if (selected === corr) {
-            score++;
-            let correctEl = document.getElementById("q_" + modNum + "_" + i + "_opt_" + corr);
-            if (correctEl) correctEl.classList.add("correct-choice");
-        } else {
-            if (selected !== -1) {
-                let wrongEl = document.getElementById("q_" + modNum + "_" + i + "_opt_" + selected);
-                if (wrongEl) wrongEl.classList.add("wrong-choice");
-            }
-            let correctEl = document.getElementById("q_" + modNum + "_" + i + "_opt_" + corr);
-            if (correctEl) correctEl.classList.add("correct-choice");
-        }
-
-        let expl = document.getElementById("q_expl_" + modNum + "_" + i);
-        if (expl) expl.style.display = "block";
-    }
-
-    let badge = document.getElementById("quizScoreBadge_" + modNum);
-    let val = document.getElementById("quizScoreVal_" + modNum);
-    let pct = document.getElementById("quizScorePct_" + modNum);
-    if (badge && val && pct) {
-        val.innerText = score;
-        pct.innerText = Math.round((score / total) * 100) + "%";
-        badge.style.display = "inline-flex";
-        badge.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    }
-}
-
-function resetMathQuiz(modNum, total) {
-    for (let i = 1; i <= total; i++) {
-        let radios = document.getElementsByName("math_q_" + modNum + "_" + i);
-        for (let r of radios) r.checked = false;
-
-        for (let j = 0; j < 4; j++) {
-            let optEl = document.getElementById("q_" + modNum + "_" + i + "_opt_" + j);
-            if (optEl) optEl.classList.remove("correct-choice", "wrong-choice");
-        }
-
-        let expl = document.getElementById("q_expl_" + modNum + "_" + i);
-        if (expl) expl.style.display = "none";
-    }
-
-    let badge = document.getElementById("quizScoreBadge_" + modNum);
-    if (badge) badge.style.display = "none";
+    document.getElementById('navPanel').classList.toggle('open');
 }
 </script>
 </body>

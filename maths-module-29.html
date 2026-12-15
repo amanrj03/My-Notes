@@ -3,18 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Module 29: The ElGamal Cryptosystem & Comprehensive Unit V Exam Mastery — Mathematics Study Guide</title>
-    <meta name="description" content="Number Theory &amp; Cryptography study notes — Module 29 of 29: The ElGamal Cryptosystem & Comprehensive Unit V Exam Mastery. Complete with theorems, proofs, worked examples, and interactive self-test quiz.">
+    <title>Module 29: Hash Functions, Data Integrity &amp; Security — Mathematics Study Guide</title>
+    <meta name="description" content="Hash Functions, Data Integrity &amp; Security study notes, diagrams, calculator and self-grading quiz.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="shared.css">
+    <link rel="stylesheet" href="blockchain-visuals.css">
+    <link rel="stylesheet" href="maths-crypto.css">
 
     <!-- MathJax 3 configuration for crisp LaTeX rendering -->
     <script>
     MathJax = {
         tex: {
-            inlineMath: [['\\(', '\\)'], ['$', '$']],
-            displayMath: [['$$', '$$'], ['\\[', '\\]']],
+            inlineMath: [['\\(', '\\)']],
+            displayMath: [['\\[', '\\]']],
             processEscapes: true,
             macros: {
                 Z: '\\mathbb{Z}',
@@ -168,14 +170,14 @@ body {
     font-size: 15px;
     text-align: left !important;
 }
-.module-content h1, 
-.module-content h2, 
-.module-content h3, 
-.module-content h4, 
-.module-content p, 
-.module-content ul, 
-.module-content ol, 
-.module-content li, 
+.module-content h1,
+.module-content h2,
+.module-content h3,
+.module-content h4,
+.module-content p,
+.module-content ul,
+.module-content ol,
+.module-content li,
 .module-content table {
     text-align: left !important;
 }
@@ -626,11 +628,11 @@ body {
             </a>
             <div class="nav-links">
                 <a href="index.html" class="nav-link"><span class="icon">🏠</span> All Subjects</a>
-                
+
                 <div class="nav-dropdown">
-                    <button class="nav-dropdown-btn active" style="color: #a78bfa;"><span class="icon">📐</span> Mathematics (29) ▾</button>
+                    <button class="nav-dropdown-btn active" style="color: #a78bfa;"><span class="icon">📐</span> Mathematics (31) ▾</button>
                     <div class="nav-dropdown-menu">
-                        <a href="maths.html" class="nav-dropdown-header" style="background: linear-gradient(135deg, #7c3aed, #4c1d95); color: #fff;">📋 Mathematics Syllabus Hub (All 29)</a>
+                        <a href="maths.html" class="nav-dropdown-header" style="background: linear-gradient(135deg, #7c3aed, #4c1d95); color: #fff;">📋 Mathematics Syllabus Hub (All 31)</a>
                         <div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #7c3aed; padding: 4px 14px; text-transform: uppercase; background: rgba(124, 58, 237, 0.08);">Unit I: Divisibility & Base Expansions</div>
 <a href="maths-module-1.html">Module 1: Divisibility and the Division Algorithm</a>
 <a href="maths-module-2.html">Module 2: Modular Arithmetic and Congruences</a>
@@ -661,10 +663,13 @@ body {
 <a href="maths-module-24.html">Module 24: Permutation & Transposition Ciphers</a>
 <a href="maths-module-25.html">Module 25: Mathematical Cryptosystems & Attack Models</a>
 <div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #7c3aed; padding: 4px 14px; text-transform: uppercase; background: rgba(124, 58, 237, 0.08);">Unit V: Public Key Cryptography & Modern Protocols</div>
-<a href="maths-module-26.html">Module 26: Foundations of Public Key Cryptography & Fast Modular Exponentiation</a>
-<a href="maths-module-27.html">Module 27: Diffie-Hellman Key Exchange & Discrete Logarithm Problem</a>
-<a href="maths-module-28.html">Module 28: The RSA Cryptosystem: Key Generation, Encryption & Decryption</a>
-<a href="maths-module-29.html">Module 29: The ElGamal Cryptosystem & Comprehensive Unit V Exam Mastery</a>
+<a href="maths-module-26.html">Module 26: Public Key Cryptography &amp; Diffie–Hellman</a>
+<a href="maths-module-27.html">Module 27: RSA Cryptosystem</a>
+<a href="maths-module-28.html">Module 28: ElGamal Cryptosystem</a>
+<div class="dropdown-section-title" style="font-size: 10.5px; font-weight: 700; color: #7c3aed; padding: 4px 14px; text-transform: uppercase; background: rgba(124, 58, 237, 0.08);">Unit VI: Cryptographic Protocols</div>
+<a href="maths-module-29.html">Module 29: Hash Functions, Data Integrity &amp; Security</a>
+<a href="maths-module-30.html">Module 30: Message Authentication Codes (MAC)</a>
+<a href="maths-module-31.html">Module 31: Digital Signatures &amp; Security Requirements</a>
                     </div>
                 </div>
 
@@ -719,21 +724,21 @@ body {
             </div>
         </div>
     </header>
-    
+
 
 <div class="page-container">
 
     <!-- Math Banner Header -->
     <div class="math-banner">
-        <div class="math-badge">📐 Unit V: Public Key Cryptography & Modern Protocols &bull; Module 29 of 29</div>
-        <h1 class="math-banner-title">The ElGamal Cryptosystem & Comprehensive Unit V Exam Mastery</h1>
-        <div style="font-size: 13.5px; opacity: 0.9; margin-top: 6px;">Rigorous lecture notes, theorems, proofs, worked calculation steps &amp; self-grading quiz</div>
+        <div class="math-badge">Unit VI · Cryptographic Protocols · Module 29 of 31</div>
+        <h1 class="math-banner-title">Hash Functions, Data Integrity &amp; Security</h1>
+        <div style="font-size: 13.5px; opacity: 0.9; margin-top: 6px;">Worked examples, interactive calculator, and practice MCQs</div>
     </div>
 
     <!-- Collapsible Course Navigation Panel -->
     <div class="nav-toggle">
         <button type="button" class="nav-toggle-btn" onclick="toggleNavPanel()">
-            <span>📚 Course Syllabus Navigator (Modules 01 &ndash; 29)</span>
+            <span>📚 Course Syllabus Navigator (Modules 01 &ndash; 31)</span>
             <span>▾ Toggle Menu</span>
         </button>
         <div id="navPanel" class="nav-panel">
@@ -766,701 +771,699 @@ body {
 <a class="nav-item" href="maths-module-23.html">23. Hill Cipher & Matrix Cryptography</a>
 <a class="nav-item" href="maths-module-24.html">24. Permutation & Transposition Ciphers</a>
 <a class="nav-item" href="maths-module-25.html">25. Mathematical Cryptosystems & Attack Models</a>
-<div style="font-size: 11px; font-weight: 800; color: #7c3aed; text-transform: uppercase; margin: 10px 0 4px; padding-left: 6px; letter-spacing: 0.5px; break-inside: avoid;">Unit V (Mods 26–29)</div>
-<a class="nav-item" href="maths-module-26.html">26. Foundations of Public Key Cryptography & Fast Modular Exponentiation</a>
-<a class="nav-item" href="maths-module-27.html">27. Diffie-Hellman Key Exchange & Discrete Logarithm Problem</a>
-<a class="nav-item" href="maths-module-28.html">28. The RSA Cryptosystem: Key Generation, Encryption & Decryption</a>
-<span class="nav-item current">29. The ElGamal Cryptosystem & Comprehensive Unit V Exam Mastery</span>
+<div style="font-size: 11px; font-weight: 800; color: #7c3aed; text-transform: uppercase; margin: 10px 0 4px; padding-left: 6px; letter-spacing: 0.5px; break-inside: avoid;">Unit V (Mods 26–28)</div>
+<a class="nav-item" href="maths-module-26.html">26. Public Key Cryptography &amp; Diffie–Hellman</a>
+<a class="nav-item" href="maths-module-27.html">27. RSA Cryptosystem</a>
+<a class="nav-item" href="maths-module-28.html">28. ElGamal Cryptosystem</a>
+<div style="font-size: 11px; font-weight: 800; color: #7c3aed; text-transform: uppercase; margin: 10px 0 4px; padding-left: 6px; letter-spacing: 0.5px; break-inside: avoid;">Unit VI (Mods 29–31)</div>
+<span class="nav-item current" aria-current="page">29. Hash Functions, Data Integrity &amp; Security</span>
+<a class="nav-item" href="maths-module-30.html">30. Message Authentication Codes (MAC)</a>
+<a class="nav-item" href="maths-module-31.html">31. Digital Signatures &amp; Security Requirements</a>
         </div>
     </div>
 
-    <!-- Core Module Academic Content -->
-    <div class="module-content">
-<p>Welcome to <strong>Module 4: The ElGamal Cryptosystem &amp; Final Exam Preparation</strong>. </p>
-<p>In this final module, we will cover the ElGamal public-key system (which is based on the Diffie-Hellman math you learned in Module 2), and then we will do a comprehensive review of the entire unit with MCQs and 10-mark solving questions.</p>
-<hr />
-<h1>📘 MODULE 4: The ElGamal Cryptosystem</h1>
-<h3>1. The Mathematical Foundation</h3>
-
-    <div class="math-diagram-box">
-        <h4 class="math-diagram-title">Comprehensive Triad Comparison: RSA vs. Diffie-Hellman vs. ElGamal</h4>
-        <div style="overflow-x: auto;">
-            <table style="width: 100%; border-collapse: collapse; font-size: 13px; margin: 12px 0;">
-                <thead>
-                    <tr style="background: #7c3aed; color: #fff;">
-                        <th style="padding: 10px;">Feature</th>
-                        <th style="padding: 10px;">Diffie-Hellman (1976)</th>
-                        <th style="padding: 10px;">RSA (1977)</th>
-                        <th style="padding: 10px;">ElGamal (1985)</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td style="font-weight: 700;">Underlying Hard Problem</td>
-                        <td>Discrete Logarithm Problem (DLP)</td>
-                        <td>Integer Factorization Problem (IFP)</td>
-                        <td>Discrete Logarithm Problem (DLP)</td>
-                    </tr>
-                    <tr>
-                        <td style="font-weight: 700;">Primary Purpose</td>
-                        <td>Key Exchange / Agreement only</td>
-                        <td>Public-Key Encryption &amp; Digital Signatures</td>
-                        <td>Public-Key Encryption &amp; Digital Signatures</td>
-                    </tr>
-                    <tr>
-                        <td style="font-weight: 700;">Ciphertext Expansion</td>
-                        <td>N/A (Negotiates symmetric key)</td>
-                        <td>1:1 (Ciphertext same size as block)</td>
-                        <td>2:1 (Produces pair \((c_1, c_2)\) &mdash; doubles message size)</td>
-                    </tr>
-                    <tr>
-                        <td style="font-weight: 700;">Deterministic vs Probabilistic</td>
-                        <td>N/A</td>
-                        <td>Deterministic (Same \(m\) always yields same \(c\))</td>
-                        <td>Probabilistic (Ephemeral random \(k\) yields different \(c\) each time)</td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-        <div class="math-card-caption">
-            <strong>Exam Note:</strong> Probabilistic encryption (ElGamal) prevents frequency analysis and chosen-plaintext dictionary attacks because encrypting "YES" twice produces two completely different ciphertexts!
-        </div>
-    </div>
-    
-<p>The ElGamal cryptosystem (invented by Taher ElGamal in 1985) is based on the <strong>Discrete Logarithm Problem</strong> (just like Diffie-Hellman). </p>
+    <article class="module-content">
+<details class="crypto-toc"><summary>On this page</summary><ul><li><a href="#section-1"><strong>1. Hash Function</strong></a></li><li><a href="#section-2"><strong>2. Characteristics of Hash Functions</strong></a></li><li><a href="#section-3"><strong>3. Avalanche Effect</strong></a></li><li><a href="#section-4"><strong>4. Security Properties of Hash Functions</strong></a></li><li><a href="#section-5"><strong>5. Hash Collision</strong></a></li><li><a href="#section-6"><strong>6. Mathematical Security and Birthday Attack</strong></a></li><li><a href="#section-7"><strong>7. Data Integrity</strong></a></li><li><a href="#section-8"><strong>8. Applications of Hash Functions</strong></a></li><li><a href="#section-9"><strong>9. MD5 (Message Digest 5)</strong></a></li><li><a href="#section-10"><strong>10. SHA (Secure Hash Algorithm)</strong></a></li><li><a href="#section-11"><strong>11. Hashing vs Encryption</strong></a></li><li><a href="#section-12"><strong>12. Important MCQ Traps</strong></a></li><li><a href="#section-13"><strong>13. Practice MCQ Test</strong></a></li><li><a href="#section-14"><strong>14. Last-minute revision sheet</strong></a></li></ul></details>
+<p>Unit VI · Module 4 of 6 · MCQ-oriented notes</p>
+<p><strong>Source:</strong> I have reviewed all six pages of Ma'am's <em>U6 Hash functions (1)(1).pdf</em>. We will cover all its important concepts, with supplementary mathematical shortcuts for MCQs within your syllabus. </p>
+<p><span class="ref-pill">U6 Hash functions (1)(1).pdf</span></p>
+<h2 class="crypto-section" id="section-1"><strong>1. Hash Function</strong></h2>
+<p>A hash function \(H\) accepts a variable-length block of input data \(M\) and produces a fixed-length output called a <strong>hash value or message digest</strong>.</p>
+<div class="math-display">\[\boxed{h=H(M)}\]</div>
+<p>Where:</p>
 <ul>
-<li><strong>Easy:</strong> Given <span class="math-inline">\(g\)</span>, <span class="math-inline">\(p\)</span>, and <span class="math-inline">\(x\)</span>, calculating <span class="math-inline">\(y = g^x \bmod p\)</span> is easy.</li>
-<li><strong>Hard:</strong> Given <span class="math-inline">\(g\)</span>, <span class="math-inline">\(p\)</span>, and <span class="math-inline">\(y\)</span>, finding <span class="math-inline">\(x\)</span> is practically impossible.</li>
+<li>\(M\) = Original message</li>
+<li>\(H\) = Hash function</li>
+<li>\(h\) = Hash value or message digest</li>
 </ul>
-<p>Unlike RSA, where a single message can be encrypted to a single ciphertext block, ElGamal is <strong>probabilistic</strong>. This means that encrypting the same message twice will result in two completely different ciphertexts. This provides extra security but makes the ciphertext twice as large as the plaintext.</p>
-<hr />
-
-    <div class="math-diagram-box">
-        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; flex-wrap: wrap; gap: 8px;">
-            <h4 class="math-diagram-title" style="margin: 0;">The ElGamal Cryptosystem: 4-Stage Complete Protocol Pipeline</h4>
-            <span class="callout-badge" style="background: rgba(124, 58, 237, 0.12); color: #7c3aed; font-weight: 700; padding: 4px 10px; border-radius: 6px; font-size: 11px;">PROBABILISTIC ENCRYPTION</span>
-        </div>
-        <p style="font-size: 13.5px; color: var(--text-secondary); margin: 0 0 16px;">
-            Based on the Discrete Logarithm Problem (DLP). Every encryption incorporates an ephemeral random value \(k\), meaning encrypting the identical message twice yields different ciphertexts!
-        </p>
-
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px;">
-            <!-- Key Generation -->
-            <div style="background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 8px; padding: 14px;">
-                <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">
-                    <span style="background: #7c3aed; color: #fff; width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 11px;">1</span>
-                    <strong style="color: #7c3aed; font-size: 13px;">Key Generation</strong>
-                </div>
-                <div style="font-size: 12px; line-height: 1.6; color: var(--text-body);">
-                    &bull; Prime \(p\), primitive root \(g\)<br>
-                    &bull; Private key: \(x \in (1, p-1)\)<br>
-                    &bull; Compute: \(y = g^x mod p\)<br>
-                    <div style="margin-top: 6px; padding: 4px 8px; background: rgba(124,58,237,0.08); border-radius: 4px; font-weight: 700;">
-                        Public: \((p, g, y)\)<br>Private: \(x\)
-                    </div>
-                </div>
-            </div>
-
-            <!-- Encryption -->
-            <div style="background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 8px; padding: 14px;">
-                <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">
-                    <span style="background: #2563eb; color: #fff; width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 11px;">2</span>
-                    <strong style="color: #2563eb; font-size: 13px;">Encryption</strong>
-                </div>
-                <div style="font-size: 12px; line-height: 1.6; color: var(--text-body);">
-                    &bull; Random secret \(k \in (1, p-1)\)<br>
-                    &bull; \(C_1 = g^k mod p\)<br>
-                    &bull; \(C_2 = (M \cdot y^k) mod p\)<br>
-                    <div style="margin-top: 6px; padding: 4px 8px; background: rgba(37,99,235,0.08); border-radius: 4px; font-weight: 700;">
-                        Ciphertext Pair: \((C_1, C_2)\)
-                    </div>
-                </div>
-            </div>
-
-            <!-- Decryption -->
-            <div style="background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 8px; padding: 14px;">
-                <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">
-                    <span style="background: #059669; color: #fff; width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 11px;">3</span>
-                    <strong style="color: #059669; font-size: 13px;">Decryption</strong>
-                </div>
-                <div style="font-size: 12px; line-height: 1.6; color: var(--text-body);">
-                    &bull; Shared secret: \(S = C_1^x mod p\)<br>
-                    &bull; Modular inverse: \(S^{-1} mod p\)<br>
-                    &bull; Recover: \(M = (C_2 \cdot S^{-1}) mod p\)<br>
-                    <div style="margin-top: 6px; padding: 4px 8px; background: rgba(16,185,129,0.08); border-radius: 4px; font-weight: 700;">
-                        Decrypted: \(M\) &check;
-                    </div>
-                </div>
-            </div>
-
-            <!-- Proof of Correctness -->
-            <div style="background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 8px; padding: 14px;">
-                <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">
-                    <span style="background: #d97706; color: #fff; width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 11px;">4</span>
-                    <strong style="color: #d97706; font-size: 13px;">Proof of Correctness</strong>
-                </div>
-                <div style="font-size: 12px; line-height: 1.6; color: var(--text-body);">
-                    \(S = (g^k)^x = g^{kx}\)<br>
-                    \(C_2 = M \cdot (g^x)^k = M \cdot g^{xk}\)<br>
-                    \(C_2 \cdot S^{-1} = (M \cdot g^{xk}) \cdot (g^{xk})^{-1} = M \pmod p\)<br>
-                    <div style="margin-top: 6px; padding: 4px 8px; background: rgba(245,158,11,0.08); border-radius: 4px; font-weight: 700; text-align: center;">
-                        Q.E.D.
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    
-
-    <div class="math-diagram-box">
-        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; flex-wrap: wrap; gap: 8px;">
-            <h4 class="math-diagram-title" style="margin: 0;">📝 Solved Exam Questions for ElGamal (Step-by-Step &amp; Line-by-Line)</h4>
-            <span class="callout-badge" style="background: rgba(37, 99, 235, 0.12); color: #2563eb; font-weight: 700; padding: 4px 10px; border-radius: 6px; font-size: 11px;">5-MARK SOLVED EXAM QUESTION</span>
-        </div>
-        <p style="font-size: 13.5px; color: var(--text-secondary); margin: 0 0 16px;">
-            Complete line-by-line solution for ElGamal parameter setup, encryption, and decryption:
-        </p>
-
-        <!-- Question 1: Numerical 5 Marks -->
-        <div style="background: rgba(37, 99, 235, 0.04); border: 1.5px solid rgba(37, 99, 235, 0.25); border-radius: 10px; padding: 18px;">
-            <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 8px;">
-                <strong style="color: #2563eb; font-size: 15px;">Question 1 (Numerical &mdash; 5 Marks)</strong>
-                <span style="font-size: 11px; background: rgba(37, 99, 235, 0.12); color: #2563eb; padding: 3px 8px; border-radius: 4px; font-weight: 700;">Parameters: \(p = 23, g = 5, x = 6\)</span>
-            </div>
-            <p style="font-size: 13.5px; color: var(--text-body); margin: 0 0 14px;">
-                Given prime \(p = 23\) and generator \(g = 5\). Bob chooses private key \(x = 6\).<br>
-                (a) Find Bob's public key \(y\).<br>
-                (b) Alice encrypts message \(M = 10\) using random key \(k = 3\). Find ciphertext \((C_1, C_2)\).<br>
-                (c) Show how Bob decrypts it.
-            </p>
-
-            <div style="display: flex; flex-direction: column; gap: 14px;">
-                <!-- Part (a) -->
-                <div style="background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 8px; padding: 14px;">
-                    <div style="font-weight: 700; color: #2563eb; font-size: 14px; margin-bottom: 6px;">
-                        (a) Bob's Public Key (\(y\))
-                    </div>
-                    <div style="font-size: 13px; line-height: 1.8; color: var(--text-body);">
-                        &bull; Formula: \(y = g^x mod p = 5^6 mod 23\)<br>
-                        &bull; Line 1: \(5^2 = 25 \equiv 2 \pmod{23}\)<br>
-                        &bull; Line 2: \(5^4 = 2^2 = 4 \pmod{23}\)<br>
-                        &bull; Line 3: \(5^6 = 5^4 \cdot 5^2 = 4 \cdot 2 = \mathbf{8} \pmod{23}\)<br>
-                        <span style="font-weight: 800; color: #2563eb;">&rArr; Bob's Public Key: \((p=23, g=5, y=8)\)</span>
-                    </div>
-                </div>
-
-                <!-- Part (b) -->
-                <div style="background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 8px; padding: 14px;">
-                    <div style="font-weight: 700; color: #2563eb; font-size: 14px; margin-bottom: 6px;">
-                        (b) Alice Encrypts \(M = 10\) with \(k = 3\)
-                    </div>
-                    <div style="font-size: 13px; line-height: 1.8; color: var(--text-body);">
-                        &bull; Compute \(C_1\): \(C_1 = g^k mod p = 5^3 mod 23 = 125 mod 23\)<br>
-                        &nbsp;&nbsp; Division: \(23 	imes 5 = 115 \implies 125 - 115 = \mathbf{10} \implies C_1 = 10\)<br>
-                        &bull; Compute \(C_2\): \(C_2 = (M \cdot y^k) mod p = (10 \cdot 8^3) mod 23\)<br>
-                        &nbsp;&nbsp; Line 1: \(8^3 = 512\)<br>
-                        &nbsp;&nbsp; Line 2: \(23 	imes 22 = 506 \implies 512 - 506 = 6 \implies 8^3 \equiv 6 \pmod{23}\)<br>
-                        &nbsp;&nbsp; Line 3: \(C_2 = (10 \cdot 6) = 60 mod 23\)<br>
-                        &nbsp;&nbsp; Line 4: \(23 	imes 2 = 46 \implies 60 - 46 = \mathbf{14} \implies C_2 = 14\)<br>
-                        <span style="font-weight: 800; color: #2563eb;">&rArr; Transmitted Ciphertext Pair: \((C_1, C_2) = (10, 14)\)</span>
-                    </div>
-                </div>
-
-                <!-- Part (c) -->
-                <div style="background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 8px; padding: 14px;">
-                    <div style="font-weight: 700; color: #059669; font-size: 14px; margin-bottom: 6px;">
-                        (c) Bob Decrypts with Private Key \(x = 6\)
-                    </div>
-                    <div style="font-size: 13px; line-height: 1.8; color: var(--text-body);">
-                        &bull; Line 1 (Compute Shared Secret): \(S = C_1^x mod p = 10^6 mod 23\)<br>
-                        &nbsp;&nbsp; \(10^2 = 100 \equiv 8 \pmod{23}\)<br>
-                        &nbsp;&nbsp; \(10^4 = 8^2 = 64 \equiv 18 \pmod{23}\)<br>
-                        &nbsp;&nbsp; \(10^6 = 18 \cdot 8 = 144 = 23(6) + 6 \equiv \mathbf{6} \implies S = 6\)<br>
-                        &bull; Line 2 (Find Modular Inverse \(S^{-1}\)): We solve \(6z \equiv 1 \pmod{23}\)<br>
-                        &nbsp;&nbsp; \(6 	imes 4 = 24 = 23 + 1 \equiv 1 \pmod{23} \implies \mathbf{S^{-1} = 4}\)<br>
-                        &bull; Line 3 (Recover Message): \(M = (C_2 \cdot S^{-1}) mod p = (14 \cdot 4) mod 23 = 56 mod 23\)<br>
-                        &nbsp;&nbsp; \(23 	imes 2 = 46 \implies 56 - 46 = \mathbf{10}\)<br>
-                        <span style="font-weight: 800; color: #059669;">&rArr; Decrypted Message: \(M = 10\) &check; (Perfect Match!)</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    
-<h1>🎓 UNIT V: Final Exam Preparation</h1>
-<p>Here is a mix of MCQs and 10-mark questions covering Modules 1-4. Treat this as your mock exam.</p>
-<h3></h3>
-
-    <div class="quiz-section-wrap" id="moduleQuizContainer_29">
-        <div class="quiz-card-container">
-            <div class="quiz-header">
-                <div>
-                    <div class="quiz-badge">🧠 Interactive Knowledge Check &bull; Module 29</div>
-                    <h3 class="quiz-title">Self-Grading Multiple Choice Examination</h3>
-                    <p class="quiz-subtitle">Attempt all 5 questions to test your mathematical comprehension and exam readiness. Solutions and step-by-step logic unlock instantly.</p>
-                </div>
-                <div class="quiz-score-badge" id="quizScoreBadge_29" style="display: none;">
-                    <span id="quizScoreVal_29">0</span>/5 &bull; <span id="quizScorePct_29">0%</span>
-                </div>
-            </div>
-
-            <div class="quiz-body">
-                
-        <div class="q-block" id="q_block_29_1" data-corr="1">
-            <div class="q-title"><span class="q-num">1.</span> <span>Public key cryptography is based on:</span></div>
-            <div class="q-options">
-                
-            <label class="q-opt" id="q_29_1_opt_0">
-                <input type="radio" name="math_q_29_1" value="0">
-                <span><strong>A.</strong> Symmetric keys</span>
-            </label>
-            
-
-            <label class="q-opt" id="q_29_1_opt_1">
-                <input type="radio" name="math_q_29_1" value="1">
-                <span><strong>B.</strong> Trapdoor one-way functions</span>
-            </label>
-            
-
-            <label class="q-opt" id="q_29_1_opt_2">
-                <input type="radio" name="math_q_29_1" value="2">
-                <span><strong>C.</strong> The Caesar cipher</span>
-            </label>
-            
-
-            <label class="q-opt" id="q_29_1_opt_3">
-                <input type="radio" name="math_q_29_1" value="3">
-                <span><strong>D.</strong> Linear equations</span>
-            </label>
-            
-            </div>
-            <div class="q-explanation" id="q_expl_29_1">
-                <strong>Mathematical Explanation:</strong> Public key cryptography is based on trapdoor one-way functions.
-            </div>
-        </div>
-        
-
-        <div class="q-block" id="q_block_29_2" data-corr="2">
-            <div class="q-title"><span class="q-num">2.</span> <span>If \(p = 7\) and \(q = 13\), what is \(\phi(n)\) where \(n = pq\)?</span></div>
-            <div class="q-options">
-                
-            <label class="q-opt" id="q_29_2_opt_0">
-                <input type="radio" name="math_q_29_2" value="0">
-                <span><strong>A.</strong> 91</span>
-            </label>
-            
-
-            <label class="q-opt" id="q_29_2_opt_1">
-                <input type="radio" name="math_q_29_2" value="1">
-                <span><strong>B.</strong> 84</span>
-            </label>
-            
-
-            <label class="q-opt" id="q_29_2_opt_2">
-                <input type="radio" name="math_q_29_2" value="2">
-                <span><strong>C.</strong> 72</span>
-            </label>
-            
-
-            <label class="q-opt" id="q_29_2_opt_3">
-                <input type="radio" name="math_q_29_2" value="3">
-                <span><strong>D.</strong> 78</span>
-            </label>
-            
-            </div>
-            <div class="q-explanation" id="q_expl_29_2">
-                <strong>Mathematical Explanation:</strong> φ(n) = (7 - 1)(13 - 1) = 6 × 12 = 72.
-            </div>
-        </div>
-        
-
-        <div class="q-block" id="q_block_29_3" data-corr="2">
-            <div class="q-title"><span class="q-num">3.</span> <span>In RSA, the public key is \((n, e)\). What is the private key?</span></div>
-            <div class="q-options">
-                
-            <label class="q-opt" id="q_29_3_opt_0">
-                <input type="radio" name="math_q_29_3" value="0">
-                <span><strong>A.</strong> \(p\)</span>
-            </label>
-            
-
-            <label class="q-opt" id="q_29_3_opt_1">
-                <input type="radio" name="math_q_29_3" value="1">
-                <span><strong>B.</strong> \(q\)</span>
-            </label>
-            
-
-            <label class="q-opt" id="q_29_3_opt_2">
-                <input type="radio" name="math_q_29_3" value="2">
-                <span><strong>C.</strong> \(d\), where \(ed \equiv 1 \pmod{\phi(n)}\)</span>
-            </label>
-            
-
-            <label class="q-opt" id="q_29_3_opt_3">
-                <input type="radio" name="math_q_29_3" value="3">
-                <span><strong>D.</strong> \(\phi(n)\)</span>
-            </label>
-            
-            </div>
-            <div class="q-explanation" id="q_expl_29_3">
-                <strong>Mathematical Explanation:</strong> In RSA, the private key is d where ed ≡ 1 (mod φ(n)).
-            </div>
-        </div>
-        
-
-        <div class="q-block" id="q_block_29_4" data-corr="1">
-            <div class="q-title"><span class="q-num">4.</span> <span>In Diffie-Hellman, if Alice's private key is \(a\), Bob's is \(b\), and the base is \(g \bmod p\), what is the shared key?</span></div>
-            <div class="q-options">
-                
-            <label class="q-opt" id="q_29_4_opt_0">
-                <input type="radio" name="math_q_29_4" value="0">
-                <span><strong>A.</strong> \(g^a + g^b \bmod p\)</span>
-            </label>
-            
-
-            <label class="q-opt" id="q_29_4_opt_1">
-                <input type="radio" name="math_q_29_4" value="1">
-                <span><strong>B.</strong> \(g^{ab} \bmod p\)</span>
-            </label>
-            
-
-            <label class="q-opt" id="q_29_4_opt_2">
-                <input type="radio" name="math_q_29_4" value="2">
-                <span><strong>C.</strong> \(g^{a+b} \bmod p\)</span>
-            </label>
-            
-
-            <label class="q-opt" id="q_29_4_opt_3">
-                <input type="radio" name="math_q_29_4" value="3">
-                <span><strong>D.</strong> \(a \cdot b \bmod p\)</span>
-            </label>
-            
-            </div>
-            <div class="q-explanation" id="q_expl_29_4">
-                <strong>Mathematical Explanation:</strong> In Diffie-Hellman, the shared secret key is K = g^{ab} mod p.
-            </div>
-        </div>
-        
-
-        <div class="q-block" id="q_block_29_5" data-corr="1">
-            <div class="q-title"><span class="q-num">5.</span> <span>Which cryptosystem is probabilistic (produces different ciphertexts for the same message)?</span></div>
-            <div class="q-options">
-                
-            <label class="q-opt" id="q_29_5_opt_0">
-                <input type="radio" name="math_q_29_5" value="0">
-                <span><strong>A.</strong> RSA</span>
-            </label>
-            
-
-            <label class="q-opt" id="q_29_5_opt_1">
-                <input type="radio" name="math_q_29_5" value="1">
-                <span><strong>B.</strong> ElGamal</span>
-            </label>
-            
-
-            <label class="q-opt" id="q_29_5_opt_2">
-                <input type="radio" name="math_q_29_5" value="2">
-                <span><strong>C.</strong> Shift Cipher</span>
-            </label>
-            
-
-            <label class="q-opt" id="q_29_5_opt_3">
-                <input type="radio" name="math_q_29_5" value="3">
-                <span><strong>D.</strong> Affine Cipher</span>
-            </label>
-            
-            </div>
-            <div class="q-explanation" id="q_expl_29_5">
-                <strong>Mathematical Explanation:</strong> ElGamal is probabilistic because every encryption uses a fresh random ephemeral key k.
-            </div>
-        </div>
-        
-            </div>
-
-            <div class="quiz-actions">
-                <button type="button" class="btn-quiz-check" onclick="checkMathQuiz(29, 5)">✓ Check Answers &amp; View Solutions</button>
-                <button type="button" class="btn-quiz-reset" onclick="resetMathQuiz(29, 5)">↺ Reset Quiz</button>
-            </div>
-        </div>
-    </div>
-    
-
-    <div class="math-diagram-box">
-        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; flex-wrap: wrap; gap: 8px;">
-            <h4 class="math-diagram-title" style="margin: 0;">Unit V Solved Numerical Examination Problems (10-Mark Full Walkthroughs)</h4>
-            <span class="callout-badge" style="background: rgba(124, 58, 237, 0.12); color: #7c3aed; font-weight: 700; padding: 4px 10px; border-radius: 6px; font-size: 11px;">MOCK EXAM MASTERY</span>
-        </div>
-        <p style="font-size: 13.5px; color: var(--text-secondary); margin: 0 0 16px;">
-            Full step-by-step numerical solutions for the highest-yield 5-mark and 10-mark examination problems covering RSA and ElGamal.
-        </p>
-
-        <!-- Question 1: ElGamal 5-Mark -->
-        <div style="background: rgba(37, 99, 235, 0.04); border: 1.5px solid rgba(37, 99, 235, 0.25); border-radius: 10px; padding: 18px; margin-bottom: 20px;">
-            <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;">
-                <strong style="color: #2563eb; font-size: 15px;">Problem 1: ElGamal Key Gen, Encryption &amp; Decryption (5 Marks)</strong>
-                <span style="font-size: 11px; background: rgba(37, 99, 235, 0.12); color: #2563eb; padding: 3px 8px; border-radius: 4px; font-weight: 700;">Given: \(p = 23, g = 5, x = 6, M = 10, k = 3\)</span>
-            </div>
-
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; font-size: 12.5px;">
-                <div style="background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 8px; padding: 12px 14px;">
-                    <strong style="color: #2563eb;">(a) Bob's Public Key \(y\)</strong><br>
-                    \(y = g^x mod p = 5^6 mod 23\)<br>
-                    \(5^2 \equiv 2, \; 5^4 \equiv 4\)<br>
-                    \(5^6 = 4 	imes 2 = \mathbf{8}\)<br>
-                    <span style="display: inline-block; margin-top: 4px; font-weight: 700; color: #2563eb;">Public Key: \((23, 5, 8)\)</span>
-                </div>
-
-                <div style="background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 8px; padding: 12px 14px;">
-                    <strong style="color: #2563eb;">(b) Alice Encrypts \(M = 10\) (\(k = 3\))</strong><br>
-                    \(C_1 = 5^3 mod 23 = 125 mod 23 = \mathbf{10}\)<br>
-                    \(C_2 = (10 \cdot 8^3) mod 23\)<br>
-                    \(8^3 = 512 = 23(22) + 6 \equiv 6\)<br>
-                    \(C_2 = (10 \cdot 6) = 60 \equiv \mathbf{14} \pmod{23}\)<br>
-                    <span style="display: inline-block; margin-top: 4px; font-weight: 700; color: #2563eb;">Ciphertext: \((C_1, C_2) = (10, 14)\)</span>
-                </div>
-
-                <div style="background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 8px; padding: 12px 14px;">
-                    <strong style="color: #2563eb;">(c) Bob Decrypts with \(x = 6\)</strong><br>
-                    \(S = C_1^x = 10^6 mod 23\)<br>
-                    \(10^2 \equiv 8, \; 10^4 \equiv 18, \; 10^6 = 18 \cdot 8 = 144 \equiv \mathbf{6}\)<br>
-                    Inverse \(S^{-1} \pmod{23}\): \(6 	imes 4 = 24 \equiv 1 \implies S^{-1} = \mathbf{4}\)<br>
-                    \(M = (C_2 \cdot S^{-1}) = 14 \cdot 4 = 56 \equiv \mathbf{10} \pmod{23}\)<br>
-                    <span style="display: inline-block; margin-top: 4px; font-weight: 700; color: #059669;">Recovered: \(M = 10\) &check;</span>
-                </div>
-            </div>
-        </div>
-
-        <!-- Question 2: RSA Full Cycle 10-Mark -->
-        <div style="background: rgba(124, 58, 237, 0.04); border: 1.5px solid rgba(124, 58, 237, 0.25); border-radius: 10px; padding: 18px; margin-bottom: 20px;">
-            <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;">
-                <strong style="color: #7c3aed; font-size: 15px;">Problem 2: RSA Complete Execution Cycle (10 Marks)</strong>
-                <span style="font-size: 11px; background: rgba(124, 58, 237, 0.12); color: #7c3aed; padding: 3px 8px; border-radius: 4px; font-weight: 700;">Given: \(p = 5, q = 11, e = 3, M = 7\)</span>
-            </div>
-
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; font-size: 12.5px; margin-bottom: 14px;">
-                <div style="background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 8px; padding: 12px 14px;">
-                    <strong style="color: #7c3aed;">(a) Key Generation (3 Marks)</strong><br>
-                    &bull; Modulus: \(n = p 	imes q = 5 	imes 11 = \mathbf{55}\)<br>
-                    &bull; Totient: \(\phi(n) = (4)(10) = \mathbf{40}\)<br>
-                    &bull; Check \(\gcd(3, 40) = 1\) (Valid)<br>
-                    &bull; Private Key \(d\): Solve \(3d \equiv 1 \pmod{40}\)<br>
-                    \(3(27) = 81 = 2(40) + 1 \implies \mathbf{d = 27}\)<br>
-                    <span style="display: inline-block; margin-top: 4px; font-weight: 700; color: #7c3aed;">Public: \((55, 3)\) &bull; Private: \(d = 27\)</span>
-                </div>
-
-                <div style="background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 8px; padding: 12px 14px;">
-                    <strong style="color: #7c3aed;">(b) Message Encryption (3 Marks)</strong><br>
-                    Formula: \(C = M^e mod n = 7^3 mod 55\)<br>
-                    \(7^3 = 343\)<br>
-                    Division: \(55 	imes 6 = 330\)<br>
-                    \(343 - 330 = \mathbf{13}\)<br>
-                    <span style="display: inline-block; margin-top: 10px; padding: 4px 10px; background: rgba(124,58,237,0.12); border-radius: 4px; font-weight: 800; color: #7c3aed;">
-                        Ciphertext: \(C = 13\)
-                    </span>
-                </div>
-            </div>
-
-            <!-- Decryption Repeated Squaring Table -->
-            <div style="background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 8px; padding: 14px; font-size: 12.5px;">
-                <strong style="color: #7c3aed;">(c) Decryption via Fast Exponentiation (4 Marks): \(M = 13^{27} mod 55\)</strong>
-                <p style="margin: 4px 0 8px; color: var(--text-secondary); font-size: 12px;">
-                    Binary of 27: \(27 = 16 + 8 + 2 + 1 = (11011)_2\). Calculate successive squares modulo 55:
-                </p>
-                <div style="overflow-x: auto;">
-                    <table style="width: 100%; border-collapse: collapse; font-size: 12px; text-align: left;">
-                        <thead>
-                            <tr style="border-bottom: 1px solid var(--border-color); color: var(--text-secondary);">
-                                <th style="padding: 4px 8px;">Power</th>
-                                <th style="padding: 4px 8px;">Squaring Computation</th>
-                                <th style="padding: 4px 8px;">Modulo 55 Result</th>
-                                <th style="padding: 4px 8px;">Active Term?</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr style="border-bottom: 1px solid rgba(124,58,237,0.06);">
-                                <td style="padding: 5px 8px;">\(13^1\)</td>
-                                <td style="padding: 5px 8px;">Base value</td>
-                                <td style="padding: 5px 8px; font-weight: 700; color: #7c3aed;">13</td>
-                                <td style="padding: 5px 8px; color: #059669; font-weight: 700;">Yes (\(2^0\))</td>
-                            </tr>
-                            <tr style="border-bottom: 1px solid rgba(124,58,237,0.06);">
-                                <td style="padding: 5px 8px;">\(13^2\)</td>
-                                <td style="padding: 5px 8px;">\(169 = 3(55) + 4\)</td>
-                                <td style="padding: 5px 8px; font-weight: 700; color: #7c3aed;">4</td>
-                                <td style="padding: 5px 8px; color: #059669; font-weight: 700;">Yes (\(2^1\))</td>
-                            </tr>
-                            <tr style="border-bottom: 1px solid rgba(124,58,237,0.06);">
-                                <td style="padding: 5px 8px;">\(13^4\)</td>
-                                <td style="padding: 5px 8px;">\(4^2 = 16\)</td>
-                                <td style="padding: 5px 8px; font-weight: 700; color: var(--text-secondary);">16</td>
-                                <td style="padding: 5px 8px; color: var(--text-secondary);">No (\(2^2\))</td>
-                            </tr>
-                            <tr style="border-bottom: 1px solid rgba(124,58,237,0.06);">
-                                <td style="padding: 5px 8px;">\(13^8\)</td>
-                                <td style="padding: 5px 8px;">\(16^2 = 256 = 4(55) + 36\)</td>
-                                <td style="padding: 5px 8px; font-weight: 700; color: #7c3aed;">36</td>
-                                <td style="padding: 5px 8px; color: #059669; font-weight: 700;">Yes (\(2^3\))</td>
-                            </tr>
-                            <tr>
-                                <td style="padding: 5px 8px;">\(13^{16}\)</td>
-                                <td style="padding: 5px 8px;">\(36^2 = 1296 = 23(55) + 31\)</td>
-                                <td style="padding: 5px 8px; font-weight: 700; color: #7c3aed;">31</td>
-                                <td style="padding: 5px 8px; color: #059669; font-weight: 700;">Yes (\(2^4\))</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-                <div style="margin-top: 10px; padding: 8px 12px; background: rgba(16, 185, 129, 0.1); border-radius: 6px; font-weight: 700; color: #059669; font-size: 13px; text-align: center;">
-                    \(M = 31 \cdot 36 \cdot 4 \cdot 13 \equiv 16 \cdot 4 \cdot 13 = 64 \cdot 13 \equiv 9 \cdot 13 = 117 \equiv \mathbf{7} \pmod{55}\) &bull; Verified! &check;
-                </div>
-            </div>
-        </div>
-
-        <!-- Question 3: ElGamal 10-Mark -->
-        <div style="background: rgba(16, 185, 129, 0.04); border: 1.5px solid rgba(16, 185, 129, 0.25); border-radius: 10px; padding: 18px;">
-            <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;">
-                <strong style="color: #059669; font-size: 15px;">Problem 3: ElGamal Numerical Full Lifecycle (10 Marks)</strong>
-                <span style="font-size: 11px; background: rgba(16, 185, 129, 0.12); color: #059669; padding: 3px 8px; border-radius: 4px; font-weight: 700;">Given: \(p = 19, g = 2, x = 5, M = 8, k = 3\)</span>
-            </div>
-
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; font-size: 12.5px;">
-                <div style="background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 8px; padding: 12px 14px;">
-                    <strong style="color: #059669;">(a) Public Key Derivation (2 Marks)</strong><br>
-                    \(y = g^x mod p = 2^5 mod 19\)<br>
-                    \(2^5 = 32 = 19 + 13\)<br>
-                    <span style="display: inline-block; margin-top: 6px; font-weight: 700; color: #059669;">
-                        Public Key: \((p=19, g=2, y=13)\)
-                    </span>
-                </div>
-
-                <div style="background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 8px; padding: 12px 14px;">
-                    <strong style="color: #059669;">(b) Encryption of \(M = 8\) (4 Marks)</strong><br>
-                    \(C_1 = 2^3 mod 19 = \mathbf{8}\)<br>
-                    \(C_2 = (8 \cdot 13^3) mod 19\)<br>
-                    \(13^2 = 169 \equiv 17 \equiv -2\)<br>
-                    \(13^3 = -2 \cdot 13 = -26 \equiv 12\)<br>
-                    \(C_2 = 8 \cdot 12 = 96 = 5(19) + 1 = \mathbf{1}\)<br>
-                    <span style="display: inline-block; margin-top: 6px; font-weight: 700; color: #059669;">
-                        Ciphertext: \((C_1, C_2) = (8, 1)\)
-                    </span>
-                </div>
-
-                <div style="background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 8px; padding: 12px 14px;">
-                    <strong style="color: #059669;">(c) Decryption Execution (4 Marks)</strong><br>
-                    \(S = C_1^x = 8^5 mod 19\)<br>
-                    \(8^2 = 64 \equiv 7, \; 8^4 = 49 \equiv 11\)<br>
-                    \(8^5 = 11 \cdot 8 = 88 \equiv \mathbf{12}\)<br>
-                    Inverse \(12^{-1} \pmod{19}\): \(12 	imes 8 = 96 \equiv 1 \implies S^{-1} = \mathbf{8}\)<br>
-                    \(M = (C_2 \cdot S^{-1}) = 1 \cdot 8 = \mathbf{8}\)<br>
-                    <span style="display: inline-block; margin-top: 6px; font-weight: 700; color: #059669;">
-                        Decrypted: \(M = 8\) &check;
-                    </span>
-                </div>
-            </div>
-        </div>
-    </div>
-    
-<hr />
-<h3>🎯 Final Unit V Revision Checklist:</h3>
-<ol>
-<li><strong>Formulas:</strong> Know the RSA encryption <span class="math-inline">\(C = M^e \bmod n\)</span> and decryption <span class="math-inline">\(M = C^d \bmod n\)</span>.</li>
-<li><strong>ElGamal Pairs:</strong> Remember that ElGamal ciphertext is always a pair <span class="math-inline">\((C_1, C_2)\)</span>.</li>
-<li><strong>Math Proofs:</strong> Be able to write the short proof for why RSA decryption works (using Fermat's Little Theorem).</li>
-<li><strong>Key Generation:</strong> Know how to find <span class="math-inline">\(d\)</span> using the Extended Euclidean Algorithm.</li>
-</ol>
-<p>You now have the complete mathematical blueprint for Unit V. If you can solve the 10-mark questions in this module without looking at the answers, you are fully prepared for your exam. Good luck!</p>
-
-        <div style="margin-top: 35px; padding: 24px 28px; background: rgba(16, 185, 129, 0.06); border: 1.5px solid rgba(16, 185, 129, 0.35); border-radius: 12px;">
-            <h4 style="margin: 0 0 8px 0; color: #059669; font-size: 18px;">🎓 All 29 Mathematics Modules Completed!</h4>
-            <p style="margin: 0; font-size: 14.5px; color: var(--text-body); line-height: 1.6;">
-                Outstanding achievement! You have mastered all 29 modules across <strong>Unit I (Divisibility &amp; Radix Expansions), Unit II (Primes &amp; GCD), Unit III (Congruences, CRT &amp; Fermat), Unit IV (Classical Cryptography &amp; Ciphers), and Unit V (Public Key Cryptography &amp; Modern Protocols)</strong>. Review the syllabus hub, recap key revision sheets, and retake quizzes for 100% exam mastery!
-            </p>
-        </div>
-        
-    </div>
-
-    <!-- Prev / Next Footer Navigation -->
-    <div class="prev-next">
+<figure class="crypto-flow" aria-label="A hash function takes variable-length input and produces a fixed-length digest"><div class="crypto-flow-row"><div class="crypto-node" data-tone="blue"><strong>Message (M)</strong><span>Variable-length input</span></div></div><span class="crypto-arrow" aria-hidden="true">↓</span><div class="crypto-flow-row"><div class="crypto-node" data-tone=""><strong>Hash Function (H)</strong></div></div><span class="crypto-arrow" aria-hidden="true">↓</span><div class="crypto-flow-row"><div class="crypto-node" data-tone="green"><strong>Hash Value (h)</strong><span>Fixed-length output</span></div></div></figure>
+<div class="crypto-table"><table>
+<thead>
+<tr>
+<th>Important fact</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Input size</td>
+<td>Variable</td>
+</tr>
+<tr>
+<td>Output size</td>
+<td>Fixed</td>
+</tr>
+<tr>
+<td>Output name</td>
+<td>Hash value, digest</td>
+</tr>
+<tr>
+<td>Main security service</td>
+<td>Data integrity</td>
+</tr>
+<tr>
+<td>Reversible</td>
+<td>No, computationally infeasible</td>
+</tr>
+<tr>
+<td>Secret key required</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Same input produces</td>
+<td>Same output</td>
+</tr>
+<tr>
+<td>Nature</td>
+<td>Deterministic, many-to-one</td>
+</tr>
+</tbody>
+</table></div>
+<p>A hash function designed to provide cryptographic security is called a <strong>cryptographic hash function</strong>.</p>
+<h2 class="crypto-section" id="section-2"><strong>2. Characteristics of Hash Functions</strong></h2>
+<p>Ma'am's notes specify the following characteristics. </p>
+<p><span class="ref-pill">U6 Hash functions (1)(1).pdf</span></p>
+<div class="crypto-table"><table>
+<thead>
+<tr>
+<th>Characteristic</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Variable-length input</td>
+<td>Accepts messages of different lengths</td>
+</tr>
+<tr>
+<td>Fixed-length output</td>
+<td>Digest length remains constant</td>
+</tr>
+<tr>
+<td>Efficiency</td>
+<td>Quick and easy to calculate</td>
+</tr>
+<tr>
+<td>One-way property</td>
+<td>Computationally difficult to reverse</td>
+</tr>
+<tr>
+<td>Sensitivity</td>
+<td>Small input changes should significantly change the output</td>
+</tr>
+<tr>
+<td>Complete input utilization</td>
+<td>Uses all input data</td>
+</tr>
+<tr>
+<td>Uniform distribution</td>
+<td>Outputs should be distributed uniformly across possible hash values</td>
+</tr>
+<tr>
+<td>Compression</td>
+<td>Maps large messages into smaller digests</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>MCQ trap:</strong> Compression does not mean the original message can be recovered through decompression. Hashing is not reversible data compression.</p>
+<h2 class="crypto-section" id="section-3"><strong>3. Avalanche Effect</strong></h2>
+<p>A small change in the input should produce a significant and unpredictable change in the hash output.</p>
+<p>Ideally, changing one input bit changes approximately <strong>50% of the output bits</strong> on average.</p>
+<h3><strong>Example from Ma'am's notes</strong></h3>
+<figure class="crypto-flow" aria-label="Avalanche effect with two similar inputs"><div class="crypto-flow-row"><div class="crypto-node" data-tone="blue"><strong>Input 1</strong><span>The red fox runs across the ice</span></div><div class="crypto-node" data-tone="blue"><strong>Input 2</strong><span>The red fox walks across the ice</span></div></div><span class="crypto-arrow" aria-hidden="true">↓</span><div class="crypto-flow-row"><div class="crypto-node" data-tone="green"><strong>52ED879E</strong><span>Illustrative hash output</span></div><div class="crypto-node" data-tone="amber"><strong>46042841</strong><span>Illustrative hash output</span></div></div></figure>
+<p>A small input modification produces a substantially different digest.</p>
+<p>This example follows page 2 of your teacher's notes. </p>
+<p><span class="ref-pill">U6 Hash functions (1)(1).pdf</span></p>
+<h3><strong>Numerical example</strong></h3>
+<p>If a hash function produces a 256-bit digest, approximately how many output bits should change when one input bit is modified?</p>
+<div class="math-display">\[256\times\frac{50}{100}\]</div>
+<div class="math-display">\[\boxed{128\text{ bits}}\]</div>
+<p>This is an ideal average, not a guaranteed exact number.</p>
+<h2 class="crypto-section" id="section-4"><strong>4. Security Properties of Hash Functions</strong></h2>
+<p>This is the <strong>most important topic of this module</strong>.</p>
+<p>There are three major security properties:</p>
+<h3><strong>4.1 Pre-image Resistance (One-way property)</strong></h3>
+<p>Given a hash value \(h\), it should be computationally infeasible to find a message \(M\) such that:</p>
+<div class="math-display">\[\boxed{H(M)=h}\]</div>
+<figure class="crypto-flow" aria-label="Pre-image resistance"><div class="crypto-flow-row"><div class="crypto-node" data-tone="amber"><strong>?</strong><span>Unknown message</span></div><div class="crypto-node" data-tone=""><strong>H(M)</strong></div><div class="crypto-node" data-tone="blue"><strong>h</strong><span>Given hash</span></div></div></figure>
+<p><strong>Given:</strong> Hash value.</p>
+<p><strong>Find:</strong> Any message producing that hash.</p>
+<p><strong>Purpose:</strong> Prevent reversing a hash function.</p>
+<h3><strong>4.2 Weak Collision Resistance (Second Pre-image Resistance)</strong></h3>
+<p>Given a particular message \(M_1\), it should be computationally infeasible to find another message \(M_2\) such that:</p>
+<div class="math-display">\[\boxed{H(M_1)=H(M_2)}\]</div>
+<p>Where:</p>
+<div class="math-display">\[M_1\ne M_2\]</div>
+<figure class="reference-figure crypto-diagram" tabindex="0">
+    <svg viewBox="0 0 800 278" role="img" aria-labelledby="crypto-second-image-title">
+        <title id="crypto-second-image-title">The original message is given; find another with the same digest</title>
+        <polyline class="reference-line " points="317,65 495,137"/><polyline class="reference-line " points="317,208 495,137"/><rect x="25" y="20" width="292" height="90" rx="12" class="reference-box "/><text x="171.0" y="59.0" text-anchor="middle" class="reference-heading ">Message M₁</text><text x="171.0" y="85.0" text-anchor="middle" class="reference-label ">Given</text><rect x="25" y="163" width="292" height="90" rx="12" class="reference-box tone-amber" stroke-dasharray="9 6"/><text x="171.0" y="202.0" text-anchor="middle" class="reference-heading ">Message M₂</text><text x="171.0" y="228.0" text-anchor="middle" class="reference-label ">Find this</text><rect x="495" y="93" width="280" height="88" rx="12" class="reference-box "/><text x="635.0" y="131.0" text-anchor="middle" class="reference-heading ">Same hash</text><text x="635.0" y="157.0" text-anchor="middle" class="reference-label ">H(M₁) = H(M₂)</text>
+    </svg>
+</figure>
+<p><strong>Given:</strong> One original message.</p>
+<p><strong>Find:</strong> Another message with the same hash.</p>
+<p><strong>Purpose:</strong> Prevent replacing a particular message with another message having the same digest.</p>
+<h3><strong>4.3 Strong Collision Resistance (Collision Resistance)</strong></h3>
+<p>It should be computationally infeasible to find any two distinct messages \(M_1\) and \(M_2\) such that:</p>
+<div class="math-display">\[\boxed{H(M_1)=H(M_2)}\]</div>
+<p>Where:</p>
+<div class="math-display">\[M_1\ne M_2\]</div>
+<figure class="reference-figure crypto-diagram" tabindex="0">
+    <svg viewBox="0 0 800 278" role="img" aria-labelledby="crypto-collision-title">
+        <title id="crypto-collision-title">Find any two distinct messages with the same digest</title>
+        <polyline class="reference-line " points="317,65 495,137"/><polyline class="reference-line " points="317,208 495,137"/><rect x="25" y="20" width="292" height="90" rx="12" class="reference-box tone-amber" stroke-dasharray="9 6"/><text x="171.0" y="59.0" text-anchor="middle" class="reference-heading ">Message M₁</text><text x="171.0" y="85.0" text-anchor="middle" class="reference-label ">Find this</text><rect x="25" y="163" width="292" height="90" rx="12" class="reference-box tone-amber" stroke-dasharray="9 6"/><text x="171.0" y="202.0" text-anchor="middle" class="reference-heading ">Message M₂</text><text x="171.0" y="228.0" text-anchor="middle" class="reference-label ">Find this</text><rect x="495" y="93" width="280" height="88" rx="12" class="reference-box "/><text x="635.0" y="131.0" text-anchor="middle" class="reference-heading ">Same hash</text><text x="635.0" y="157.0" text-anchor="middle" class="reference-label ">H(M₁) = H(M₂)</text>
+    </svg>
+</figure>
+<p><strong>Given:</strong> No particular message.</p>
+<p><strong>Find:</strong> Any two different messages with identical hashes.</p>
+<h3><strong>Difference between all three properties</strong></h3>
+<div class="crypto-table"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Given</th>
+<th>Find</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pre-image resistance</td>
+<td>Hash value \(h\)</td>
+<td>Message \(M\)</td>
+</tr>
+<tr>
+<td>Weak collision resistance</td>
+<td>Message \(M_1\)</td>
+<td>Another message \(M_2\)</td>
+</tr>
+<tr>
+<td>Strong collision resistance</td>
+<td>No fixed message</td>
+<td>Any pair \(M_1,M_2\)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ma'am specifically highlights that weak collision resistance is bound to a particular input, whereas strong collision resistance applies to any two arbitrary inputs. </p>
+<p><span class="ref-pill">U6 Hash functions (1)(1).pdf</span></p>
+<p><strong>Memory shortcut:</strong></p>
+<ul>
+<li>Pre-image → Find original input from hash.</li>
+<li>Weak collision → One message is fixed.</li>
+<li>Strong collision → Both messages can be selected freely.</li>
+</ul>
+<h2 class="crypto-section" id="section-5"><strong>5. Hash Collision</strong></h2>
+<p>A collision occurs when two different inputs produce the same hash value.</p>
+<div class="math-display">\[M_1\ne M_2\]</div>
+<div class="math-display">\[\boxed{H(M_1)=H(M_2)}\]</div>
+<h3><strong>Mathematical example</strong></h3>
+<p>Consider a simple illustrative hash function:</p>
+<div class="math-display">\[H(M)=M\bmod10\]</div>
+<p>For \(M_1=17\):</p>
+<div class="math-display">\[H(17)=17\bmod10=7\]</div>
+<p>For \(M_2=27\):</p>
+<div class="math-display">\[H(27)=27\bmod10=7\]</div>
+<p>Therefore:</p>
+<div class="math-display">\[H(17)=H(27)\]</div>
+<div class="math-display">\[\boxed{\text{Collision occurs}}\]</div>
+<p>This is an ordinary mathematical hash example, not a secure cryptographic hash function.</p>
+<h3><strong>Can collisions be completely avoided?</strong></h3>
+<p>No. A hash function maps a potentially unlimited number of inputs into a finite number of outputs.</p>
+<p>According to the pigeonhole principle, collisions must exist.</p>
+<p>A secure hash function makes finding collisions <strong>computationally infeasible</strong>, rather than mathematically impossible.</p>
+<h2 class="crypto-section" id="section-6"><strong>6. Mathematical Security and Birthday Attack</strong></h2>
+<p>These are supplementary mathematical concepts within the security of hash functions portion of your syllabus. They are not explicitly explained in Ma'am's six-page PDF.</p>
+<p>For an ideal \(n\)-bit cryptographic hash function:</p>
+<div class="crypto-table"><table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Approximate generic complexity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Total possible hash values</td>
+<td>\(2^n\)</td>
+</tr>
+<tr>
+<td>Pre-image attack</td>
+<td>\(2^n\)</td>
+</tr>
+<tr>
+<td>Second pre-image attack</td>
+<td>\(2^n\)</td>
+</tr>
+<tr>
+<td>Collision attack</td>
+<td>\(2^{n/2}\)</td>
+</tr>
+</tbody>
+</table></div>
+<p>The birthday attack exploits the probability of finding two inputs with the same hash.</p>
+<div class="math-display">\[\boxed{\text{Collision complexity}\approx2^{n/2}}\]</div>
+<h3><strong>Example 1</strong></h3>
+<p>A hash function produces a 128-bit digest. Find the approximate number of attempts required for a generic collision attack.</p>
+<div class="math-display">\[2^{128/2}\]</div>
+<div class="math-display">\[\boxed{2^{64}}\]</div>
+<h3><strong>Example 2</strong></h3>
+<p>A hash function has 8-bit output. How many different hash values are possible?</p>
+<div class="math-display">\[2^8=\boxed{256}\]</div>
+<p>What is the minimum number of distinct inputs that guarantees a collision?</p>
+<div class="math-display">\[2^8+1=\boxed{257}\]</div>
+<h3><strong>Example 3</strong></h3>
+<p>If a hash function produces a 256-bit digest, find its ideal collision resistance.</p>
+<div class="math-display">\[2^{256/2}=\boxed{2^{128}}\]</div>
+<section class="crypto-widget" data-security-calculator="hash"><strong>Hash security calculator</strong><fieldset class="crypto-options"><legend>Hash output size</legend><label><input type="radio" name="security-size" value="64"> 64-bit</label><label><input type="radio" name="security-size" value="128"> 128-bit</label><label><input type="radio" name="security-size" value="256"> 256-bit</label><label><input type="radio" name="security-size" value="512" checked> 512-bit</label></fieldset><dl class="crypto-results" aria-live="polite"><div><dt>Possible hash values</dt><dd>2<sup data-exponent="full"></sup></dd></div><div><dt>Pre-image complexity</dt><dd>2<sup data-exponent="full"></sup></dd></div><div><dt>Collision complexity</dt><dd>2<sup data-exponent="half"></sup></dd></div><div><dt>Output size in bytes</dt><dd><span data-bytes></span></dd></div></dl><p>Ideal generic security estimates. Actual algorithms may have weaknesses that reduce security.</p></section>
+<h2 class="crypto-section" id="section-7"><strong>7. Data Integrity</strong></h2>
+<p>Data integrity ensures that information has not been modified, corrupted or altered without authorization.</p>
+<p>Hash functions can be used to detect modifications by comparing message digests.</p>
+<h3><strong>Working</strong></h3>
+<p>Sender calculates:</p>
+<div class="math-display">\[h_1=H(M)\]</div>
+<p>Receiver calculates the hash of the received message \(M&#x27;\):</p>
+<div class="math-display">\[h_2=H(M&#x27;)\]</div>
+<p>Compare both hashes:</p>
+<div class="math-display">\[h_1\stackrel{?}{=}h_2\]</div>
+<figure class="reference-figure crypto-diagram" tabindex="0">
+    <svg viewBox="0 0 800 422" role="img" aria-labelledby="crypto-integrity-title">
+        <title id="crypto-integrity-title">Compare the received hash with a trusted original digest</title>
+        <rect x="20" y="16" width="352" height="76" rx="12" class="reference-box "/><text x="196.0" y="48.0" text-anchor="middle" class="reference-heading ">Original message</text><text x="196.0" y="74.0" text-anchor="middle" class="reference-label ">M</text><rect x="428" y="16" width="352" height="76" rx="12" class="reference-box "/><text x="604.0" y="48.0" text-anchor="middle" class="reference-heading ">Received message</text><text x="604.0" y="74.0" text-anchor="middle" class="reference-label ">M′</text><polyline class="reference-line " points="196,92 196,120"/><polyline class="reference-line " points="604,92 604,120"/><rect x="20" y="120" width="352" height="67" rx="12" class="reference-box "/><text x="196.0" y="160.5" text-anchor="middle" class="reference-heading ">h₁ = H(M)</text><rect x="428" y="120" width="352" height="67" rx="12" class="reference-box "/><text x="604.0" y="160.5" text-anchor="middle" class="reference-heading ">h₂ = H(M′)</text><polyline class="reference-line " points="196,187 196,216 400,250"/><polyline class="reference-line " points="604,187 604,216 400,250"/><rect x="258" y="250" width="284" height="58" rx="12" class="reference-box "/><text x="400.0" y="286.0" text-anchor="middle" class="reference-heading ">Compare hashes</text><polyline class="reference-line " points="400,308 400,331 193,331 193,355"/><polyline class="reference-line " points="400,331 607,331 607,355"/><text x="193" y="386" text-anchor="middle" class="reference-heading tone-green">Match: Accept</text><text x="607" y="386" text-anchor="middle" class="reference-heading tone-red">Mismatch: Reject</text>
+    </svg>
+</figure>
+<div class="crypto-table"><table>
+<thead>
+<tr>
+<th>Condition</th>
+<th>Conclusion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>\(h_1=h_2\)</td>
+<td>Integrity check passes</td>
+</tr>
+<tr>
+<td>\(h_1\ne h_2\)</td>
+<td>Data differs or is corrupted</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Important MCQ trap:</strong> A plain hash function alone does not guarantee sender authentication or confidentiality. The original digest must come from a trusted source; otherwise, an attacker could modify both the message and its hash.</p>
+<h2 class="crypto-section" id="section-8"><strong>8. Applications of Hash Functions</strong></h2>
+<p>Ma'am's notes explain two major applications. </p>
+<p><span class="ref-pill">U6 Hash functions (1)(1).pdf</span></p>
+<h3><strong>8.1 Password Hash Storage</strong></h3>
+<p>During registration, the system stores a password hash rather than the original password.</p>
+<div class="math-display">\[h_{\text{stored}}=H(P)\]</div>
+<p>During login:</p>
+<div class="math-display">\[h_{\text{login}}=H(P&#x27;)\]</div>
+<p>If:</p>
+<div class="math-display">\[h_{\text{stored}}=h_{\text{login}}\]</div>
+<p>Password verification succeeds.</p>
+<p>In real systems, specialized salted password-hashing algorithms should be used instead of plain MD5 or SHA.</p>
+<h3><strong>8.2 File Integrity Verification</strong></h3>
+<p>Before downloading:</p>
+<div class="math-display">\[h_1=H(\text{Original file})\]</div>
+<p>After downloading:</p>
+<div class="math-display">\[h_2=H(\text{Downloaded file})\]</div>
+<p>If the hashes match, the integrity check passes against the trusted original digest.</p>
+<p>Other syllabus-related applications include message authentication codes and digital signatures, which we will cover in Modules 5 and 6.</p>
+<h2 class="crypto-section" id="section-9"><strong>9. MD5 (Message Digest 5)</strong></h2>
+<p>Ma'am's notes specifically explain MD5, so remember its important facts.</p>
+<div class="crypto-table"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Full form</td>
+<td>Message Digest 5</td>
+</tr>
+<tr>
+<td>Developer</td>
+<td>Ronald Rivest</td>
+</tr>
+<tr>
+<td>Designed in</td>
+<td>1991</td>
+</tr>
+<tr>
+<td>Output size</td>
+<td>128 bits</td>
+</tr>
+<tr>
+<td>Output in bytes</td>
+<td>16 bytes</td>
+</tr>
+<tr>
+<td>Hexadecimal digest length</td>
+<td>32 characters</td>
+</tr>
+<tr>
+<td>Nature</td>
+<td>One-way hash function</td>
+</tr>
+<tr>
+<td>Original purpose</td>
+<td>Digital signatures</td>
+</tr>
+<tr>
+<td>Current security</td>
+<td>Broken collision resistance</td>
+</tr>
+</tbody>
+</table></div>
+<p>The developer, year, digest size and original purpose are directly covered in your teacher's notes. </p>
+<p><span class="ref-pill">U6 Hash functions (1)(1).pdf</span></p>
+<h3><strong>Numerical conversion</strong></h3>
+<div class="math-display">\[1\text{ byte}=8\text{ bits}\]</div>
+<div class="math-display">\[128/8=\boxed{16\text{ bytes}}\]</div>
+<p>Since one hexadecimal digit represents four bits:</p>
+<div class="math-display">\[128/4=\boxed{32\text{ hexadecimal characters}}\]</div>
+<h3><strong>MD5 hash example</strong></h3>
+<p>From Ma'am's notes:</p>
+<div class="crypto-table"><table>
+<thead>
+<tr>
+<th>Input</th>
+<th>MD5 digest</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cryptography</td>
+<td><code>d2fc0657a64a3291826136c7712abbe7</code></td>
+</tr>
+<tr>
+<td>Cryptographyabc123</td>
+<td><code>c56db83ab5482b4e94536f4a29b21de0</code></td>
+</tr>
+<tr>
+<td>Cryptographyxyz456</td>
+<td><code>783b10b483435e05f3f2705bdd5a825c</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Notice that all outputs contain 32 hexadecimal characters, regardless of input length.</p>
+<p><strong>Important:</strong> MD5 is no longer considered secure for applications requiring collision resistance, including digital signatures.</p>
+<h2 class="crypto-section" id="section-10"><strong>10. SHA (Secure Hash Algorithm)</strong></h2>
+<p>Ma'am's notes mention SHA alongside MD5. The following digest sizes are supplementary MCQ facts.</p>
+<div class="crypto-table"><table>
+<thead>
+<tr>
+<th>Algorithm</th>
+<th>Digest size</th>
+<th>Bytes</th>
+<th>Hex characters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MD5</td>
+<td>128 bits</td>
+<td>16</td>
+<td>32</td>
+</tr>
+<tr>
+<td>SHA-1</td>
+<td>160 bits</td>
+<td>20</td>
+<td>40</td>
+</tr>
+<tr>
+<td>SHA-224</td>
+<td>224 bits</td>
+<td>28</td>
+<td>56</td>
+</tr>
+<tr>
+<td>SHA-256</td>
+<td>256 bits</td>
+<td>32</td>
+<td>64</td>
+</tr>
+<tr>
+<td>SHA-384</td>
+<td>384 bits</td>
+<td>48</td>
+<td>96</td>
+</tr>
+<tr>
+<td>SHA-512</td>
+<td>512 bits</td>
+<td>64</td>
+<td>128</td>
+</tr>
+</tbody>
+</table></div>
+<p>SHA-224, SHA-256, SHA-384 and SHA-512 belong to the SHA-2 family.</p>
+<p>MD5 and SHA-1 have broken collision resistance.</p>
+<h2 class="crypto-section" id="section-11"><strong>11. Hashing vs Encryption</strong></h2>
+<div class="crypto-table"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Hashing</th>
+<th>Encryption</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Main purpose</td>
+<td>Integrity</td>
+<td>Confidentiality</td>
+</tr>
+<tr>
+<td>Reversible</td>
+<td>Computationally infeasible</td>
+<td>Yes, with appropriate key</td>
+</tr>
+<tr>
+<td>Key required</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Output length</td>
+<td>Fixed for a given hash function</td>
+<td>Depends on message and scheme</td>
+</tr>
+<tr>
+<td>Output name</td>
+<td>Message digest</td>
+<td>Ciphertext</td>
+</tr>
+<tr>
+<td>Examples</td>
+<td>MD5, SHA-256</td>
+<td>RSA, AES, ElGamal</td>
+</tr>
+<tr>
+<td>Decryption possible</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table></div>
+<h2 class="crypto-section" id="section-12"><strong>12. Important MCQ Traps</strong></h2>
+<div class="crypto-table"><table>
+<thead>
+<tr>
+<th>Statement</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hash functions accept variable-length inputs.</td>
+<td>True</td>
+</tr>
+<tr>
+<td>Hash functions produce variable-length outputs.</td>
+<td>False</td>
+</tr>
+<tr>
+<td>Hashing and encryption are identical.</td>
+<td>False</td>
+</tr>
+<tr>
+<td>A hash function requires a secret key.</td>
+<td>False</td>
+</tr>
+<tr>
+<td>Hashing provides confidentiality by itself.</td>
+<td>False</td>
+</tr>
+<tr>
+<td>Hash functions are deterministic.</td>
+<td>True</td>
+</tr>
+<tr>
+<td>Collisions can never occur in secure hashes.</td>
+<td>False</td>
+</tr>
+<tr>
+<td>Weak collision resistance fixes one input.</td>
+<td>True</td>
+</tr>
+<tr>
+<td>Strong collision resistance allows both inputs to vary.</td>
+<td>True</td>
+</tr>
+<tr>
+<td>Pre-image resistance is the one-way property.</td>
+<td>True</td>
+</tr>
+<tr>
+<td>MD5 produces a 128-bit digest.</td>
+<td>True</td>
+</tr>
+<tr>
+<td>MD5 was developed by Ronald Rivest.</td>
+<td>True</td>
+</tr>
+<tr>
+<td>MD5 is secure against collision attacks today.</td>
+<td>False</td>
+</tr>
+<tr>
+<td>SHA-256 produces 64 hexadecimal characters.</td>
+<td>True</td>
+</tr>
+<tr>
+<td>Strong collision resistance implies second pre-image resistance.</td>
+<td>True</td>
+</tr>
+<tr>
+<td>Second pre-image resistance necessarily implies strong collision resistance.</td>
+<td>False</td>
+</tr>
+<tr>
+<td>A matching plain hash independently proves sender identity.</td>
+<td>False</td>
+</tr>
+</tbody>
+</table></div>
+<h2 class="crypto-section" id="section-13"><strong>13. Practice MCQ Test</strong></h2>
+<form class="crypto-quiz"><output class="crypto-score" data-score aria-live="polite">0 / 25 correct · 0 attempted</output><fieldset class="crypto-question" data-answer="B"><legend>1. A hash function converts a variable-length message into:</legend><label><input type="radio" name="q-1" value="A"><span>A. Variable-length ciphertext</span></label><label><input type="radio" name="q-1" value="B"><span>B. Fixed-length digest</span></label><label><input type="radio" name="q-1" value="C"><span>C. Private key</span></label><label><input type="radio" name="q-1" value="D"><span>D. Public key</span></label><p data-feedback aria-live="polite"></p></fieldset><fieldset class="crypto-question" data-answer="C"><legend>2. The primary security service associated with hash functions is:</legend><label><input type="radio" name="q-2" value="A"><span>A. Confidentiality</span></label><label><input type="radio" name="q-2" value="B"><span>B. Availability</span></label><label><input type="radio" name="q-2" value="C"><span>C. Data integrity</span></label><label><input type="radio" name="q-2" value="D"><span>D. Key exchange</span></label><p data-feedback aria-live="polite"></p></fieldset><fieldset class="crypto-question" data-answer="B"><legend>3. Which property makes reversing a hash computationally infeasible?</legend><label><input type="radio" name="q-3" value="A"><span>A. Compression</span></label><label><input type="radio" name="q-3" value="B"><span>B. Pre-image resistance</span></label><label><input type="radio" name="q-3" value="C"><span>C. Uniform distribution</span></label><label><input type="radio" name="q-3" value="D"><span>D. Collision generation</span></label><p data-feedback aria-live="polite"></p></fieldset><fieldset class="crypto-question" data-answer="B"><legend>4. Given M₁, finding M₂ ≠ M₁ such that H(M₁) = H(M₂) violates:</legend><label><input type="radio" name="q-4" value="A"><span>A. Pre-image resistance</span></label><label><input type="radio" name="q-4" value="B"><span>B. Weak collision resistance</span></label><label><input type="radio" name="q-4" value="C"><span>C. Compression</span></label><label><input type="radio" name="q-4" value="D"><span>D. Confidentiality</span></label><p data-feedback aria-live="polite"></p></fieldset><fieldset class="crypto-question" data-answer="A"><legend>5. Finding any two distinct messages with identical hashes violates:</legend><label><input type="radio" name="q-5" value="A"><span>A. Strong collision resistance</span></label><label><input type="radio" name="q-5" value="B"><span>B. Pre-image resistance</span></label><label><input type="radio" name="q-5" value="C"><span>C. Efficiency</span></label><label><input type="radio" name="q-5" value="D"><span>D. Compression</span></label><p data-feedback aria-live="polite"></p></fieldset><fieldset class="crypto-question" data-answer="B"><legend>6. A small input change producing a significant output change is called:</legend><label><input type="radio" name="q-6" value="A"><span>A. Birthday effect</span></label><label><input type="radio" name="q-6" value="B"><span>B. Avalanche effect</span></label><label><input type="radio" name="q-6" value="C"><span>C. Compression effect</span></label><label><input type="radio" name="q-6" value="D"><span>D. RSA effect</span></label><p data-feedback aria-live="polite"></p></fieldset><fieldset class="crypto-question" data-answer="B"><legend>7. MD5 stands for:</legend><label><input type="radio" name="q-7" value="A"><span>A. Message Data 5</span></label><label><input type="radio" name="q-7" value="B"><span>B. Message Digest 5</span></label><label><input type="radio" name="q-7" value="C"><span>C. Modular Digest 5</span></label><label><input type="radio" name="q-7" value="D"><span>D. Message Decryption 5</span></label><p data-feedback aria-live="polite"></p></fieldset><fieldset class="crypto-question" data-answer="C"><legend>8. Who developed MD5?</legend><label><input type="radio" name="q-8" value="A"><span>A. Martin Hellman</span></label><label><input type="radio" name="q-8" value="B"><span>B. Taher Elgamal</span></label><label><input type="radio" name="q-8" value="C"><span>C. Ronald Rivest</span></label><label><input type="radio" name="q-8" value="D"><span>D. Whitfield Diffie</span></label><p data-feedback aria-live="polite"></p></fieldset><fieldset class="crypto-question" data-answer="B"><legend>9. MD5 produces a digest of:</legend><label><input type="radio" name="q-9" value="A"><span>A. 64 bits</span></label><label><input type="radio" name="q-9" value="B"><span>B. 128 bits</span></label><label><input type="radio" name="q-9" value="C"><span>C. 160 bits</span></label><label><input type="radio" name="q-9" value="D"><span>D. 256 bits</span></label><p data-feedback aria-live="polite"></p></fieldset><fieldset class="crypto-question" data-answer="B"><legend>10. How many hexadecimal characters are in an MD5 digest?</legend><label><input type="radio" name="q-10" value="A"><span>A. 16</span></label><label><input type="radio" name="q-10" value="B"><span>B. 32</span></label><label><input type="radio" name="q-10" value="C"><span>C. 64</span></label><label><input type="radio" name="q-10" value="D"><span>D. 128</span></label><p data-feedback aria-live="polite"></p></fieldset><fieldset class="crypto-question" data-answer="B"><legend>11. SHA stands for:</legend><label><input type="radio" name="q-11" value="A"><span>A. Secret Hash Authentication</span></label><label><input type="radio" name="q-11" value="B"><span>B. Secure Hash Algorithm</span></label><label><input type="radio" name="q-11" value="C"><span>C. Symmetric Hash Algorithm</span></label><label><input type="radio" name="q-11" value="D"><span>D. Secure Hybrid Algorithm</span></label><p data-feedback aria-live="polite"></p></fieldset><fieldset class="crypto-question" data-answer="D"><legend>12. How many possible outputs exist for an 8-bit hash function?</legend><label><input type="radio" name="q-12" value="A"><span>A. 8</span></label><label><input type="radio" name="q-12" value="B"><span>B. 64</span></label><label><input type="radio" name="q-12" value="C"><span>C. 128</span></label><label><input type="radio" name="q-12" value="D"><span>D. 256</span></label><p data-feedback aria-live="polite"></p></fieldset><fieldset class="crypto-question" data-answer="B"><legend>13. For an ideal 128-bit hash, generic collision attack complexity is approximately:</legend><label><input type="radio" name="q-13" value="A"><span>A. 2³²</span></label><label><input type="radio" name="q-13" value="B"><span>B. 2⁶⁴</span></label><label><input type="radio" name="q-13" value="C"><span>C. 2¹²⁸</span></label><label><input type="radio" name="q-13" value="D"><span>D. 128</span></label><p data-feedback aria-live="polite"></p></fieldset><fieldset class="crypto-question" data-answer="C"><legend>14. The ideal generic pre-image resistance of SHA-256 is:</legend><label><input type="radio" name="q-14" value="A"><span>A. 2⁶⁴</span></label><label><input type="radio" name="q-14" value="B"><span>B. 2¹²⁸</span></label><label><input type="radio" name="q-14" value="C"><span>C. 2²⁵⁶</span></label><label><input type="radio" name="q-14" value="D"><span>D. 256</span></label><p data-feedback aria-live="polite"></p></fieldset><fieldset class="crypto-question" data-answer="B"><legend>15. A 256-bit hash contains how many bytes?</legend><label><input type="radio" name="q-15" value="A"><span>A. 16</span></label><label><input type="radio" name="q-15" value="B"><span>B. 32</span></label><label><input type="radio" name="q-15" value="C"><span>C. 64</span></label><label><input type="radio" name="q-15" value="D"><span>D. 128</span></label><p data-feedback aria-live="polite"></p></fieldset><fieldset class="crypto-question" data-answer="C"><legend>16. Which principle explains why hash collisions must exist?</legend><label><input type="radio" name="q-16" value="A"><span>A. Fermat's little theorem</span></label><label><input type="radio" name="q-16" value="B"><span>B. Euler's theorem</span></label><label><input type="radio" name="q-16" value="C"><span>C. Pigeonhole principle</span></label><label><input type="radio" name="q-16" value="D"><span>D. Chinese remainder theorem</span></label><p data-feedback aria-live="polite"></p></fieldset><fieldset class="crypto-question" data-answer="D"><legend>17. How many distinct inputs guarantee a collision for a 4-bit hash?</legend><label><input type="radio" name="q-17" value="A"><span>A. 4</span></label><label><input type="radio" name="q-17" value="B"><span>B. 8</span></label><label><input type="radio" name="q-17" value="C"><span>C. 16</span></label><label><input type="radio" name="q-17" value="D"><span>D. 17</span></label><p data-feedback aria-live="polite"></p></fieldset><fieldset class="crypto-question" data-answer="B"><legend>18. If the original and received message hashes differ, then:</legend><label><input type="radio" name="q-18" value="A"><span>A. Messages must be identical</span></label><label><input type="radio" name="q-18" value="B"><span>B. The message data differs</span></label><label><input type="radio" name="q-18" value="C"><span>C. The private key is correct</span></label><label><input type="radio" name="q-18" value="D"><span>D. The message is encrypted</span></label><p data-feedback aria-live="polite"></p></fieldset><fieldset class="crypto-question" data-answer="D"><legend>19. Which is NOT a characteristic of a cryptographic hash function?</legend><label><input type="radio" name="q-19" value="A"><span>A. Fixed-length output</span></label><label><input type="radio" name="q-19" value="B"><span>B. One-way property</span></label><label><input type="radio" name="q-19" value="C"><span>C. Easy computation</span></label><label><input type="radio" name="q-19" value="D"><span>D. Easy reversal</span></label><p data-feedback aria-live="polite"></p></fieldset><fieldset class="crypto-question" data-answer="C"><legend>20. Which statement about MD5 is correct?</legend><label><input type="radio" name="q-20" value="A"><span>A. It produces 256-bit hashes</span></label><label><input type="radio" name="q-20" value="B"><span>B. It is a symmetric cipher</span></label><label><input type="radio" name="q-20" value="C"><span>C. It has known collision vulnerabilities</span></label><label><input type="radio" name="q-20" value="D"><span>D. It requires a public key</span></label><p data-feedback aria-live="polite"></p></fieldset><fieldset class="crypto-question" data-answer="B"><legend>21. Which resistance property implies second pre-image resistance?</legend><label><input type="radio" name="q-21" value="A"><span>A. Compression</span></label><label><input type="radio" name="q-21" value="B"><span>B. Strong collision resistance</span></label><label><input type="radio" name="q-21" value="C"><span>C. Fixed output size</span></label><label><input type="radio" name="q-21" value="D"><span>D. Efficiency</span></label><p data-feedback aria-live="polite"></p></fieldset><fieldset class="crypto-question" data-answer="B"><legend>22. MD5 was initially designed for use in:</legend><label><input type="radio" name="q-22" value="A"><span>A. Key exchange</span></label><label><input type="radio" name="q-22" value="B"><span>B. Digital signatures</span></label><label><input type="radio" name="q-22" value="C"><span>C. RSA decryption</span></label><label><input type="radio" name="q-22" value="D"><span>D. File compression</span></label><p data-feedback aria-live="polite"></p></fieldset><fieldset class="crypto-question" data-answer="C"><legend>23. If H(x) = x mod 10, which pair produces a collision?</legend><label><input type="radio" name="q-23" value="A"><span>A. 12 and 23</span></label><label><input type="radio" name="q-23" value="B"><span>B. 15 and 26</span></label><label><input type="radio" name="q-23" value="C"><span>C. 17 and 27</span></label><label><input type="radio" name="q-23" value="D"><span>D. 18 and 29</span></label><p data-feedback aria-live="polite"></p></fieldset><fieldset class="crypto-question" data-answer="C"><legend>24. Ideally, changing one input bit of a 512-bit hash changes approximately:</legend><label><input type="radio" name="q-24" value="A"><span>A. 1 bit</span></label><label><input type="radio" name="q-24" value="B"><span>B. 128 bits</span></label><label><input type="radio" name="q-24" value="C"><span>C. 256 bits</span></label><label><input type="radio" name="q-24" value="D"><span>D. 512 bits</span></label><p data-feedback aria-live="polite"></p></fieldset><fieldset class="crypto-question" data-answer="D"><legend>25. A plain hash function independently guarantees which of the following?</legend><label><input type="radio" name="q-25" value="A"><span>A. Sender identity</span></label><label><input type="radio" name="q-25" value="B"><span>B. Confidentiality</span></label><label><input type="radio" name="q-25" value="C"><span>C. Non-repudiation</span></label><label><input type="radio" name="q-25" value="D"><span>D. None of these</span></label><p data-feedback aria-live="polite"></p></fieldset><button type="reset">Reset test</button></form>
+<h2 class="crypto-section" id="section-14"><strong>14. Last-minute revision sheet</strong></h2>
+<div class="crypto-table"><table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Remember</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hash function</td>
+<td>\(h=H(M)\)</td>
+</tr>
+<tr>
+<td>Input length</td>
+<td>Variable</td>
+</tr>
+<tr>
+<td>Output length</td>
+<td>Fixed</td>
+</tr>
+<tr>
+<td>Primary purpose</td>
+<td>Data integrity</td>
+</tr>
+<tr>
+<td>Pre-image resistance</td>
+<td>Given hash, find input</td>
+</tr>
+<tr>
+<td>Weak collision resistance</td>
+<td>Given one input, find another</td>
+</tr>
+<tr>
+<td>Strong collision resistance</td>
+<td>Find any two colliding inputs</td>
+</tr>
+<tr>
+<td>Collision condition</td>
+<td>\(H(M_1)=H(M_2),\ M_1\ne M_2\)</td>
+</tr>
+<tr>
+<td>Avalanche effect</td>
+<td>Approximately 50% output bits change</td>
+</tr>
+<tr>
+<td>Possible n-bit hashes</td>
+<td>\(2^n\)</td>
+</tr>
+<tr>
+<td>Guaranteed collision inputs</td>
+<td>\(2^n+1\)</td>
+</tr>
+<tr>
+<td>Ideal pre-image complexity</td>
+<td>\(2^n\)</td>
+</tr>
+<tr>
+<td>Ideal collision complexity</td>
+<td>\(2^{n/2}\)</td>
+</tr>
+<tr>
+<td>Digest bytes</td>
+<td>Bits ÷ 8</td>
+</tr>
+<tr>
+<td>Hexadecimal characters</td>
+<td>Bits ÷ 4</td>
+</tr>
+<tr>
+<td>MD5</td>
+<td>128 bits</td>
+</tr>
+<tr>
+<td>SHA-1</td>
+<td>160 bits</td>
+</tr>
+<tr>
+<td>SHA-256</td>
+<td>256 bits</td>
+</tr>
+<tr>
+<td>MD5 developer</td>
+<td>Ronald Rivest</td>
+</tr>
+<tr>
+<td>MD5 designed</td>
+<td>1991</td>
+</tr>
+<tr>
+<td>MD5 original purpose</td>
+<td>Digital signatures</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Module 4 completed</strong></p>
+<p>4/6 modules</p>
+<p>Module 1 — Public Key Cryptography &amp; Diffie–Hellman</p>
+<p>Module 2 — RSA Cryptosystem</p>
+<p>Module 3 — ElGamal Cryptosystem</p>
+<p>Module 4 — Hash Functions, Data Integrity &amp; Security</p>
+<p>Module 5 — Message Authentication Codes</p>
+<p>Module 6 — Digital Signatures &amp; Security Requirements</p>
+    </article>
+    <nav class="prev-next" aria-label="Module navigation">
         <a class="pn-btn" href="maths-module-28.html">&larr; Module 28</a>
-        <a class="pn-hub" href="maths.html">📋 Mathematics Hub (29 Modules)</a>
-        <a class="pn-btn" href="maths.html">Complete Course Review &check;</a>
-    </div>
-
+        <a class="pn-hub" href="maths.html">Mathematics Hub</a>
+        <a class="pn-btn" href="maths-module-30.html">Module 30 &rarr;</a>
+    </nav>
 </div>
-
 <script src="shared.js"></script>
+<script src="maths-crypto.js"></script>
 <script>
 function toggleNavPanel() {
-    var panel = document.getElementById('navPanel');
-    if (panel) panel.classList.toggle('open');
-}
-
-function checkMathQuiz(modNum, total) {
-    let score = 0;
-    for (let i = 1; i <= total; i++) {
-        let block = document.getElementById("q_block_" + modNum + "_" + i);
-        if (!block) continue;
-        let corr = parseInt(block.getAttribute("data-corr"));
-        let radios = document.getElementsByName("math_q_" + modNum + "_" + i);
-        let selected = -1;
-        for (let r of radios) {
-            if (r.checked) {
-                selected = parseInt(r.value);
-                break;
-            }
-        }
-
-        for (let j = 0; j < 4; j++) {
-            let optEl = document.getElementById("q_" + modNum + "_" + i + "_opt_" + j);
-            if (optEl) {
-                optEl.classList.remove("correct-choice", "wrong-choice");
-            }
-        }
-
-        if (selected === corr) {
-            score++;
-            let correctEl = document.getElementById("q_" + modNum + "_" + i + "_opt_" + corr);
-            if (correctEl) correctEl.classList.add("correct-choice");
-        } else {
-            if (selected !== -1) {
-                let wrongEl = document.getElementById("q_" + modNum + "_" + i + "_opt_" + selected);
-                if (wrongEl) wrongEl.classList.add("wrong-choice");
-            }
-            let correctEl = document.getElementById("q_" + modNum + "_" + i + "_opt_" + corr);
-            if (correctEl) correctEl.classList.add("correct-choice");
-        }
-
-        let expl = document.getElementById("q_expl_" + modNum + "_" + i);
-        if (expl) expl.style.display = "block";
-    }
-
-    let badge = document.getElementById("quizScoreBadge_" + modNum);
-    let val = document.getElementById("quizScoreVal_" + modNum);
-    let pct = document.getElementById("quizScorePct_" + modNum);
-    if (badge && val && pct) {
-        val.innerText = score;
-        pct.innerText = Math.round((score / total) * 100) + "%";
-        badge.style.display = "inline-flex";
-        badge.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    }
-}
-
-function resetMathQuiz(modNum, total) {
-    for (let i = 1; i <= total; i++) {
-        let radios = document.getElementsByName("math_q_" + modNum + "_" + i);
-        for (let r of radios) r.checked = false;
-
-        for (let j = 0; j < 4; j++) {
-            let optEl = document.getElementById("q_" + modNum + "_" + i + "_opt_" + j);
-            if (optEl) optEl.classList.remove("correct-choice", "wrong-choice");
-        }
-
-        let expl = document.getElementById("q_expl_" + modNum + "_" + i);
-        if (expl) expl.style.display = "none";
-    }
-
-    let badge = document.getElementById("quizScoreBadge_" + modNum);
-    if (badge) badge.style.display = "none";
+    document.getElementById('navPanel').classList.toggle('open');
 }
 </script>
 </body>

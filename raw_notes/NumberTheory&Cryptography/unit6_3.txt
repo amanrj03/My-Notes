@@ -1,0 +1,890 @@
+# **Module 6 – Digital Signatures & Security Requirements**
+
+Unit VI · Final module (6 of 6)MCQ-oriented preparation
+
+## **1. Introduction to Digital Signatures**
+
+A digital signature is a cryptographic mechanism used to verify the authenticity, integrity and origin of a digital message or document.
+
+It uses **asymmetric cryptography**.
+
+The sender generates a signature using their private key, and the receiver verifies it using the sender's public key.
+
+| Important fact           | Answer                          |
+| ------------------------ | ------------------------------- |
+| Cryptography type        | Asymmetric                      |
+| Signing key              | Sender's private key            |
+| Verification key         | Sender's public key             |
+| Main purpose             | Authentication and integrity    |
+| Non-repudiation          | Supported                       |
+| Confidentiality          | Not provided by signature alone |
+| Hash function            | Used to generate message digest |
+| Third-party verification | Possible                        |
+
+## **2. Working of Digital Signatures**
+
+### **Sender side**
+
+Step 1: Calculate the message digest.
+
+\\[ h=H(M) \\]
+
+Step 2: Generate the digital signature using the sender's private key.
+
+\\[ S=Sign(K\_{priv},h) \\]
+
+Step 3: Send the message and signature.
+
+\\[ \boxed{(M,S)} \\]
+
+### **Receiver side**
+
+Step 1: Calculate the hash of the received message.
+
+\\[ h'=H(M') \\]
+
+Step 2: Verify the signature using the sender's public key and the calculated digest.
+
+Step 3: Accept the signature if verification succeeds; otherwise, reject it.
+
+This is the general signing and verification process described in Chapter 13 of the available cryptography textbook.&#x20;
+
+Cryptography-and-network-security-principles-and-practice.pdf
+
+
+
+## **3. Properties of Digital Signatures**
+
+| Property             | Meaning                                                            |
+| -------------------- | ------------------------------------------------------------------ |
+| Authenticity         | The receiver can verify the sender's identity.                     |
+| Integrity            | Unauthorized changes to the signed message can be detected.        |
+| Unforgeability       | An unauthorized person cannot feasibly generate a valid signature. |
+| Non-repudiation      | The signature can provide evidence against denial of signing.      |
+| Non-reusability      | A signature cannot simply be transferred to a different message.   |
+| Public verifiability | Third parties can verify the signature using the public key.       |
+
+Authenticity, unforgeability and non-reusability are also highlighted in the available public-key cryptography slides.&#x20;
+
+Unit 2 Public Key.pptx
+
+
+
+## **4. RSA Digital Signature**
+
+I have retrieved and reviewed all three pages of Ma'am's handwritten PDF, **U6 RSA digital sign verif example(1).pdf**. The following RSA examples are directly based on that material.&#x20;
+
+U6 RSA digital sign verif example(1).pdf
+
+
+
+### **4.1 Key generation**
+
+Select two prime numbers:
+
+\\[ p,\quad q \\]
+
+Calculate:
+
+\\[ \boxed{n=pq} \\]
+
+\\[ \boxed{\phi(n)=(p-1)(q-1)} \\]
+
+Select public exponent \\(e\\) such that:
+
+\\[ \gcd(e,\phi(n))=1 \\]
+
+Calculate private exponent \\(d\\):
+
+\\[ \boxed{ed\equiv1\pmod{\phi(n)}} \\]
+
+Public key = \\((e,n)\\)
+
+Private key = \\((d,n)\\)
+
+### **4.2 Signature generation**
+
+According to Ma'am's mathematical notes, the signature of a numerical message \\(M\\) is:
+
+\\[ \boxed{S=M^d\bmod n} \\]
+
+The sender transmits:
+
+\\[ \boxed{(M,S)} \\]
+
+### **4.3 Signature verification**
+
+The receiver calculates:
+
+\\[ \boxed{V=S^e\bmod n} \\]
+
+If:
+
+\\[ V=M \\]
+
+The signature passes verification.
+
+If:
+
+\\[ V\ne M \\]
+
+The signature is invalid for that message.
+
+### **RSA encryption vs RSA signature**
+
+| Operation    | Formula            | Key used               |
+| ------------ | ------------------ | ---------------------- |
+| Encryption   | \\(C=M^e\bmod n\\) | Receiver's public key  |
+| Decryption   | \\(M=C^d\bmod n\\) | Receiver's private key |
+| Signing      | \\(S=M^d\bmod n\\) | Sender's private key   |
+| Verification | \\(V=S^e\bmod n\\) | Sender's public key    |
+
+**Most important MCQ trap:** Do not confuse the sender's keys with the receiver's keys.
+
+## **5. Solved Numerical 1 — Ma'am's Notes**
+
+**Question:** Alice has RSA modulus \\(n=91=7\times13\\), public exponent \\(e=5\\), and wants to sign document \\(M=7\\).
+
+Find the signed document and verify its signature.&#x20;
+
+U6 RSA digital sign verif example(1).pdf
+
+
+
+### **Step 1: Given values**
+
+\\[ p=7,\quad q=13,\quad e=5,\quad M=7 \\]
+
+### **Step 2: Calculate Euler's totient**
+
+\\[ \phi(n)=(7-1)(13-1) \\]
+
+\\[ =6\times12=\boxed{72} \\]
+
+### **Step 3: Calculate private exponent**
+
+\\[ ed\equiv1\pmod{72} \\]
+
+\\[ 5d\equiv1\pmod{72} \\]
+
+Using the shortcut:
+
+\\[ d=\frac{1+72k}{5} \\]
+
+Taking \\(k=2\\):
+
+\\[ d=\frac{145}{5} \\]
+
+\\[ \boxed{d=29} \\]
+
+Public key = \\((5,91)\\)
+
+Private key = \\((29,91)\\)
+
+### **Step 4: Generate digital signature**
+
+\\[ S=M^d\bmod n \\]
+
+\\[ S=7^{29}\bmod91 \\]
+
+Break the exponent:
+
+\\[ 29=16+8+4+1 \\]
+
+Using repeated squaring:
+
+| Power        | Calculation | Remainder mod 91 |
+| ------------ | ----------- | ---------------- |
+| \\(7^1\\)    | 7           | 7                |
+| \\(7^2\\)    | 49          | 49               |
+| \\(7^4\\)    | \\(49^2\\)  | 35               |
+| \\(7^8\\)    | \\(35^2\\)  | 42               |
+| \\(7^{16}\\) | \\(42^2\\)  | 35               |
+
+Therefore:
+
+\\[ S=(35\times42\times35\times7)\bmod91 \\]
+
+\\[ \boxed{S=63} \\]
+
+Signed document:
+
+\\[ \boxed{(M,S)=(7,63)} \\]
+
+### **Step 5: Verify the signature**
+
+\\[ V=S^e\bmod n \\]
+
+\\[ V=63^5\bmod91 \\]
+
+\\[ 63^2\bmod91=56 \\]
+
+\\[ 63^4\bmod91=56^2\bmod91=42 \\]
+
+\\[ 63^5\bmod91=42\times63\bmod91 \\]
+
+\\[ \boxed{V=7} \\]
+
+Since:
+
+\\[ V=M=7 \\]
+
+The signature is valid.
+
+Message
+
+# **7**
+
+Signature
+
+# **63**
+
+Verified value
+
+# **7**
+
+Signature verified successfully
+
+## **6. Solved Numerical 2 — Encryption with Digital Signature**
+
+This example is directly from pages 1 and 2 of Ma'am's handwritten notes. It demonstrates both confidentiality and authentication.&#x20;
+
+U6 RSA digital sign verif example(1).pdf
+
+
+
+### **Given**
+
+| Key                      | Alice (Sender) | Bob (Receiver) |
+| ------------------------ | -------------- | -------------- |
+| Modulus \\(n\\)          | 2059           | 1073           |
+| Public exponent \\(e\\)  | 103            | 571            |
+| Private exponent \\(d\\) | 647            | 835            |
+
+Original message:
+
+\\[ M=331 \\]
+
+### **Step 1: Alice encrypts the message**
+
+Use Bob's public key:
+
+\\[ C=M^{e_B}\bmod n_B \\]
+
+\\[ C=331^{571}\bmod1073 \\]
+
+\\[ \boxed{C=829} \\]
+
+### **Step 2: Alice generates her signature**
+
+Use Alice's private key:
+
+\\[ S=M^{d_A}\bmod n_A \\]
+
+\\[ S=331^{647}\bmod2059 \\]
+
+\\[ \boxed{S=1235} \\]
+
+Alice sends:
+
+\\[ \boxed{(S,C)=(1235,829)} \\]
+
+### **Step 3: Bob decrypts the ciphertext**
+
+Use Bob's private key:
+
+\\[ M'=C^{d_B}\bmod n_B \\]
+
+\\[ M'=829^{835}\bmod1073 \\]
+
+\\[ \boxed{M'=331} \\]
+
+### **Step 4: Bob verifies Alice's signature**
+
+Use Alice's public key:
+
+\\[ V=S^{e_A}\bmod n_A \\]
+
+\\[ V=1235^{103}\bmod2059 \\]
+
+\\[ \boxed{V=331} \\]
+
+Since:
+
+\\[ M'=V=331 \\]
+
+The message passes verification.
+
+### **What happens if Eve modifies the ciphertext?**
+
+According to Ma'am's example, Eve changes the transmitted ciphertext from 829 to 851 but leaves the signature unchanged.
+
+Original transmission
+
+# **(1235, 829)**
+
+Modified transmission
+
+# **(1235, 851)**
+
+Decrypted message
+
+# **185**
+
+Signature verification
+
+# **331**
+
+185 ≠ 331 — Verification failed
+
+Bob calculates:
+
+\\[ 851^{835}\bmod1073=185 \\]
+
+But signature verification gives:
+
+\\[ 1235^{103}\bmod2059=331 \\]
+
+Since:
+
+\\[ 185\ne331 \\]
+
+Bob rejects the modified message.
+
+**Conclusion:** Encryption alone does not guarantee message integrity. Digital signatures help detect unauthorized modifications.
+
+## **7. Solved Numerical 3 — Hash-Based RSA Signature**
+
+This is a supplementary numerical for MCQ practice, not an example from Ma'am's handwritten PDF.
+
+Given:
+
+\\[ p=5,\quad q=11,\quad e=3 \\]
+
+Message digest:
+
+\\[ H(M)=7 \\]
+
+Find the signature and verify it.
+
+### **Step 1: Calculate modulus and totient**
+
+\\[ n=5\times11=55 \\]
+
+\\[ \phi(n)=4\times10=40 \\]
+
+### **Step 2: Calculate private exponent**
+
+\\[ 3d\equiv1\pmod{40} \\]
+
+\\[ \boxed{d=27} \\]
+
+### **Step 3: Generate signature**
+
+\\[ S=[H(M)]^d\bmod n \\]
+
+\\[ S=7^{27}\bmod55 \\]
+
+\\[ \boxed{S=28} \\]
+
+### **Step 4: Verify signature**
+
+\\[ V=S^e\bmod n \\]
+
+\\[ V=28^3\bmod55 \\]
+
+\\[ =21952\bmod55 \\]
+
+\\[ \boxed{V=7} \\]
+
+Since:
+
+\\[ V=H(M) \\]
+
+The signature passes verification.
+
+**Important distinction:** These are simplified textbook RSA calculations. Real-world RSA signatures require secure hash encoding and padding, such as RSA-PSS. You do not need to study the detailed RSA-PSS algorithm for this syllabus.
+
+## **8. Security Requirements for Signature Schemes**
+
+This is explicitly mentioned in your Unit VI syllabus and is very important for theoretical MCQs.
+
+The standard textbook identifies six major requirements.&#x20;
+
+Cryptography-and-network-security-principles-and-practice.pdf
+
+
+
+| No. | Requirement                 | Explanation                                                               |
+| --- | --------------------------- | ------------------------------------------------------------------------- |
+| 1   | Message dependency          | The signature must depend on the message being signed.                    |
+| 2   | Sender-specific information | Signature generation must use secret information belonging to the sender. |
+| 3   | Easy generation             | An authorized sender should be able to generate a signature efficiently.  |
+| 4   | Easy verification           | The receiver should be able to verify the signature efficiently.          |
+| 5   | Forgery resistance          | Creating a fraudulent signature should be computationally infeasible.     |
+| 6   | Storage feasibility         | It should be practical to store the digital signature.                    |
+
+### **Two types of forgery that must be prevented**
+
+- Creating a different message that matches an existing signature.
+- Creating a fraudulent signature for a particular message.
+
+A secure signature scheme must protect against both.
+
+### **Mathematical correctness requirement**
+
+If a legitimate sender generates:
+
+\\[ S=Sign(K\_{priv},M) \\]
+
+Then:
+
+\\[ \boxed{Verify(K\_{pub},M,S)=\text{Valid}} \\]
+
+For an unauthorized modification \\(M'\\), verification should fail except with negligible probability.
+
+## **9. Difference Between MAC and Digital Signature**
+
+This is one of the most important comparison topics from Unit VI.
+
+| Property                 | MAC               | Digital signature       |
+| ------------------------ | ----------------- | ----------------------- |
+| Cryptography type        | Symmetric         | Asymmetric              |
+| Number of keys           | One shared key    | Public-private key pair |
+| Generation key           | Shared secret key | Sender's private key    |
+| Verification key         | Shared secret key | Sender's public key     |
+| Data integrity           | Yes               | Yes                     |
+| Authentication           | Yes               | Yes                     |
+| Non-repudiation          | No                | Supported               |
+| Public verification      | No                | Yes                     |
+| Confidentiality          | No                | No                      |
+| Third-party verification | Not independently | Yes                     |
+| Examples                 | HMAC, CMAC        | RSA signatures, DSA     |
+| Relative speed           | Generally faster  | Generally slower        |
+
+### **Why does a digital signature support non-repudiation but MAC does not?**
+
+In MAC, both communicating parties know the same secret key, so either can generate the authentication tag.
+
+In a digital signature scheme, only the signer should possess the private signing key. Other parties use the public key for verification.
+
+Non-repudiation depends on secure key ownership and appropriate identity verification.
+
+## **10. Hash vs MAC vs Digital Signature**
+
+| Feature             | Hash                | MAC | Digital signature |
+| ------------------- | ------------------- | --- | ----------------- |
+| Secret key required | No                  | Yes | Yes, for signing  |
+| Integrity           | With trusted digest | Yes | Yes               |
+| Authentication      | No, by itself       | Yes | Yes               |
+| Non-repudiation     | No                  | No  | Supported         |
+| Confidentiality     | No                  | No  | No                |
+| Public verification | Digest comparison   | No  | Yes               |
+| Output              | Digest              | Tag | Signature         |
+
+**Memory shortcut:**
+
+- Hash → Integrity checking.
+- MAC → Integrity + Authentication.
+- Digital signature → Integrity + Authentication + Non-repudiation.
+
+## **11. Interactive RSA Signature Calculator**
+
+Use this calculator to practise different numerical questions.
+
+Prime p
+
+Prime q
+
+Public exponent e
+
+Message M
+
+Modulus n
+
+## **91**
+
+Euler's totient φ(n)
+
+## **72**
+
+Private exponent d
+
+## **29**
+
+Digital signature S
+
+## **63**
+
+Verified message V
+
+## **7**
+
+Valid signature: (7, 63)
+
+Ma'am's example
+
+Practice example
+
+For textbook RSA numerical practice only.
+
+## **12. Important MCQ Traps**
+
+| Statement                                                              | Answer |
+| ---------------------------------------------------------------------- | ------ |
+| Digital signatures use asymmetric cryptography.                        | True   |
+| The receiver's private key generates the signature.                    | False  |
+| The sender's private key generates the signature.                      | True   |
+| The sender's public key verifies the signature.                        | True   |
+| Digital signatures automatically provide confidentiality.              | False  |
+| Digital signatures support non-repudiation.                            | True   |
+| MAC provides non-repudiation.                                          | False  |
+| Digital signatures must depend on the message.                         | True   |
+| A signature can safely be reused for a different message.              | False  |
+| Digital signatures should be easy to forge.                            | False  |
+| Digital signature verification should be efficient.                    | True   |
+| A third party can verify a digital signature.                          | True   |
+| RSA signing uses the public exponent e.                                | False  |
+| RSA verification uses the public exponent e.                           | True   |
+| RSA signature generation is performed modulo φ(n).                     | False  |
+| RSA signature generation is performed modulo n.                        | True   |
+| Encryption and digital signatures provide identical security services. | False  |
+| A digital signature alone guarantees the exact signing time.           | False  |
+
+## **13. Practice MCQ Test — 25 Questions**
+
+Your score
+
+# **0 / 25**
+
+0 attempted
+
+**1. Digital signatures are primarily based on:**
+
+A. Symmetric cryptography
+
+B. Asymmetric cryptography
+
+C. Classical substitution
+
+D. Compression
+
+**2. Which key is used to generate a digital signature?**
+
+A. Receiver's private key
+
+B. Receiver's public key
+
+C. Sender's private key
+
+D. Sender's public key
+
+**3. Which key is used to verify a digital signature?**
+
+A. Sender's public key
+
+B. Receiver's private key
+
+C. Shared secret key
+
+D. Sender's private key
+
+**4. Which security service is supported by digital signatures but not MAC?**
+
+A. Integrity
+
+B. Authentication
+
+C. Non-repudiation
+
+D. Modification detection
+
+**5. Which service is not provided by digital signatures alone?**
+
+A. Authentication
+
+B. Integrity
+
+C. Non-repudiation
+
+D. Confidentiality
+
+**6. The RSA digital signature generation formula is:**
+
+A. S = Mᵉ mod n
+
+B. S = Mᵈ mod n
+
+C. S = Mᵈ mod φ(n)
+
+D. S = M × d
+
+**7. The RSA signature verification formula is:**
+
+A. V = Sᵈ mod n
+
+B. V = Sᵉ mod n
+
+C. V = Sᵉ mod φ(n)
+
+D. V = S × e
+
+**8. Given p = 7 and q = 13, find the RSA modulus.**
+
+A. 72
+
+B. 91
+
+C. 90
+
+D. 84
+
+**9. Given p = 7 and q = 13, find φ(n).**
+
+A. 72
+
+B. 91
+
+C. 90
+
+D. 78
+
+**10. If e = 5 and φ(n) = 72, find d.**
+
+A. 15
+
+B. 29
+
+C. 35
+
+D. 37
+
+**11. For n = 91, d = 29 and M = 7, find the signature.**
+
+A. 7
+
+B. 29
+
+C. 63
+
+D. 72
+
+**12. For S = 63, e = 5 and n = 91, find the verification value.**
+
+A. 5
+
+B. 7
+
+C. 29
+
+D. 63
+
+**13. A signature that cannot be transferred to a different message satisfies:**
+
+A. Confidentiality
+
+B. Non-reusability
+
+C. Compression
+
+D. Key exchange
+
+**14. Preventing unauthorized generation of a valid signature is called:**
+
+A. Reversibility
+
+B. Unforgeability
+
+C. Availability
+
+D. Encryption
+
+**15. Which is NOT a security requirement for digital signatures?**
+
+A. Easy generation by signer
+
+B. Easy verification
+
+C. Easy forgery
+
+D. Message dependency
+
+**16. Who can independently verify a digital signature?**
+
+A. Only the sender
+
+B. Only the receiver
+
+C. Anyone with the authentic public key
+
+D. Only someone with the private key
+
+**17. Alice wants to encrypt a message for Bob. Which key should she use?**
+
+A. Alice's private key
+
+B. Bob's public key
+
+C. Alice's public key
+
+D. Bob's private key
+
+**18. Alice wants to sign a message for Bob. Which key should she use?**
+
+A. Bob's public key
+
+B. Bob's private key
+
+C. Alice's private key
+
+D. Alice's public key
+
+**19. In Ma'am's example, Bob receives ciphertext 829. What is its decrypted message?**
+
+A. 185
+
+B. 331
+
+C. 851
+
+D. 1235
+
+**20. In Ma'am's example, the signature for message 331 is:**
+
+A. 829
+
+B. 851
+
+C. 1235
+
+D. 2059
+
+**21. If the decrypted message is 185 but signature verification returns 331, the receiver should:**
+
+A. Accept
+
+B. Reject
+
+C. Change the public key
+
+D. Ignore the signature
+
+**22. Why does MAC not provide independent non-repudiation?**
+
+A. MAC has no output
+
+B. Both parties know the shared secret key
+
+C. MAC always uses RSA
+
+D. MAC has no mathematical foundation
+
+**23. Which operation is normally performed before signing a large message?**
+
+A. Factorization
+
+B. Hashing
+
+C. Decryption
+
+D. Key exchange
+
+**24. If n = 55, d = 27 and the numerical digest is 7, find its textbook RSA signature.**
+
+A. 7
+
+B. 13
+
+C. 28
+
+D. 55
+
+**25. Which statement about digital signatures is correct?**
+
+A. They always hide the message
+
+B. They require the receiver's private key for verification
+
+C. They support authentication, integrity and non-repudiation
+
+D. They are identical to ordinary hash functions
+
+Reset test
+
+## **14. Last-minute revision sheet**
+
+| Concept                               | Formula / Answer              |
+| ------------------------------------- | ----------------------------- |
+| RSA modulus                           | \\(n=pq\\)                    |
+| Euler's totient                       | \\(\phi(n)=(p-1)(q-1)\\)      |
+| Public exponent condition             | \\(\gcd(e,\phi(n))=1\\)       |
+| Private exponent                      | \\(ed\equiv1\pmod{\phi(n)}\\) |
+| Digital signature                     | \\(S=M^d\bmod n\\)            |
+| Verification                          | \\(V=S^e\bmod n\\)            |
+| Hash-based textbook signature         | \\(S=[H(M)]^d\bmod n\\)       |
+| Signed document                       | \\((M,S)\\)                   |
+| Valid textbook signature              | \\(V=M\\)                     |
+| Signing key                           | Sender's private key          |
+| Verification key                      | Sender's public key           |
+| Confidentiality                       | No                            |
+| Authentication                        | Yes                           |
+| Integrity                             | Yes                           |
+| Non-repudiation                       | Supported                     |
+| Main security requirement             | Unforgeability                |
+| Signature transfer to another message | Non-reusability prevents it   |
+
+### **Four formulas you must never confuse**
+
+\\[ \boxed{\text{Encryption: }C=M^e\bmod n} \\]
+
+\\[ \boxed{\text{Decryption: }M=C^d\bmod n} \\]
+
+\\[ \boxed{\text{Signing: }S=M^d\bmod n} \\]
+
+\\[ \boxed{\text{Verification: }V=S^e\bmod n} \\]
+
+**Source note:** Both handwritten RSA examples are directly from Ma'am's PDF. The six security requirements are from the available cryptography textbook, and the hash-based numerical and MCQs are supplementary practice within your syllabus.
+
+## **Unit V & Unit VI — Syllabus completed**
+
+# **100% completed**
+
+6 out of 6 modules
+
+**Unit V — Public Key Cryptography**
+
+Module 1 — Public Key Cryptography & Diffie–Hellman
+
+Module 2 — RSA Cryptosystem, Encryption & Decryption
+
+Module 3 — ElGamal Cryptosystem
+
+**Unit VI — Cryptographic Protocols**
+
+Module 4 — Hash Functions, Data Integrity & Security
+
+Module 5 — Message Authentication Codes
+
+Module 6 — Digital Signatures & Security Requirements
+
+## **Next: Final examination preparation**
+
+Now that all six modules are completed, focus on revision, mathematical shortcuts and mixed MCQs rather than learning additional topics.
+
+**Complete revision notes**
+
+All formulas, definitions, numerical shortcuts and MCQ traps from Units V and VI.
+
+Start rapid revision
+
+**100 important MCQs**
+
+Mixed mathematical and theoretical questions from both units.
+
+Practise 100 MCQs
+
+**Final mock examination**
+
+50 mixed MCQs with answers revealed after submission.
+
+Start mock examination

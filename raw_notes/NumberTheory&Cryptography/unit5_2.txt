@@ -1,0 +1,807 @@
+# **Module 2: RSA Cryptosystem**
+
+Unit V · Module 2 of 6MCQ-oriented notes
+
+## **1. Introduction to RSA**
+
+RSA is an **asymmetric public key cryptosystem** that uses two mathematically related keys for encryption and decryption.
+
+| Important fact                          | Answer                                     |
+| --------------------------------------- | ------------------------------------------ |
+| RSA full form                           | Rivest–Shamir–Adleman                      |
+| Type                                    | Asymmetric cryptosystem                    |
+| Developed by                            | Ronald Rivest, Adi Shamir, Leonard Adleman |
+| Publicly introduced                     | 1977                                       |
+| Security foundation                     | Difficulty of factoring large integers     |
+| Mathematical operations                 | Modular exponentiation and modular inverse |
+| Encryption key                          | Public key                                 |
+| Decryption key                          | Private key                                |
+| Number of prime numbers in standard RSA | Two distinct primes                        |
+
+Unlike Diffie–Hellman, which establishes a shared secret, RSA can be used for message encryption and decryption.
+
+## **2. Important mathematical symbols**
+
+| Symbol        | Meaning                     |
+| ------------- | --------------------------- |
+| \\(p,q\\)     | Two distinct prime numbers  |
+| \\(n\\)       | RSA modulus                 |
+| \\(\phi(n)\\) | Euler's totient function    |
+| \\(e\\)       | Public encryption exponent  |
+| \\(d\\)       | Private decryption exponent |
+| \\(M\\)       | Plaintext                   |
+| \\(C\\)       | Ciphertext                  |
+
+## **3. RSA key generation**
+
+### **Step 1: Choose two distinct prime numbers**
+
+\\[ p,\quad q \\]
+
+### **Step 2: Calculate the modulus**
+
+\\[ \boxed{n=pq} \\]
+
+### **Step 3: Calculate Euler's totient**
+
+\\[ \boxed{\phi(n)=(p-1)(q-1)} \\]
+
+### **Step 4: Select public exponent&#x20;**\\(e\\)
+
+It must satisfy:
+
+\\[ 1\<e<\phi(n) \\]
+
+\\[ \boxed{\gcd(e,\phi(n))=1} \\]
+
+### **Step 5: Calculate private exponent&#x20;**\\(d\\)
+
+\\[ \boxed{ed\equiv1\pmod{\phi(n)}} \\]
+
+Alternatively:
+
+\\[ \boxed{d=e^{-1}\bmod\phi(n)} \\]
+
+The public and private keys are:
+
+**Public key**
+
+\\((n,e)\\)Used for encryption
+
+**Private key**
+
+\\((n,d)\\)Used for decryption
+
+## **4. RSA encryption and decryption**
+
+**Encryption formula:**
+
+\\[ \boxed{C=M^e\bmod n} \\]
+
+**Decryption formula:**
+
+\\[ \boxed{M=C^d\bmod n} \\]
+
+The numerical plaintext must satisfy:
+
+\\[ 0\le M\<n \\]
+
+**Most important MCQ trap:** Calculate \\(d\\) modulo \\(\phi(n)\\), but perform encryption and decryption modulo \\(n\\).
+
+These formulas follow your Rosen textbook, Section 4.6, pages 299–301.&#x20;
+
+U123456 MTH381 TB(Ch4 Rosen)(1).pdf
+
+U123456 MTH381 TB(Ch4 Rosen)(1).pdf
+
+
+
+## **5. Complete solved numerical**
+
+**Question:** Given \\(p=5,\ q=11,\ e=3,\ M=7\\), generate the keys, encrypt the message and decrypt the ciphertext.
+
+### **Step 1: Calculate modulus**
+
+\\[ n=5\times11=\boxed{55} \\]
+
+### **Step 2: Calculate Euler's totient**
+
+\\[ \phi(n)=(5-1)(11-1) \\]
+
+\\[ =4\times10=\boxed{40} \\]
+
+### **Step 3: Verify public exponent**
+
+\\[ \gcd(3,40)=1 \\]
+
+Therefore, \\(e=3\\) is valid.
+
+### **Step 4: Calculate private exponent**
+
+\\[ 3d\equiv1\pmod{40} \\]
+
+\\[ 3d=1+40k \\]
+
+Taking \\(k=2\\):
+
+\\[ d=\frac{1+80}{3}=\boxed{27} \\]
+
+Public key = \\((55,3)\\)
+
+Private key = \\((55,27)\\)
+
+### **Step 5: Encryption**
+
+\\[ C=M^e\bmod n \\]
+
+\\[ =7^3\bmod55 \\]
+
+\\[ =343\bmod55 \\]
+
+\\[ \boxed{C=13} \\]
+
+### **Step 6: Decryption**
+
+\\[ M=C^d\bmod n \\]
+
+\\[ M=13^{27}\bmod55 \\]
+
+Break the exponent:
+
+\\[ 27=16+8+2+1 \\]
+
+Using repeated squaring:
+
+| Power         | Calculation | Remainder mod 55 |
+| ------------- | ----------- | ---------------- |
+| \\(13^1\\)    | 13          | 13               |
+| \\(13^2\\)    | \\(13^2\\)  | 4                |
+| \\(13^4\\)    | \\(4^2\\)   | 16               |
+| \\(13^8\\)    | \\(16^2\\)  | 36               |
+| \\(13^{16}\\) | \\(36^2\\)  | 31               |
+
+Therefore,
+
+\\[ M=(31\times36\times4\times13)\bmod55 \\]
+
+\\[ 31\times36\bmod55=16 \\]
+
+\\[ 16\times4\bmod55=9 \\]
+
+\\[ 9\times13\bmod55=7 \\]
+
+\\[ \boxed{M=7} \\]
+
+Plaintext
+
+# **7**
+
+Ciphertext
+
+# **13**
+
+Decrypted
+
+# **7**
+
+## **6. Important numerical shortcuts**
+
+### **Shortcut 1: Finding private exponent quickly**
+
+Instead of using the Extended Euclidean Algorithm every time, use:
+
+\\[ \boxed{d=\frac{1+k\phi(n)}{e}} \\]
+
+Try \\(k=1,2,3,\ldots\\) until you obtain an integer.
+
+**Example:** Given \\(e=7,\ \phi(n)=120\\).
+
+| k | Calculation     | Valid? |
+| - | --------------- | ------ |
+| 1 | \\(121/7\\)     | No     |
+| 2 | \\(241/7\\)     | No     |
+| 3 | \\(361/7\\)     | No     |
+| 4 | \\(481/7\\)     | No     |
+| 5 | \\(601/7\\)     | No     |
+| 6 | \\(721/7=103\\) | Yes    |
+
+\\[ \boxed{d=103} \\]
+
+### **Shortcut 2: Finding other possible values of d**
+
+If \\(d_0\\) is a modular inverse of \\(e\\), then:
+
+\\[ \boxed{d=d_0+k\phi(n),\quad k\in\mathbb Z} \\]
+
+For \\(d_0=27,\ \phi(n)=40\\):
+
+Possible positive values are:
+
+\\[ 27,\quad67,\quad107,\quad147,\ldots \\]
+
+Usually, select the smallest positive inverse.
+
+### **Shortcut 3: Finding primes when n and φ(n) are given**
+
+We know:
+
+\\[ \phi(n)=pq-p-q+1 \\]
+
+Therefore:
+
+\\[ \boxed{p+q=n-\phi(n)+1} \\]
+
+**Example:** Given \\(n=77,\ \phi(n)=60\\).
+
+\\[ p+q=77-60+1=18 \\]
+
+\\[ pq=77 \\]
+
+Form the quadratic equation:
+
+\\[ x^2-18x+77=0 \\]
+
+\\[ (x-7)(x-11)=0 \\]
+
+\\[ \boxed{p=7,\quad q=11} \\]
+
+### **Shortcut 4: Using negative remainders**
+
+Calculate:
+
+\\[ 31^7\bmod33 \\]
+
+Since:
+
+\\[ 31\equiv-2\pmod{33} \\]
+
+\\[ 31^7\equiv(-2)^7\pmod{33} \\]
+
+\\[ =-128\bmod33 \\]
+
+\\[ \boxed{4} \\]
+
+### **Shortcut 5: Repeated squaring**
+
+Break large exponents into powers of 2.
+
+| Exponent | Expansion           |
+| -------- | ------------------- |
+| 7        | 4 + 2 + 1           |
+| 13       | 8 + 4 + 1           |
+| 27       | 16 + 8 + 2 + 1      |
+| 77       | 64 + 8 + 4 + 1      |
+| 103      | 64 + 32 + 4 + 2 + 1 |
+
+Calculate successive squares and reduce modulo \\(n\\) after every operation.
+
+## **7. RSA encryption of alphabetic messages**
+
+Rosen uses two-digit alphabet encoding:
+
+**A**
+
+00
+
+**B**
+
+01
+
+**C**
+
+02
+
+**D**
+
+03
+
+**E**
+
+04
+
+**F**
+
+05
+
+**G**
+
+06
+
+**H**
+
+07
+
+**I**
+
+08
+
+**J**
+
+09
+
+**K**
+
+10
+
+**L**
+
+11
+
+**M**
+
+12
+
+**N**
+
+13
+
+**O**
+
+14
+
+**P**
+
+15
+
+**Q**
+
+16
+
+**R**
+
+17
+
+**S**
+
+18
+
+**T**
+
+19
+
+**U**
+
+20
+
+**V**
+
+21
+
+**W**
+
+22
+
+**X**
+
+23
+
+**Y**
+
+24
+
+**Z**
+
+25
+
+### **Rosen Example 8 — Encrypt STOP**
+
+Given:
+
+\\[ p=43,\quad q=59,\quad e=13 \\]
+
+\\[ n=43\times59=2537 \\]
+
+Convert the letters:
+
+| Letter | S  | T  | O  | P  |
+| ------ | -- | -- | -- | -- |
+| Number | 18 | 19 | 14 | 15 |
+
+Since \\(2525<2537\\), two letters can be grouped into each block.
+
+\\[ M_1=1819,\quad M_2=1415 \\]
+
+Encrypt each block:
+
+\\[ C_1=1819^{13}\bmod2537=2081 \\]
+
+\\[ C_2=1415^{13}\bmod2537=2182 \\]
+
+\\[ \boxed{\text{Ciphertext}=2081\quad2182} \\]
+
+This is Example 8, page 300 of your textbook.&#x20;
+
+U123456 MTH381 TB(Ch4 Rosen)(1).pdf
+
+
+
+### **Rosen Example 9 — RSA decryption**
+
+Given ciphertext:
+
+\\[ 0981\quad0461 \\]
+
+\\[ n=2537,\quad e=13 \\]
+
+Calculate:
+
+\\[ \phi(n)=42\times58=2436 \\]
+
+\\[ d=13^{-1}\bmod2436=937 \\]
+
+Decrypt each block:
+
+\\[ 981^{937}\bmod2537=0704 \\]
+
+\\[ 461^{937}\bmod2537=1115 \\]
+
+| Number | 07 | 04 | 11 | 15 |
+| ------ | -- | -- | -- | -- |
+| Letter | H  | E  | L  | P  |
+
+\\[ \boxed{\text{Plaintext = HELP}} \\]
+
+This is Example 9, page 301 of your textbook.&#x20;
+
+U123456 MTH381 TB(Ch4 Rosen)(1).pdf
+
+
+
+**Important MCQ facts:**
+
+- Rosen uses \\(A=00\\), not \\(A=01\\).
+- Padding with X may be used to complete the final block.
+- RSA operates on numerical message blocks.
+- Rosen classifies RSA as a block cipher in this textbook treatment.
+- Leading zeros must be preserved when decoding letters.
+
+## **8. RSA security**
+
+RSA relies on the computational difficulty of factoring a large composite number into its prime factors.
+
+\\[ n=pq \\]
+
+Multiplying two large primes is relatively easy, but recovering the prime factors from their product can be computationally difficult.
+
+If an attacker discovers \\(p\\) and \\(q\\), they can calculate:
+
+\\[ \phi(n)=(p-1)(q-1) \\]
+
+Then:
+
+\\[ d=e^{-1}\bmod\phi(n) \\]
+
+Therefore, the private exponent can be recovered.
+
+| Public information      | Secret information            |
+| ----------------------- | ----------------------------- |
+| Modulus \\(n\\)         | Prime \\(p\\)                 |
+| Public exponent \\(e\\) | Prime \\(q\\)                 |
+| Ciphertext \\(C\\)      | Private exponent \\(d\\)      |
+|                         | Euler's totient \\(\phi(n)\\) |
+
+RSA security is associated with integer factorization, whereas Diffie–Hellman is associated with discrete logarithms.&#x20;
+
+U123456 MTH381 TB(Ch4 Rosen)(1).pdf
+
+
+
+The small-prime examples used here are textbook RSA demonstrations, not secure real-world encryption.
+
+## **9. RSA vs Diffie–Hellman**
+
+| Property                  | RSA                       | Diffie–Hellman           |
+| ------------------------- | ------------------------- | ------------------------ |
+| Main purpose              | Encryption and decryption | Key exchange             |
+| Hard mathematical problem | Integer factorization     | Discrete logarithm       |
+| Modulus                   | Product of two primes     | Prime number             |
+| Primitive root required   | No                        | Yes, in textbook version |
+| Modular inverse required  | Yes, for key generation   | No                       |
+| Modular exponentiation    | Yes                       | Yes                      |
+| Direct message encryption | Yes                       | No                       |
+
+## **10. Interactive RSA numerical calculator**
+
+Prime p
+
+Prime q
+
+Public exponent e
+
+Plaintext M
+
+Modulus n
+
+## **55**
+
+Euler's totient φ(n)
+
+## **40**
+
+Private exponent d
+
+## **27**
+
+Ciphertext C
+
+## **13**
+
+Decrypted plaintext
+
+## **7**
+
+Basic example
+
+Rosen example
+
+For textbook numerical practice only.
+
+## **11. Important MCQ traps**
+
+| Statement                                          | True/False |
+| -------------------------------------------------- | ---------- |
+| RSA is a symmetric cryptosystem.                   | False      |
+| RSA uses two distinct primes.                      | True       |
+| Public exponent e must always be prime.            | False      |
+| Private exponent d must always be prime.           | False      |
+| e and φ(n) must be relatively prime.               | True       |
+| d is the modular inverse of e modulo n.            | False      |
+| d is the modular inverse of e modulo φ(n).         | True       |
+| Encryption is performed modulo φ(n).               | False      |
+| Encryption is performed modulo n.                  | True       |
+| RSA requires a primitive root.                     | False      |
+| Knowing φ(n) and n allows recovery of p and q.     | True       |
+| RSA security is based on discrete logarithms.      | False      |
+| e must be odd in standard RSA with two odd primes. | True       |
+| d must be odd in standard RSA with two odd primes. | True       |
+
+**Why must e be odd?**
+
+For two odd primes, \\(\phi(n)\\) is even. An even \\(e\\) cannot be relatively prime to an even \\(\phi(n)\\).
+
+## **12. Practice MCQ test**
+
+Your score
+
+# **0 / 20**
+
+0 attempted
+
+**1. RSA is based on the difficulty of:**
+
+A. Discrete logarithms
+
+B. Integer factorization
+
+C. Matrix multiplication
+
+D. Hash collisions
+
+**2. If p = 13 and q = 17, what is n?**
+
+A. 192
+
+B. 221
+
+C. 220
+
+D. 208
+
+**3. If p = 13 and q = 17, find φ(n).**
+
+A. 192
+
+B. 220
+
+C. 221
+
+D. 180
+
+**4. Which is the correct condition for e?**
+
+A. gcd(e,n) = 0
+
+B. gcd(e,φ(n)) = 1
+
+C. e = φ(n)
+
+D. e must be prime
+
+**5. If e = 5 and φ(n) = 192, find the smallest positive d.**
+
+A. 156
+
+B. 77
+
+C. 38
+
+D. 97
+
+**6. Which formula represents RSA encryption?**
+
+A. C = Mᵈ mod n
+
+B. C = Mᵉ mod n
+
+C. C = Mᵉ mod φ(n)
+
+D. C = M × e mod n
+
+**7. Which formula represents RSA decryption?**
+
+A. M = Cᵈ mod n
+
+B. M = Cᵉ mod n
+
+C. M = Cᵈ mod φ(n)
+
+D. M = C/e
+
+**8. Given p = 3, q = 11 and e = 3, find d.**
+
+A. 3
+
+B. 5
+
+C. 7
+
+D. 9
+
+**9. Encrypt M = 4 using public key (33,3).**
+
+A. 16
+
+B. 31
+
+C. 4
+
+D. 21
+
+**10. Decrypt C = 31 using n = 33 and d = 7.**
+
+A. 2
+
+B. 4
+
+C. 7
+
+D. 16
+
+**11. If n = 77 and φ(n) = 60, find p + q.**
+
+A. 17
+
+B. 18
+
+C. 19
+
+D. 20
+
+**12. Which of these is a valid e when φ(n) = 40?**
+
+A. 2
+
+B. 5
+
+C. 10
+
+D. 3
+
+**13. Which of the following must be kept secret?**
+
+A. n
+
+B. e
+
+C. d
+
+D. Ciphertext
+
+**14. According to Rosen's encoding, HELP is represented by:**
+
+A. 08051216
+
+B. 07041115
+
+C. 07051115
+
+D. 08041116
+
+**15. If n = 2537, how many letters can each full Rosen plaintext block contain?**
+
+A. 1
+
+B. 2
+
+C. 3
+
+D. 4
+
+**16. If e = 3 and φ(n) = 40, which is another valid positive inverse besides 27?**
+
+A. 47
+
+B. 57
+
+C. 67
+
+D. 77
+
+**17. Which mathematical operation is NOT required in standard RSA key generation?**
+
+A. Multiplication of primes
+
+B. GCD
+
+C. Modular inverse
+
+D. Finding a primitive root
+
+**18. If an attacker discovers both prime factors of n, what can be calculated?**
+
+A. Only the ciphertext
+
+B. Only the public exponent
+
+C. φ(n) and the private exponent
+
+D. Nothing
+
+**19. Given n = 221, d = 77 and C = 68, find the plaintext.**
+
+A. 17
+
+B. 68
+
+C. 51
+
+D. 77
+
+**20. RSA stands for:**
+
+A. Random Security Algorithm
+
+B. Rivest–Shamir–Adleman
+
+C. Reliable Secret Authentication
+
+D. Rivest Secure Algorithm
+
+Reset test
+
+## **13. Last-minute formula revision**
+
+| Operation                     | Formula                       |
+| ----------------------------- | ----------------------------- |
+| RSA modulus                   | \\(n=pq\\)                    |
+| Euler's totient               | \\(\phi(n)=(p-1)(q-1)\\)      |
+| Public exponent condition     | \\(\gcd(e,\phi(n))=1\\)       |
+| Private exponent              | \\(ed\equiv1\pmod{\phi(n)}\\) |
+| Finding d quickly             | \\(d=\frac{1+k\phi(n)}e\\)    |
+| Other private exponent values | \\(d_0+k\phi(n)\\)            |
+| Public key                    | \\((n,e)\\)                   |
+| Private key                   | \\((n,d)\\)                   |
+| Encryption                    | \\(C=M^e\bmod n\\)            |
+| Decryption                    | \\(M=C^d\bmod n\\)            |
+| Sum of primes                 | \\(p+q=n-\phi(n)+1\\)         |
+| Security foundation           | Integer factorization         |
+
+The numerical shortcuts and practice MCQs are supplementary exercises within your RSA syllabus. The STOP and HELP examples are directly from Rosen. RSA digital signatures will be covered separately in Module 6, under Unit VI.
+
+**Module 2 completed**
+
+2/6 modules
+
+Module 1 — Public Key Cryptography & Diffie–Hellman
+
+Module 2 — RSA Cryptosystem
+
+Module 3 — ElGamal Cryptosystem
+
+Module 4 — Hash Functions & Security
+
+Module 5 — Message Authentication Codes
+
+Module 6 — Digital Signatures
+
+NEXT — Module 3: ElGamal Cryptosystem

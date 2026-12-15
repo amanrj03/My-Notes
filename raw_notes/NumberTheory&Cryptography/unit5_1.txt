@@ -1,0 +1,508 @@
+# **Module 1: Public Key Cryptography & Diffie–Hellman**
+
+Unit V · Module 1 of 6MCQ-oriented notes
+
+## **1. Public Key Cryptography**
+
+Public key cryptography, also known as **asymmetric cryptography**, uses two mathematically related keys.
+
+- **Public key:** Available to everyone.
+- **Private key:** Kept secret by its owner.
+
+For public key encryption, the sender encrypts the message using the receiver's public key, and the receiver decrypts it using their private key.
+
+Mathematically,
+
+\\[ C=E\_{K\_{pub}}(M) \\]
+
+\\[ M=D\_{K\_{priv}}(C) \\]
+
+Where \\(M\\) is the plaintext and \\(C\\) is the ciphertext.
+
+## **2. Symmetric vs Asymmetric Cryptography**
+
+| Property         | Symmetric               | Asymmetric                           |
+| ---------------- | ----------------------- | ------------------------------------ |
+| Number of keys   | One shared secret key   | Two related keys                     |
+| Encryption key   | Secret                  | Public                               |
+| Decryption key   | Secret                  | Private                              |
+| Speed            | Generally faster        | Generally slower                     |
+| Key distribution | Requires secure sharing | Public key can be distributed openly |
+| Examples         | AES, DES                | RSA, ElGamal                         |
+
+For \\(n\\) users, assuming each pair needs its own symmetric key:
+
+\\[ \boxed{\text{Symmetric keys}=\frac{n(n-1)}{2}} \\]
+
+If each user has one asymmetric key pair:
+
+\\[ \boxed{\text{Asymmetric keys}=2n} \\]
+
+**Example:** For 10 users:
+
+\\[ \text{Symmetric keys}=\frac{10(9)}2=45 \\]
+
+\\[ \text{Asymmetric keys}=2(10)=20 \\]
+
+These key-count formulas are supplementary MCQ shortcuts.
+
+## **3. Diffie–Hellman Key Exchange**
+
+Diffie–Hellman is a cryptographic protocol that allows two parties to establish a common secret key over an insecure communication channel.
+
+| Important fact                  | Answer                              |
+| ------------------------------- | ----------------------------------- |
+| Introduced publicly             | 1976                                |
+| Developers                      | Whitfield Diffie and Martin Hellman |
+| Purpose                         | Shared secret key establishment     |
+| Mathematical foundation         | Modular exponentiation              |
+| Underlying hard problem         | Discrete logarithm problem          |
+| Direct message encryption       | No                                  |
+| Shared key transmitted directly | No                                  |
+
+Diffie–Hellman establishes a secret key that can subsequently be used with a symmetric cryptosystem.
+
+The textbook explains this protocol in Section 4.6, pages 302–303.&#x20;
+
+U123456 MTH381 TB(Ch4 Rosen)(1).pdf
+
+
+
+## **4. Primitive Root**
+
+An integer \\(g\\) is a primitive root modulo a prime \\(p\\) if its successive powers generate all nonzero residues modulo \\(p\\).
+
+### **Example: Is 3 a primitive root of 7?**
+
+| Power     | Modulo 7 |
+| --------- | -------- |
+| \\(3^1\\) | 3        |
+| \\(3^2\\) | 2        |
+| \\(3^3\\) | 6        |
+| \\(3^4\\) | 4        |
+| \\(3^5\\) | 5        |
+| \\(3^6\\) | 1        |
+
+All numbers from 1 to 6 appear exactly once.
+
+\\[ \boxed{3\text{ is a primitive root of }7} \\]
+
+### **Important mathematical shortcuts**
+
+For a prime \\(p\\):
+
+- Order of a primitive root = \\(p-1\\).
+- Number of primitive roots = \\(\phi(p-1)\\).
+- The first positive exponent giving remainder 1 must be \\(p-1\\).
+
+**Example:** Number of primitive roots of 23:
+
+\\[ \phi(23-1)=\phi(22) \\]
+
+\\[ =22\left(1-\frac12\right)\left(1-\frac1{11}\right) \\]
+
+\\[ \boxed{10} \\]
+
+These primitive-root counting facts are supplementary mathematical shortcuts.
+
+## **5. Diffie–Hellman Algorithm and Formulas**
+
+### **Step 1: Select public parameters**
+
+Both Alice and Bob agree upon:
+
+- \\(p\\): Prime number.
+- \\(g\\): Primitive root modulo \\(p\\).
+
+### **Step 2: Select private keys**
+
+Alice selects private key \\(a\\).
+
+Bob selects private key \\(b\\).
+
+### **Step 3: Calculate public keys**
+
+Alice's public key:
+
+\\[ \boxed{A=g^a\bmod p} \\]
+
+Bob's public key:
+
+\\[ \boxed{B=g^b\bmod p} \\]
+
+### **Step 4: Exchange public keys**
+
+### **Step 5: Calculate shared secret key**
+
+Alice calculates:
+
+\\[ \boxed{K=B^a\bmod p} \\]
+
+Bob calculates:
+
+\\[ \boxed{K=A^b\bmod p} \\]
+
+Both obtain:
+
+\\[ \boxed{K=g^{ab}\bmod p} \\]
+
+Because:
+
+\\[ (g^b)^a=(g^a)^b=g^{ab} \\]
+
+## **6. Solved Numerical — Rosen Textbook**
+
+**Exercise 29, page 305.**&#x20;
+
+U123456 MTH381 TB(Ch4 Rosen)(1).pdf
+
+
+
+Given:
+
+\\[ p=23,\quad g=5,\quad a=8,\quad b=5 \\]
+
+Find both public keys and the shared secret key.
+
+### **Step 1: Alice's public key**
+
+\\[ A=5^8\bmod23 \\]
+
+Using repeated squaring:
+
+\\[ 5^2\bmod23=2 \\]
+
+\\[ 5^4\bmod23=2^2=4 \\]
+
+\\[ 5^8\bmod23=4^2=16 \\]
+
+\\[ \boxed{A=16} \\]
+
+### **Step 2: Bob's public key**
+
+\\[ B=5^5\bmod23 \\]
+
+\\[ =5^4\times5\bmod23 \\]
+
+\\[ =4\times5\bmod23 \\]
+
+\\[ \boxed{B=20} \\]
+
+### **Step 3: Shared key calculated by Alice**
+
+\\[ K=20^8\bmod23 \\]
+
+\\[ 20^2\bmod23=9 \\]
+
+\\[ 20^4\bmod23=9^2\bmod23=12 \\]
+
+\\[ 20^8\bmod23=12^2\bmod23=6 \\]
+
+\\[ \boxed{K=6} \\]
+
+### **Step 4: Shared key calculated by Bob**
+
+\\[ K=16^5\bmod23 \\]
+
+\\[ 16^2\bmod23=3 \\]
+
+\\[ 16^4\bmod23=9 \\]
+
+\\[ 16^5\bmod23=9\times16\bmod23 \\]
+
+\\[ \boxed{K=6} \\]
+
+Alice's public key
+
+# **16**
+
+Bob's public key
+
+# **20**
+
+Shared secret
+
+# **6**
+
+## **7. Numerical Shortcut for MCQs**
+
+If both private keys are given and the question only asks for the shared secret, directly use:
+
+\\[ \boxed{K=g^{ab}\bmod p} \\]
+
+For the previous example:
+
+\\[ K=5^{8\times5}\bmod23 \\]
+
+\\[ =5^{40}\bmod23 \\]
+
+Using Fermat's little theorem:
+
+\\[ 5^{22}\equiv1\pmod{23} \\]
+
+Reduce the exponent:
+
+\\[ 40\bmod22=18 \\]
+
+\\[ K=5^{18}\bmod23 \\]
+
+\\[ =5^{16}\times5^2\bmod23 \\]
+
+\\[ =(16^2)\times2\bmod23 \\]
+
+\\[ =3\times2\bmod23 \\]
+
+\\[ \boxed{K=6} \\]
+
+### **Interactive numerical calculator**
+
+Prime number (p)
+
+Primitive root (g)
+
+Alice's private key (a)
+
+Bob's private key (b)
+
+Public key A
+
+# **16**
+
+Public key B
+
+# **20**
+
+Shared key
+
+# **6**
+
+Load Rosen Exercise 30For numerical practice only. The calculator does not validate primality or primitive roots.
+
+## **8. Security of Diffie–Hellman**
+
+### **Discrete Logarithm Problem (DLP)**
+
+Given:
+
+\\[ A=g^a\bmod p \\]
+
+Finding \\(A\\) when \\(g,a,p\\) are known is easy.
+
+Finding \\(a\\) when \\(A,g,p\\) are known is computationally difficult for suitable large parameters.
+
+This reverse calculation is called the **discrete logarithm problem**.
+
+| Public information         | Secret information          |
+| -------------------------- | --------------------------- |
+| Prime \\(p\\)              | Alice's private key \\(a\\) |
+| Primitive root \\(g\\)     | Bob's private key \\(b\\)   |
+| Alice's public key \\(A\\) | Shared secret \\(K\\)       |
+| Bob's public key \\(B\\)   |                             |
+
+### **Man-in-the-Middle Attack (MITM)**
+
+An important supplementary security concept within Diffie–Hellman.
+
+Unauthenticated Diffie–Hellman is vulnerable to a man-in-the-middle attack because it does not independently authenticate the communicating parties.
+
+An attacker may establish separate shared keys with Alice and Bob by substituting public values.
+
+**Prevention:** Authenticate the key exchange, for example using digital signatures.
+
+## **9. Important MCQ facts**
+
+| Question concept                           | Remember                           |
+| ------------------------------------------ | ---------------------------------- |
+| Diffie–Hellman purpose                     | Key agreement                      |
+| RSA security foundation                    | Integer factorization              |
+| DH mathematical foundation                 | Discrete logarithms                |
+| DH modulus                                 | Prime number                       |
+| DH generator                               | Primitive root in textbook version |
+| Shared secret transmitted?                 | No                                 |
+| Does DH directly encrypt messages?         | No                                 |
+| Does basic DH authenticate users?          | No                                 |
+| Major vulnerability of unauthenticated DH  | MITM attack                        |
+| Number of primitive roots of prime \\(p\\) | \\(\phi(p-1)\\)                    |
+| Order of primitive root                    | \\(p-1\\)                          |
+| Shared key formula                         | \\(g^{ab}\bmod p\\)                |
+
+## **10. Practice MCQ Test**
+
+Your score
+
+# **0 / 15**
+
+0 attempted
+
+**1. Public key cryptography is also known as:**
+
+A. Symmetric cryptography
+
+B. Asymmetric cryptography
+
+C. Classical cryptography
+
+D. Hashing
+
+**2. Which key is used to encrypt a confidential message for Bob?**
+
+A. Alice's private key
+
+B. Alice's public key
+
+C. Bob's public key
+
+D. Bob's private key
+
+**3. Diffie–Hellman was publicly introduced in:**
+
+A. 1972
+
+B. 1976
+
+C. 1985
+
+D. 1991
+
+**4. The primary purpose of Diffie–Hellman is:**
+
+A. Message encryption
+
+B. Hash generation
+
+C. Shared secret establishment
+
+D. Digital signature generation
+
+**5. Diffie–Hellman is associated with which mathematical problem?**
+
+A. Integer factorization
+
+B. Discrete logarithm
+
+C. Matrix inversion
+
+D. Linear programming
+
+**6. How many primitive roots exist modulo 11?**
+
+A. 2
+
+B. 4
+
+C. 5
+
+D. 10
+
+**7. If p = 23, g = 5 and Alice's private key is 6, find her public key.**
+
+A. 8
+
+B. 12
+
+C. 16
+
+D. 20
+
+**8. If p = 23, g = 5, a = 6 and b = 15, find the shared secret.**
+
+A. 2
+
+B. 8
+
+C. 19
+
+D. 22
+
+**9. Which information is not publicly exchanged in DH?**
+
+A. Prime number
+
+B. Primitive root
+
+C. Public keys
+
+D. Shared secret key
+
+**10. Unauthenticated Diffie–Hellman is vulnerable to:**
+
+A. Man-in-the-middle attack
+
+B. Integer overflow only
+
+C. Hash collision only
+
+D. None of these
+
+**11. The multiplicative order of a primitive root modulo 17 is:**
+
+A. 4
+
+B. 8
+
+C. 16
+
+D. 17
+
+**12. For 20 users, how many distinct pairwise symmetric keys are required?**
+
+A. 20
+
+B. 40
+
+C. 190
+
+D. 380
+
+**13. If p = 11, g = 2, a = 3 and b = 4, what is the shared secret?**
+
+A. 2
+
+B. 4
+
+C. 8
+
+D. 9
+
+**14. If Bob's public key is B and Alice's private key is a, Alice calculates:**
+
+A. Bᵃ mod p
+
+B. B × a mod p
+
+C. B + a mod p
+
+D. aᴮ mod p
+
+**15. Which statement about Diffie–Hellman is false?**
+
+A. Both parties calculate the same secret
+
+B. Public parameters can be exchanged openly
+
+C. The shared secret must be transmitted
+
+D. Modular exponentiation is used
+
+Reset test
+
+## **11. Last-minute revision sheet**
+
+| Operation                 | Formula                                        |
+| ------------------------- | ---------------------------------------------- |
+| Alice's public key        | \\(A=g^a\bmod p\\)                             |
+| Bob's public key          | \\(B=g^b\bmod p\\)                             |
+| Alice's shared key        | \\(K=B^a\bmod p\\)                             |
+| Bob's shared key          | \\(K=A^b\bmod p\\)                             |
+| Direct shared key         | \\(K=g^{ab}\bmod p\\)                          |
+| Number of primitive roots | \\(\phi(p-1)\\)                                |
+| Order of primitive root   | \\(p-1\\)                                      |
+| Fermat's little theorem   | \\(g^{p-1}\equiv1\pmod p\\), if \\(p\nmid g\\) |
+| Pairwise symmetric keys   | \\(n(n-1)/2\\)                                 |
+| Asymmetric keys           | \\(2n\\)                                       |
+
+**Module 1 completed**
+
+1/6 modules
+
+NEXT — Module 2: RSA Cryptosystem

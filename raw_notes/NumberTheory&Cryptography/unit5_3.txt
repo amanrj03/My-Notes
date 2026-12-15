@@ -1,0 +1,601 @@
+# **Module 3: ElGamal Cryptosystem**
+
+Unit V · Module 3 of 6MCQ-oriented notes
+
+## **1. Introduction to ElGamal**
+
+ElGamal is an **asymmetric public key cryptosystem** based on the discrete logarithm problem. It is mathematically related to the Diffie–Hellman key exchange.
+
+| Important fact          | Answer                                             |
+| ----------------------- | -------------------------------------------------- |
+| Developed by            | Taher Elgamal                                      |
+| Introduced in           | 1985                                               |
+| Type                    | Asymmetric cryptosystem                            |
+| Security foundation     | Discrete logarithm-related problems                |
+| Mathematical operations | Modular exponentiation, multiplication and inverse |
+| Modulus                 | Prime number                                       |
+| Encryption type         | Probabilistic (randomized)                         |
+| Ciphertext              | Pair of numbers                                    |
+| Ciphertext expansion    | Two group elements for one plaintext group element |
+
+**Important:** Unlike textbook RSA, ElGamal can produce different ciphertexts for the same plaintext because it uses a random encryption exponent.
+
+## **2. Mathematical symbols**
+
+| Symbol        | Meaning                       |
+| ------------- | ----------------------------- |
+| \\(p\\)       | Large prime number            |
+| \\(g\\)       | Primitive root modulo \\(p\\) |
+| \\(x\\)       | Receiver's private key        |
+| \\(y\\)       | Receiver's public value       |
+| \\(k\\)       | Random encryption exponent    |
+| \\(M\\)       | Plaintext                     |
+| \\(C_1,C_2\\) | Ciphertext components         |
+| \\(s\\)       | Shared secret                 |
+
+For textbook numerical problems:
+
+\\[ 1\le x,k\le p-2 \\]
+
+\\[ 1\le M\<p \\]
+
+**Source note:** I searched your uploaded materials again but did not find a dedicated ElGamal explanation. The following notes and numericals are supplementary, strictly covering the ElGamal topic mentioned in your syllabus.
+
+## **3. ElGamal key generation**
+
+**Step 1:** Select a prime number \\(p\\).
+
+**Step 2:** Select a primitive root \\(g\\) modulo \\(p\\).
+
+**Step 3:** Select a private key \\(x\\).
+
+**Step 4:** Calculate the public value:
+
+\\[ \boxed{y=g^x\bmod p} \\]
+
+**Public key**
+
+\\[ (p,g,y) \\]
+
+**Private key**
+
+\\[ x \\]
+
+## **4. ElGamal encryption**
+
+The sender selects a fresh random integer \\(k\\) and calculates:
+
+\\[ \boxed{C_1=g^k\bmod p} \\]
+
+\\[ \boxed{C_2=M\times y^k\bmod p} \\]
+
+The encrypted message is:
+
+\\[ \boxed{C=(C_1,C_2)} \\]
+
+## **5. ElGamal decryption**
+
+The receiver uses their private key \\(x\\).
+
+**Step 1:** Calculate the shared secret.
+
+\\[ \boxed{s=C_1^x\bmod p} \\]
+
+**Step 2:** Find its modular multiplicative inverse.
+
+\\[ s^{-1}\bmod p \\]
+
+**Step 3:** Recover the plaintext.
+
+\\[ \boxed{M=C_2\times s^{-1}\bmod p} \\]
+
+## **6. Complete solved numerical**
+
+**Question:** Given
+
+\\[ p=23,\quad g=5,\quad x=6,\quad k=3,\quad M=10 \\]
+
+Generate the keys, encrypt the message and decrypt the ciphertext.
+
+### **Part A: Key generation**
+
+\\[ y=g^x\bmod p \\]
+
+\\[ y=5^6\bmod23 \\]
+
+Using repeated squaring:
+
+\\[ 5^2\bmod23=2 \\]
+
+\\[ 5^4\bmod23=2^2=4 \\]
+
+\\[ 5^6\bmod23=4\times2=8 \\]
+
+\\[ \boxed{y=8} \\]
+
+Public key = \\((23,5,8)\\)
+
+Private key = \\(6\\)
+
+### **Part B: Encryption**
+
+Calculate \\(C_1\\):
+
+\\[ C_1=5^3\bmod23 \\]
+
+\\[ =125\bmod23 \\]
+
+\\[ \boxed{C_1=10} \\]
+
+Calculate \\(C_2\\):
+
+\\[ C_2=10\times8^3\bmod23 \\]
+
+\\[ 8^3\bmod23=512\bmod23=6 \\]
+
+\\[ C_2=10\times6\bmod23 \\]
+
+\\[ \boxed{C_2=14} \\]
+
+Therefore,
+
+\\[ \boxed{\text{Ciphertext}=(10,14)} \\]
+
+### **Part C: Decryption**
+
+Calculate the shared secret:
+
+\\[ s=C_1^x\bmod p \\]
+
+\\[ s=10^6\bmod23 \\]
+
+Using repeated squaring:
+
+\\[ 10^2\bmod23=8 \\]
+
+\\[ 10^4\bmod23=8^2\bmod23=18 \\]
+
+\\[ 10^6\bmod23=18\times8\bmod23 \\]
+
+\\[ \boxed{s=6} \\]
+
+Find the modular inverse:
+
+\\[ 6\times4=24\equiv1\pmod{23} \\]
+
+\\[ \boxed{s^{-1}=4} \\]
+
+Recover the message:
+
+\\[ M=C_2\times s^{-1}\bmod p \\]
+
+\\[ =14\times4\bmod23 \\]
+
+\\[ =56\bmod23 \\]
+
+\\[ \boxed{M=10} \\]
+
+Plaintext
+
+# **10**
+
+Ciphertext
+
+# **(10,14)**
+
+Decrypted
+
+# **10**
+
+## **7. Mathematical shortcuts for MCQs**
+
+### **Shortcut 1: Direct shared secret calculation**
+
+If both \\(x\\) and \\(k\\) are given:
+
+\\[ \boxed{s=g^{xk}\bmod p} \\]
+
+The following three expressions give the same result:
+
+\\[ \boxed{y^k\equiv C_1^x\equiv g^{xk}\pmod p} \\]
+
+This is the mathematical relationship between ElGamal and Diffie–Hellman.
+
+### **Shortcut 2: Find modular inverse quickly**
+
+To find \\(s^{-1}\bmod p\\), use:
+
+\\[ \boxed{s^{-1}=\frac{1+tp}{s}} \\]
+
+Try \\(t=0,1,2,\ldots\\) until the result is an integer.
+
+**Example:** Find \\(6^{-1}\bmod23\\).
+
+Taking \\(t=1\\):
+
+\\[ s^{-1}=\frac{1+23}{6} \\]
+
+\\[ \boxed{s^{-1}=4} \\]
+
+### **Shortcut 3: Inverse using Fermat's little theorem**
+
+Since \\(p\\) is prime:
+
+\\[ s^{p-1}\equiv1\pmod p \\]
+
+Therefore:
+
+\\[ \boxed{s^{-1}=s^{p-2}\bmod p} \\]
+
+### **Shortcut 4: Decryption without separately finding the inverse**
+
+An alternative ElGamal decryption formula is:
+
+\\[ \boxed{M=C_2C_1^{p-1-x}\bmod p} \\]
+
+For the previous example:
+
+\\[ M=14\times10^{23-1-6}\bmod23 \\]
+
+\\[ =14\times10^{16}\bmod23 \\]
+
+Since:
+
+\\[ 10^{16}\bmod23=4 \\]
+
+\\[ M=14\times4\bmod23=\boxed{10} \\]
+
+## **8. Why ElGamal decryption works**
+
+Important for conceptual MCQs:
+
+\\[ y=g^x\bmod p \\]
+
+\\[ C_1=g^k\bmod p \\]
+
+Therefore,
+
+\\[ y^k\equiv g^{xk}\equiv C_1^x\pmod p \\]
+
+Let this common value be \\(s\\).
+
+\\[ C_2\equiv Ms\pmod p \\]
+
+Multiplying by the modular inverse:
+
+\\[ C_2s^{-1}\equiv Mss^{-1}\pmod p \\]
+
+\\[ \boxed{C_2s^{-1}\equiv M\pmod p} \\]
+
+## **9. Random exponent and security**
+
+The random exponent \\(k\\) is one of the most important features of ElGamal.
+
+- A fresh random \\(k\\) should be selected for every encryption.
+- The sender selects \\(k\\), whereas the receiver selects \\(x\\).
+- The same message can produce different ciphertexts.
+- Reusing \\(k\\) with the same public key compromises confidentiality.
+- The private key \\(x\\) and random exponent \\(k\\) must remain secret.
+- ElGamal encryption does not require \\(\gcd(k,p-1)=1\\). Do not confuse this with the ElGamal signature algorithm.
+
+| Public information       | Secret information      |
+| ------------------------ | ----------------------- |
+| Prime \\(p\\)            | Private key \\(x\\)     |
+| Primitive root \\(g\\)   | Random exponent \\(k\\) |
+| Public value \\(y\\)     | Shared secret \\(s\\)   |
+| Ciphertext \\(C_1,C_2\\) | Plaintext \\(M\\)       |
+
+## **10. RSA vs Diffie–Hellman vs ElGamal**
+
+Very important comparison for your final MCQ examination.
+
+| Property                   | RSA                | Diffie–Hellman               | ElGamal                      |
+| -------------------------- | ------------------ | ---------------------------- | ---------------------------- |
+| Type                       | Asymmetric         | Key agreement                | Asymmetric                   |
+| Purpose                    | Encryption         | Key exchange                 | Encryption                   |
+| Mathematical foundation    | Factorization      | Discrete logarithms          | Discrete logarithms          |
+| Modulus                    | \\(n=pq\\)         | Prime \\(p\\)                | Prime \\(p\\)                |
+| Primitive root             | Not required       | Required in textbook version | Required in textbook version |
+| Ciphertext components      | One                | Not applicable               | Two                          |
+| Random encryption exponent | No in textbook RSA | Not applicable               | Yes                          |
+| Modular inverse            | Key generation     | Not required                 | Decryption                   |
+| Direct encryption          | Yes                | No                           | Yes                          |
+
+Textbook RSA is deterministic, whereas ElGamal is probabilistic. Secure real-world RSA encryption also uses randomized encoding.
+
+## **11. Interactive ElGamal calculator**
+
+Prime p
+
+Primitive root g
+
+Private key x
+
+Random exponent k
+
+Plaintext M
+
+Public value y
+
+## **8**
+
+Ciphertext (C₁, C₂)
+
+## **(10, 14)**
+
+Shared secret s
+
+## **6**
+
+Modular inverse
+
+## **4**
+
+Decrypted message
+
+## **10**
+
+Load another numericalFor mathematical practice only. Primality is checked, but primitive-root status is not.
+
+## **12. Important MCQ traps**
+
+| Statement                                                      | True/False |
+| -------------------------------------------------------------- | ---------- |
+| ElGamal is a symmetric cryptosystem.                           | False      |
+| ElGamal was introduced in 1985.                                | True       |
+| ElGamal is related to Diffie–Hellman.                          | True       |
+| ElGamal uses integer factorization as its security foundation. | False      |
+| ElGamal produces two ciphertext components.                    | True       |
+| ElGamal is a probabilistic encryption algorithm.               | True       |
+| The same plaintext always produces the same ciphertext.        | False      |
+| The sender chooses the random exponent k.                      | True       |
+| The receiver chooses the private key x.                        | True       |
+| The random exponent should be reused.                          | False      |
+| ElGamal decryption uses a modular inverse.                     | True       |
+| ElGamal requires two prime numbers.                            | False      |
+| All ElGamal calculations use modulus p.                        | True       |
+| ElGamal requires Euler's totient for key generation.           | False      |
+
+## **13. Practice MCQ test**
+
+Your score
+
+# **0 / 20**
+
+0 attempted
+
+**1. Who developed the ElGamal cryptosystem?**
+
+A. Martin Hellman
+
+B. Ronald Rivest
+
+C. Taher Elgamal
+
+D. Adi Shamir
+
+**2. ElGamal was introduced in which year?**
+
+A. 1976
+
+B. 1977
+
+C. 1985
+
+D. 1995
+
+**3. ElGamal is associated with which mathematical problem?**
+
+A. Integer factorization
+
+B. Discrete logarithm
+
+C. Matrix inversion
+
+D. Hash collision
+
+**4. ElGamal encryption is:**
+
+A. Deterministic
+
+B. Probabilistic
+
+C. Symmetric
+
+D. A hashing algorithm
+
+**5. How many components does an ElGamal ciphertext contain?**
+
+A. 1
+
+B. 2
+
+C. 3
+
+D. 4
+
+**6. Which represents the ElGamal public key?**
+
+A. (p,g,x)
+
+B. (p,g,y)
+
+C. (p,x,k)
+
+D. (x,k)
+
+**7. Which is the correct public value formula?**
+
+A. y = gˣ mod p
+
+B. y = xᵍ mod p
+
+C. y = gx mod p
+
+D. y = gᵏ mod p
+
+**8. Given p = 23, g = 5 and x = 6, find y.**
+
+A. 5
+
+B. 6
+
+C. 8
+
+D. 10
+
+**9. Which formula calculates the first ciphertext component?**
+
+A. C₁ = gˣ mod p
+
+B. C₁ = gᵏ mod p
+
+C. C₁ = M × y mod p
+
+D. C₁ = yᵏ mod p
+
+**10. Which formula calculates C₂?**
+
+A. M × yᵏ mod p
+
+B. M × gˣ mod p
+
+C. Mᵏ mod p
+
+D. M + y mod p
+
+**11. Given p = 23, g = 5 and k = 3, find C₁.**
+
+A. 5
+
+B. 8
+
+C. 10
+
+D. 14
+
+**12. Given p = 23, y = 8, k = 3 and M = 10, find C₂.**
+
+A. 6
+
+B. 10
+
+C. 14
+
+D. 18
+
+**13. The receiver calculates the shared secret using:**
+
+A. C₁ᵏ mod p
+
+B. C₂ˣ mod p
+
+C. C₁ˣ mod p
+
+D. gˣ mod p
+
+**14. Find the modular inverse of 6 modulo 23.**
+
+A. 2
+
+B. 3
+
+C. 4
+
+D. 5
+
+**15. Given C₂ = 14, s = 6 and p = 23, recover M.**
+
+A. 6
+
+B. 8
+
+C. 10
+
+D. 14
+
+**16. Which value should be freshly selected for each encryption?**
+
+A. p
+
+B. g
+
+C. x
+
+D. k
+
+**17. Which expression is equivalent to the shared secret?**
+
+A. gˣ⁺ᵏ mod p
+
+B. gˣᵏ mod p
+
+C. g(x+k) mod p
+
+D. g(x−k) mod p
+
+**18. Given p = 17, g = 3, x = 5, k = 4 and M = 7, find the ciphertext.**
+
+A. (5,7)
+
+B. (13,6)
+
+C. (6,13)
+
+D. (13,7)
+
+**19. Which operation is essential in standard ElGamal decryption?**
+
+A. Prime factorization
+
+B. Matrix multiplication
+
+C. Modular multiplicative inverse
+
+D. Hash generation
+
+**20. Which cryptosystem is most closely related to ElGamal mathematically?**
+
+A. Caesar cipher
+
+B. Hill cipher
+
+C. Diffie–Hellman
+
+D. Affine cipher
+
+Reset test
+
+## **14. Last-minute formula revision**
+
+| Operation              | Formula                             |
+| ---------------------- | ----------------------------------- |
+| Public value           | \\(y=g^x\bmod p\\)                  |
+| Public key             | \\((p,g,y)\\)                       |
+| Private key            | \\(x\\)                             |
+| First ciphertext       | \\(C_1=g^k\bmod p\\)                |
+| Second ciphertext      | \\(C_2=My^k\bmod p\\)               |
+| Shared secret          | \\(s=C_1^x\bmod p\\)                |
+| Direct shared secret   | \\(s=g^{xk}\bmod p\\)               |
+| Modular inverse        | \\(s^{-1}=s^{p-2}\bmod p\\)         |
+| Decryption             | \\(M=C_2s^{-1}\bmod p\\)            |
+| Alternative decryption | \\(M=C_2C_1^{p-1-x}\bmod p\\)       |
+| Security foundation    | Discrete logarithm-related problems |
+
+**Unit V completed**
+
+50% of syllabus
+
+Module 1 — Public Key Cryptography & Diffie–Hellman
+
+Module 2 — RSA Cryptosystem
+
+Module 3 — ElGamal Cryptosystem
+
+Module 4 — Hash Functions, Data Integrity & Security
+
+Module 5 — Message Authentication Codes
+
+Module 6 — Digital Signatures & Security Requirements
+
+NEXT — Module 4: Hash Functions & Security
